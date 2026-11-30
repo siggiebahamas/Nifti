@@ -816,3 +816,15 @@ New: `dev/src/u86_app.py` (injects `r86.css/js`). No migrations. `sw.js` → nif
 - Payroll: "Amount deducted" + gov't contributions only; correction shows Before values; corrections record only increases (difference lines).
 - Walk-in: deleted sales show undo toast + "Removed sales" Bring back.
 - Monthly: demo Sep/Oct get sample order sales in the ledger (lgBuildDemo wrapper) so month changes are realistic; tab border hover fix; month select sized to content.
+
+## 25. Round 88 (dev/src/r88.js, r88.css, u88_app.py)
+- Chat: header row "New order" + "Send pay link" (sends a real message with balance + link); quick-reply chips and "+ Add a Viber message" removed; one bubble per message sent to Nifti + Viber (nf36vMerged dedupe); full-width composer, centred icons, closed bottom border, roomier thread.
+- New order builder nf88Ord (replaces nfwOpen except leads/tentative quotes): tap items (+/−), "They usually order" first, "Same as last order", "Read their last message" (nfwParse), search, needed-by chips, Save / Save & send summary to chat. Inline inside the chat (chat stays visible/copyable); centred popup elsewhere. Saves through nfwCreate (nfwRender muted).
+- "Make order from this" button on customer messages with numbers.
+- Home: plain-language "Do this first today" copy; true-circle ticks; order-soon days in orange #EA580C; unpaid bill details popup (nf88BillsTable); missing receipts popup with aligned Add photo column (uploads straight to expenses.receipt_path); cash short = optional typed note + Mark as resolved.
+- Home links/notifications open popups (nf88HomeWire, handleNotificationClick override, nf88MoneyPop, nf88ChatPop, nf88ChequePop, nf88ExpensePop).
+- Every popup: stray footer moved back inside and to the bottom (slModal wrapper nf88PopFix).
+- Returns: Cancel bottom-right; Used credits + Problems merged into "What happened before" cards with amount and plain result; demo data fixed (no ₱0).
+- Payroll: "SSS, PhilHealth, Pag-IBIG" first, "Other deductions" (other_deduct) second.
+- Menu: Team under Stock; group renamed "Checks & forms".
+- Watch-out: anything re-rendered from NF45_AFTER must be idempotent (signature check) or it loops.
