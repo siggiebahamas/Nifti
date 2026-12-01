@@ -140,3 +140,102 @@ setInterval(() => { try{ nf90TeamTools(); nf90TeamRender(); }catch(e){} }, 800);
   const w = function(x){ try{ const o = getPO(NFF.id); if(o){ snapshotPO(o); const sp = nffSpec(o, NFF.sell); const lbl = (sp.primary && sp.primary.label) || (typeof x === 'string' ? x : ''); o._undoLabel = String(lbl).replace(/<[^>]+>/g, '').slice(0, 40); } }catch(e){} return base.apply(this, arguments); };
   window[fn] = w; try{ if(fn === 'nffAct') nffAct = w; else nffRun = w; }catch(e){} }); })();
 setInterval(() => { try{ const u = document.querySelector('#orderDetailModal .nf89-undo'); if(!u) return; const o = getPO(NFF.id); const l = o && o._undoLabel; const want = l ? `↩ Undo “${l}”` : '↩ Go back a step'; if(u.textContent !== want) u.textContent = want; }catch(e){} }, 600);
+
+/* ================= ONLINE STORE: one page, no sub-pages ================= */
+function nf90StoreHtml(){
+  const s = nf22Shop(), st = nf89St(), items = nf89StoreItems(), k = (typeof nf49Stats === 'function' ? nf49Stats() : null) || {}, c = typeof nf48Checkout === 'function' ? nf48Checkout() : {methods: {}};
+  const link = s.url('viber'), first = items.filter(i => !i.hidden).sort((a, b) => b.star - a.star)[0];
+  const reply = `Hi po! 😊 Salamat sa message. Prices and ordering here, no need to wait: ${s.url('messenger')}`;
+  const post = first ? `${first.star ? '⭐ Best seller! ' : ''}${first.name} — ${nf90P(first.promo && first.promo.price || first.price)} / ${first.unit || 'pc'}${first.promo ? ' (sale until ' + bkDayLabel(first.promo.until) + ')' : ''}. Order here, deliver ${s.lead.toLowerCase().includes('tomorrow') ? 'tomorrow' : 'soon'}: ${s.url('fb')}` : '';
+  const copyBtn = t => `<button type="button" class="cp" onclick='nf33RCopy(${nf90E(JSON.stringify(t))}).then(ok => showToast(ok ? "Copied. Paste it in Facebook or Viber." : "Copy the text above.", ok ? "success" : "warn"))'>Copy</button>`;
+  const row = i => { const kq = nf90E(JSON.stringify(i.name));
+    return `<tr class="${i.hidden ? 'off' : ''}"><td class="nm"><b>${nf90E(i.name)}</b><small>${nf90E(i.unit || 'pc')}</small></td><td class="r">${i.promo ? `<s>${nf90P(i.price)}</s> <b class="sale">${nf90P(i.promo.price)}</b>` : nf90P(i.price)}</td>
+      <td>${i.promo ? `<span class="sl">Until ${nf90E(bkDayLabel(i.promo.until))}</span> <button type="button" class="lk" onclick='nf89StoreSale(${kq})'>End</button>` : `<button type="button" class="lk" onclick='nf89StoreSale(${kq})'>Put on sale</button>`}</td>
+      <td class="r">${i.onHand != null ? (i.onHand > 0 ? i.onHand : '<span class="out">Out</span>') : '—'}</td><td class="r">${i.sold || 0}</td>
+      <td class="c"><button type="button" class="star${i.star ? ' on' : ''}" aria-label="Best seller" onclick='nf89StoreStar(${kq})'>★</button></td>
+      <td class="c"><label class="sw"><input type="checkbox" ${i.hidden ? '' : 'checked'} onchange='nf89StoreHide(${kq})'><i></i></label></td></tr>`; };
+  return `<div class="nf90-st" data-sig="${nf90E(JSON.stringify([st.enabled, st.hidden, st.featured, st.promos, items.length, st.delivery_areas, st.min_order, st.checkout && st.checkout.methods]))}">
+    <div class="sw-bar ${s.open ? 'on' : ''}"><label class="big"><input type="checkbox" ${s.open ? 'checked' : ''} onchange="nf89StoreSave({enabled: this.checked}, this.checked ? 'Store is open. Share your link!' : 'Store closed. Buyers see a closed sign.')"><i></i></label>
+      <div class="t"><b>${s.open ? 'Your store is OPEN' : 'Your store is CLOSED'}</b><span>${s.open ? 'Buyers can see your prices and order. Flip the switch to close.' : 'Flip the switch to open your store.'}</span></div>
+      <div class="lk2"><code>${nf90E(nf22Short(s.url()))}</code><button type="button" onclick="nf47Share('link')">Copy link</button><button type="button" class="fb" onclick="nf47Share('fb')">Facebook</button><button type="button" class="vb" onclick="nf47Share('viber')">Viber</button></div></div>
+    <div class="kp"><div><small>Visits this week</small><b>${nf90E(k.views != null ? k.views : '—')}</b></div><div><small>Orders from your link</small><b>${nf90E(k.orders != null ? k.orders : '—')}</b></div><div><small>Sold through it</small><b>${nf90E(k.sales != null ? k.sales : '—')}</b></div><button type="button" onclick="nf49Open('buyers')">Who ordered ›</button></div>
+    <section class="card"><div class="ch"><h3>What's for sale</h3><span>${items.filter(i => !i.hidden).length} of ${items.length} showing</span></div>
+      <div class="tw"><table><thead><tr><th>Item</th><th class="r">Price</th><th>Sale</th><th class="r">In stock</th><th class="r">Sold</th><th class="c">Best seller</th><th class="c">Showing</th></tr></thead><tbody>${items.map(row).join('') || '<tr><td colspan="7">Add your items on the Stock page and they show up here.</td></tr>'}</tbody></table></div></section>
+    <div class="two"><section class="card"><div class="ch"><h3>Delivery &amp; payment</h3><span>What buyers see when they order</span></div>
+        <div class="fm"><label>Where you deliver<input id="nf90Areas" value="${nf90E(st.delivery_areas || s.areas)}"></label><label>Delivery days<input id="nf90Days" value="${nf90E(st.delivery_days || s.days)}"></label>
+          <label>When it arrives<input id="nf90Lead" value="${nf90E(st.lead_time || s.lead)}"></label><label>Minimum order (₱)<input id="nf90Min" type="number" min="0" value="${nf90E(st.min_order || '')}" placeholder="None"></label></div>
+        <div class="pm"><span>Buyers can pay by</span>${[['cod', 'Cash on delivery'], ['gcash', 'GCash'], ['bank', 'Bank transfer']].map(([k2, l]) => `<label class="ck"><input type="checkbox" id="nf90P_${k2}" ${(c.methods || {})[k2] || (k2 === 'cod' && s.cod) ? 'checked' : ''}>${l}</label>`).join('')}</div>
+        <label class="g1">GCash number<input id="nf90GNum" value="${nf90E((c.gcash || {}).number || '')}" placeholder="09xx xxx xxxx"></label>
+        <button type="button" class="nf82-btn p" onclick="nf90StoreSaveForm()">Save</button></section>
+      <section class="card"><div class="ch"><h3>Get orders today</h3><span>Copy, paste, done. No extra steps.</span></div>
+        <div class="tool"><b>1 · This week's price list</b><span>One picture of your prices for your Viber groups.</span><button type="button" class="nf82-btn s" onclick="nf48PriceList()">Make the picture</button></div>
+        ${post ? `<div class="tool"><b>2 · Today's post</b><p>${nf90E(post)}</p><span class="row">${copyBtn(post)}<button type="button" class="cp fb" onclick="nf47Share('fb')">Open Facebook</button></span></div>` : ''}
+        <div class="tool"><b>3 · Auto-reply for Facebook Messenger</b><p>${nf90E(reply)}</p><span class="row">${copyBtn(reply)}<small>Paste it in your Page: Settings → Messaging → Instant reply.</small></span></div></section></div></div>`;
+}
+async function nf90StoreSaveForm(){ const v = id => (document.getElementById(id) || {}).value || '', on = id => !!(document.getElementById(id) || {}).checked; const st = nf89St();
+  const checkout = Object.assign({}, st.checkout || {}, {methods: {cod: on('nf90P_cod'), gcash: on('nf90P_gcash'), bank: on('nf90P_bank'), maya: !!((st.checkout || {}).methods || {}).maya}, gcash: Object.assign({}, (st.checkout || {}).gcash || {}, {number: v('nf90GNum').trim()})});
+  if(checkout.methods.gcash && checkout.gcash.number.replace(/\D/g, '').length < 10){ showToast('Type your GCash number, or untick GCash.', 'warn'); return; }
+  await nf89StoreSave({delivery_areas: v('nf90Areas').trim().slice(0, 200), delivery_days: v('nf90Days').trim().slice(0, 60), lead_time: v('nf90Lead').trim().slice(0, 80), min_order: Number(v('nf90Min')) || null, cod: checkout.methods.cod, checkout}, 'Saved. Buyers see this when they order.'); }
+nf89StorePaint = function(force){
+  const root = document.getElementById('storeContent'); if(!root || !root.offsetParent) return; const home = typeof NF49S === 'undefined' || !NF49S.view || NF49S.view === 'home';
+  root.classList.toggle('nf90-on', home); if(!home) return;
+  const cur = root.querySelector(':scope > .nf90-st'); const html = nf90StoreHtml(); const sig = (html.match(/data-sig="([^"]*)"/) || [])[1];
+  if(cur && !force && cur.dataset.sig === sig) return; if(cur){ const a = document.activeElement; if(a && cur.contains(a) && a.tagName === 'INPUT' && !force) return; cur.outerHTML = html; return; }
+  root.insertAdjacentHTML('afterbegin', html); };
+window.nf89StorePaint = nf89StorePaint;
+
+/* ================= PLANS: choosing a plan opens a payment popup (GCash, bank, card) ================= */
+const NF90_PAY = {gcash: {name: '', number: '', qr: ''}, bank: {bank: '', name: '', number: ''}};  // fill these in when the details are final
+(function(){ if(typeof nf26Choose !== 'function') return; const base = nf26Choose; window._nf90Choose = base;
+  nf26Choose = function(k){ if(k === 'free') return base.apply(this, arguments); nf90PayOpen(k); };
+  window.nf26Choose = nf26Choose; })();
+function nf90PayOpen(k, tab){
+  const p = (typeof NF26_PLANS !== 'undefined' ? NF26_PLANS : []).find(x => x.k === k) || {m: 0, title: k}; const name = k === 'business' ? 'Business' : 'Pro', price = p.m || (k === 'business' ? 2490 : 990); tab = tab || 'gcash';
+  const ph = v => v ? nf90E(v) : '<em>To be added</em>';
+  const body = `<div class="nf90-pay"><div class="beta"><b>Free while Nifti is in beta.</b> You won't be charged now. Pick how you'd like to pay when the beta ends, or start ${name} free today.</div>
+    <div class="sum"><span>${name} plan</span><b>${nf90P(price)}<small> / month</small></b></div>
+    <div class="tabs">${[['gcash', 'GCash'], ['bank', 'Bank transfer'], ['card', 'Credit or debit card']].map(([t, l]) => `<button type="button" class="${t === tab ? 'on' : ''}" onclick="nf90PayOpen('${k}', '${t}')">${l}</button>`).join('')}</div>
+    ${tab === 'gcash' ? `<div class="pn"><div class="qr">${NF90_PAY.gcash.qr ? `<img alt="GCash QR" src="${nf90E(NF90_PAY.gcash.qr)}">` : '<span>GCash QR<br>coming soon</span>'}</div><div class="dt"><p>Scan with GCash, or send to:</p><div><small>Name</small><b>${ph(NF90_PAY.gcash.name)}</b></div><div><small>Number</small><b>${ph(NF90_PAY.gcash.number)}</b></div><div><small>Amount</small><b>${nf90P(price)}</b></div><label class="up">Upload the GCash receipt<input type="file" accept="image/*" data-nf-cam="1" onchange="nf90PayProof(this)"></label></div></div>`
+      : tab === 'bank' ? `<div class="pn"><div class="dt"><p>Send by bank transfer or InstaPay to:</p><div><small>Bank</small><b>${ph(NF90_PAY.bank.bank)}</b></div><div><small>Account name</small><b>${ph(NF90_PAY.bank.name)}</b></div><div><small>Account number</small><b>${ph(NF90_PAY.bank.number)}</b></div><div><small>Amount</small><b>${nf90P(price)}</b></div><label class="up">Upload the deposit slip or screenshot<input type="file" accept="image/*,application/pdf" data-nf-cam="1" onchange="nf90PayProof(this)"></label></div></div>`
+      : `<div class="pn card"><div class="dt"><p>Pay by card in one step on a secure page from our payment partner. You'll never type your card number into Nifti itself.</p><div class="cards"><span>VISA</span><span>Mastercard</span><span>JCB</span></div><button type="button" class="nf82-btn s" disabled>Card payments open soon</button><small>We'll email you the day card payments go live.</small></div></div>`}
+  </div>`;
+  nf45Pop('nf90Pay', `Get ${name}`, body, `<button type="button" class="btn btn-primary" onclick="slClose('nf90Pay'); nf90StartBeta('${k}')">Start ${name} free now</button>`, {wide: true});
+}
+function nf90PayProof(inp){ const f = inp.files && inp.files[0]; if(!f) return; inp.closest('label').firstChild.textContent = '✓ ' + f.name + ' — we\'ll confirm within a day'; showToast('Got it. We confirm payments within a day.', 'success'); }
+function nf90StartBeta(k){ try{ if(!document.getElementById('nf26Plans')) nf26OpenPlans(); window._nf90Choose(k); }catch(e){ console.warn(e); } }
+
+/* ================= Money overview + Monthly summary: one page ================= */
+function nf90BooksAccts(){ try{ return (LG.accounts || []).filter(a => a.active !== false && LG.lines.some(l => l.a === a.code)).map(a => [a.code, a.name]); }catch(e){ return []; } }
+function nf90Books(){
+  const pg = document.getElementById('page-money'); if(!pg || !pg.classList.contains('active') || typeof LG === 'undefined' || !LG.loaded) return;
+  if(pg.querySelector('.nf90-bk')) return;
+  const sec = document.createElement('section'); sec.className = 'panel-card nf90-bk';
+  sec.innerHTML = `<div class="h"><h2>Your books</h2><p>Everything from Monthly summary, here on one page. Tap to open.</p></div>
+    <div class="t3"><button type="button" onclick="nf90BsPop()"><b>What you own and owe</b><span>Cash, bank, stock, who owes you, what you owe</span></button>
+      <button type="button" onclick="nf90GlPop()"><b>Every peso, line by line</b><span>Pick an account and see each line in and out</span></button>
+      <button type="button" onclick="nf90WorthPop()"><b>Worth a look</b><span>Costs that went up compared with last month</span></button></div>`;
+  pg.appendChild(sec);
+}
+function nf90BsPop(){ let h = ''; try{ h = lgBsHtml(); }catch(e){ h = '<p>Open this again in a moment.</p>'; } nf45Pop('nf90Bs', 'What you own and owe · today', `<div class="nf90-lgp">${h}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Bs'); LGV.tab='bs'; go('ledger'); renderLedgerPage()">Open the full books ›</button>`, {wide: true}); }
+function nf90GlPop(code){ const acc = nf90BooksAccts(); code = code || LGV.acct || (acc[0] || [])[0]; if(!code) return; const was = LGV.acct; LGV.acct = code; let h = ''; try{ h = lgGlHtml(); }catch(e){} LGV.acct = was;
+  h = h.replace(/<div class="panel-head">[\s\S]*?<\/div><\/div>/, '');
+  nf45Pop('nf90Gl', 'Every peso, line by line', `<div class="nf90-lgp"><label class="ac">Account <select onchange="nf90GlPop(this.value)">${acc.map(([c, n]) => `<option value="${nf90E(c)}" ${c === code ? 'selected' : ''}>${nf90E(n)}</option>`).join('')}</select></label>${h}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Gl'); LGV.acct='${code}'; LGV.tab='gl'; go('ledger'); renderLedgerPage()">Open the full books ›</button>`, {wide: true}); }
+function nf90WorthPop(){ let h = ''; try{ h = lgSummaryHtml(); const d = document.createElement('div'); d.innerHTML = h; const w = [...d.querySelectorAll('.panel-card, section')].find(x => /Worth a look/.test(x.textContent)); h = w ? w.outerHTML : '<p>Nothing stands out this month.</p>'; }catch(e){ h = '<p>Nothing stands out this month.</p>'; }
+  nf45Pop('nf90Wl', 'Worth a look', `<div class="nf90-lgp">${h}</div>`, '', {wide: true}); }
+NF45_AFTER.push(() => setTimeout(() => { try{ nf90Books(); }catch(e){} }, 400)); setInterval(() => { try{ nf90Books(); }catch(e){} }, 1500);
+try{ const mg = NF20_GROUPS.find(g => g.k === 'money'); if(mg){ mg.items = mg.items.filter(x => x[0] !== 'ledger'); NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups', 'ledger'); } }catch(e){}
+
+/* ================= Hidden until you need them: Find customers, Payroll, Checks, Tax books, BIR 2307 ================= */
+const NF90_OFF = ['discover', 'payroll', 'cheques', 'books', 'taxforms'];
+async function nf90DefaultOff(){ try{ if(localStorage.getItem('nf90-def-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'))) return; }catch(e){ return; }
+  try{ const o = nf82Onb(); if(Array.isArray(o.hidden) && o.hidden.length) { localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); return; }
+    const h = new Set(nf82Hidden()); NF90_OFF.forEach(k => h.add(k)); if(await nf82OnbSave({hidden: [...h]})){ nf82ApplyPages(); localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); } }catch(e){} }
+NF45_AFTER.push(() => setTimeout(() => { try{ nf90DefaultOff(); }catch(e){} }, 1500));
+/* "More tools" in the sidebar shows what is switched off and turns it on in one tap */
+function nf90MoreTools(){ const sb2 = document.querySelector('#view-app .sidebar'); const oth = sb2 && sb2.querySelector('.nf90-oth'); if(!oth) return; const off = nf82Hidden().filter(k => NF90_OFF.includes(k));
+  let b = document.getElementById('nf90More'); if(!off.length){ if(b) b.remove(); return; }
+  const txt = `More tools · ${off.length} off`; if(!b){ oth.insertAdjacentHTML('afterend', `<button type="button" id="nf90More" class="nf26-help nf90-more" onclick="nf90MorePop()"></button>`); b = document.getElementById('nf90More'); }
+  if(b.textContent !== txt) b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>${txt}</span>`; }
+setInterval(() => { try{ nf90MoreTools(); }catch(e){} }, 1500);
+function nf90MorePop(){ const hid = new Set(nf82Hidden()); const L = {discover: ['Find customers', 'Find new buyers and cheaper suppliers'], payroll: ['Payroll', 'Pay your people with SSS, PhilHealth and Pag-IBIG'], cheques: ['Checks', 'Checks you received or wrote, with deposit dates'], books: ['Tax books', 'Sales and purchase books for BIR'], taxforms: ['BIR 2307s', 'Withholding tax certificates']};
+  nf45Pop('nf90Mp', 'More tools', `<div class="nf89-pg"><p>These are off to keep your menu short. Switch on anything you need; it shows up in the menu right away.</p>${NF90_OFF.map(k => `<label class="pg"><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} onchange="nf89PageSet('${k}', this.checked)"><i class="sw"></i></label>`).join('')}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Mp'); navigate('settings'); setTimeout(nf90SetPages, 250)">All pages in Settings ›</button>`); }
