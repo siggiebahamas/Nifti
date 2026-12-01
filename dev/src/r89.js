@@ -96,7 +96,7 @@ setInterval(() => { try{ const t = realTodayDateStr(); if(typeof APP_TODAY !== '
 document.addEventListener('visibilitychange', () => { try{ if(!document.hidden){ const t = realTodayDateStr(); if(t > APP_TODAY && !window.NF_FIXED_DATE){ APP_TODAY = t; const pg = (document.querySelector('.app-page.active') || {}).id; if(pg) navigate(pg.replace('page-', '')); } } }catch(e){} });
 
 /* --- Lists that must show everything: Stock table, ledger lines, plans, past runs (not limited to 3 examples) --- */
-const NF89_ALL = '#page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past, #mhHome .sr-list';
+const NF89_ALL = '.nf89-st .grid, .nf89-st .phn, .nf89-fv tbody, #page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past, #mhHome .sr-list';
 function nf89ShowAll(){ document.querySelectorAll(NF89_ALL).forEach(c => { if(!c.dataset.nf86all) c.dataset.nf86all = '1'; c.querySelectorAll(':scope > .nf86-cut, :scope > .nf26-rowoff').forEach(r => r.classList.remove('nf86-cut', 'nf26-rowoff')); });
   document.querySelectorAll('#nf26Plans .nf86-cut, #page-inventory .nf86-cut, #page-ledger .nf86-cut').forEach(r => r.classList.remove('nf86-cut')); }
 NF45_AFTER.push(() => setTimeout(nf89ShowAll, 50)); setInterval(nf89ShowAll, 700);
@@ -210,3 +210,65 @@ const NF89B = {last: null, at: 0};
     try{ if(prev && m){ const h = m.querySelector('.sl-sheet-h'); if(h && !h.querySelector('.nf89-back')){ const b = document.createElement('button'); b.type = 'button'; b.className = 'nf89-back'; b.textContent = '‹ Back'; b.onclick = e => { e.stopPropagation(); m.remove(); if(!document.getElementById(prev.id)) document.body.appendChild(prev); }; h.prepend(b); } } }catch(e){}
     return m; };
   Object.keys(bm).forEach(k => { wm[k] = bm[k]; }); window.slModal = wm; try{ slModal = wm; }catch(e){} })();
+
+/* ================= ONLINE STORE: one screen — your link, what buyers see, what's for sale ================= */
+function nf89St(){ const s = nf22Shop(); return Object.assign({hidden: [], featured: [], promos: {}}, s.st || {}); }
+async function nf89StoreSave(patch, msg){
+  const s = nf22Shop(), st = Object.assign({}, nf89St(), patch);
+  if(myBusiness){ const { data, error } = await sb.rpc('set_store', {p_store: st, p_slug: s.slug}); if(error){ showToast(error.message, 'error'); return false; } myBusiness.store = data || st; }
+  else window._demoStore = st;
+  if(msg) showToast(msg, 'success'); nf89StorePaint(true); return true;
+}
+function nf89StoreItems(){ const st = nf89St(); return (typeof nf22Items === 'function' ? nf22Items() : []).map(i => Object.assign({}, i, {hidden: (st.hidden || []).includes(i.name), star: (st.featured || []).includes(i.name), promo: (st.promos || {})[i.name] || null})); }
+function nf89StoreHtml(){
+  const s = nf22Shop(), st = nf89St(), items = nf89StoreItems(), shown = items.filter(i => !i.hidden), k = (typeof nf49Stats === 'function' ? nf49Stats() : null) || {};
+  const tile = n => `<span class="tl" style="background:hsl(${[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % 360},55%,92%)">${nf89E(n.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase())}</span>`;
+  const price = i => i.promo && i.promo.price ? `<b class="sale">${nf89P(i.promo.price)}</b> <s>${nf89P(i.price)}</s>` : i.price ? `<b>${nf89P(i.price)}</b>` : '<span>Price on request</span>';
+  const prev = shown.slice().sort((a, b) => b.star - a.star || !!b.promo - !!a.promo).slice(0, 5);
+  return `<div class="nf89-st" data-sig="${nf89E(JSON.stringify([st.enabled, st.hidden, st.featured, st.promos, items.length]))}">
+    <div class="top"><div class="l"><button type="button" class="opn ${s.open ? 'on' : ''}" onclick="nf89StoreSave({enabled: ${!s.open}}, '${s.open ? 'Store closed. Buyers see a closed sign.' : 'Store is open. Share your link!'}')"><i></i>${s.open ? 'Open' : 'Closed'}</button>
+        <div class="lk"><code>${nf89E(nf22Short(s.url()))}</code><button type="button" onclick="nf47Share('link')">Copy link</button></div></div>
+      <div class="sh"><button type="button" class="fb" onclick="nf47Share('fb')">Share on Facebook</button><button type="button" class="vb" onclick="nf47Share('viber')">Send on Viber</button><button type="button" class="qr" onclick="const b=document.querySelector('.nf49-share .qr'); if(b) b.click(); else nf49Open('poster')">Counter QR</button></div></div>
+    <div class="kp"><button type="button" onclick="nf49Open('buyers')"><small>Visits this week</small><b>${nf89E(k.views != null ? k.views : '—')}</b></button><button type="button" onclick="nf49Open('buyers')"><small>Orders from your link</small><b>${nf89E(k.orders != null ? k.orders : '—')}</b></button><button type="button" onclick="nf49Open('buyers')"><small>Sold through it</small><b>${nf89E(k.sales != null ? k.sales : '—')}</b></button><button type="button" class="go" onclick="nf49Open('buyers')">See who ordered ›</button></div>
+    <div class="cols"><section class="pm"><div class="ph"><h3>What's for sale</h3><span>${shown.length} of ${items.length} showing · tap to hide, star your best sellers, or put one on sale</span></div>
+      <div class="grid">${items.map(i => { const k = nf89E(JSON.stringify(i.name)); return `<div class="pc${i.hidden ? ' off' : ''}">${tile(i.name)}<div class="nm"><b>${nf89E(i.name)}</b><span>${price(i)} / ${nf89E(i.unit || 'pc')}</span><small>${i.onHand != null ? (i.onHand > 0 ? i.onHand + ' in stock' : 'Out of stock') : ''}${i.sold ? ' · ' + i.sold + ' sold' : ''}</small></div>
+        <div class="ac"><button type="button" class="st${i.star ? ' on' : ''}" title="Best seller" onclick='nf89StoreStar(${k})'>★</button><button type="button" class="sl${i.promo ? ' on' : ''}" onclick='nf89StoreSale(${k})'>${i.promo ? 'On sale' : 'Sale'}</button><button type="button" class="vis${i.hidden ? '' : ' on'}" onclick='nf89StoreHide(${k})'>${i.hidden ? 'Hidden' : 'Showing'}</button></div></div>`; }).join('') || '<p class="em">No items yet. Add your items on the Stock page and they show up here.</p>'}</div></section>
+      <aside class="pv"><div class="phn"><div class="bar">${nf89E(s.name)}<small>${s.open ? 'Open · ' + nf89E(s.lead) : 'Closed right now'}</small></div><div class="srch">Search products</div>
+        ${prev.map(i => `<div class="row">${tile(i.name)}<div><b>${i.star ? '⭐ ' : ''}${nf89E(i.name)}</b><span>${price(i)}</span></div><em>Add</em></div>`).join('') || '<p class="em">Nothing showing yet.</p>'}
+        <div class="cart">🛒 Order now →</div></div><small class="cap">What buyers see on their phone</small></aside></div></div>`;
+}
+function nf89StoreStar(n){ const st = nf89St(); let f = (st.featured || []).slice(); f = f.includes(n) ? f.filter(x => x !== n) : f.concat([n]).slice(-6); nf89StoreSave({featured: f}, f.includes(n) ? `${n} is a best seller now. It shows first.` : 'Removed from best sellers.'); }
+function nf89StoreHide(n){ const st = nf89St(); let h = (st.hidden || []).slice(); const was = h.includes(n); h = was ? h.filter(x => x !== n) : h.concat([n]); nf89StoreSave({hidden: h}, was ? `${n} is back in your store.` : `${n} is hidden from your store.`); }
+function nf89StoreSale(n){ const st = nf89St(), promos = Object.assign({}, st.promos || {}), it = nf89StoreItems().find(x => x.name === n); if(!it) return;
+  if(promos[n]){ delete promos[n]; nf89StoreSave({promos}, 'Sale ended. Back to the normal price.'); return; }
+  nf45Pop('nf89Sale', 'Put ' + nf89E(n) + ' on sale', `<div class="nf89-sale"><p>Normal price: <b>${nf89P(it.price)}</b> / ${nf89E(it.unit || 'pc')}</p>
+    <div class="q">${[5, 10, 15].map(p => `<button type="button" onclick="document.getElementById('nf89SaleP').value=${Math.round(it.price * (1 - p / 100))}">${p}% off</button>`).join('')}</div>
+    <label>Sale price (₱)<input id="nf89SaleP" type="number" min="1" value="${Math.round(it.price * .9)}"></label><label>Until<input id="nf89SaleU" type="date" min="${APP_TODAY}" value="${addDaysIso(APP_TODAY, 7)}"></label></div>`,
+    `<button type="button" class="btn btn-primary" onclick='nf89StoreSaleGo(${nf89E(JSON.stringify(n))})'>Start the sale</button>`);
+}
+function nf89StoreSaleGo(n){ const p = Number(document.getElementById('nf89SaleP').value), u = document.getElementById('nf89SaleU').value; if(!(p > 0)){ showToast('Type the sale price.', 'warn'); return; }
+  const promos = Object.assign({}, nf89St().promos || {}); promos[n] = {price: p, until: u}; slClose('nf89Sale'); nf89StoreSave({promos}, `${n} is on sale until ${bkDayLabel(u)}.`); }
+function nf89StorePaint(force){
+  const root = document.getElementById('storeContent'); if(!root || !root.offsetParent) return; if(typeof NF49S !== 'undefined' && NF49S.view && NF49S.view !== 'home') return;
+  const hero = root.querySelector('.nf49-hero'); let cur = root.querySelector('.nf89-st');
+  const html = nf89StoreHtml(); const sig = (html.match(/data-sig="([^"]*)"/) || [])[1];
+  if(cur && !force && cur.dataset.sig === sig) return;
+  if(cur){ cur.outerHTML = html; return; }
+  if(hero){ hero.insertAdjacentHTML('beforebegin', html); hero.classList.add('nf89-hide'); }
+}
+NF45_AFTER.push(() => setTimeout(() => { try{ nf89StorePaint(); }catch(e){} }, 250));
+setInterval(() => { try{ if(document.querySelector('#page-store.active')) nf89StorePaint(); }catch(e){} }, 1200);
+
+/* ================= Find customers vs find suppliers: each side only shows its own leads ================= */
+function nf89LeadSide(l){ return l.kind === 'supplier' ? 'buyer' : 'supplier'; }
+function nf89SeedSupLeads(){ if(!nf89Demo() || !window._demoLeads || window._demoLeads.some(l => l.kind === 'supplier')) return; const d = n => addDaysIso(APP_TODAY, n);
+  window._demoLeads.push({id: 'S1', kind: 'supplier', name: 'Northline Steel Trading', company: 'Northline Steel Trading', phone: '09178880021', source: 'discover', interest: 'Offered Steel Rebar 12mm at ₱60/pc, 2-day delivery', est_value: 60000, stage: 'contacted', next_follow_up: d(1), touches: 1, log: [{at: d(-3), what: 'They sent a price list'}], created_at: d(-3)},
+    {id: 'S2', kind: 'supplier', name: 'Bulacan Cement Depot', company: 'Bulacan Cement Depot', phone: '09175553344', source: 'referral', interest: 'Cheaper cement for bulk orders (500+ bags)', est_value: 120000, stage: 'new', next_follow_up: d(0), touches: 0, log: [{at: d(-1), what: 'Referred by Metro Steel'}], created_at: d(-1)});
+  try{ if(typeof leadsCache !== 'undefined' && Array.isArray(leadsCache) && !leadsCache.some(l => l.id === 'S1')) window._demoLeads.filter(l => l.kind === 'supplier').forEach(l => leadsCache.push(l)); }catch(e){} }
+(function(){ if(typeof nf18Leads !== 'function') return; const base = nf18Leads;
+  nf18Leads = async function(){ nf89SeedSupLeads(); const all = (typeof leadsCache !== 'undefined' && leadsCache) ? leadsCache.slice() : null; const side = (typeof NFX !== 'undefined' && NFX.mode === 'suppliers') ? 'buyer' : 'supplier';
+    if(all){ leadsCache.splice(0, leadsCache.length, ...all.filter(l => nf89LeadSide(l) === side)); }
+    try{ await base.apply(this, arguments); } finally { if(all) leadsCache.splice(0, leadsCache.length, ...all); }
+    const h = document.querySelector('#nf18Leads .nf18-lh'); if(h){ const t = h.querySelector('h2'), p = h.querySelector('p'); if(t) t.textContent = side === 'buyer' ? 'Suppliers you might buy from' : 'Customers you might sell to'; if(p) p.textContent = side === 'buyer' ? 'Suppliers who offered a price or that you want to try. Soonest follow-up first.' : 'People who asked for a price or may buy soon. Soonest follow-up first.'; } };
+  window.nf18Leads = nf18Leads; })();
+(function(){ if(typeof nfDiscoverLayout !== 'function') return; const base = nfDiscoverLayout; nfDiscoverLayout = function(){ const r = base.apply(this, arguments); try{ const sec = document.getElementById('nf18Leads'); if(sec) sec.dataset.h = ''; nf18Leads(); }catch(e){} return r; }; window.nfDiscoverLayout = nfDiscoverLayout; })();

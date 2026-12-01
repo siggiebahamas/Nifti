@@ -50,7 +50,8 @@
 
   function itemsHtml(){
     var d = S.d, q = S.q.toLowerCase(), feat = d.featured || [];
-    var list = d.items.filter(function(i){ return !q || i.product.toLowerCase().indexOf(q) >= 0; })
+    var hid = d.hidden || [];
+    var list = d.items.filter(function(i){ return hid.indexOf(i.product) < 0 && (!q || i.product.toLowerCase().indexOf(q) >= 0); })
       .sort(function(a, b){ return (feat.indexOf(b.product) >= 0) - (feat.indexOf(a.product) >= 0) || (b.promo_price != null) - (a.promo_price != null) || a.product.localeCompare(b.product); });
     if(!list.length) return '<div class="ns-empty">No products match.</div>';
     return list.map(function(it){
