@@ -16493,6 +16493,41 @@ html body #orderDetailModal .nff-body pre, html body #orderDetailModal .nff-body
 .nf89-sale label{display:grid;gap:4px;font-weight:700;font-size:16px;} .nf89-sale input{height:44px;border:1.5px solid #D0D5DD;border-radius:10px;padding:0 12px;font-size:16px;color:#0B0F14;}
 
 
+/* ===== Round 90 ===== */
+/* --- Home runout --- */
+html body :is(#mhHome, .nf18-mh) .sr-row.is-y .sr-v b{color:#F57C00 !important;}
+.sr90-n{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:#EFF6FF;color:#0B0F14;font-size:16px;margin-top:10px;}
+.sr90-b{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;}
+.sr90-b .btn{height:40px;padding:0 16px;font-size:16px;font-weight:700;}
+.sr90 .ed input{width:80px;height:34px;border:1.5px solid #D0D5DD;border-radius:8px;padding:0 8px;font-size:16px;font-weight:700;color:#0B0F14;background:#FFFFFF;}
+.sr90 .ed{background:#FFFBEB !important;border:1px solid #F5C451 !important;}
+/* --- Cash calendar avatars get colour from the CSS too --- */
+#mhDrawer .day .nm span:first-child{color:#0B0F14 !important;font-weight:800 !important;}
+/* --- Prices --- */
+html body #page-profit em.nf90-good{background:#DCFCE7 !important;color:#15803D !important;border:1px solid #86EFAC !important;}
+html body #page-profit em.nf90-bad{background:#FEE4E2 !important;color:#B42318 !important;border:1px solid #FDA29B !important;}
+html body #page-profit .nf89-rup, html body #page-profit .nf89-rdn{border-left-color:#D0D5DD !important;}
+.nf90-bl{display:block;font-size:14px;font-weight:700;color:#0B0F14;margin-bottom:-2px;text-transform:none;}
+html body #page-profit .nf85-srow .pr{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;}
+html body #page-profit .nf85-srow .pr .old, html body #page-profit .nf85-srow .pr b{display:inline-block;}
+/* --- Deliveries cards --- */
+html body #page-routes .nf75-sc{padding:12px 14px !important;gap:6px !important;}
+html body #page-routes .nf75-sc header{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;align-items:start;gap:8px;}
+.nf90-side{grid-column:3;grid-row:1 / span 2;display:grid;justify-items:end;gap:6px;text-align:right;}
+.nf90-side em{font-style:normal;font-weight:800;font-size:14px;}
+.nf90-pic{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;}
+.nf90-pic .av{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px !important;background:#E0F2FE;}
+.nf90-res{font-size:14px;font-weight:800;color:#B42318;}
+html body #page-routes .nf75-sc .nf85-sa{margin-top:10px !important;padding-top:10px;border-top:1px solid #EAECF0;}
+html body #page-routes .nf75-sc .nf85-sa button{height:36px !important;}
+html body #page-routes .nf75-col, html body #page-routes [class*="nf75-lane"]{padding:10px !important;}
+/* --- Sidebar: Others header, straight dividers --- */
+.nf90-oth{margin:14px 12px 4px;padding-top:12px;border-top:1.5px solid #D0D5DD;font-size:16px;font-weight:800;color:#0B0F14;}
+html body #view-app .sidebar .nf20-g{border-radius:0 !important;border:0 !important;border-top:1.5px solid #D0D5DD !important;box-shadow:none !important;background:transparent !important;}
+html body #view-app .sidebar hr, html body #view-app .sidebar .nav-sep, html body #view-app .sidebar .nf26-sep{border:0 !important;border-top:1.5px solid #D0D5DD !important;border-radius:0 !important;height:0 !important;box-shadow:none !important;}
+.nf90-pp{margin:0 0 12px;font-size:16px;color:#0B0F14;}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -56951,7 +56986,7 @@ setInterval(() => { try{ const t = realTodayDateStr(); if(typeof APP_TODAY !== '
 document.addEventListener('visibilitychange', () => { try{ if(!document.hidden){ const t = realTodayDateStr(); if(t > APP_TODAY && !window.NF_FIXED_DATE){ APP_TODAY = t; const pg = (document.querySelector('.app-page.active') || {}).id; if(pg) navigate(pg.replace('page-', '')); } } }catch(e){} });
 
 /* --- Lists that must show everything: Stock table, ledger lines, plans, past runs (not limited to 3 examples) --- */
-const NF89_ALL = '.nf89-st .grid, .nf89-st .phn, .nf89-fv tbody, #page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past, #mhHome .sr-list';
+const NF89_ALL = '.nf89-st .grid, .nf89-st .phn, .nf89-fv tbody, #page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past';
 function nf89ShowAll(){ document.querySelectorAll(NF89_ALL).forEach(c => { if(!c.dataset.nf86all) c.dataset.nf86all = '1'; c.querySelectorAll(':scope > .nf86-cut, :scope > .nf26-rowoff').forEach(r => r.classList.remove('nf86-cut', 'nf26-rowoff')); });
   document.querySelectorAll('#nf26Plans .nf86-cut, #page-inventory .nf86-cut, #page-ledger .nf86-cut').forEach(r => r.classList.remove('nf86-cut')); }
 NF45_AFTER.push(() => setTimeout(nf89ShowAll, 50)); setInterval(nf89ShowAll, 700);
@@ -56963,7 +56998,7 @@ function nf89Incoming(name){ let q = 0, d = '';
 function nf89RunoutFix(){
   document.querySelectorAll('#mhHome .sr-item, .nf18-mh .sr-item').forEach(it => { const row = it.querySelector('.sr-row'); if(!row || row.dataset.nf89) return; const m = (row.getAttribute('onclick') || '').match(/srToggle\('([^']+)'\)/); if(!m) return;
     const inv = (inventoryData || []).find(x => x.code === m[1]); if(!inv) return; row.dataset.nf89 = 1; const unit = inv.unit || (typeof bkItemUnit === 'function' ? bkItemUnit(inv.name) : '') || 'pcs';
-    const b = row.querySelector('.sr-l > b'); if(b && !b.querySelector('.nf89-sku')) b.insertAdjacentHTML('beforeend', ` <span class="nf89-sku">${nf89E(inv.code || '')}</span>`);
+    const b = row.querySelector('.sr-l > b'); 
     row.querySelectorAll('*').forEach(e => { if(e.children.length === 0 && /^\s*on hand\s*$/i.test(e.textContent)) e.textContent = ' ' + unit + ' on hand'; });
     const inc = nf89Incoming(inv.name); const tag = row.querySelector('.sr-act');
     if(inc.q > 0 && tag && /Order/.test(tag.textContent)){ tag.className = 'sr-act inc'; tag.textContent = `${inc.q} arriving${inc.d ? ' ' + new Date(inc.d + 'T00:00:00').toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}) : ''}`; } });
@@ -57127,6 +57162,87 @@ function nf89SeedSupLeads(){ if(!nf89Demo() || !window._demoLeads || window._dem
     const h = document.querySelector('#nf18Leads .nf18-lh'); if(h){ const t = h.querySelector('h2'), p = h.querySelector('p'); if(t) t.textContent = side === 'buyer' ? 'Suppliers you might buy from' : 'Customers you might sell to'; if(p) p.textContent = side === 'buyer' ? 'Suppliers who offered a price or that you want to try. Soonest follow-up first.' : 'People who asked for a price or may buy soon. Soonest follow-up first.'; } };
   window.nf18Leads = nf18Leads; })();
 (function(){ if(typeof nfDiscoverLayout !== 'function') return; const base = nfDiscoverLayout; nfDiscoverLayout = function(){ const r = base.apply(this, arguments); try{ const sec = document.getElementById('nf18Leads'); if(sec) sec.dataset.h = ''; nf18Leads(); }catch(e){} return r; }; window.nfDiscoverLayout = nfDiscoverLayout; })();
+
+/* ===== Round 90 ===== */
+function nf90E(s){ return escapeHtml(String(s == null ? "" : s)); }
+function nf90P(n){ return "₱" + Math.round(Number(n) || 0).toLocaleString("en-PH"); }
+function nf90Demo(){ return !(typeof myBusiness !== "undefined" && myBusiness); }
+
+/* ================= HOME ================= */
+/* Stock colours on Home follow the same rule as the Stock page (on hand vs reorder point), so they always match */
+function nf90StockRisk(name){ const it = (inventoryData || []).find(i => i.name === name); if(!it) return null; const on = Number(it.onHand) || 0, rop = Number(it.rop) || 0; if(!rop) return null; return on <= rop ? 'r' : on <= rop * 1.5 ? 'y' : 'g'; }
+(function(){ if(typeof srRows !== 'function') return; const base = srRows;
+  srRows = function(){ return base.apply(this, arguments).map(r => { const k = nf90StockRisk(r.name); if(k){ r.risk = k; if(k === 'g') r.orderIn = 999; } return r; }); };
+  window.srRows = srRows; })();
+/* Expanded item: facts, editable reorder point, and two buttons beside the draft notice. No reorder form. */
+(function(){ if(typeof srPanel !== 'function') return;
+  srPanel = function(r){ const it = (inventoryData || []).find(i => i.code === r.code) || {}; const weeks = r.rate ? Math.max(0, Math.ceil(r.rate * (r.lead + 30) - r.on)) : 0; const q = r.suggest || weeks || 10;
+    const btns = `<span class="sr90-b"><button type="button" class="btn" onclick="srReorder('${r.code}')">Create purchase order</button><button type="button" class="btn ghost" onclick="srCount('${r.code}')">Edit stock count</button></span>`;
+    return `<div class="sr-p sr90" id="srp-${r.code}">
+      <div class="sr-pg">
+        <div><small>On hand</small><b>${r.on}${r.unit ? ' ' + escapeHtml(r.unit) : ''}</b></div>
+        <div><small>Sells</small><b>${r.rate ? srNum(r.rate) + ' a day' : 'no sales yet'}</b></div>
+        <div><small>Runs out</small><b>${r.days == null ? '—' : srDate(Math.floor(r.days)) + ' · ' + srFmtDays(r.days) + ' days'}</b></div>
+        <div class="ed"><small>Reorder when down to</small><b><input type="number" min="0" inputmode="numeric" value="${Number(it.rop) || 0}" aria-label="Reorder point" onchange="nf90SetRop('${r.code}', this.value)"> ${escapeHtml(r.unit || 'pcs')}</b></div>
+        <div><small>Supplier</small><b>${escapeHtml(r.sup || 'Not set')}</b></div>
+        <div><small>Delivers in</small><b>${r.lead} day${r.lead === 1 ? '' : 's'}</b></div>
+      </div>
+      <div class="sr90-n">${r.drafted ? `<span>A draft order for this item is ready. <button type="button" class="sr-lnk" onclick="openCreatePOModal('${r.drafted}')">Review it ›</button></span>` : `<span>Suggested order: <b>${q} ${escapeHtml(r.unit || 'pcs')}</b> for about a month.</span>`}${btns}</div>
+      <input type="hidden" id="srQty-${r.code}" value="${q}"><input type="hidden" id="srDate-${r.code}" value="${srDateIso(r.lead)}">
+    </div>`; };
+  window.srPanel = srPanel; })();
+async function nf90SetRop(code, v){ const it = (inventoryData || []).find(i => i.code === code); if(!it) return; const n = Math.max(0, Math.round(Number(v) || 0)); it.rop = n; it.status = it.onHand <= n ? 'critical' : it.onHand <= n * 1.5 ? 'warning' : 'healthy';
+  try{ if(myBusiness && it.id){ await sb.from('inventory_items').update({rop: n}).eq('id', it.id); } }catch(e){}
+  try{ if(typeof scheduleNiftiSave === 'function') scheduleNiftiSave(); }catch(e){} try{ srRefresh(); }catch(e){} showToast(`Reorder point for ${it.name} set to ${n}.`, 'success'); }
+/* Home: remove Owner view and the feedback box; notebook hint goes to the bottom */
+function nf90HomeTidy(){ const h = document.getElementById('mhHome') || document.querySelector('#page-dashboard'); if(!h) return;
+  h.querySelectorAll('.nf72-owner, .nf82-desk').forEach(e => { const w = e.parentElement && e.parentElement !== h && e.parentElement.children.length === 1 ? e.parentElement : e; w.remove(); });
+  const hint = document.querySelector('#page-dashboard .nf45-oldhint'); const last = h.lastElementChild; if(hint && last && hint !== last && !hint.dataset.nf90){ hint.dataset.nf90 = 1; h.appendChild(hint); } }
+NF45_AFTER.push(() => setTimeout(nf90HomeTidy, 200)); setInterval(() => { try{ if(document.querySelector('#page-dashboard.active')) nf90HomeTidy(); }catch(e){} }, 1500);
+/* Remove the SKU chip added last round */
+function nf90Cap3(){ document.querySelectorAll('#mhHome .sr-list, .nf18-mh .sr-list').forEach(l => { [...l.querySelectorAll(':scope > .sr-item')].forEach((it, i) => { const on = i >= 3; if(it.classList.contains('nf86-cut') !== on) it.classList.toggle('nf86-cut', on); }); }); }
+setInterval(() => { try{ nf90Cap3(); }catch(e){} }, 700); NF45_AFTER.push(() => setTimeout(nf90Cap3, 150));
+
+/* ================= Walk-in: each person has their own colour in the cash calendar ================= */
+const NF90_COL = ['#DBEAFE', '#FCE7F3', '#DCFCE7', '#FEF3C7', '#EDE9FE', '#FFEDD5', '#CFFAFE'];
+function nf90Who(n){ const s = String(n || '').trim(); let h = 0; for(const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return NF90_COL[h % NF90_COL.length]; }
+function nf90CalColour(){ document.querySelectorAll('#mhDrawer .day').forEach(d => { const nm = d.querySelector('.nm'); if(!nm || nm.dataset.nf90) return; const name = nm.textContent.replace(/^[A-Z]{2}\s*/, '').trim(); const av = nm.querySelector('span'); if(!av) return; nm.dataset.nf90 = 1; const c = nf90Who(name); av.style.setProperty('background', c, 'important'); av.style.setProperty('border-color', 'transparent', 'important'); d.style.setProperty('box-shadow', `inset 0 4px 0 ${c}`); }); }
+setInterval(() => { try{ nf90CalColour(); }catch(e){} }, 900);
+
+/* ================= Money overview: "Dec 1" not "Dec 1–1" ================= */
+function nf90OneDay(root){ if(!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let t; const rx = /\b([A-Z][a-z]{2}) (\d{1,2})–\2\b/g; while((t = w.nextNode())){ if(rx.test(t.nodeValue)){ rx.lastIndex = 0; t.nodeValue = t.nodeValue.replace(rx, '$1 $2'); } } }
+setInterval(() => { try{ ['page-money', 'page-ledger', 'page-dashboard'].forEach(id => { const p = document.getElementById(id); if(p && p.classList.contains('active')) nf90OneDay(p); }); }catch(e){} }, 900);
+
+/* ================= Prices & profit: selling up = green, down = red; buying up = red, down = green; "Before → After" ================= */
+function nf90Prices(){
+  document.querySelectorAll('#page-profit em.nf89-up, #page-profit em.nf89-dn').forEach(e => { if(e.dataset.nf90) return; e.dataset.nf90 = 1; const sell = !!e.closest('.nf-half-supplier, [data-nf-role="supplier"]') || !e.closest('.nf-half-buyer, [data-nf-role="buyer"]'); const up = e.classList.contains('nf89-up'); const good = sell ? up : !up; e.classList.add(good ? 'nf90-good' : 'nf90-bad'); });
+  document.querySelectorAll('#page-profit .nf85-srow .pr, #page-profit [class*="pc-row"] .pr').forEach(pr => { if(pr.dataset.nf90) return; const old = pr.querySelector('.old'), nw = pr.querySelector('b'); if(!old || !nw) return; pr.dataset.nf90 = 1; old.insertAdjacentHTML('beforebegin', '<small class="nf90-bl">Before</small>'); nw.insertAdjacentHTML('beforebegin', '<small class="nf90-bl">After</small>'); });
+  /* buying side: was/new → before/after, and colours by cost */
+  document.querySelectorAll('#page-profit .nf-half-buyer *, #page-profit [data-nf-role="buyer"] *').forEach(e => { if(e.children.length) return; const t = e.textContent.trim(); if(t === 'WAS' || t === 'Was') e.textContent = 'Before'; else if(t === 'NEW' || t === 'New') e.textContent = 'After'; });
+  document.querySelectorAll('#page-profit .nf-half-buyer [class*="pct"], #page-profit .nf-half-buyer em, #page-profit [data-nf-role="buyer"] em').forEach(e => { if(e.dataset.nf90b) return; const t = e.textContent; if(!/%/.test(t)) return; e.dataset.nf90b = 1; const up = /▲|\+|up/i.test(t); e.classList.add(up ? 'nf90-bad' : 'nf90-good'); if(!/Cost/.test(t)) e.textContent = (up ? '▲ Cost up ' : '▼ Cost down ') + (t.match(/[\d.]+%/) || [''])[0]; });
+}
+setInterval(() => { try{ if(document.querySelector('#page-profit.active')) nf90Prices(); }catch(e){} }, 900);
+
+/* ================= Deliveries cards: status, rider and result stacked on the right; button sits under the line ================= */
+function nf90Stops(){ document.querySelectorAll('#page-routes .nf75-sc').forEach(c => { if(c.dataset.nf90) return; const h = c.querySelector('header'), em = h && h.querySelector('em'), who = c.querySelector('footer .who'); if(!h || !em) return; c.dataset.nf90 = 1;
+  const side = document.createElement('div'); side.className = 'nf90-side'; side.appendChild(em); if(who){ const av = who.querySelector('.av'); if(av){ const box = document.createElement('span'); box.className = 'nf90-pic'; box.appendChild(av); box.insertAdjacentText('beforeend', who.textContent.trim()); side.appendChild(box); } }
+  const ft = c.querySelector('footer'); if(ft){ const rest = ft.textContent.replace(who ? who.textContent : '', '').trim(); if(rest){ const s = document.createElement('small'); s.className = 'nf90-res'; s.textContent = rest; side.appendChild(s); } ft.remove(); }
+  h.appendChild(side); }); }
+setInterval(() => { try{ if(document.querySelector('#page-routes.active')) nf90Stops(); }catch(e){} }, 800);
+
+/* ================= Sidebar: "Others" group, gear opens Settings, page switches live in Settings ================= */
+function nf90Side(){
+  const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return;
+  const rec = sb2.querySelector('.nf73-rec'); if(rec && !sb2.querySelector('.nf90-oth')){ rec.insertAdjacentHTML('beforebegin', '<div class="nf90-oth">Others</div>'); }
+  if(rec){ const b = rec.querySelector('b'); if(b && b.textContent !== 'Import from Excel or a list') b.textContent = 'Import from Excel or a list'; }
+  const g = document.getElementById('nf89Gear'); if(g && !g.dataset.nf90){ g.dataset.nf90 = 1; g.setAttribute('onclick', "navigate('settings'); setTimeout(nf90SetPages, 250)"); }
+}
+setInterval(() => { try{ nf90Side(); }catch(e){} }, 1000);
+function nf90SetPages(){ const pg = document.getElementById('page-settings'); if(!pg) return; let c = document.getElementById('nf90Pages');
+  if(!c){ c = document.createElement('section'); c.id = 'nf90Pages'; c.className = 'panel-card'; const first = pg.querySelector('.panel-card, section'); if(first) first.before(c); else pg.appendChild(c); }
+  const hid = new Set(nf82Hidden());
+  c.innerHTML = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Turn on only what you use. Nothing is deleted; switch a page back on any time.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; }
+NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());

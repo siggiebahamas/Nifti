@@ -96,7 +96,7 @@ setInterval(() => { try{ const t = realTodayDateStr(); if(typeof APP_TODAY !== '
 document.addEventListener('visibilitychange', () => { try{ if(!document.hidden){ const t = realTodayDateStr(); if(t > APP_TODAY && !window.NF_FIXED_DATE){ APP_TODAY = t; const pg = (document.querySelector('.app-page.active') || {}).id; if(pg) navigate(pg.replace('page-', '')); } } }catch(e){} });
 
 /* --- Lists that must show everything: Stock table, ledger lines, plans, past runs (not limited to 3 examples) --- */
-const NF89_ALL = '.nf89-st .grid, .nf89-st .phn, .nf89-fv tbody, #page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past, #mhHome .sr-list';
+const NF89_ALL = '.nf89-st .grid, .nf89-st .phn, .nf89-fv tbody, #page-inventory tbody, #page-inventory .inv-list, #page-ledger tbody, #page-ledger .lg-list, #nf85Gl tbody, #nf26Plans ul, #nf26Plans .nf26-f, #nf26Plans .pl-f, .nf89-past';
 function nf89ShowAll(){ document.querySelectorAll(NF89_ALL).forEach(c => { if(!c.dataset.nf86all) c.dataset.nf86all = '1'; c.querySelectorAll(':scope > .nf86-cut, :scope > .nf26-rowoff').forEach(r => r.classList.remove('nf86-cut', 'nf26-rowoff')); });
   document.querySelectorAll('#nf26Plans .nf86-cut, #page-inventory .nf86-cut, #page-ledger .nf86-cut').forEach(r => r.classList.remove('nf86-cut')); }
 NF45_AFTER.push(() => setTimeout(nf89ShowAll, 50)); setInterval(nf89ShowAll, 700);
@@ -108,7 +108,7 @@ function nf89Incoming(name){ let q = 0, d = '';
 function nf89RunoutFix(){
   document.querySelectorAll('#mhHome .sr-item, .nf18-mh .sr-item').forEach(it => { const row = it.querySelector('.sr-row'); if(!row || row.dataset.nf89) return; const m = (row.getAttribute('onclick') || '').match(/srToggle\('([^']+)'\)/); if(!m) return;
     const inv = (inventoryData || []).find(x => x.code === m[1]); if(!inv) return; row.dataset.nf89 = 1; const unit = inv.unit || (typeof bkItemUnit === 'function' ? bkItemUnit(inv.name) : '') || 'pcs';
-    const b = row.querySelector('.sr-l > b'); if(b && !b.querySelector('.nf89-sku')) b.insertAdjacentHTML('beforeend', ` <span class="nf89-sku">${nf89E(inv.code || '')}</span>`);
+    const b = row.querySelector('.sr-l > b'); 
     row.querySelectorAll('*').forEach(e => { if(e.children.length === 0 && /^\s*on hand\s*$/i.test(e.textContent)) e.textContent = ' ' + unit + ' on hand'; });
     const inc = nf89Incoming(inv.name); const tag = row.querySelector('.sr-act');
     if(inc.q > 0 && tag && /Order/.test(tag.textContent)){ tag.className = 'sr-act inc'; tag.textContent = `${inc.q} arriving${inc.d ? ' ' + new Date(inc.d + 'T00:00:00').toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}) : ''}`; } });
