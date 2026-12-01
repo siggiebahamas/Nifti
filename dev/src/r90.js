@@ -239,3 +239,13 @@ function nf90MoreTools(){ const sb2 = document.querySelector('#view-app .sidebar
 setInterval(() => { try{ nf90MoreTools(); }catch(e){} }, 1500);
 function nf90MorePop(){ const hid = new Set(nf82Hidden()); const L = {discover: ['Find customers', 'Find new buyers and cheaper suppliers'], payroll: ['Payroll', 'Pay your people with SSS, PhilHealth and Pag-IBIG'], cheques: ['Checks', 'Checks you received or wrote, with deposit dates'], books: ['Tax books', 'Sales and purchase books for BIR'], taxforms: ['BIR 2307s', 'Withholding tax certificates']};
   nf45Pop('nf90Mp', 'More tools', `<div class="nf89-pg"><p>These are off to keep your menu short. Switch on anything you need; it shows up in the menu right away.</p>${NF90_OFF.map(k => `<label class="pg"><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} onchange="nf89PageSet('${k}', this.checked)"><i class="sw"></i></label>`).join('')}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Mp'); navigate('settings'); setTimeout(nf90SetPages, 250)">All pages in Settings ›</button>`); }
+
+/* ================= Home: tell people we can set Nifti up for them ================= */
+function nf90SetupPromo(){ const h = document.getElementById('mhHome'); if(!h || document.getElementById('nf90Promo')) return;
+  try{ const st = nf26StartState(); if(st.promoHide) return; }catch(e){}
+  const items = (typeof inventoryData !== 'undefined' ? inventoryData.length : 0); if(!nf90Demo() && items >= 20) return;
+  const brief = h.querySelector('.nf85-brief'); const card = document.createElement('section'); card.id = 'nf90Promo'; card.className = 'nf90-promo';
+  card.innerHTML = `<span class="ic">🤝</span><div><b>Don't want to set up Nifti yourself? We'll do it.</b><span>Send a photo of your notebook, your price list or your Excel. The Nifti team loads your items and who owes you, usually within 2 days.</span></div>
+    <button type="button" class="nf82-btn p" onclick="nf26OpenStart(); setTimeout(() => { const s = document.getElementById('nf30Setup'); if(s) s.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 350)">Set it up for me</button><button type="button" class="x" aria-label="Hide" onclick="nf26StartSet('promoHide', true); this.parentElement.remove()">✕</button>`;
+  if(brief) brief.after(card); else h.prepend(card); }
+NF45_AFTER.push(() => setTimeout(() => { try{ nf90SetupPromo(); }catch(e){} }, 300));

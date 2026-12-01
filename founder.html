@@ -118,18 +118,18 @@ async function load(){
   S.jobs = r[4].status === 'fulfilled' ? r[4].value || [] : [];
   S.people = r[5].status === 'fulfilled' ? r[5].value || [] : [];
 }
-const TABS = [['overview', 'Overview'], ['people', 'People'], ['shops', 'Subscriptions'], ['setups', 'Setups'], ['money', 'Money'], ['help', 'Help'], ['settings', 'AI & settings']];
+const TABS = [['overview', 'Overview'], ['people', 'People'], ['shops', 'Subscriptions'], ['setups', 'Setups'], ['money', 'Money'], ['help', 'Help'], ['lending', 'Lending'], ['settings', 'AI & settings']];
 function paint(){
   const pend = S.pays.filter(p => p.status === 'pending').length, unread = S.inbox.reduce((s, x) => s + (x.unread || 0), 0);
   const badge = {money: pend, help: unread, setups: (S.jobs || []).filter(j => j.status !== 'done').length};
   $('tabs').innerHTML = TABS.map(([k, l]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')">${l}${badge[k] ? `<b>${badge[k]}</b>` : ''}</button>`).join('');
   $('sidenav').innerHTML = TABS.map(([k, l]) => `<button class="${S.tab === k ? 'on' : ''}" onclick="go('${k}')"><span>${l}</span>${badge[k] ? `<b>${badge[k]}</b>` : ''}</button>`).join('');
   if(LAYOUT === 'one') return onePage();
-  ({overview, people, shops, setups, money, help, settings})[S.tab] ? ({overview, people, shops, setups, money, help, settings})[S.tab]() : overview();
+  ({overview, people, shops, setups, money, help, lending, settings})[S.tab] ? ({overview, people, shops, setups, money, help, lending, settings})[S.tab]() : overview();
 }
 async function onePage(){
   const parts = [];
-  for(const f of [overview, people, shops, setups, money, help, settings]){ await f(); parts.push('<section class="sec">' + $('main').innerHTML + '</section>'); }
+  for(const f of [overview, people, shops, setups, money, help, lending, settings]){ await f(); parts.push('<section class="sec">' + $('main').innerHTML + '</section>'); }
   $('main').innerHTML = parts.join('');
 }
 function go(t){ S.tab = t; if(LAYOUT === 'one'){ paint(); const i = TABS.findIndex(x => x[0] === t); const sec = document.querySelectorAll('.sec')[i]; if(sec) sec.scrollIntoView({behavior: 'smooth'}); return; } location.hash = t; paint(); window.scrollTo(0, 0); }
@@ -148,7 +148,6 @@ async function settings(){
         <li><b>"How much?" replies and Messenger answers:</b> each shop switches on Facebook's free automations once (Online store → Answer buyers automatically). Nifti fills in the keywords, the reply with their store link, the instant reply and 4 common questions, ready to copy.</li>
         <li><b>Order button:</b> the same screen walks them through putting a "Shop now" button with their store link on their Page.</li></ul>
       <p class="sub" style="margin:0;font-size:13.5px">Store checkout (delivery fee by barangay, GCash, Maya or bank details) and shared store photos are already live in the database (applied 2026-11-19).</p></div>`;
-}`;
 }
 async function saveKey(){
   const v = ($('aiKey').value || '').trim(); if(!v){ toast('Paste the key first.'); return; }
@@ -201,8 +200,8 @@ async function people(){
 }
 async function togglePerson(memberId, ban){
   const message = ban
-    ? 'Suspend this person's Nifti login? They will lose access across every Nifti business they belong to. Their business data will not be deleted. You can restore access later.'
-    : 'Restore this person's Nifti login? They will be able to sign in to their existing business memberships again.';
+    ? "Suspend this person's Nifti login? They will lose access across every Nifti business they belong to. Their business data will not be deleted. You can restore access later."
+    : "Restore this person's Nifti login? They will be able to sign in to their existing business memberships again.";
   if(!confirm(message)) return;
   try{ await rpc('admin_ban_person', {p_member: memberId, p_ban: ban}); toast(ban ? 'Login suspended.' : 'Login restored.'); await load(); people(); }
   catch(e){ toast(e.message); }
@@ -262,7 +261,12 @@ function setupOne(j){
     <p class="sub" style="margin:8px 0 0">${SU.rows.length} rows${SU.rows.length > 200 ? ' (showing the first 200)' : ''}. Rows without a ${SU.kind === 'items' ? 'name' : 'name or amount'} are skipped.</p>` : '';
   $('main').innerHTML = `<p><button class="link" onclick="SU.open=null; setups()">‹ All setups</button></p><h1>${esc(j.business_name)}</h1>
     <p class="sub">${planTag(j.plan)} · sent ${ago(j.created_at)} by ${esc(j.requested_by || 'the owner')}${j.note ? ` · "${esc(j.note)}"` : ''} · they have ${j.items_now} items and ${j.customers_now} customers now</p>
-    <div class="card"><h2 style="justify-content:flex-start">${step(1)}Open their file</h2><p class="sub" style="margin:0 0 10px">See what they sent. If it's a photo or PDF, type it into a spreadsheet first, or ask them for an Excel.</p><button class="btn o" onclick="suFile('${j.business_id}')">Download their file</button></div>
+    <div class="card"><h2 style="justify-content:flex-start">${step(1)}Open their file</h2><p class="sub" style="margin:0 0 10px">See what they sent. Photo, PDF, notebook page or Excel all work: Claude reads it in the next step.</p><button class="btn o" onclick="suFile('${j.business_id}')">Download their file</button></div>
+    <div class="card" style="border:2px solid var(--g)"><h2 style="justify-content:flex-start">${step('★')}Let Claude do the typing</h2>
+      <p class="sub" style="margin:0 0 10px">1. Tap <b>Copy the Claude instructions</b>. 2. Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>, attach their file (photo, PDF or Excel) and paste. 3. Copy Claude's table and paste it in the box below. 4. Check the rows, then add them.</p>
+      <div class="chips" style="margin-bottom:10px"><button class="on" onclick="suPrompt('items')">Copy the Claude instructions for items</button><button onclick="suPrompt('customers')">Copy the Claude instructions for who owes them</button></div>
+      <textarea id="suPaste" rows="6" placeholder="Paste Claude's table here (it starts with a header line)" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14.5px"></textarea>
+      <button class="btn" style="margin-top:8px" onclick="suFromPaste()">Use this table</button></div>
     <div class="card"><h2 style="justify-content:flex-start">${step(2)}Load it into their shop</h2>
       <div class="chips" style="margin-bottom:12px"><button class="${SU.kind === 'items' ? 'on' : ''}" onclick="SU.kind='items'; SU.rows=[]; SU.head=[]; setupOne(S.jobs.find(x => x.business_id === SU.open))">Items and prices</button><button class="${SU.kind === 'customers' ? 'on' : ''}" onclick="SU.kind='customers'; SU.rows=[]; SU.head=[]; setupOne(S.jobs.find(x => x.business_id === SU.open))">Customers who owe them</button></div>
       <p class="sub" style="margin:0 0 8px">Choose an Excel or CSV. Then tell Nifti which column is which.</p>
@@ -276,6 +280,22 @@ function setupOne(j){
       <input id="sunote" placeholder="Optional note, e.g. 'Prices for rebar were missing, please add them.'" style="width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px">
       <button class="btn" style="margin-top:10px" ${j.status === 'done' ? 'disabled' : ''} onclick="suDone('${j.business_id}')">${j.status === 'done' ? 'Done and told' : 'Mark as done and tell them'}</button></div>`;
 }
+
+const SU_PROMPT = {
+  items: 'You are helping set up a hardware/sari-sari shop in Nifti. From the attached file, list every product. Reply with ONLY a CSV table, no other words, with this exact header:\nname,price,cost,qty,unit\nRules: one product per line; name = product name as written (fix obvious typos, keep sizes like 12mm, 40kg); price = selling price in pesos, numbers only; cost = buying cost if shown, else blank; qty = stock on hand if shown, else blank; unit = pc, bag, kg, roll, length, box etc. If a value is unreadable leave it blank and add a line at the very end starting with "#CHECK:" listing what to check. Wrap names that contain commas in double quotes.',
+  customers: 'You are helping set up a shop in Nifti. From the attached file (a notebook page, list or spreadsheet of utang/receivables), list every customer who still owes money. Reply with ONLY a CSV table, no other words, with this exact header:\nname,amount,due,phone,ref\nRules: one customer per line (add up amounts for the same person); amount = what they still owe in pesos, numbers only; due = due date as YYYY-MM-DD if shown, else blank; phone = mobile number if shown; ref = bill or invoice number if shown. If something is unreadable leave it blank and add a final line starting with "#CHECK:" listing what to check. Wrap names that contain commas in double quotes.'};
+async function suPrompt(kind){ SU.kind = kind; const t = SU_PROMPT[kind]; try{ await navigator.clipboard.writeText(t); toast('Copied. Paste it in Claude together with their file.'); }catch(e){ prompt('Copy this:', t); } }
+function suCsv(text){ const rows = []; let row = [], cur = '', q = false; for(let i = 0; i < text.length; i++){ const c = text[i];
+    if(q){ if(c === '"'){ if(text[i + 1] === '"'){ cur += '"'; i++; } else q = false; } else cur += c; }
+    else if(c === '"') q = true; else if(c === ',' || c === '\t'){ row.push(cur); cur = ''; } else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; } else cur += c; }
+  if(cur || row.length){ row.push(cur); rows.push(row); } return rows.filter(r => r.some(x => String(x).trim())); }
+function suFromPaste(){ let t = (($('suPaste') || {}).value || '').replace(/```[a-z]*\n?/gi, '').trim(); if(!t){ toast('Paste Claude\'s table first.'); return; }
+  const check = t.split('\n').filter(l => /^#CHECK/i.test(l.trim())).join(' '); t = t.split('\n').filter(l => !/^#/.test(l.trim())).join('\n');
+  const rows = suCsv(t); if(rows.length < 2){ toast('That doesn\'t look like a table. Ask Claude to reply with only the CSV.'); return; }
+  const head = rows[0].map(h => String(h).trim().toLowerCase()); const kind = head.includes('amount') ? 'customers' : 'items'; SU.kind = kind;
+  SU.rows = rows.slice(1).map(r => { const o = {}; head.forEach((h, i) => { o[h] = r[i] == null ? '' : String(r[i]).trim(); }); return o; });
+  SU.head = head; SU.map = {}; SU_F[kind].forEach(([k]) => { if(head.includes(k)) SU.map[k] = k; });
+  SU.msg = check ? 'Claude flagged: ' + check.replace(/^#CHECK:\s*/i, '') : ''; setupOne(S.jobs.find(x => x.business_id === SU.open)); toast(SU.rows.length + ' rows ready. Check them, then add.'); }
 function pick(r, k){ const col = SU.map[k]; return col ? (r[col] == null ? '' : String(r[col]).trim()) : ''; }
 async function suFile(id){ if(PREVIEW){ toast('Preview: no real file.'); return; } try{ const p = await rpc('admin_setup_file', {p_business: id}); if(!p){ toast('No file.'); return; } const { data, error } = await sb.storage.from('receipts').createSignedUrl(p, 600, {download: p.split('/').pop()}); if(error) throw error; window.open(data.signedUrl, '_blank', 'noopener'); }catch(e){ toast(e.message); } }
 function loadXlsx(){ return window.XLSX ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js'; sc.onload = res; sc.onerror = () => rej(new Error("Couldn't load the Excel reader.")); document.head.appendChild(sc); }); }
@@ -307,6 +327,49 @@ async function suAdd(){
 }
 async function suDone(id){ if(PREVIEW){ toast('Preview: they would be told.'); return; } try{ await rpc('admin_setup_done', {p_business: id, p_note: ($('sunote') || {}).value || ''}); toast('Done. They got a message.'); S.jobs = await rpc('admin_setup_jobs') || []; paint(); }catch(e){ toast(e.message); } }
 
+
+/* ---------- Lending: which shops look ready for a stock loan, from their own records ---------- */
+const LN = {rows: null, open: null, min: 0};
+async function lending(){
+  if(LN.rows === null){ $('main').innerHTML = '<h1>Lending</h1><p class="sub">Loading…</p>';
+    if(PREVIEW) LN.rows = [{id: 'p1', name: 'Dela Cruz Hardware', months: 14, sales90: 812000, salesprev: 690000, days30: 27, utang90: 96000, exp90: 141000, paid_bills: 22, late_bills: 0, score: 86, limit: 47000},
+      {id: 'p2', name: 'Tindahan ni Lorna', months: 6, sales90: 186000, salesprev: 171000, days30: 24, utang90: 41000, exp90: 38000, paid_bills: 7, late_bills: 1, score: 63, limit: 8000},
+      {id: 'p3', name: 'JRC Builders Supply', months: 3, sales90: 92000, salesprev: 0, days30: 11, utang90: 52000, exp90: 61000, paid_bills: 1, late_bills: 2, score: 21, limit: 1000}];
+    else { try{ LN.rows = await rpc('admin_lending') || []; }catch(e){ $('main').innerHTML = `<h1>Lending</h1><p class="sub">${esc(e.message)}</p>`; LN.rows = null; return; } } }
+  const rows = LN.rows.filter(r => r.score >= LN.min), ready = LN.rows.filter(r => r.score >= 70), tot = ready.reduce((a, r) => a + (r.limit || 0), 0);
+  const tone = n => n >= 70 ? '#15803D' : n >= 45 ? '#CA8A04' : '#B42318', word = n => n >= 70 ? 'Ready' : n >= 45 ? 'Watch' : 'Not yet';
+  const why = r => { const w = []; if(r.days30 >= 20) w.push('sells almost every day'); else if(r.days30 < 10) w.push('few selling days'); if(r.salesprev > 0){ const g = Math.round((r.sales90 - r.salesprev) / r.salesprev * 100); w.push(g >= 0 ? `sales up ${g}%` : `sales down ${-g}%`); }
+    if(r.sales90 > 0) w.push(Math.round(r.utang90 / r.sales90 * 100) + '% sold on utang'); if(r.late_bills) w.push(r.late_bills + ' supplier bill' + (r.late_bills > 1 ? 's' : '') + ' late'); else if(r.paid_bills) w.push('pays suppliers on time'); if(r.months < 3) w.push('new on Nifti'); return w.join(' · '); };
+  if(LN.open){ const r = LN.rows.find(x => x.id === LN.open); if(r){ const mo = Math.round(r.sales90 / 3), keep = Math.round((r.sales90 - r.exp90) / 3);
+    const sum = `${r.name}: Nifti score ${r.score}/100. Average sales ${peso(mo)} a month over the last 90 days (${r.salesprev ? (r.sales90 >= r.salesprev ? 'up' : 'down') + ' from ' + peso(r.salesprev / 3) : 'no earlier data'}). Sells on ${r.days30} of the last 30 days. ${Math.round(r.utang90 / Math.max(1, r.sales90) * 100)}% of sales on credit. ${r.paid_bills} supplier bills paid, ${r.late_bills} late. Suggested starting limit: ${peso(r.limit)}.`;
+    $('main').innerHTML = `<p><button class="link" onclick="LN.open=null; lending()">‹ All shops</button></p><h1>${esc(r.name)}</h1>
+      <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
+        <div><div class="sub">Nifti score</div><div style="font-size:34px;font-weight:800;color:${tone(r.score)}">${r.score}<span style="font-size:16px">/100 · ${word(r.score)}</span></div></div>
+        <div><div class="sub">Suggested limit</div><div style="font-size:30px;font-weight:800">${peso(r.limit)}</div></div>
+        <div><div class="sub">Sales a month</div><div style="font-size:24px;font-weight:800">${peso(mo)}</div></div>
+        <div><div class="sub">Kept a month (sales − expenses)</div><div style="font-size:24px;font-weight:800">${peso(keep)}</div></div></div>
+      <div class="card"><h2>Why this score</h2><ul style="line-height:1.8;margin:0;padding-left:20px">
+        <li>Sold on <b>${r.days30} of the last 30 days</b> (up to 30 points)</li>
+        <li>Sales last 90 days <b>${peso(r.sales90)}</b>${r.salesprev ? `, the 90 days before <b>${peso(r.salesprev)}</b>` : ''} (growth ±15)</li>
+        <li>Sales vs expenses: <b>${r.sales90 > r.exp90 ? 'more coming in than going out' : 'expenses close to or above sales'}</b> (up to 20)</li>
+        <li>On Nifti for <b>${r.months} month${r.months === 1 ? '' : 's'}</b> (up to 15)</li>
+        <li>Supplier bills: <b>${r.paid_bills} paid, ${r.late_bills} late</b> (+2 each paid, −8 each late)</li>
+        <li>Sold on utang: <b>${peso(r.utang90)}</b> (less is better, up to 10)</li></ul>
+        <p class="sub" style="margin:10px 0 0">The limit is 20% of one month's sales, scaled by the score. Use it as a starting point, not a promise. Only you see this page.</p></div>
+      <div class="card"><h2>Summary for a lender</h2><textarea rows="5" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit">${esc(sum)}</textarea>
+        <p class="sub" style="margin:8px 0 0">Share a shop's numbers with a lender only after the owner says yes.</p></div>`; return; } }
+  $('main').innerHTML = `<h1>Lending</h1><p class="sub">Which shops look ready for a stock loan, scored from their own sales, expenses and how they pay suppliers. Only you see this.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0">
+      <div class="card" style="margin:0"><div class="sub">Shops scored</div><div style="font-size:30px;font-weight:800">${LN.rows.length}</div></div>
+      <div class="card" style="margin:0"><div class="sub">Ready to lend (70+)</div><div style="font-size:30px;font-weight:800;color:#15803D">${ready.length}</div></div>
+      <div class="card" style="margin:0"><div class="sub">Total suggested limits</div><div style="font-size:30px;font-weight:800">${peso(tot)}</div></div></div>
+    <div class="chips" style="margin-bottom:10px">${[[0, 'All'], [45, '45+ Watch'], [70, '70+ Ready']].map(([n, l]) => `<button class="${LN.min === n ? 'on' : ''}" onclick="LN.min=${n}; lending()">${l}</button>`).join('')}</div>
+    <div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Shop</th><th>Score</th><th style="text-align:right">Sales, 90 days</th><th>Why</th><th style="text-align:right">Suggested limit</th></tr></thead><tbody>
+      ${rows.map(r => `<tr class="click" onclick="LN.open='${r.id}'; lending()"><td><b>${esc(r.name)}</b><br><span class="sub" style="font-size:13.5px">${r.months} mo on Nifti</span></td>
+        <td style="min-width:150px"><b style="color:${tone(r.score)}">${r.score}</b> · ${word(r.score)}<div style="height:8px;border-radius:9px;background:#EEF1F4;margin-top:4px"><div style="height:8px;border-radius:9px;width:${r.score}%;background:${tone(r.score)}"></div></div></td>
+        <td style="text-align:right;white-space:nowrap">${peso(r.sales90)}</td><td style="font-size:14px">${esc(why(r))}</td><td style="text-align:right;white-space:nowrap;font-weight:800">${peso(r.limit)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No shops in this group yet.</td></tr>'}
+    </tbody></table></div>`;
+}
 async function money(){
   const pend = S.pays.filter(p => p.status === 'pending'), done = S.pays.filter(p => p.status !== 'pending').slice(0, 15);
   let instr = ''; if(!PREVIEW){ try{ instr = await rpc('billing_instructions') || ''; }catch(e){} }
