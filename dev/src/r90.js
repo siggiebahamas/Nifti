@@ -84,7 +84,7 @@ setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .s
 /* demo: two customer chats that show everything (Bayview: Viber, photos, new order; Riverside: order tabs, payments) */
 function nf90DemoChats(){ if(!nf90Demo() || window._nf90Chats) return; try{
   if(typeof supplierConversations !== 'undefined' && supplierConversations.length > 2){ const keep = ['buy_bayview', 'buy_riverside']; const cut = supplierConversations.filter(c => !keep.includes(c.id)); if(cut.length) supplierConversations.splice(0, supplierConversations.length, ...supplierConversations.filter(c => keep.includes(c.id))); }
-  if(typeof NF36V !== 'undefined' && NF36V.threads && NF36V.threads.length){ NF36V.threads = NF36V.threads.filter(t => t.id !== 'vt3' && !/^ld_/.test(t.id)); window._nf90Chats = true; try{ nf36vChanged(); }catch(e){} }
+  if(typeof NF36V !== 'undefined' && NF36V.threads && NF36V.threads.length){ NF36V.threads = NF36V.threads.filter(t => !['vt3','vt4','vt5'].includes(t.id) && !/^ld_/.test(t.id)); window._nf90Chats = true; try{ nf36vChanged(); }catch(e){} }
 }catch(e){} }
 setInterval(() => { try{ nf90DemoChats(); }catch(e){} }, 1000);
 

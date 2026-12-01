@@ -16610,6 +16610,22 @@ html body #page-messages .msg-thread-head{flex-wrap:wrap !important;row-gap:8px 
 @media (max-width: 800px){ .nf90-bk .t3{grid-template-columns:1fr;} }
 .nf90-lgp{color:#0B0F14;font-size:16px;} .nf90-lgp .ac{display:flex;gap:8px;align-items:center;font-weight:700;margin-bottom:10px;} .nf90-lgp select{height:40px;border:1.5px solid #D0D5DD;border-radius:10px;padding:0 10px;font-size:16px;}
 .nf90-more{display:flex !important;align-items:center;gap:10px;}
+html body .nf90-st .star{color:#C9CED6 !important;} html body .nf90-st .star.on{color:#F59E0B !important;}
+.nf90-promo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;margin:12px 0;border-radius:16px;background:linear-gradient(135deg,#E8F5EC,#F4FBF6);border:1px solid #B7DEC4;color:#0B0F14;position:relative;}
+.nf90-promo .ic{font-size:28px;} .nf90-promo > div{flex:1;min-width:240px;display:grid;gap:3px;} .nf90-promo b{font-size:18px;} .nf90-promo span{font-size:16px;}
+.nf90-promo .nf82-btn{height:44px;font-size:16px;} .nf90-promo .x{border:0;background:none;font-size:16px;cursor:pointer;color:#0B0F14;padding:6px;}
+/* --- Prices: one clean row per item in "New prices" --- */
+html body #page-profit .nf75-pcl{display:grid !important;gap:0 !important;border:1px solid #EAECF0;border-radius:12px;overflow:hidden;}
+html body #page-profit .nf75-pcl::before{content:'Item · price now';display:block;padding:8px 12px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;background:#F7F9FB;border-bottom:1px solid #EAECF0;color:#0B0F14;}
+html body #page-profit .nf75-pci{display:grid !important;grid-template-columns:minmax(140px,1fr) 120px auto !important;align-items:center !important;gap:12px !important;padding:10px 12px !important;border:0 !important;border-bottom:1px solid #F2F4F7 !important;border-radius:0 !important;margin:0 !important;background:#FFFFFF !important;}
+html body #page-profit .nf75-pci:last-child{border-bottom:0 !important;}
+html body #page-profit .nf75-pci .nm{display:flex !important;flex-direction:row !important;align-items:baseline;gap:10px;flex-wrap:wrap;}
+html body #page-profit .nf75-pci .nm b{font-size:16px !important;} html body #page-profit .nf75-pci .nm small{font-size:14px !important;color:#0B0F14 !important;}
+html body #page-profit .nf75-pci .nf85-pin{width:120px !important;}
+html body #page-profit .nf75-pci .d{font-size:14px;font-weight:700;text-align:right;}
+@media (max-width: 600px){ html body #page-profit .nf75-pci{grid-template-columns:1fr 130px !important;} html body #page-profit .nf75-pci .d{grid-column:1 / -1;text-align:left;} }
+html body #page-profit .nf75-pci input::placeholder{color:#3B4450 !important;opacity:1 !important;}
+html body #page-profit .nf75-pci .d{font-weight:800;font-size:14px;text-align:right;}
 
 
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
@@ -57333,7 +57349,7 @@ setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .s
 /* demo: two customer chats that show everything (Bayview: Viber, photos, new order; Riverside: order tabs, payments) */
 function nf90DemoChats(){ if(!nf90Demo() || window._nf90Chats) return; try{
   if(typeof supplierConversations !== 'undefined' && supplierConversations.length > 2){ const keep = ['buy_bayview', 'buy_riverside']; const cut = supplierConversations.filter(c => !keep.includes(c.id)); if(cut.length) supplierConversations.splice(0, supplierConversations.length, ...supplierConversations.filter(c => keep.includes(c.id))); }
-  if(typeof NF36V !== 'undefined' && NF36V.threads && NF36V.threads.length){ NF36V.threads = NF36V.threads.filter(t => t.id !== 'vt3' && !/^ld_/.test(t.id)); window._nf90Chats = true; try{ nf36vChanged(); }catch(e){} }
+  if(typeof NF36V !== 'undefined' && NF36V.threads && NF36V.threads.length){ NF36V.threads = NF36V.threads.filter(t => !['vt3','vt4','vt5'].includes(t.id) && !/^ld_/.test(t.id)); window._nf90Chats = true; try{ nf36vChanged(); }catch(e){} }
 }catch(e){} }
 setInterval(() => { try{ nf90DemoChats(); }catch(e){} }, 1000);
 
@@ -57488,6 +57504,16 @@ function nf90MoreTools(){ const sb2 = document.querySelector('#view-app .sidebar
 setInterval(() => { try{ nf90MoreTools(); }catch(e){} }, 1500);
 function nf90MorePop(){ const hid = new Set(nf82Hidden()); const L = {discover: ['Find customers', 'Find new buyers and cheaper suppliers'], payroll: ['Payroll', 'Pay your people with SSS, PhilHealth and Pag-IBIG'], cheques: ['Checks', 'Checks you received or wrote, with deposit dates'], books: ['Tax books', 'Sales and purchase books for BIR'], taxforms: ['BIR 2307s', 'Withholding tax certificates']};
   nf45Pop('nf90Mp', 'More tools', `<div class="nf89-pg"><p>These are off to keep your menu short. Switch on anything you need; it shows up in the menu right away.</p>${NF90_OFF.map(k => `<label class="pg"><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} onchange="nf89PageSet('${k}', this.checked)"><i class="sw"></i></label>`).join('')}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Mp'); navigate('settings'); setTimeout(nf90SetPages, 250)">All pages in Settings ›</button>`); }
+
+/* ================= Home: tell people we can set Nifti up for them ================= */
+function nf90SetupPromo(){ const h = document.getElementById('mhHome'); if(!h || document.getElementById('nf90Promo')) return;
+  try{ const st = nf26StartState(); if(st.promoHide) return; }catch(e){}
+  const items = (typeof inventoryData !== 'undefined' ? inventoryData.length : 0); if(!nf90Demo() && items >= 20) return;
+  const brief = h.querySelector('.nf85-brief'); const card = document.createElement('section'); card.id = 'nf90Promo'; card.className = 'nf90-promo';
+  card.innerHTML = `<span class="ic">🤝</span><div><b>Don't want to set up Nifti yourself? We'll do it.</b><span>Send a photo of your notebook, your price list or your Excel. The Nifti team loads your items and who owes you, usually within 2 days.</span></div>
+    <button type="button" class="nf82-btn p" onclick="nf26OpenStart(); setTimeout(() => { const s = document.getElementById('nf30Setup'); if(s) s.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 350)">Set it up for me</button><button type="button" class="x" aria-label="Hide" onclick="nf26StartSet('promoHide', true); this.parentElement.remove()">✕</button>`;
+  if(brief) brief.after(card); else h.prepend(card); }
+NF45_AFTER.push(() => setTimeout(() => { try{ nf90SetupPromo(); }catch(e){} }, 300));
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
