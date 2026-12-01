@@ -261,6 +261,9 @@ function setupOne(j){
     <p class="sub" style="margin:8px 0 0">${SU.rows.length} rows${SU.rows.length > 200 ? ' (showing the first 200)' : ''}. Rows without a ${SU.kind === 'items' ? 'name' : 'name or amount'} are skipped.</p>` : '';
   $('main').innerHTML = `<p><button class="link" onclick="SU.open=null; setups()">‹ All setups</button></p><h1>${esc(j.business_name)}</h1>
     <p class="sub">${planTag(j.plan)} · sent ${ago(j.created_at)} by ${esc(j.requested_by || 'the owner')}${j.note ? ` · "${esc(j.note)}"` : ''} · they have ${j.items_now} items and ${j.customers_now} customers now</p>
+    <div class="card" style="background:#F1F8F4;border:1.5px solid #CFE6D8"><h2 style="justify-content:flex-start">The setup checklist (same every time)</h2>
+      <p class="sub" style="margin:0 0 10px">Tick each step as you finish it. "Mark as done" only unlocks when every box is ticked, so every shop gets the same careful setup.</p>
+      <div style="display:grid;gap:8px">${SU_SOP.map((t, i) => `<label style="display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;cursor:pointer"><input type="checkbox" style="width:20px;height:20px;margin-top:2px;accent-color:#1F6B45" ${suSop(j.business_id)[i] ? 'checked' : ''} onchange="suSopSet('${j.business_id}', ${i}, this.checked)"><span><b>${i + 1}.</b> ${t}</span></label>`).join('')}</div></div>
     <div class="card"><h2 style="justify-content:flex-start">${step(1)}Open their file</h2><p class="sub" style="margin:0 0 10px">See what they sent. Photo, PDF, notebook page or Excel all work: Claude reads it in the next step.</p><button class="btn o" onclick="suFile('${j.business_id}')">Download their file</button></div>
     <div class="card" style="border:2px solid var(--g)"><h2 style="justify-content:flex-start">${step('★')}Let Claude do the typing</h2>
       <p class="sub" style="margin:0 0 10px">1. Tap <b>Copy the Claude instructions</b>. 2. Open <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a>, attach their file (photo, PDF or Excel) and paste. 3. Copy Claude's table and paste it in the box below. 4. Check the rows, then add them.</p>
@@ -273,14 +276,35 @@ function setupOne(j){
       <input type="file" accept=".xlsx,.xls,.csv" onchange="suRead(this)">
       ${SU.head.length ? `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-top:12px">${F.map(f => `<label style="font-weight:700;font-size:14px">${f[1]}${f[2] ? ' *' : ''}<select style="display:block;width:100%;min-height:40px;margin-top:4px;border:1.5px solid var(--line);border-radius:8px" onchange="SU.map['${f[0]}']=this.value; setupOne(S.jobs.find(x => x.business_id === SU.open))"><option value="">(none)</option>${SU.head.map(h => `<option ${SU.map[f[0]] === h ? 'selected' : ''}>${esc(h)}</option>`).join('')}</select></label>`).join('')}</div>` : ''}
       ${preview}
+      ${SU.rows.length ? suTotals() : ''}
       ${SU.rows.length ? `<button class="btn" style="margin-top:12px" ${SU.busy ? 'disabled' : ''} onclick="suAdd()">${SU.busy ? 'Adding…' : `Add ${SU.kind === 'items' ? 'these items' : 'these customers'} to ${esc(j.business_name)}`}</button>` : ''}
       ${SU.msg ? `<p style="font-weight:700;color:var(--g);margin:10px 0 0">${esc(SU.msg)}</p>` : ''}
       <p class="sub" style="margin:10px 0 0;font-size:13.5px">So far: ${j.items_added} items and ${j.customers_added} customers added by you. Items already in their shop are skipped, so adding twice is safe.</p></div>
     <div class="card"><h2 style="justify-content:flex-start">${step(3)}Tell them it's done</h2><p class="sub" style="margin:0 0 8px">They get a message in Nifti with what you added.</p>
       <input id="sunote" placeholder="Optional note, e.g. 'Prices for rebar were missing, please add them.'" style="width:100%;min-height:42px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px">
-      <button class="btn" style="margin-top:10px" ${j.status === 'done' ? 'disabled' : ''} onclick="suDone('${j.business_id}')">${j.status === 'done' ? 'Done and told' : 'Mark as done and tell them'}</button></div>`;
+      <button class="btn" style="margin-top:10px" ${j.status === 'done' || !suSopAll(j.business_id) ? 'disabled' : ''} onclick="suDone('${j.business_id}')">${j.status === 'done' ? 'Done and told' : suSopAll(j.business_id) ? 'Mark as done and tell them' : 'Tick every checklist step first'}</button>
+      <div style="margin-top:14px"><div class="sub" style="margin-bottom:6px">Message to send the owner on Viber after you finish (same words every time):</div><textarea id="suMsg" rows="4" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14.5px">${esc(suHandoff(j))}</textarea><button class="btn o" style="margin-top:6px" onclick="navigator.clipboard.writeText($('suMsg').value).then(() => toast('Copied.'))">Copy the message</button></div></div>`;
 }
 
+
+const SU_SOP = [
+  'Download their file and look at every page. If a page is blurry, cut off or missing, message the owner for a better photo before going on.',
+  'Items: tap <b>Copy the Claude instructions for items</b>, open a <b>new</b> chat on claude.ai, attach <b>all</b> their files at once, paste, and send.',
+  'Paste Claude\'s reply in the box and tap <b>Use this table</b>. Fix every row Claude marked <b>#CHECK</b> (or write it in the note at the end).',
+  'Count check: the number of items in the table matches the number of products in their file.',
+  'Who owes them: repeat steps 2 to 3 with <b>Copy the Claude instructions for who owes them</b>, in a new Claude chat.',
+  'Total check: type the total utang written in their notebook in the box under the table. It must say <b>Totals match</b>.',
+  'Tap <b>Add</b> for each table. Confirm the "So far" counts went up by the right number.',
+  'Write a short note for anything you could not read or fix, tap <b>Mark as done</b>, then copy the message below and send it to the owner on Viber.'];
+function suSop(id){ try{ return JSON.parse(localStorage.getItem('su-sop-' + id) || '[]'); }catch(e){ return []; } }
+function suSopSet(id, i, on){ const a = suSop(id); a[i] = on; try{ localStorage.setItem('su-sop-' + id, JSON.stringify(a)); }catch(e){} setupOne(S.jobs.find(x => x.business_id === id)); }
+function suSopAll(id){ const a = suSop(id); return SU_SOP.every((_, i) => a[i]); }
+function suTotals(){ const n = SU.rows.length; if(SU.kind !== 'customers') return `<p style="margin:10px 0 0;font-weight:700">${n} items in this table. Make sure that matches their file.</p>`;
+  const tot = SU.rows.reduce((a, r) => a + (Number(String(pick(r, 'amount')).replace(/[^0-9.]/g, '')) || 0), 0), typed = Number(String(SU.nb || '').replace(/[^0-9.]/g, '')) || 0, diff = Math.round((tot - typed) * 100) / 100;
+  return `<div style="margin-top:10px;padding:12px;border-radius:10px;background:#F7F9FB;display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>Table total: <b>${peso(tot)}</b> from ${n} customers</span>
+    <label style="display:flex;gap:6px;align-items:center;font-weight:700">Notebook total ₱<input value="${esc(SU.nb || '')}" oninput="SU.nb=this.value" onchange="setupOne(S.jobs.find(x => x.business_id === SU.open))" inputmode="decimal" style="width:130px;min-height:38px;border:1.5px solid var(--line);border-radius:8px;padding:0 8px"></label>
+    ${typed ? (Math.abs(diff) < 1 ? '<b style="color:#15803D">✓ Totals match</b>' : `<b style="color:#B42318">Off by ${peso(Math.abs(diff))}. Find the missing or extra line before adding.</b>`) : ''}</div>`; }
+function suHandoff(j){ return `Hi! Tapos na po ang setup ng ${j.business_name} sa Nifti. We added ${j.items_added} items and ${j.customers_added} customers with their utang. Please open Nifti and check Stock and Getting paid. If anything looks wrong, reply here and we'll fix it the same day. Salamat po!`; }
 const SU_PROMPT = {
   items: 'You are helping set up a hardware/sari-sari shop in Nifti. From the attached file, list every product. Reply with ONLY a CSV table, no other words, with this exact header:\nname,price,cost,qty,unit\nRules: one product per line; name = product name as written (fix obvious typos, keep sizes like 12mm, 40kg); price = selling price in pesos, numbers only; cost = buying cost if shown, else blank; qty = stock on hand if shown, else blank; unit = pc, bag, kg, roll, length, box etc. If a value is unreadable leave it blank and add a line at the very end starting with "#CHECK:" listing what to check. Wrap names that contain commas in double quotes.',
   customers: 'You are helping set up a shop in Nifti. From the attached file (a notebook page, list or spreadsheet of utang/receivables), list every customer who still owes money. Reply with ONLY a CSV table, no other words, with this exact header:\nname,amount,due,phone,ref\nRules: one customer per line (add up amounts for the same person); amount = what they still owe in pesos, numbers only; due = due date as YYYY-MM-DD if shown, else blank; phone = mobile number if shown; ref = bill or invoice number if shown. If something is unreadable leave it blank and add a final line starting with "#CHECK:" listing what to check. Wrap names that contain commas in double quotes.'};
@@ -330,44 +354,47 @@ async function suDone(id){ if(PREVIEW){ toast('Preview: they would be told.'); r
 
 /* ---------- Lending: which shops look ready for a stock loan, from their own records ---------- */
 const LN = {rows: null, open: null, min: 0};
+const LN_F = [['consistency', 'Sells steadily', r => `Money came in on <b>${r.days60} of the last 60 days</b>. 40 or more days = full 20.`],
+  ['customers_pay', 'Customers pay', r => r.recv_due ? `<b>${r.recv_paid} of ${r.recv_due}</b> customer bills that came due in the last 120 days are paid.` : `No customer bills yet, so this uses walk-in sales: <b>${peso(r.credit90)}</b> of the last 90 days was on utang (less utang = more points).`],
+  ['pays_bills', 'Pays its suppliers', r => r.owe_due ? `<b>${r.owe_paid} of ${r.owe_due}</b> supplier bills due in the last 180 days are paid${r.owe_late ? `, <b>${r.owe_late} more than 30 days late</b> (−5 each)` : ''}.` : 'No supplier bills in Nifti yet, so this is neutral (10 of 20).'],
+  ['cash_margin', 'Keeps money', r => r.margin_pct == null ? 'No money in recorded.' : `Of every ₱100 that came in over 90 days, <b>₱${r.margin_pct}</b> was left after expenses and supplier payments. 15 or more = full 20; below 0 = few or no points.`],
+  ['stability', 'Stable and not new', r => `<b>${r.months} month${r.months === 1 ? '' : 's'}</b> on Nifti (6+ = 10 points). Money in, last 90 days vs the 90 before: <b>${peso(r.cash90)}</b> vs <b>${r.cashprev ? peso(r.cashprev) : 'no data'}</b> (steady or up = 10 points).`]];
 async function lending(){
   if(LN.rows === null){ $('main').innerHTML = '<h1>Lending</h1><p class="sub">Loading…</p>';
-    if(PREVIEW) LN.rows = [{id: 'p1', name: 'Dela Cruz Hardware', months: 14, sales90: 812000, salesprev: 690000, days30: 27, utang90: 96000, exp90: 141000, paid_bills: 22, late_bills: 0, score: 86, limit: 47000},
-      {id: 'p2', name: 'Tindahan ni Lorna', months: 6, sales90: 186000, salesprev: 171000, days30: 24, utang90: 41000, exp90: 38000, paid_bills: 7, late_bills: 1, score: 63, limit: 8000},
-      {id: 'p3', name: 'JRC Builders Supply', months: 3, sales90: 92000, salesprev: 0, days30: 11, utang90: 52000, exp90: 61000, paid_bills: 1, late_bills: 2, score: 21, limit: 1000}];
+    if(PREVIEW) LN.rows = [
+      {id: 'p1', name: 'Dela Cruz Hardware', months: 14, eligible: true, score: 94, cash90: 742000, cashprev: 690000, days60: 52, credit90: 96000, exp90: 191000, suppaid90: 470000, margin_pct: 11, recv_due: 18, recv_paid: 16, owe_due: 22, owe_paid: 22, owe_late: 0, factors: {consistency: 20, customers_pay: 18, pays_bills: 20, cash_margin: 16, stability: 20}, limit: 58000},
+      {id: 'p2', name: 'Tindahan ni Lorna', months: 6, eligible: true, score: 63, cash90: 168000, cashprev: 171000, days60: 22, credit90: 84000, exp90: 46600, suppaid90: 118000, margin_pct: 2, recv_due: 0, recv_paid: 0, owe_due: 7, owe_paid: 6, owe_late: 1, factors: {consistency: 11, customers_pay: 10, pays_bills: 12, cash_margin: 10, stability: 20}, limit: 9000},
+      {id: 'p3', name: 'JRC Builders Supply', months: 1, eligible: false, score: null, missing: 'under 2 months on Nifti, 9 selling days in the last 60 (needs 15)', cash90: 40000, cashprev: 0, days60: 9, credit90: 52000, exp90: 61000, suppaid90: 0, margin_pct: -52, recv_due: 0, recv_paid: 0, owe_due: 2, owe_paid: 0, owe_late: 2, factors: {consistency: 5, customers_pay: 9, pays_bills: 0, cash_margin: 0, stability: 7}, limit: 0}];
     else { try{ LN.rows = await rpc('admin_lending') || []; }catch(e){ $('main').innerHTML = `<h1>Lending</h1><p class="sub">${esc(e.message)}</p>`; LN.rows = null; return; } } }
-  const rows = LN.rows.filter(r => r.score >= LN.min), ready = LN.rows.filter(r => r.score >= 70), tot = ready.reduce((a, r) => a + (r.limit || 0), 0);
-  const tone = n => n >= 70 ? '#15803D' : n >= 45 ? '#CA8A04' : '#B42318', word = n => n >= 70 ? 'Ready' : n >= 45 ? 'Watch' : 'Not yet';
-  const why = r => { const w = []; if(r.days30 >= 20) w.push('sells almost every day'); else if(r.days30 < 10) w.push('few selling days'); if(r.salesprev > 0){ const g = Math.round((r.sales90 - r.salesprev) / r.salesprev * 100); w.push(g >= 0 ? `sales up ${g}%` : `sales down ${-g}%`); }
-    if(r.sales90 > 0) w.push(Math.round(r.utang90 / r.sales90 * 100) + '% sold on utang'); if(r.late_bills) w.push(r.late_bills + ' supplier bill' + (r.late_bills > 1 ? 's' : '') + ' late'); else if(r.paid_bills) w.push('pays suppliers on time'); if(r.months < 3) w.push('new on Nifti'); return w.join(' · '); };
-  if(LN.open){ const r = LN.rows.find(x => x.id === LN.open); if(r){ const mo = Math.round(r.sales90 / 3), keep = Math.round((r.sales90 - r.exp90) / 3);
-    const sum = `${r.name}: Nifti score ${r.score}/100. Average sales ${peso(mo)} a month over the last 90 days (${r.salesprev ? (r.sales90 >= r.salesprev ? 'up' : 'down') + ' from ' + peso(r.salesprev / 3) : 'no earlier data'}). Sells on ${r.days30} of the last 30 days. ${Math.round(r.utang90 / Math.max(1, r.sales90) * 100)}% of sales on credit. ${r.paid_bills} supplier bills paid, ${r.late_bills} late. Suggested starting limit: ${peso(r.limit)}.`;
+  const sc = r => r.score == null ? -1 : r.score;
+  const rows = LN.rows.filter(r => LN.min === -1 ? r.score == null : sc(r) >= LN.min), ready = LN.rows.filter(r => sc(r) >= 70), tot = ready.reduce((a, r) => a + (r.limit || 0), 0);
+  const tone = n => n == null ? '#0B0F14' : n >= 70 ? '#15803D' : n >= 50 ? '#CA8A04' : '#B42318', word = n => n == null ? 'Not enough data' : n >= 70 ? 'Ready' : n >= 50 ? 'Watch' : 'Not yet';
+  const why = r => { if(r.score == null) return 'Needs more history: ' + (r.missing || ''); const f = r.factors || {}; const best = LN_F.slice().sort((a, b) => (f[b[0]] || 0) - (f[a[0]] || 0)); return `Strong: ${best[0][1].toLowerCase()}, ${best[1][1].toLowerCase()} · Weak: ${best[4][1].toLowerCase()}`; };
+  if(LN.open){ const r = LN.rows.find(x => x.id === LN.open); if(r){ const f = r.factors || {}, mo = Math.round(r.cash90 / 3);
+    const sum = r.score == null ? `${r.name}: not enough history yet to score (${r.missing}).` : `${r.name}: Nifti score ${r.score}/100, from the shop's own records in Nifti. Money in averages ${peso(mo)} a month over the last 90 days${r.cashprev ? ' (' + (r.cash90 >= r.cashprev ? 'up' : 'down') + ' from ' + peso(r.cashprev / 3) + ')' : ''}. Money came in on ${r.days60} of the last 60 days. ${r.margin_pct != null ? '₱' + r.margin_pct + ' of every ₱100 was left after expenses and supplier payments. ' : ''}${r.owe_due ? r.owe_paid + ' of ' + r.owe_due + ' supplier bills paid' + (r.owe_late ? ', ' + r.owe_late + ' over 30 days late' : '') + '. ' : ''}Suggested starting limit: ${peso(r.limit)}.`;
     $('main').innerHTML = `<p><button class="link" onclick="LN.open=null; lending()">‹ All shops</button></p><h1>${esc(r.name)}</h1>
       <div class="card" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px">
-        <div><div class="sub">Nifti score</div><div style="font-size:34px;font-weight:800;color:${tone(r.score)}">${r.score}<span style="font-size:16px">/100 · ${word(r.score)}</span></div></div>
+        <div><div class="sub">Nifti score</div><div style="font-size:34px;font-weight:800;color:${tone(r.score)}">${r.score == null ? '—' : r.score}<span style="font-size:16px">${r.score == null ? '' : '/100'} · ${word(r.score)}</span></div></div>
         <div><div class="sub">Suggested limit</div><div style="font-size:30px;font-weight:800">${peso(r.limit)}</div></div>
-        <div><div class="sub">Sales a month</div><div style="font-size:24px;font-weight:800">${peso(mo)}</div></div>
-        <div><div class="sub">Kept a month (sales − expenses)</div><div style="font-size:24px;font-weight:800">${peso(keep)}</div></div></div>
-      <div class="card"><h2>Why this score</h2><ul style="line-height:1.8;margin:0;padding-left:20px">
-        <li>Sold on <b>${r.days30} of the last 30 days</b> (up to 30 points)</li>
-        <li>Sales last 90 days <b>${peso(r.sales90)}</b>${r.salesprev ? `, the 90 days before <b>${peso(r.salesprev)}</b>` : ''} (growth ±15)</li>
-        <li>Sales vs expenses: <b>${r.sales90 > r.exp90 ? 'more coming in than going out' : 'expenses close to or above sales'}</b> (up to 20)</li>
-        <li>On Nifti for <b>${r.months} month${r.months === 1 ? '' : 's'}</b> (up to 15)</li>
-        <li>Supplier bills: <b>${r.paid_bills} paid, ${r.late_bills} late</b> (+2 each paid, −8 each late)</li>
-        <li>Sold on utang: <b>${peso(r.utang90)}</b> (less is better, up to 10)</li></ul>
-        <p class="sub" style="margin:10px 0 0">The limit is 20% of one month's sales, scaled by the score. Use it as a starting point, not a promise. Only you see this page.</p></div>
+        <div><div class="sub">Money in a month</div><div style="font-size:24px;font-weight:800">${peso(mo)}</div></div>
+        <div><div class="sub">Left from every ₱100</div><div style="font-size:24px;font-weight:800">${r.margin_pct == null ? '—' : '₱' + r.margin_pct}</div></div></div>
+      ${r.score == null ? `<div class="card"><h2>Not enough data yet</h2><p style="margin:0">Nifti only scores a shop with at least 2 months on Nifti, 15 selling days in the last 60, and money in recorded. Missing: <b>${esc(r.missing || '')}</b>.</p></div>` : ''}
+      <div class="card"><h2>How the score is made (5 parts × 20 points)</h2><table><thead><tr><th>Part</th><th style="text-align:right">Points</th><th>From this shop's records</th></tr></thead><tbody>
+        ${LN_F.map(([k, l, t]) => `<tr><td><b>${l}</b><div style="height:6px;border-radius:9px;background:#EEF1F4;margin-top:6px;width:120px"><div style="height:6px;border-radius:9px;width:${(f[k] || 0) * 5}%;background:${tone((f[k] || 0) * 5)}"></div></div></td><td style="text-align:right;font-weight:800;white-space:nowrap">${f[k] || 0} / 20</td><td style="font-size:14.5px">${t(r)}</td></tr>`).join('')}
+      </tbody></table>
+        <p class="sub" style="margin:10px 0 0">Money in = cash and GCash/bank sales actually received, plus payments customers made on delivery orders. Utang that isn't paid yet doesn't count. Limit = 25% of one month's money in × score, only for scores 50 and up. A starting point for a lender, not a promise.</p></div>
       <div class="card"><h2>Summary for a lender</h2><textarea rows="5" style="width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit">${esc(sum)}</textarea>
         <p class="sub" style="margin:8px 0 0">Share a shop's numbers with a lender only after the owner says yes.</p></div>`; return; } }
-  $('main').innerHTML = `<h1>Lending</h1><p class="sub">Which shops look ready for a stock loan, scored from their own sales, expenses and how they pay suppliers. Only you see this.</p>
+  $('main').innerHTML = `<h1>Lending</h1><p class="sub">Which shops look ready for a stock loan, scored only from money actually received, what they spend, and how they pay their suppliers. Only you see this.</p>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:12px 0">
-      <div class="card" style="margin:0"><div class="sub">Shops scored</div><div style="font-size:30px;font-weight:800">${LN.rows.length}</div></div>
+      <div class="card" style="margin:0"><div class="sub">Shops with enough data</div><div style="font-size:30px;font-weight:800">${LN.rows.filter(r => r.score != null).length} <span style="font-size:15px">of ${LN.rows.length}</span></div></div>
       <div class="card" style="margin:0"><div class="sub">Ready to lend (70+)</div><div style="font-size:30px;font-weight:800;color:#15803D">${ready.length}</div></div>
       <div class="card" style="margin:0"><div class="sub">Total suggested limits</div><div style="font-size:30px;font-weight:800">${peso(tot)}</div></div></div>
-    <div class="chips" style="margin-bottom:10px">${[[0, 'All'], [45, '45+ Watch'], [70, '70+ Ready']].map(([n, l]) => `<button class="${LN.min === n ? 'on' : ''}" onclick="LN.min=${n}; lending()">${l}</button>`).join('')}</div>
-    <div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Shop</th><th>Score</th><th style="text-align:right">Sales, 90 days</th><th>Why</th><th style="text-align:right">Suggested limit</th></tr></thead><tbody>
+    <div class="chips" style="margin-bottom:10px">${[[0, 'All scored'], [50, '50+ Watch'], [70, '70+ Ready'], [-1, 'Not enough data']].map(([n, l]) => `<button class="${LN.min === n ? 'on' : ''}" onclick="LN.min=${n}; lending()">${l}</button>`).join('')}</div>
+    <div class="card" style="padding:0;overflow:auto"><table><thead><tr><th>Shop</th><th>Score</th><th style="text-align:right">Money in, 90 days</th><th>Why</th><th style="text-align:right">Suggested limit</th></tr></thead><tbody>
       ${rows.map(r => `<tr class="click" onclick="LN.open='${r.id}'; lending()"><td><b>${esc(r.name)}</b><br><span class="sub" style="font-size:13.5px">${r.months} mo on Nifti</span></td>
-        <td style="min-width:150px"><b style="color:${tone(r.score)}">${r.score}</b> · ${word(r.score)}<div style="height:8px;border-radius:9px;background:#EEF1F4;margin-top:4px"><div style="height:8px;border-radius:9px;width:${r.score}%;background:${tone(r.score)}"></div></div></td>
-        <td style="text-align:right;white-space:nowrap">${peso(r.sales90)}</td><td style="font-size:14px">${esc(why(r))}</td><td style="text-align:right;white-space:nowrap;font-weight:800">${peso(r.limit)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No shops in this group yet.</td></tr>'}
+        <td style="min-width:150px"><b style="color:${tone(r.score)}">${r.score == null ? '—' : r.score}</b> · ${word(r.score)}<div style="height:8px;border-radius:9px;background:#EEF1F4;margin-top:4px"><div style="height:8px;border-radius:9px;width:${sc(r) < 0 ? 0 : r.score}%;background:${tone(r.score)}"></div></div></td>
+        <td style="text-align:right;white-space:nowrap">${peso(r.cash90)}</td><td style="font-size:14px">${esc(why(r))}</td><td style="text-align:right;white-space:nowrap;font-weight:800">${peso(r.limit)}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">No shops in this group yet.</td></tr>'}
     </tbody></table></div>`;
 }
 async function money(){

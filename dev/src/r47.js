@@ -364,7 +364,7 @@ const NF47_PAGES = [
   {p: 'ledger', t: 'Monthly summary', d: 'Your month at a glance, ready for your bookkeeper.', s: 'expense'},
   {p: 'issues', t: 'To check', d: "Things that don't add up, with the proof.", s: 'expense'},
   {p: 'team', t: 'Team', d: 'Your people, their jobs and what they did.', s: 'team'},
-  {p: 'payroll', t: 'Payroll', d: 'Pay your staff. Vale comes off by itself.', s: 'team'},
+  {p: 'payroll', t: 'Payroll', d: 'Pay your staff, with deductions.', s: 'team'},
   {p: 'followups', t: 'Follow-ups', d: 'Leads and quiet customers to win back.', s: 'lead'},
   {p: 'discover', t: 'Find customers', d: 'New buyers and better suppliers near you.', s: 'lead'},
   {p: 'store', t: 'Online store', d: 'Your order page for Facebook and Viber.', s: 'store'},

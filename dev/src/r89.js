@@ -148,7 +148,7 @@ try{ if(typeof NF26_PLANS !== 'undefined'){ const set = (k, o) => { const p = NF
 function nf89Gear(){
   const help = [...document.querySelectorAll('#view-app .sidebar button.nf26-help')].find(b => /Help/.test(b.textContent)); if(!help || document.getElementById('nf89Gear')) return;
   help.insertAdjacentHTML('afterend', `<button type="button" id="nf89Gear" class="nf26-help nf89-gear" onclick="nf89Pages()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>`);
-  document.querySelectorAll('#view-app .sidebar .nf73-rec b').forEach(b => { if(/Bring in old records/.test(b.textContent)) b.textContent = 'Import from Excel or a list'; });
+  document.querySelectorAll('#view-app .sidebar .nf73-rec b').forEach(b => { if(/Bring in old records/.test(b.textContent)) b.textContent = 'Import data'; });
 }
 NF45_AFTER.push(() => { try{ nf89Gear(); }catch(e){} }); setInterval(() => { try{ nf89Gear(); }catch(e){} }, 2000);
 function nf89Pages(){
@@ -167,7 +167,7 @@ function nf89RmaBlock(o){ const r = o.rma, id = o.id, party = NFF.sell ? o.buyer
     <button type="button" class="nf82-btn p" onclick="openResolveRmaForm('${id}')">Settle this return</button><div id="rmaResolveForm_${id}" class="nf89-rmaf"></div></div>`; }
 function nf89PoDecor(){
   const m = document.getElementById('orderDetailModal'); if(!m || m.classList.contains('hidden')) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
-  if(innerWidth >= 900){ let e = sh.parentElement; while(e && e !== m){ e.style.setProperty('width', 'min(920px, 94vw)', 'important'); e.style.setProperty('max-width', 'min(920px, 94vw)', 'important'); e = e.parentElement; } }
+  if(innerWidth >= 900){ let e = sh.parentElement; while(e && e !== m){ e.style.setProperty('width', 'min(1160px, 95vw)', 'important'); e.style.setProperty('max-width', 'min(1160px, 95vw)', 'important'); e = e.parentElement; } }
   const top = sh.querySelector('.nff-top'); let u = top && top.querySelector('.nf89-undo');
   if(top && o._undoSnapshot && !u){ const x = top.querySelector('.nff-x'); x.insertAdjacentHTML('beforebegin', `<button type="button" class="nf89-undo" onclick="nf89PoUndo()" title="Undo the last thing done on this order">↩ Go back a step</button>`); }
   if(u && !o._undoSnapshot) u.remove();

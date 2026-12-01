@@ -16628,6 +16628,237 @@ html body #page-profit .nf75-pci input::placeholder{color:#3B4450 !important;opa
 html body #page-profit .nf75-pci .d{font-weight:800;font-size:14px;text-align:right;}
 
 
+/* R91 stock key */
+html body .nf91-key{display:flex !important;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:#0B0F14;padding:8px 0 4px;}
+html body .nf91-key span{display:inline-flex;align-items:center;gap:6px;}
+html body .nf91-key i,html body .nf91-dot{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;margin-right:6px;}
+html body .nf91-key i.r,html body .nf91-dot.r{background:#D92D20;} html body .nf91-key i.y,html body .nf91-dot.y{background:#F5B70A;} html body .nf91-key i.g{background:#1F9D55;}
+html body .nf91-dl{display:block;margin-top:5px;font-size:14px;font-weight:800;color:#0B0F14;}
+html body .nf91-dl.r{color:#D92D20;} html body .nf91-dl.y{color:#C2410C;} html body .nf91-dl.g{color:#157A43;}
+/* ===== R91 Import data ===== */
+html body .nf91-imp{max-width:1180px;}
+html body .nf91-imp .nf50-body{display:flex;flex-direction:column;gap:14px;}
+html body .nf91-help{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 16px;border:1px solid #CFE6D8;background:#F1F8F4;border-radius:14px;color:#0B0F14;}
+html body .nf91-help b{display:block;font-size:16px;} html body .nf91-help span{font-size:14px;}
+html body .nf91-help .a{display:flex;gap:8px;flex-wrap:wrap;}
+html body .nf91-q{font-size:18px;font-weight:800;margin:10px 0 0;color:#0B0F14;display:flex;align-items:center;gap:8px;}
+html body .nf91-q small{font-size:14px;font-weight:800;background:#E8F3EC;color:#0B0F14;border-radius:999px;padding:2px 10px;}
+html body .nf91-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;}
+html body .nf91-tab{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:14px 14px 12px;border:2px solid #E4E8E6;border-radius:16px;background:#FFFFFF;color:#0B0F14;cursor:pointer;min-height:132px;font:inherit;transition:border-color .15s, background .15s;}
+html body .nf91-tab:hover{border-color:#9FCBB0;}
+html body .nf91-tab.on{border-color:#1F6B45;background:#E8F3EC;box-shadow:0 0 0 3px rgba(31,107,69,.12);}
+html body .nf91-tab .no{position:absolute;top:10px;right:12px;font-size:14px;font-weight:800;color:#0B0F14;}
+html body .nf91-tab .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#F1F5F3;color:#1F6B45;margin-bottom:4px;}
+html body .nf91-tab.on .ic{background:#1F6B45;color:#FFFFFF;}
+html body .nf91-tab .ic svg{width:20px;height:20px;}
+html body .nf91-tab b{font-size:16px;line-height:1.2;} html body .nf91-tab small{font-size:14px;line-height:1.3;color:#0B0F14;}
+html body .nf91-tab em{font-style:normal;font-size:14px;font-weight:800;margin-top:auto;padding:2px 8px;border-radius:999px;background:#F2F4F7;color:#0B0F14;}
+html body .nf91-tab.on em{background:#FFFFFF;}
+html body .nf91-now{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:#1F6B45;color:#FFFFFF;}
+html body .nf91-now *{color:#FFFFFF !important;}
+html body .nf91-now .no{width:34px;height:34px;border-radius:50%;background:#FFFFFF;color:#1F6B45 !important;display:grid;place-items:center;font-weight:800;flex:none;}
+html body .nf91-now b{display:block;font-size:18px;} html body .nf91-now span{font-size:14px;}
+html body .nf91-editing{padding:10px 14px;border-radius:12px;background:#FEF3C7;color:#0B0F14;font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+html body .nf91-tw{width:100%;overflow-x:auto;border:1px solid #E4E8E6;border-radius:14px;background:#FFFFFF;}
+html body .nf91-t{width:100%;border-collapse:collapse;font-size:16px;color:#0B0F14;}
+html body .nf91-t th{text-align:left;font-size:14px;font-weight:800;padding:10px 10px;background:#F7F9FB;border-bottom:1px solid #E4E8E6;white-space:normal;vertical-align:bottom;line-height:1.25;color:#0B0F14;}
+html body .nf91-t th .df{display:block;font-weight:700;font-size:14px;color:#0B0F14;}
+html body .nf91-t th .rq{color:#D92D20;font-style:normal;margin-left:2px;}
+html body .nf91-t td{padding:6px 8px;border-bottom:1px solid #F0F2F4;vertical-align:top;}
+html body .nf91-t tr:last-child td{border-bottom:0;}
+html body .nf91-t td.no,html body .nf91-t th.no{width:64px;text-align:center;font-weight:800;font-size:14px;}
+html body .nf91-in input,html body .nf91-in select{width:100%;min-width:90px;height:40px;padding:0 10px;border:1.5px solid #D0D5DD;border-radius:10px;font:inherit;font-size:16px;color:#0B0F14;background:#FFFFFF;box-sizing:border-box;}
+html body .nf91-in input:focus,html body .nf91-in select:focus{outline:none;border-color:#1F6B45;box-shadow:0 0 0 3px rgba(31,107,69,.15);}
+html body .nf91-in input::placeholder{color:#5B6472;opacity:1;}
+html body .nf91-in td.bad input{border-color:#D92D20;background:#FEF3F2;}
+html body .nf91-in td .em{display:block;font-size:14px;font-weight:800;color:#B42318;margin-top:3px;}
+html body .nf91-in tr.ex td{background:#F1F8F4;font-style:italic;font-size:14px;padding:10px;}
+html body .nf91-in tr.ex td.no{font-style:normal;font-size:14px;text-transform:uppercase;letter-spacing:.03em;}
+html body .nf91-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+html body .nf91-bar .tt{margin-left:auto;font-weight:800;font-size:16px;}
+html body .nf91-bar .btn-primary{min-height:44px;padding:0 20px;font-size:16px;}
+html body .nf91-lk{background:none;border:0;padding:0;color:#1F6B45;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+html body .nf91-lk.rm{color:#B42318;}
+html body .nf91-tpl{font-size:14px;margin:0;color:#0B0F14;}
+html body .nf91-none{padding:14px 16px;border:1px dashed #D0D5DD;border-radius:12px;margin:0;color:#0B0F14;}
+html body .nf91-ml td{padding:10px;font-size:14px;} html body .nf91-ml td.n,html body .nf91-t th.n{text-align:right;}
+html body .nf91-ml td.act{white-space:nowrap;text-align:right;} html body .nf91-ml td.act .nf91-lk+.nf91-lk{margin-left:14px;}
+html body .nf91-ml tbody tr:hover td{background:#F5F7F9;}
+html body .nf91-chip{margin-left:auto;font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;background:#E8F3EC;color:#1F6B45;}
+html body .nf91-setimp{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:16px;}
+html body .nf91-setimp b{display:block;font-size:16px;} html body .nf91-setimp span{font-size:14px;color:#0B0F14;}
+@media(max-width:1100px){html body .nf91-tabs{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:640px){html body .nf91-tabs{grid-template-columns:repeat(2,minmax(0,1fr));} html body .nf91-tab{min-height:116px;} html body .nf91-bar .tt{margin-left:0;}}
+html body #nf23NbNav,html body #nf23NbMore,html body #nf45OldNav,html body #nf45OldMore,html body .nf22-um,html body .nf45-alt{display:none !important;}
+html body .nf91-tab .tl{font-size:18px;font-weight:800;line-height:1.2;color:#0B0F14;}
+html body .nf91-tab .sb{font-size:14px;font-weight:500;line-height:1.3;color:#0B0F14;}
+html body .nf91-now .tl{display:block;font-size:18px;font-weight:800;} html body .nf91-now .sb{display:block;font-size:14px;font-weight:500;} html body .nf91-now strong{font-weight:800;}
+html body .nf91-tabs[data-nf86all] > *{display:flex !important;}
+html body .nf91-in tbody tr,html body .nf91-ml tbody tr{display:table-row !important;}
+/* R91: no Suki score anywhere */
+html body .suki,html body .nf85-pc .dt .sk{display:none !important;}
+/* Who owes you: bigger column headers, count on the right */
+html body .nf86-who .cols .ch{display:grid !important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"s c" "a c";align-items:center;column-gap:10px;row-gap:2px;text-align:left;padding:12px 14px !important;}
+html body .nf86-who .cols .ch > span{grid-area:s;font-size:14px !important;font-weight:800 !important;letter-spacing:.02em;}
+html body .nf86-who .cols .ch > b{grid-area:a;font-size:24px !important;font-weight:800 !important;line-height:1.15;color:#0B0F14 !important;}
+html body .nf86-who .cols .ch > em{grid-area:c;font-style:normal;font-size:16px !important;font-weight:800 !important;color:#0B0F14 !important;justify-self:end;align-self:center;white-space:nowrap;padding:6px 10px;border-radius:999px;background:#F2F4F7;}
+html body .nf87-mc .t{display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:6px 12px;}
+html body .nf87-mc .t .n{display:flex !important;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;}
+html body .nf87-mc .t .n .s{margin:0 !important;text-align:left !important;font-size:14px !important;}
+html body .nf87-mc .t .r{display:flex !important;flex-direction:column;align-items:flex-end;gap:2px;}
+html body .nf86-who .cols .col .ch > span,html body .nf86-who .cols .ch > span[data-nf25f]{font-size:16px !important;}
+html body .nf87-mc .t .n .s{font-size:16px !important;font-weight:800 !important;}
+html body .nf91-rcs{display:grid;gap:10px;}
+html body .nf91-rc{border:1px solid #E4E8E6;border-radius:12px;padding:12px 14px;background:#FFFFFF;}
+html body .nf91-rc .h{font-size:16px;font-weight:800;color:#0B0F14;margin-bottom:8px;}
+html body .nf91-rc dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 14px;margin:0;}
+html body .nf91-rc dl > div{min-width:0;}
+html body .nf91-rc dt{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#0B0F14;margin:0 0 2px;}
+html body .nf91-rc dd{margin:0;font-size:16px;color:#0B0F14;overflow-wrap:anywhere;}
+html body .nf91-rc.tot{background:#F1F8F4;border-color:#CFE6D8;}
+html body .nf91-red{color:#D92D20;}
+/* R91: no "Send pay link" in chats */
+html body .nf88-hb[onclick^="nf88PayLinkSend"]{display:none !important;}
+/* R91 sidebar: one straight divider per group, same text size everywhere */
+html body #view-app .sidebar .nf20-g{border-top:1.5px solid #C4CCD6 !important;border-radius:0 !important;margin-top:8px !important;padding-top:6px !important;}
+html body #view-app .sidebar .nf20-g > .nf20-h,html body #view-app .sidebar .nf20-g > .heading{border:0 !important;border-radius:8px !important;box-shadow:none !important;}
+html body #view-app .sidebar #nf26Foot{border-top:0 !important;}
+html body #view-app .sidebar .nf90-oth{border-top:1.5px solid #C4CCD6 !important;border-radius:0 !important;margin:8px 0 0 !important;padding:14px 12px 6px !important;}
+html body #view-app .sidebar #nf26Foot button,html body #view-app .sidebar #nf26Foot button span,html body #view-app .sidebar #nf26Foot button b,html body #view-app .sidebar #nf90More,html body #view-app .sidebar #nf90More *,html body #view-app .sidebar #nf89Gear,html body #view-app .sidebar #nf89Gear *,html body #view-app .sidebar .nf73-rec,html body #view-app .sidebar .nf73-rec b{font-size:16px !important;font-weight:600 !important;}
+html body #view-app .sidebar .nf91-chip,html body #view-app .sidebar #nf26Foot .nf26-free,html body #view-app .sidebar #nf26Foot em{font-size:14px !important;font-weight:800 !important;}
+/* R91 price list */
+html body .nf91-pl{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:22px;align-items:start;}
+html body .nf91-pl .pv{position:sticky;top:0;}
+html body .nf91-pl .pv canvas{width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);display:block;}
+html body .nf91-pl .sd{display:grid;gap:18px;min-width:0;}
+html body .nf91-pl .st h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px;font-weight:800;color:#0B0F14;}
+html body .nf91-pl .st h4 span{width:24px;height:24px;border-radius:50%;background:#1F6B45;color:#FFFFFF;display:grid;place-items:center;font-size:14px;}
+html body .nf91-plh{margin:0 0 8px;font-size:14px;color:#0B0F14;}
+html body .nf91-pli{border:1px solid #E4E8E6;border-radius:12px;overflow:hidden;}
+html body .nf91-pli .hd,html body .nf91-pli label{display:grid;grid-template-columns:28px minmax(0,1fr) 120px 110px;align-items:center;gap:10px;padding:9px 12px;}
+html body .nf91-pli .hd{background:#F7F9FB;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#0B0F14;border-bottom:1px solid #E4E8E6;}
+html body .nf91-pli label{border-bottom:1px solid #F0F2F4;cursor:pointer;font-size:16px;color:#0B0F14;margin:0;}
+html body .nf91-pli label:last-child{border-bottom:0;} html body .nf91-pli label:hover{background:#F5F7F9;}
+html body .nf91-pli label.off .n,html body .nf91-pli label.off .p{text-decoration:none;opacity:.55;}
+html body .nf91-pli input{width:18px;height:18px;accent-color:#1F6B45;margin:0;}
+html body .nf91-pli .n{font-weight:700;min-width:0;overflow-wrap:anywhere;} html body .nf91-pli .p{text-align:right;font-weight:800;} html body .nf91-pli .p small{font-weight:600;font-size:14px;}
+html body .nf91-pli .c{text-align:right;} html body .nf91-pli em{font-style:normal;font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;}
+html body .nf91-pli em.up{background:#FEE4E2;color:#B42318;} html body .nf91-pli em.dn{background:#DCF5E5;color:#14532D;} html body .nf91-pli em.nu{background:#DBEAFE;color:#1D4ED8;} html body .nf91-pli em.same{background:#F2F4F7;color:#0B0F14;}
+html body .nf91-plv{width:100%;min-height:48px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px;}
+html body .nf91-pla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;}
+html body .nf91-pla .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:0 8px;}
+@media(max-width:760px){html body .nf91-pl{grid-template-columns:1fr;} html body .nf91-pl .pv{position:static;max-width:320px;margin:0 auto;} html body .nf91-pli .hd,html body .nf91-pli label{grid-template-columns:24px minmax(0,1fr) 92px 84px;}}
+html body .nf45-pop:has(.nf91-pl){max-width:1060px !important;width:min(1060px,94vw) !important;}
+html body .nf91-pli .hd,html body .nf91-pli label{grid-template-columns:24px minmax(130px,1fr) auto 96px !important;}
+html body .nf91-pli label > span{display:block !important;width:auto !important;white-space:normal !important;word-break:normal !important;overflow-wrap:normal !important;}
+html body .nf91-pli .p{white-space:nowrap !important;}
+html body .nf91-star{margin:10px 2px 0;font-size:14px;color:#0B0F14;line-height:1.45;}
+/* R91 prices: one card layout both sides; before/after boxes never move */
+html body #page-profit .nf85-srow,html body #page-profit .nf76-inc{display:grid !important;grid-template-columns:1fr !important;gap:10px !important;padding:14px 16px !important;align-items:start !important;}
+html body #page-profit .nf85-srow > .nm,html body #page-profit .nf76-inc > .nm{display:grid !important;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:start;min-width:0;}
+html body #page-profit .nf85-srow > .nm > b,html body #page-profit .nf76-inc > .nm > b{grid-column:1;font-size:16px;font-weight:800;color:#0B0F14;}
+html body #page-profit .nf85-srow > .nm > small,html body #page-profit .nf76-inc > .nm > small{grid-column:1;font-size:14px;color:#0B0F14;}
+html body #page-profit .nf85-srow > .nm > .st,html body #page-profit .nf76-inc > .nm > .when{grid-column:2;grid-row:1 / span 2;align-self:start;justify-self:end;white-space:nowrap;font-size:14px !important;font-weight:800;padding:4px 10px !important;border-radius:999px;display:inline-block !important;max-width:none !important;width:auto !important;line-height:1.3;}
+html body #page-profit .nf85-srow > .pr,html body #page-profit .nf76-inc > .pr{display:block !important;margin:0 !important;}
+html body #page-profit .nf85-srow .ov,html body #page-profit .nf76-inc .ov{display:grid !important;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:stretch;gap:6px;}
+html body #page-profit .bx{display:flex !important;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:12px;background:#F2F4F7;border:1px solid #E4E8E6;min-width:0;}
+html body #page-profit .bx.nw{background:#FFFFFF;border-color:#1F6B45;}
+html body #page-profit .bx small{font-size:14px !important;font-weight:800 !important;text-transform:uppercase;letter-spacing:.04em;color:#0B0F14 !important;}
+html body #page-profit .bx b{font-size:18px !important;font-weight:800 !important;color:#0B0F14 !important;text-decoration:none !important;}
+html body #page-profit .bx b.old{text-decoration:line-through !important;text-decoration-thickness:1.5px !important;}
+html body #page-profit .bx .u{font-size:14px;color:#0B0F14;}
+html body #page-profit .ov > i{align-self:center;justify-self:center;font-style:normal;font-size:18px;font-weight:800;color:#0B0F14;}
+html body #page-profit .nf91-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+html body #page-profit .nf91-ft em,html body #page-profit .nf91-ft .pct{position:static !important;font-style:normal;font-size:14px !important;font-weight:800 !important;padding:4px 10px !important;border-radius:999px;margin:0 !important;}
+html body #page-profit .nf91-ft .ac{display:flex;gap:8px;margin:0 0 0 auto !important;}
+/* new-price rows: name on top; "Now" and the box line up on every row; box never touches the edge */
+html body #page-profit .nf75-pci{grid-template-columns:minmax(0,1fr) 132px !important;grid-template-areas:"nm nm" "now in" "d d" !important;gap:6px 12px !important;padding:12px 16px !important;}
+html body #page-profit .nf75-pci > .nm{display:contents !important;}
+html body #page-profit .nf75-pci > .nm > b{grid-area:nm;font-size:16px;font-weight:800;}
+html body #page-profit .nf75-pci > .nm > small{grid-area:now;align-self:center;font-size:14px;color:#0B0F14;}
+html body #page-profit .nf75-pci > .nf85-pin{grid-area:in;width:132px !important;max-width:100%;box-sizing:border-box;}
+html body #page-profit .nf75-pci > .nf85-pin input{width:100% !important;box-sizing:border-box;}
+html body #page-profit .nf75-pci > .d{grid-area:d;text-align:left !important;}
+html body #page-profit .nf75-pci > .d:empty{display:none;}
+html body #page-profit .bx small.u{text-transform:none !important;font-weight:600 !important;letter-spacing:0;font-size:14px !important;}
+html body #page-profit .nf75-pci > .nf85-pin{min-width:0 !important;max-width:132px !important;flex:none !important;justify-self:end;}
+html body #page-settings #nf72SalesVis{display:block !important;}
+/* R91 ledger tables */
+html body table.nf91-led{table-layout:auto !important;width:100% !important;border-collapse:collapse !important;}
+html body table.nf91-led th{white-space:nowrap !important;padding:12px 14px !important;font-size:14px !important;}
+html body table.nf91-led th.in{background:#E3F4EA !important;} html body table.nf91-led th.out{background:#FDECEA !important;} html body table.nf91-led th.bal{background:#EEF2F6 !important;}
+html body table.nf91-led td{padding:12px 14px !important;font-size:16px !important;vertical-align:middle !important;}
+html body table.nf91-led td:nth-child(2){white-space:nowrap;}
+html body table.nf91-led td:nth-child(n+4){white-space:nowrap;text-align:right !important;}
+html body table.nf91-led th:nth-child(n+4){text-align:right !important;}
+html body table.nf91-led tbody tr{transition:background .12s;}
+html body table.nf91-led tbody tr:hover td{background:#F2F4F7 !important;cursor:pointer;}
+html body .nf91-fn{display:block;margin:16px 2px 8px !important;padding:12px 14px !important;font-size:14px !important;line-height:1.5 !important;background:#F7F9FB;border-radius:10px;color:#0B0F14 !important;}
+/* balance sheet lines: hover so they read as clickable */
+html body .sl-modal [onclick]:is(tr,li,div).lg-row:hover,html body .sl-modal tr[onclick]:hover td,html body .nf45-pop tr[onclick]:hover td{background:#F2F4F7 !important;}
+html body #nf90Bs [onclick]:hover,html body #nf90Bs tr:hover td{background:#F2F4F7 !important;cursor:pointer;border-radius:6px;}
+html body #page-money .nf77-nr,html body #page-money .nf91-nh{display:grid !important;grid-template-columns:minmax(0,1.5fr) minmax(0,1.3fr) 130px 130px 140px !important;gap:16px !important;align-items:center !important;padding:12px 16px !important;}
+html body #page-money .nf91-nh{padding-top:8px !important;padding-bottom:8px !important;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0B0F14;border-bottom:1px solid #E4E8E6;background:#FFFFFF;}
+html body #page-money .nf91-nh .a,html body #page-money .nf77-nr .a{text-align:right !important;justify-self:end;}
+html body #page-money .nf77-nr .w b{font-size:16px;} html body #page-money .nf77-nr .w small{font-size:14px;}
+html body #page-money .nf77-nr .who,html body #page-money .nf77-nr .due{font-size:16px;}
+html body #page-money .nf77-ng .gh{padding:12px 16px !important;} html body #page-money .nf77-ng .gh b{font-size:18px;}
+html body #page-money .nf77-nr:hover{background:#F2F4F7 !important;}
+@media(max-width:820px){html body #page-money .nf91-nh{display:none !important;} html body #page-money .nf77-nr{grid-template-columns:minmax(0,1fr) auto !important;}}
+/* ===== R91 order popup: two panes ===== */
+html body .nff.nf91-on .nf91-split{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0;flex:1 1 auto;overflow:hidden;}
+html body .nff.nf91-on .nf91-split > #nffBody{min-width:0;overflow-y:auto;overflow-x:hidden;}
+html body .nff.nf91-on .nf91-tlp{border-left:1px solid #E4E8E6;background:#F8FAF9;overflow-y:auto;overflow-x:hidden;padding:18px 18px 20px;}
+html body .nf91-tlh{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;}
+html body .nf91-tlh b{font-size:18px;font-weight:800;color:#0B0F14;} html body .nf91-tlh span{font-size:14px;font-weight:800;color:#0B0F14;background:#E8F3EC;padding:3px 10px;border-radius:999px;}
+html body .nf91-tlx{padding:10px 12px;border-radius:10px;background:#FEE4E2;color:#0B0F14;font-weight:700;margin-bottom:12px;}
+html body .nf91-tl{list-style:none;margin:0;padding:0;position:relative;}
+html body .nf91-tl .tl-s{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;position:relative;padding-bottom:6px;}
+html body .nf91-tl .tl-s::before{content:'';position:absolute;left:14px;top:30px;bottom:-2px;width:2px;background:#D0D5DD;}
+html body .nf91-tl .tl-s:last-child::before{display:none;}
+html body .nf91-tl .tl-s.d::before{background:#1F9D55;}
+html body .nf91-tl .dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:#FFFFFF;border:2px solid #D0D5DD;color:#0B0F14;position:relative;z-index:1;box-sizing:border-box;}
+html body .nf91-tl .tl-s.d .dot{background:#1F9D55;border-color:#1F9D55;color:#FFFFFF;}
+html body .nf91-tl .tl-s.n .dot{background:#F59E0B;border-color:#F59E0B;color:#FFFFFF;box-shadow:0 0 0 5px rgba(245,158,11,.22);}
+html body .nf91-tl .tx{min-width:0;padding-bottom:12px;}
+html body .nf91-tl .tl-h{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto 16px;align-items:center;gap:8px;background:none;border:0;padding:4px 0;text-align:left;font:inherit;color:#0B0F14;cursor:pointer;min-height:30px;}
+html body .nf91-tl .tl-h:disabled{cursor:default;grid-template-columns:minmax(0,1fr) auto;}
+html body .nf91-tl .tl-h b{font-size:16px;font-weight:800;} html body .nf91-tl .tl-s.w .tl-h b{font-weight:700;}
+html body .nf91-tl .tl-h small{font-size:14px;font-weight:700;color:#0B0F14;white-space:nowrap;}
+html body .nf91-tl .tl-s.n .tl-h small{color:#B45309;font-weight:800;}
+html body .nf91-tl .cv{font-style:normal;font-size:18px;font-weight:800;transform:rotate(90deg);transition:transform .15s;display:inline-block;text-align:center;}
+html body .nf91-tl .cv.up{transform:rotate(-90deg);}
+html body .nf91-tl .tl-ev{list-style:none;margin:6px 0 0;padding:10px 12px;background:#FFFFFF;border:1px solid #E4E8E6;border-radius:12px;display:grid;gap:10px;}
+html body .nf91-tl .tl-ev li{display:grid;gap:2px;font-size:14px;color:#0B0F14;line-height:1.4;}
+html body .nf91-tl .tl-ev .when{font-size:14px;font-weight:800;} html body .nf91-tl .tl-ev .by{font-size:14px;font-weight:700;color:#1F6B45;}
+html body .nf91-tl .tl-pay{margin:6px 0 4px;font-size:14px;color:#0B0F14;} html body .nf91-tl .tl-pay .bar{height:8px;border-radius:9px;background:#E4E8E6;overflow:hidden;margin-bottom:6px;} html body .nf91-tl .tl-pay .bar i{display:block;height:100%;background:#1F9D55;}
+html body .nf91-tl .tl-pay .lf{color:#B42318;}
+html body .nf91-tl .tl-pays{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;}
+html body .nf91-tl .tl-pays li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;font-size:14px;padding:8px 10px;background:#FFFFFF;border:1px solid #E4E8E6;border-radius:10px;color:#0B0F14;}
+html body .nf91-tl .tl-pays li span{text-transform:capitalize;min-width:0;}
+html body .nf91-tl .tl-pays em{font-style:normal;font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;} html body .nf91-tl .tl-pays em.g{background:#DCF5E5;color:#14532D;} html body .nf91-tl .tl-pays em.y{background:#FEF3C7;color:#0B0F14;} html body .nf91-tl .tl-pays em.r{background:#FEE4E2;color:#A3160C;}
+html body .nf91-tlb{width:100%;margin-top:8px;min-height:42px;border-radius:10px;border:1.5px solid #F4B4AE;background:#FEF3F2;color:#B42318;font:inherit;font-weight:800;cursor:pointer;}
+html body .nf91-tln{margin:12px 0 0;font-size:14px;color:#0B0F14;}
+@media(max-width:900px){html body .nff.nf91-on .nf91-split{grid-template-columns:1fr;overflow-y:auto;} html body .nff.nf91-on .nf91-tlp{border-left:0;border-top:1px solid #E4E8E6;overflow:visible;} html body .nff.nf91-on .nf91-split > #nffBody{overflow:visible;}}
+/* R91 order popup: use the full width; payment cards put their buttons beside the text; footer in one row */
+html body #orderDetailModal .nff{width:100% !important;max-width:none !important;}
+html body #orderDetailModal .nff-cp{display:grid !important;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px;}
+html body #orderDetailModal .nff-cp > .nff-cp-h{min-width:0;}
+html body #orderDetailModal .nff-cp > .nff-cp-b{display:flex !important;flex-wrap:nowrap;gap:8px;margin:0 !important;justify-content:flex-end;}
+html body #orderDetailModal .nff-cp > .nff-rej{grid-column:1 / -1;}
+html body #orderDetailModal .nff-cp > .nff-rej:empty{display:none;}
+html body #orderDetailModal .nff-foot{display:flex !important;flex-direction:row-reverse !important;align-items:center !important;justify-content:space-between !important;gap:12px !important;flex-wrap:wrap;}
+html body #orderDetailModal .nff-foot > .nff-btn1{order:-1;}
+@media(max-width:620px){html body #orderDetailModal .nff-cp{grid-template-columns:1fr;} html body #orderDetailModal .nff-cp > .nff-cp-b{justify-content:flex-start;flex-wrap:wrap;}}
+@media(max-width:900px){
+  html body .nff.nf91-on .nf91-split{display:block !important;overflow-y:auto !important;overflow-x:hidden !important;min-height:0 !important;flex:1 1 auto !important;}
+  html body .nff.nf91-on .nf91-split > #nffBody{max-height:none !important;height:auto !important;overflow:visible !important;}
+  html body .nff.nf91-on .nf91-tlp{padding:16px !important;}
+}
+@media(max-width:620px){html body #orderDetailModal .nff-cp > .nff-cp-b > button{flex:1 1 0;min-width:0;justify-content:center;}}
+html body .ob-peso input,html body .nf43-amt input,html body .nf85-pin input{padding-right:12px !important;min-width:0;}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -48299,7 +48530,7 @@ const NF47_PAGES = [
   {p: 'ledger', t: 'Monthly summary', d: 'Your month at a glance, ready for your bookkeeper.', s: 'expense'},
   {p: 'issues', t: 'To check', d: "Things that don't add up, with the proof.", s: 'expense'},
   {p: 'team', t: 'Team', d: 'Your people, their jobs and what they did.', s: 'team'},
-  {p: 'payroll', t: 'Payroll', d: 'Pay your staff. Vale comes off by itself.', s: 'team'},
+  {p: 'payroll', t: 'Payroll', d: 'Pay your staff, with deductions.', s: 'team'},
   {p: 'followups', t: 'Follow-ups', d: 'Leads and quiet customers to win back.', s: 'lead'},
   {p: 'discover', t: 'Find customers', d: 'New buyers and better suppliers near you.', s: 'lead'},
   {p: 'store', t: 'Online store', d: 'Your order page for Facebook and Viber.', s: 'store'},
@@ -54591,7 +54822,7 @@ const NF82_GOALS = [
 ];
 const NF82_PAGES = [
   {g: 'Every day', items: [['dashboard', 'Home', 'Today at a glance: what to do, who to collect from, profit so far', 1], ['collections', 'Getting paid', 'Who owes you, reminders, payments to confirm'], ['sales', 'Walk-in sales', 'Shop sales, utang and the cash count'], ['inventory', 'Stock', 'Items, prices, counts and what runs out', 1], ['orders', 'Delivery orders', 'Orders with customers and suppliers', 1], ['messages', 'Messages', 'Chat with customers and suppliers, and Viber', 1]]},
-  {g: 'Money', items: [['money', 'Money overview', 'Profit this month and where the money went'], ['expenses', 'Expenses', 'Bills, rent and salaries, with receipts'], ['profit', 'Prices & profit', 'Selling prices, margins, supplier price changes'], ['issues', 'To check', "Cash shorts and stock that doesn't add up"], ['payroll', 'Payroll', 'Pay your staff, with vale and deductions'], ['ledger', 'Monthly summary', 'Profit and loss, what you own and owe'], ['cheques', 'Checks', 'Post-dated checks and when they clear']]},
+  {g: 'Money', items: [['money', 'Money overview', 'Profit this month and where the money went'], ['expenses', 'Expenses', 'Bills, rent and salaries, with receipts'], ['profit', 'Prices & profit', 'Selling prices, margins, supplier price changes'], ['issues', 'To check', "Cash shorts and stock that doesn't add up"], ['payroll', 'Payroll', 'Pay your staff, with cash advances and deductions'], ['ledger', 'Monthly summary', 'Profit and loss, what you own and owe'], ['cheques', 'Checks', 'Post-dated checks and when they clear']]},
   {g: 'Selling & delivery', items: [['routes', 'Deliveries', 'Riders, stops and delivery runs'], ['returns', 'Returns & credits', 'Returned goods and credit notes'], ['followups', 'Follow-ups', 'Leads and customers to follow up'], ['store', 'Online store', 'Your shop link and Facebook posts'], ['discover', 'Find customers', 'Nearby businesses that may buy from you']]},
   {g: 'Tax & team', items: [['books', 'Tax books', 'Sales and purchase books for BIR'], ['taxforms', 'BIR 2307s', 'Withholding tax certificates to give and collect'], ['team', 'Team', 'Your people, tasks and what each one can see']]}
 ];
@@ -57138,7 +57369,7 @@ try{ if(typeof NF26_PLANS !== 'undefined'){ const set = (k, o) => { const p = NF
 function nf89Gear(){
   const help = [...document.querySelectorAll('#view-app .sidebar button.nf26-help')].find(b => /Help/.test(b.textContent)); if(!help || document.getElementById('nf89Gear')) return;
   help.insertAdjacentHTML('afterend', `<button type="button" id="nf89Gear" class="nf26-help nf89-gear" onclick="nf89Pages()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>`);
-  document.querySelectorAll('#view-app .sidebar .nf73-rec b').forEach(b => { if(/Bring in old records/.test(b.textContent)) b.textContent = 'Import from Excel or a list'; });
+  document.querySelectorAll('#view-app .sidebar .nf73-rec b').forEach(b => { if(/Bring in old records/.test(b.textContent)) b.textContent = 'Import data'; });
 }
 NF45_AFTER.push(() => { try{ nf89Gear(); }catch(e){} }); setInterval(() => { try{ nf89Gear(); }catch(e){} }, 2000);
 function nf89Pages(){
@@ -57157,7 +57388,7 @@ function nf89RmaBlock(o){ const r = o.rma, id = o.id, party = NFF.sell ? o.buyer
     <button type="button" class="nf82-btn p" onclick="openResolveRmaForm('${id}')">Settle this return</button><div id="rmaResolveForm_${id}" class="nf89-rmaf"></div></div>`; }
 function nf89PoDecor(){
   const m = document.getElementById('orderDetailModal'); if(!m || m.classList.contains('hidden')) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
-  if(innerWidth >= 900){ let e = sh.parentElement; while(e && e !== m){ e.style.setProperty('width', 'min(920px, 94vw)', 'important'); e.style.setProperty('max-width', 'min(920px, 94vw)', 'important'); e = e.parentElement; } }
+  if(innerWidth >= 900){ let e = sh.parentElement; while(e && e !== m){ e.style.setProperty('width', 'min(1160px, 95vw)', 'important'); e.style.setProperty('max-width', 'min(1160px, 95vw)', 'important'); e = e.parentElement; } }
   const top = sh.querySelector('.nff-top'); let u = top && top.querySelector('.nf89-undo');
   if(top && o._undoSnapshot && !u){ const x = top.querySelector('.nff-x'); x.insertAdjacentHTML('beforebegin', `<button type="button" class="nf89-undo" onclick="nf89PoUndo()" title="Undo the last thing done on this order">↩ Go back a step</button>`); }
   if(u && !o._undoSnapshot) u.remove();
@@ -57334,14 +57565,14 @@ setInterval(() => { try{ if(document.querySelector('#page-routes.active')) nf90S
 function nf90Side(){
   const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return;
   const rec = sb2.querySelector('.nf73-rec'); if(rec && !sb2.querySelector('.nf90-oth')){ rec.insertAdjacentHTML('beforebegin', '<div class="nf90-oth">Others</div>'); }
-  if(rec){ const b = rec.querySelector('b'); if(b && b.textContent !== 'Import from Excel or a list') b.textContent = 'Import from Excel or a list'; }
+  if(rec){ const b = rec.querySelector('b'); if(b && b.textContent !== 'Import data') b.textContent = 'Import data'; }
   const g = document.getElementById('nf89Gear'); if(g && !g.dataset.nf90){ g.dataset.nf90 = 1; g.setAttribute('onclick', "navigate('settings'); setTimeout(nf90SetPages, 250)"); }
 }
 setInterval(() => { try{ nf90Side(); }catch(e){} }, 1000);
 function nf90SetPages(){ const pg = document.getElementById('page-settings'); if(!pg) return; let c = document.getElementById('nf90Pages');
   if(!c){ c = document.createElement('section'); c.id = 'nf90Pages'; c.className = 'panel-card'; const first = pg.querySelector('.panel-card, section'); if(first) first.before(c); else pg.appendChild(c); }
   const hid = new Set(nf82Hidden());
-  c.innerHTML = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Turn on only what you use. Nothing is deleted; switch a page back on any time.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; }
+  c.innerHTML = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; }
 NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .sect button').forEach(b => { if(/^Show all \d+$/.test(b.textContent.trim()) && b.closest('.sect') && b.closest('.sect').querySelector('.sr-list')) b.style.display = 'none'; }); }, 900);
 
@@ -57425,7 +57656,7 @@ function nf90StoreHtml(){
       <div class="lk2"><code>${nf90E(nf22Short(s.url()))}</code><button type="button" onclick="nf47Share('link')">Copy link</button><button type="button" class="fb" onclick="nf47Share('fb')">Facebook</button><button type="button" class="vb" onclick="nf47Share('viber')">Viber</button></div></div>
     <div class="kp"><div><small>Visits this week</small><b>${nf90E(k.views != null ? k.views : '—')}</b></div><div><small>Orders from your link</small><b>${nf90E(k.orders != null ? k.orders : '—')}</b></div><div><small>Sold through it</small><b>${nf90E(k.sales != null ? k.sales : '—')}</b></div><button type="button" onclick="nf49Open('buyers')">Who ordered ›</button></div>
     <section class="card"><div class="ch"><h3>What's for sale</h3><span>${items.filter(i => !i.hidden).length} of ${items.length} showing</span></div>
-      <div class="tw"><table><thead><tr><th>Item</th><th class="r">Price</th><th>Sale</th><th class="r">In stock</th><th class="r">Sold</th><th class="c">Best seller</th><th class="c">Showing</th></tr></thead><tbody>${items.map(row).join('') || '<tr><td colspan="7">Add your items on the Stock page and they show up here.</td></tr>'}</tbody></table></div></section>
+      <div class="tw"><table><thead><tr><th>Item</th><th class="r">Price</th><th>Sale</th><th class="r">In stock</th><th class="r">Sold</th><th class="c">Pin to top ★</th><th class="c">Showing</th></tr></thead><tbody>${items.map(row).join('') || '<tr><td colspan="7">Add your items on the Stock page and they show up here.</td></tr>'}</tbody></table></div><p class="nf91-star"><b>★ Pin to top:</b> tap the star and that item shows first in your online store with a "Best seller" tag. Use it for the 1 to 3 items you most want buyers to see. Only you and your managers can change it; buyers only see the tag.</p></section>
     <div class="two"><section class="card"><div class="ch"><h3>Delivery &amp; payment</h3><span>What buyers see when they order</span></div>
         <div class="fm"><label>Where you deliver<input id="nf90Areas" value="${nf90E(st.delivery_areas || s.areas)}"></label><label>Delivery days<input id="nf90Days" value="${nf90E(st.delivery_days || s.days)}"></label>
           <label>When it arrives<input id="nf90Lead" value="${nf90E(st.lead_time || s.lead)}"></label><label>Minimum order (₱)<input id="nf90Min" type="number" min="0" value="${nf90E(st.min_order || '')}" placeholder="None"></label></div>
@@ -57514,6 +57745,490 @@ function nf90SetupPromo(){ const h = document.getElementById('mhHome'); if(!h ||
     <button type="button" class="nf82-btn p" onclick="nf26OpenStart(); setTimeout(() => { const s = document.getElementById('nf30Setup'); if(s) s.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 350)">Set it up for me</button><button type="button" class="x" aria-label="Hide" onclick="nf26StartSet('promoHide', true); this.parentElement.remove()">✕</button>`;
   if(brief) brief.after(card); else h.prepend(card); }
 NF45_AFTER.push(() => setTimeout(() => { try{ nf90SetupPromo(); }catch(e){} }, 300));
+
+/* ===== Round 91 ===== */
+/* Home: stop the feedback box and the tidy-up fighting each other (caused Home to redraw ~70×/s and jump while scrolling) */
+nf82DeskPaint = function(){ const b = document.getElementById('nf82Desk'); if(b) b.remove(); }; window.nf82DeskPaint = nf82DeskPaint;
+/* Home order: one rule for everything (two older rules kept swapping "Who owes you" and the price-list card back and forth) */
+nf43Home = function(page){
+  if(!page || page.id !== 'page-dashboard') return;
+  const home = document.getElementById('mhHome'); if(!home) return;
+  const hide = el => { if(el && el.style.getPropertyValue('display') !== 'none') el.style.setProperty('display', 'none', 'important'); };
+  if(typeof inventoryData !== 'undefined' && inventoryData.length) hide(document.getElementById('nf26Start'));
+  hide(document.getElementById('nf28Paid')); hide(document.getElementById('nf26HomePlan'));
+  const rows = home.querySelector(':scope > .rows'); if(!rows) return;
+  rows.querySelectorAll(':scope > .nf45-oldhint').forEach(e => e.remove());   // lives in Import data now
+  const kids = [...rows.children]; const h = k => ((k.querySelector('.sect-h h4, h4') || {}).textContent || '').trim();
+  kids.filter(k => /^TIP OF THE WEEK|Tip of the week/i.test(k.textContent.trim().slice(0, 30))).forEach(hide);
+  const order = [kids.find(k => /^What to do/i.test(h(k))), document.getElementById('nf82Home'), rows.querySelector(':scope > .nf48-home'), document.getElementById('srCard'), kids.find(k => /^Where every order is/i.test(h(k)))].filter(e => e && e.parentElement === rows);
+  order.forEach((el, i) => { const want = i ? order[i - 1].nextElementSibling : rows.firstElementChild; if(el !== want){ if(i === 0) rows.prepend(el); else order[i - 1].after(el); } });
+};
+window.nf43Home = nf43Home;
+/* the "we'll set it up" card and the notebook hint now live on the Import data page, not Home */
+nf90SetupPromo = function(){ const e = document.getElementById('nf90Promo'); if(e) e.remove(); }; window.nf90SetupPromo = nf90SetupPromo;
+(function(){ const i = NF45_AFTER.indexOf(nf45HomeHint); if(i >= 0) NF45_AFTER.splice(i, 1); })();
+nf74HomeOrder = function(){ try{ nf43Home(document.getElementById('page-dashboard')); }catch(e){} }; window.nf74HomeOrder = nf74HomeOrder;
+
+/* ================= STOCK: one rule everywhere — red 7 days or less, yellow 8–21 days, green more than 21 ================= */
+srLevels = function(){ const s = (typeof bkSettings === 'function' ? bkSettings().stock_levels : null) || {};
+  const red = Number(s.red) > 0 ? Number(s.red) : 7, yellow = Number(s.yellow) > red ? Number(s.yellow) : Math.max(red + 1, 21);
+  return {red, yellow, critical: red, warn: yellow - red}; };
+window.srLevels = srLevels;
+function nf91Risk(days, on, rop){ const L = srLevels(); if(days == null) return rop && on <= rop ? 'r' : 'n'; return days <= L.red ? 'r' : days <= L.yellow ? 'y' : 'g'; }
+(function(){ const base = srRows; srRows = function(){ const L = srLevels(); return base.apply(this, arguments).map(r => { const it = (inventoryData || []).find(i => i.code === r.code) || {};
+    r.risk = nf91Risk(r.days, r.on, Number(it.rop) || 0); r.line = L.red; r.orderIn = r.days == null ? null : Math.floor(r.days - L.red); return r; }); }; window.srRows = srRows; })();
+/* the Stock page reads item.status, so keep it in step with the same rule */
+function nf91SyncStatus(){ let rows = []; try{ rows = srRows(); }catch(e){ return; } rows.forEach(r => { const it = inventoryData.find(i => i.code === r.code); if(!it) return; const s = r.risk === 'r' ? 'critical' : r.risk === 'y' ? 'warning' : r.risk === 'g' ? 'healthy' : (it.status || 'healthy'); if(it.status !== s) it.status = s; }); }
+['renderInventoryTable', 'renderInventoryStatsRow'].forEach(n => { const b = window[n]; if(typeof b !== 'function') return; const w = function(){ try{ nf91SyncStatus(); }catch(e){} return b.apply(this, arguments); }; window[n] = w; try{ eval(n + ' = w'); }catch(e){} });
+srMode = 'days'; srSetMode = function(){ srMode = 'days'; srRefresh(); }; window.srSetMode = srSetMode;
+srSaveLevels = async function(){ const red = Math.round(Number((document.getElementById('srRed') || {}).value) || 7), yellow = Math.round(Number((document.getElementById('srYel') || {}).value) || 21);
+  if(red < 1 || yellow <= red){ showToast('Yellow must be more days than red.', 'error'); return; }
+  if(await bkSaveSettings({stock_levels: {red, yellow}})){ srEdit = false; srRefresh(); try{ nf91SyncStatus(); renderInventoryTable(); }catch(e){} showToast(`Saved: red at ${red} days or less, yellow up to ${yellow} days.`, 'success'); } };
+window.srSaveLevels = srSaveLevels;
+srLevelsPanel = function(L){ return `<div class="sr-lv"><div class="sr-lv-h"><b>When should an item turn red or yellow?</b><button type="button" class="sr-x" onclick="srEdit=false; srRefresh()" aria-label="Close">✕</button></div>
+    <label class="sr-f"><span><i class="nf91-dot r"></i>Red: order today</span><span class="sr-in">at <input id="srRed" type="number" min="1" max="60" value="${L.red}" inputmode="numeric"> days left or less</span></label>
+    <label class="sr-f"><span><i class="nf91-dot y"></i>Yellow: order soon</span><span class="sr-in">up to <input id="srYel" type="number" min="2" max="120" value="${L.yellow}" inputmode="numeric"> days left</span></label>
+    <p class="sr-lv-n">Green: more days left than that. Days left = stock on hand ÷ how much you sell a day. This applies to Home and the Stock page.</p>
+    <div class="sr-lv-f"><button type="button" class="btn ghost" onclick="srEdit=false; srRefresh()">Cancel</button><button type="button" class="btn" onclick="srSaveLevels()">Save</button></div></div>`; };
+window.srLevelsPanel = srLevelsPanel;
+(function(){ const base = srSection; srSection = function(){ srMode = 'days'; let h = base.apply(this, arguments); const L = srLevels();
+    h = h.replace(/<span class="sr-seg"[\s\S]*?<\/span>\s*(?=<button type="button" class="sch-btn")/, '')
+      .replace(/Stock levels: \d+-day critical/, `Colours: red ≤${L.red} days · yellow ≤${L.yellow}`)
+      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
+      .replace(/title="Reorder line: \d+ days"/g, `title="Red line: ${L.red} days"`);
+    return h; }; window.srSection = srSection; })();
+/* demo: three items — one red, one yellow, one green — the same on Home and Stock */
+function nf91DemoStock(){ if(!nf90Demo() || typeof inventoryData === 'undefined' || inventoryData.length <= 3) return; const keep = ['Portland Cement 40kg', 'Steel Rebar 12mm', 'Structural I-Beams'];
+  if(!keep.every(n => inventoryData.some(i => i.name === n)) || !inventoryData.some(i => !keep.includes(i.name) && !i._nf91imp)) return; const kept = inventoryData.filter(i => keep.includes(i.name) || i._nf91imp); inventoryData.splice(0, inventoryData.length, ...kept);
+  try{ nf91SyncStatus(); }catch(e){} try{ if(document.querySelector('#page-inventory.active')) renderInventoryTable(); if(document.querySelector('#page-inventory.active')) renderInventoryStatsRow(); srRefresh(); }catch(e){} }
+setInterval(() => { try{ nf91DemoStock(); nf91SyncStatus(); }catch(e){} }, 1000);
+try{ statusMeta.critical.label = 'Order today'; statusMeta.warning.label = 'Order soon'; statusMeta.healthy.label = 'Covered'; }catch(e){}
+updateInvStatusFromStock = function(item){ try{ const r = srRows().find(x => x.code === item.code); if(r && r.risk !== 'n'){ item.status = r.risk === 'r' ? 'critical' : r.risk === 'y' ? 'warning' : 'healthy'; return; } }catch(e){}
+  const rop = Number(item.rop) || 0; item.status = rop && item.onHand <= rop ? 'critical' : 'healthy'; };
+window.updateInvStatusFromStock = updateInvStatusFromStock;
+/* Stock table: show days left under the status, same numbers as Home */
+function nf91StockDays(){ const tb = document.querySelector('#page-inventory table tbody'); if(!tb) return; let rows = []; try{ rows = srRows(); }catch(e){ return; }
+  [...tb.querySelectorAll(':scope > tr')].forEach(tr => { if(tr.querySelector('.nf91-dl')) return; const r = rows.find(x => tr.textContent.includes(x.name)); if(!r || r.days == null) return;
+    const cells = tr.querySelectorAll(':scope > td'); const st = [...cells].find(td => td.querySelector('.pill, .nf-inb, [class*="pill"]')); if(!st) return;
+    const s = document.createElement('small'); s.className = 'nf91-dl ' + r.risk; s.textContent = srFmtDays(r.days) + ' days left'; st.appendChild(s); }); }
+(function(){ const b = renderInventoryTable; renderInventoryTable = function(){ const x = b.apply(this, arguments); try{ nf91StockDays(); }catch(e){} return x; }; window.renderInventoryTable = renderInventoryTable; })();
+setInterval(() => { try{ if(document.querySelector('#page-inventory.active')) nf91StockDays(); }catch(e){} }, 1200);
+
+/* ================= Info popups: tables with many columns become stacked cards (no sideways scrolling) ================= */
+(function(){ const base = nf45T; nf45T = function(cols, rows, foot){
+  if(!rows || !rows.length) return ''; if(cols.length <= 4) return base.apply(this, arguments);
+  const lab = i => (cols[i] || [])[0] || '';
+  const card = r => `<div class="nf91-rc"><div class="h">${r[0] == null || r[0] === '' ? '—' : r[0]}</div><dl>${r.slice(1).map((c, j) => `<div><dt>${lab(j + 1)}</dt><dd class="${(cols[j + 1] || [])[1] || ''}">${c == null || c === '' ? '—' : c}</dd></div>`).join('')}</dl></div>`;
+  const tot = foot ? `<div class="nf91-rc tot"><div class="h">${foot[0] || 'Total'}</div><dl>${foot.slice(1).map((c, j) => c == null || c === '' ? '' : `<div><dt>${lab(j + 1)}</dt><dd>${c}</dd></div>`).join('')}</dl></div>` : '';
+  return `<div class="nf91-rcs" data-nf86all="1">${rows.map(card).join('')}${tot}</div>`; };
+  window.nf45T = nf45T; })();
+/* "Reorder today" explains the same rule as Home and Stock */
+try{ const hit = NF45_INFO.find(x => x.page === 'inventory' && x.re.test('Reorder today')); if(hit){ hit.build = () => { const L = srLevels(), rows = srRows().filter(r => r.risk === 'r');
+  return {sub: `${rows.length} item${rows.length === 1 ? '' : 's'} with ${L.red} days of stock or less`,
+    what: 'Items that run out within a week. Order them today so they arrive before the shelf is empty.',
+    how: `Days left = what you have ÷ how much you sell a day. <b>Red at ${L.red} days or less</b>, yellow up to ${L.yellow} days, green above that. Same rule as Home.`,
+    table: nf45T([['Item'], ['On hand', 'n'], ['Sells a day', 'n'], ['Days left', 'n'], ['Delivery takes', 'n'], ['Suggested order', 'n'], ['Supplier']],
+      rows.map(r => [`<b>${escapeHtml(r.name)}</b>`, `${r.on} ${escapeHtml(r.unit || '')}`, r.rate ? srNum(r.rate) : '—', r.days == null ? '—' : `<b class="nf91-red">${srFmtDays(r.days)} days</b>`, r.lead + ' days', r.suggest ? `${r.suggest} ${escapeHtml(r.unit || '')}` : '—', escapeHtml(r.sup || 'Not set')])),
+    empty: 'Nothing needs ordering today.', src: 'Suggested order covers about a month plus the delivery time.', pass: 'Show these items'}; }; } }catch(e){}
+nf88PayLinkSend = function(){ }; window.nf88PayLinkSend = nf88PayLinkSend;
+/* "Bring in old records" buttons anywhere now say "Import data" */
+function nf91Rename(){ document.querySelectorAll('#view-app button, #view-app a').forEach(b => { if(b.children.length > 2) return; const t = b.textContent.trim(); if(/^(Bring in old records|Import from Excel or a list|Bring in records)$/.test(t)){ const w = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) || [...b.querySelectorAll('span,b')].find(n => n.textContent.trim() === t); if(w) w.textContent = 'Import data'; } }); }
+setInterval(() => { try{ nf91Rename(); }catch(e){} }, 1500);
+
+/* ================= Weekly price list: clean picture sized to the items, one simple popup ================= */
+nf48DrawList = async function(items, page, pages, last){
+  const s = nf22Shop(), W = 1080, rowH = 96, top = 300, H = Math.max(1000, top + items.length * rowH + 60 + 230), cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const font = (w, px) => `${w} ${px}px "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif`, en = NF48L.lang === 'en';
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#1F6B45'; c.fillRect(0, 0, W, 220);
+  c.fillStyle = '#FFFFFF'; c.font = font(800, 56); c.fillText(s.name.slice(0, 30), 60, 100);
+  const wk = new Date(nf48WeekStart() + 'T00:00:00').toLocaleDateString('en-PH', {month: 'long', day: 'numeric', year: 'numeric'});
+  c.font = font(700, 32); c.fillStyle = '#FDE68A'; c.fillText((en ? 'Price list · week of ' : 'Presyo ngayong linggo · ') + wk, 60, 160);
+  if(pages > 1){ c.font = font(700, 28); c.fillStyle = '#FFFFFF'; c.textAlign = 'right'; c.fillText(`${page + 1}/${pages}`, W - 60, 100); c.textAlign = 'left'; }
+  c.font = font(800, 24); c.fillStyle = '#0B0F14'; c.fillText(en ? 'ITEM' : 'PRODUKTO', 60, top - 22); c.textAlign = 'right'; c.fillText(en ? 'PRICE' : 'PRESYO', W - 60, top - 22); c.textAlign = 'left';
+  c.fillStyle = '#D0D5DD'; c.fillRect(40, top - 8, W - 80, 2);
+  items.forEach((it, k) => { const y = top + k * rowH;
+    if(k % 2 === 0){ c.fillStyle = '#F4F7F5'; c.fillRect(40, y, W - 80, rowH); }
+    const was = last && last.p ? last.p[it.name] : undefined; let tag = '', col = '';
+    if(was == null && last && last.p){ tag = en ? 'NEW' : 'BAGO'; col = '#1D4ED8'; }
+    else if(was != null && Math.round(it.price) !== Math.round(was)){ const up = it.price > was; tag = (up ? '▲ ' : '▼ ') + nf22P(Math.abs(it.price - was)) + (en ? (up ? ' up' : ' down') : (up ? ' taas' : ' baba')); col = up ? '#B42318' : '#15803D'; }
+    c.fillStyle = '#0B0F14'; c.font = font(700, 36); let name = it.name; while(c.measureText(name).width > 600 && name.length > 4) name = name.slice(0, -2); if(name !== it.name) name = name.trim() + '…'; c.fillText(name, 60, y + (tag ? 46 : 58));
+    c.font = font(600, 24); c.fillStyle = '#344054'; c.fillText((en ? 'per ' : 'kada ') + (it.unit || 'pc'), 60, y + (tag ? 80 : 86));
+    c.textAlign = 'right'; c.font = font(800, 42); c.fillStyle = '#0B0F14'; c.fillText(nf22P(it.price), W - 60, y + (tag ? 50 : 62));
+    if(tag){ c.font = font(800, 24); c.fillStyle = col; c.fillText(tag, W - 60, y + 82); }
+    c.textAlign = 'left'; });
+  c.fillStyle = '#123F29'; c.fillRect(0, H - 220, W, 220);
+  c.fillStyle = '#FFFFFF'; c.font = font(800, 36); c.fillText(en ? 'Order online:' : 'Mag-order online:', 60, H - 150);
+  c.font = font(700, 30); c.fillStyle = '#FDE68A'; c.fillText(nf22Short(s.url('pricelist')).slice(0, 42), 60, H - 104);
+  c.font = font(600, 26); c.fillStyle = '#FFFFFF'; c.fillText(((en ? 'Delivery: ' : 'Delivery sa ') + s.areas + (s.cod ? ' · COD ok' : '')).slice(0, 56), 60, H - 58);
+  try{ if(typeof qrDataUrl === 'function'){ const q = await qrDataUrl(s.url('pricelist'), 6); if(q){ const im = await new Promise((r, j) => { const x = new Image(); x.onload = () => r(x); x.onerror = j; x.src = q; }); c.fillStyle = '#FFFFFF'; nf22Rr(c, W - 230, H - 205, 180, 180, 16); c.fill(); c.drawImage(im, W - 220, H - 195, 160, 160); } } }catch(e){}
+  return cv; };
+window.nf48DrawList = nf48DrawList;
+nf48PriceList = async function(){
+  nf45Pop('nf48List', 'This week\'s price list', `<div class="nf91-pl"><div class="pv"><div id="nf48LCv" class="nf48-lcv"><p class="nf45-sm">Making your price list…</p></div><div class="nf48-ldots" id="nf48LDots"></div></div>
+    <div class="sd">
+      <div class="st"><h4><span>1</span>Check the items and prices</h4><p class="nf91-plh">Prices come from Stock. Untick anything you don't want on the list.</p><div class="nf91-pli" id="nf91PlItems"></div></div>
+      <div class="st"><h4><span>2</span>Language</h4><div class="nf48-lang"><button type="button" onclick="NF48L.lang='tl'; nf48ListPaint()">Taglish</button><button type="button" onclick="NF48L.lang='en'; nf48ListPaint()">English</button></div></div>
+      <div class="st"><h4><span>3</span>Send it</h4><button type="button" class="btn btn-primary nf91-plv" onclick="nf48ListSend('viber')">${nf48Svg('vb', 18)}Send to your Viber group</button>
+        <div class="nf91-pla"><button type="button" class="btn btn-outline" onclick="nf48ListSend('fb')">${nf48Svg('fb', 16)}Facebook</button><button type="button" class="btn btn-outline" onclick="nf48ListSend('save')">${nf48Svg('down', 16)}Save picture</button><button type="button" class="btn btn-outline" onclick="nf48ListSend('text')">${nf48Svg('copy', 16)}Copy text</button></div>
+        <p class="nf45-sm" id="nf48LLast"></p></div>
+    </div></div>`, '', {wide: true});
+  nf48ListPaint(); };
+window.nf48PriceList = nf48PriceList;
+nf48ListPaint = async function(){
+  if(typeof myBusiness !== 'undefined' && myBusiness && typeof priceChangesCache !== 'undefined' && priceChangesCache === null){ try{ const {data} = await sb.from('price_changes').select('*').order('created_at', {ascending: false}).limit(60); priceChangesCache = data || []; }catch(e){ priceChangesCache = []; } }
+  const items = await nf48BuildList(), host = document.getElementById('nf48LCv'); if(!host) return;
+  document.querySelectorAll('#nf48List .nf48-lang button').forEach((b, i) => b.classList.toggle('on', (i === 0) === (NF48L.lang === 'tl')));
+  host.innerHTML = ''; if(!NF48L.pages.length) host.innerHTML = '<p class="nf45-sm">No items with a selling price yet. Add prices in Stock first.</p>'; else { const cv = NF48L.pages[NF48L.i]; cv.className = 'nf48-lcanvas'; host.appendChild(cv); }
+  const dots = document.getElementById('nf48LDots'); if(dots) dots.innerHTML = NF48L.pages.length > 1 ? NF48L.pages.map((_, i) => `<button type="button" class="${i === NF48L.i ? 'on' : ''}" onclick="NF48L.i=${i}; nf48ListShow()" aria-label="Picture ${i + 1}"></button>`).join('') : '';
+  const all = nf48Items().filter(i => i.price > 0), on = new Set(items.map(i => i.name)), last = nf48Get('pl-last', null);
+  const ch = i => { const was = last && last.p ? last.p[i.name] : undefined; if(was == null) return last && last.p ? '<em class="nu">New</em>' : ''; if(Math.round(i.price) === Math.round(was)) return '<em class="same">Same</em>'; return i.price > was ? `<em class="up">▲ ${nf48P(i.price - was)}</em>` : `<em class="dn">▼ ${nf48P(was - i.price)}</em>`; };
+  const box = document.getElementById('nf91PlItems'); if(box) box.innerHTML = `<div class="hd"><span></span><span>Item</span><span>Price</span><span>vs last list</span></div>` + all.map(i => `<label class="${on.has(i.name) ? '' : 'off'}"><input type="checkbox" ${on.has(i.name) ? 'checked' : ''} onchange="nf48ListToggle(this.value, this.checked)" value="${nf48E(i.name)}"><span class="n">${nf48E(i.name)}</span><span class="p">${nf48P(i.price)}<small>/${nf48E(i.unit || 'pc')}</small></span><span class="c">${ch(i)}</span></label>`).join('');
+  const sent = typeof window.nf73PlSent === 'function' ? window.nf73PlSent() : null, ll = document.getElementById('nf48LLast');
+  if(ll) ll.textContent = sent ? 'Last sent ' + new Date(sent.d + 'T00:00:00').toLocaleDateString('en-PH', {weekday: 'short', month: 'short', day: 'numeric'}) + '. ▲ red = price went up, ▼ green = went down.' : 'Not sent yet. Send it every Monday so buyers know your prices.'; };
+window.nf48ListPaint = nf48ListPaint;
+
+/* ================= Prices: the same fixed Before → After card for customers and suppliers ================= */
+function nf91PriceCards(){ const pg = document.getElementById('page-profit'); if(!pg || !pg.classList.contains('active')) return;
+  pg.querySelectorAll('.nf85-srow:not([data-nf91])').forEach(r => { const pr = r.querySelector('.pr'); if(!pr) return; const old = pr.querySelector('.old'), nw = pr.querySelector(':scope > b'), em = pr.querySelector('em'); if(!old || !nw) return;
+    r.dataset.nf91 = 1; pr.dataset.nf90 = 1; const st = r.querySelector(':scope > .st'), ac = r.querySelector(':scope > .ac'), nm = r.querySelector(':scope > .nm');
+    pr.innerHTML = `<div class="ov"><span class="bx"><small>Before</small><b class="old">${old.textContent}</b></span><i aria-hidden="true">→</i><span class="bx nw"><small>After</small><b>${nw.textContent}</b></span></div>`;
+    if(st && nm) nm.appendChild(st); const ft = document.createElement('div'); ft.className = 'nf91-ft'; if(em) ft.appendChild(em); if(ac) ft.appendChild(ac); r.appendChild(ft); });
+  pg.querySelectorAll('.nf76-inc:not([data-nf91])').forEach(r => { const pr = r.querySelector('.pr'), ov = pr && pr.querySelector('.ov'); if(!ov) return; r.dataset.nf91 = 1;
+    ov.querySelectorAll(':scope > span').forEach((s, i) => s.classList.add('bx')); const sp = ov.querySelectorAll(':scope > span'); if(sp[1]) sp[1].classList.add('nw');
+    const u = pr.querySelector('.u'); if(u && sp[1]) sp[1].appendChild(u);
+    const pct = r.querySelector(':scope > .pct'); const ft = document.createElement('div'); ft.className = 'nf91-ft'; if(pct) ft.appendChild(pct); r.appendChild(ft); }); }
+setInterval(() => { try{ nf91PriceCards(); }catch(e){} }, 700); try{ NF45_AFTER.push(() => setTimeout(nf91PriceCards, 120)); }catch(e){}
+
+/* ================= Settings: one page list, plain words ================= */
+const NF91_SET_TXT = {
+  'Who can see sales': 'Sales your staff can see',
+  'Choose what your staff see on the Walk-in sales page. You, your General Manager and Finance always see everything.': 'Pick what your staff see on the Walk-in sales page. You, your manager and Finance always see everything.',
+  'Everyone sees all shop sales': 'Staff see all sales',
+  'Best when a few people share one counter or one cashier rings up for the team. Staff see the whole day of sales and its totals.': 'Good if your team shares one counter. Staff see every sale today and the totals.',
+  'Each person sees only the sales they recorded': 'Staff see only their own sales',
+  'Best when each cashier has their own drawer or shift. Staff see their own entries and their own totals.': 'Good if each cashier has their own drawer or shift. Staff see only what they entered.',
+  'Different for some roles?': 'Different for some jobs?',
+  'Either way, every sale keeps the name of the person who entered it. This choice only changes what staff see in Nifti. It does not change who served the customer, and it is not a sales quota.': 'Every sale still shows who entered it. This only changes what staff can see.',
+  'Who sees what': 'What each job can open',
+  "Pick the pages each role can open. A cashier doesn't need to see payroll.": "Pick the pages each job can open. For example, a cashier doesn't need Payroll.",
+  'Choose pages for each role': 'Choose pages for each job',
+  'Page guides': 'Page tips', 'One-minute guides at the top of each page.': 'A short tip at the top of each page.',
+  'Setup coach': 'Setup help', 'Step-by-step help to set up your shop.': 'Step-by-step help when you start.',
+  'Pages in your menu': 'Pages in your menu',
+  'Turn on only what you use. Nothing is deleted; switch a page back on any time.': 'Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.'
+};
+function nf91SettingsTidy(){ const pg = document.getElementById('page-settings'); if(!pg || !pg.classList.contains('active')) return;
+  if(pg.dataset.nf86all !== '1') pg.dataset.nf86all = '1'; pg.querySelectorAll(':scope > .nf86-cut').forEach(e => e.classList.remove('nf86-cut')); pg.querySelectorAll(':scope > .nf86-seeall').forEach(e => e.remove());
+  ['nf47Pages', 'nf82SetCard'].forEach(id => { const e = document.getElementById(id); if(e && e.style.display !== 'none') e.style.setProperty('display', 'none', 'important'); });
+  const pc = document.getElementById('nf90Pages'), ss = pg.querySelector('.nf18-ss'); if(pc && ss && ss.nextElementSibling !== pc && pc.previousElementSibling !== ss){ ss.after(pc); }
+  const w = document.createTreeWalker(pg, NodeFilter.SHOW_TEXT); let n; const hits = [];
+  while((n = w.nextNode())){ const t = n.textContent.trim(); if(NF91_SET_TXT[t] && NF91_SET_TXT[t] !== t) hits.push([n, NF91_SET_TXT[t]]); }
+  hits.forEach(([node, v]) => { node.textContent = node.textContent.replace(node.textContent.trim(), v); }); }
+setInterval(() => { try{ nf91SettingsTidy(); }catch(e){} }, 800);
+
+/* ================= Books popups: no account numbers, no repeated "Balance", clear money in/out, hover rows ================= */
+function nf91BooksTidy(){ const pops = [...document.querySelectorAll('.sl-modal, .nf45-pop, .share-modal, #page-ledger, #page-books, #page-money')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed'); if(!pops.length) return;
+  pops.forEach(root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const fix = [];
+    while((n = w.nextNode())){ const t = n.textContent; let v = t;
+      if(/^\s*\d{4} · /.test(v)) v = v.replace(/^(\s*)\d{4} · /, '$1');
+      v = v.replace(/Customers owe you \(what customers owe you\)/, 'Customers owe you').replace(/You owe suppliers \(what you owe suppliers\)/, 'You owe suppliers').replace(/Staff advances \(vale\)/, 'Staff advances').replace(/Staff advance \(vale\)/, 'Staff advance');
+      if(v.trim() === 'Balance' && n.parentElement && n.parentElement.closest('td') && n.parentElement.tagName !== 'TD') v = '';
+      if(v !== t) fix.push([n, v]); }
+    fix.forEach(([node, v]) => { if(v === '' && node.parentElement && node.parentElement.childNodes.length === 1) node.parentElement.remove(); else node.textContent = v; });
+    root.querySelectorAll('table').forEach(tb => { if(tb.dataset.nf91) return; const h = tb.querySelector('thead') ? tb.querySelector('thead').textContent : ''; if(!/money\s*in/i.test(h)) return; tb.dataset.nf91 = 1; tb.classList.add('nf91-led');
+      [...tb.querySelectorAll('thead th')].forEach(th => { const t = th.textContent.trim().toLowerCase(); if(/money\s*in/.test(t)) th.classList.add('in'); else if(/money\s*out/.test(t)) th.classList.add('out'); else if(/balance/.test(t)) th.classList.add('bal'); }); });
+    root.querySelectorAll('p, small, div').forEach(p => { if(p.children.length === 0 && /^Tap a line to see where it came from/.test(p.textContent.trim()) && !p.classList.contains('nf91-fn')) p.classList.add('nf91-fn'); }); }); }
+setInterval(() => { try{ nf91BooksTidy(); }catch(e){} }, 700);
+/* Money overview: "Coming in" / "Going out" lists get column headers */
+function nf91NextHeads(){ document.querySelectorAll('#page-money .nf77-ng').forEach(g => { if(g.querySelector('.nf91-nh')) return; const gh = g.querySelector('.gh'); if(!gh) return; const out = g.classList.contains('out');
+  gh.insertAdjacentHTML('afterend', `<div class="nf91-nh"><span>${out ? 'What you pay' : 'What'}</span><span>${out ? 'To' : 'From'}</span><span>When</span><span>Status</span><span class="a">Amount</span></div>`); }); }
+setInterval(() => { try{ if(document.querySelector('#page-money.active')) nf91NextHeads(); }catch(e){} }, 800);
+
+/* ================= Order popup (option 3): the work on the left, the order's journey on the right ================= */
+const NF91T = {open: {}};
+function nf91Hist(o){ const rx = [/order (placed|created|sent|received)|new order|placed an order|sent (a|the) (po|purchase order)|created/i, /confirm|accept|preparing|packing|ready/i, /ship|out for delivery|on the way|dispatch|driver|loaded|pick(ed)? ?up/i, /deliver|arrived|received the goods|proof of delivery/i, /invoice|bill(ed)?\b|statement/i, /paid|payment|gcash|check|cheque|deposit|bank|cash|balance/i];
+  let last = 0; return (o.history || []).map((h, i) => { const t = String(h.action || ''); let s = -1; for(let k = 5; k >= 0; k--){ if(rx[k].test(t)){ s = k; break; } } if(/cancel/i.test(t)) s = last; if(s < 0) s = last; last = Math.max(last, s); return {h, s, i}; }); }
+function nf91DayLbl(d){ try{ return nffDay(d); }catch(e){ return String(d || ''); } }
+function nf91TlHtml(o, sell){
+  const step = nffStepOf(o, sell), hist = nf91Hist(o), cancelled = step === -1;
+  const pays = (o.invoice && o.invoice.payments || []).filter(p => Number(p.amount) > 0);
+  let paid = 0, total = 0; try{ total = poTotal(o); paid = Math.max(0, total - computeInvoicePayments(o).balance); }catch(e){}
+  const stepDate = k => { const x = hist.filter(e => e.s === k).pop(); return x ? x.h.date : (k === 0 ? o.createdDate : null); };
+  const rows = NFF_STEPS.map((name, k) => { const done = !cancelled && (k < step || (k === step && k === 5)), now = !cancelled && k === step && k !== 5, ev = hist.filter(e => e.s === k);
+    const d = stepDate(k), open = NF91T.open[o.id + ':' + k] != null ? NF91T.open[o.id + ':' + k] : now;
+    let extra = '';
+    if(k === 4 && o.invoice){ extra = `<div class="tl-pay"><div class="bar"><i style="width:${total ? Math.min(100, Math.round(paid / total * 100)) : 0}%"></i></div><span>Paid <b>${nf90P(paid)}</b> of ${nf90P(total)}${total - paid > 0.5 ? ` · <b class="lf">${nf90P(total - paid)} still owed</b>` : ' · fully paid'}</span></div>`; }
+    if(k === 5 && pays.length){ extra = `<ul class="tl-pays">${pays.map(p => { const st = p.checkStatus === 'bounced' || p.confirmStatus === 'rejected' ? ['Bounced', 'r'] : p.confirmStatus === 'confirmed' || p.checkStatus === 'cleared' ? ['Received', 'g'] : ['To confirm', 'y'];
+      return `<li><span>${nf90E(String(p.method || 'Payment').replace(/_/g, ' '))}${p.date ? ' · ' + nf90E(nf91DayLbl(p.date)) : ''}</span><b>${nf90P(p.amount)}</b><em class="${st[1]}">${st[0]}</em></li>`; }).join('')}</ul>`; }
+    const det = ev.length ? `<ul class="tl-ev">${ev.slice().reverse().map(e => `<li><span class="when">${nf90E(nf91DayLbl(e.h.date))}${e.h.time ? ' · ' + nf90E(e.h.time) : ''}</span><span class="what">${nf90E(String(e.h.action || '').replace(/^[^\w₱]+/, ''))}</span>${e.h.actor ? `<span class="by">${e.h.actor === 'supplier' ? (sell ? 'You' : nf90E(o.supplierName || 'Supplier')) : e.h.actor === 'buyer' ? (sell ? nf90E(o.buyerName || 'Customer') : 'You') : nf90E(e.h.actor)}</span>` : ''}</li>`).join('')}</ul>` : '';
+    const canOpen = !!(det || extra);
+    return `<li class="tl-s ${done ? 'd' : now ? 'n' : 'w'}"><span class="dot" aria-hidden="true">${done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : k + 1}</span>
+      <div class="tx"><button type="button" class="tl-h" ${canOpen ? `onclick="nf91TlToggle('${o.id}', ${k})" aria-expanded="${open}"` : 'disabled'}><b>${nf90E(name)}</b><small>${now ? 'Now' : done ? (d ? nf90E(nf91DayLbl(d)) : 'Done') : 'Next'}</small>${canOpen ? `<i class="cv${open ? ' up' : ''}" aria-hidden="true">›</i>` : ''}</button>
+      ${extra && (open || k === 4) ? extra : ''}${open ? det : ''}</div></li>`; }).join('');
+  return `<div class="nf91-tlh"><b>Order journey</b><span>${cancelled ? 'Cancelled' : step === 5 ? 'Complete' : 'Step ' + (step + 1) + ' of 6'}</span></div>
+    ${cancelled ? `<div class="nf91-tlx">This order was cancelled${hist.length ? ' on ' + nf90E(nf91DayLbl(hist[hist.length - 1].h.date)) : ''}.</div>` : ''}
+    <ol class="nf91-tl">${rows}</ol>
+    ${o._undoSnapshot ? `<button type="button" class="nf91-tlb" onclick="nf89PoUndo()">↩ Undo the last step${o._undoLabel ? ': ' + nf90E(o._undoLabel) : ''}</button>` : ''}
+    <p class="nf91-tln">Tap a step to see what happened, when, and who did it.</p>`; }
+function nf91TlToggle(id, k){ const key = id + ':' + k, o = getPO(id); if(!o) return; const cur = NF91T.open[key] != null ? NF91T.open[key] : (nffStepOf(o, NFF.sell) === k); NF91T.open[key] = !cur; nf91TlPaint(true); }
+function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal'); if(!m || m.classList.contains('hidden')) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
+  let split = sh.querySelector('.nf91-split'); const body = sh.querySelector('#nffBody');
+  if(!split && body){ split = document.createElement('div'); split.className = 'nf91-split'; body.before(split); split.appendChild(body); const a = document.createElement('aside'); a.className = 'nf91-tlp'; a.setAttribute('aria-label', 'Order journey'); split.appendChild(a); sh.classList.add('nf91-on'); force = true; }
+  const a = split && split.querySelector('.nf91-tlp'); if(!a) return; const k = nffKey(o) + '|' + JSON.stringify(NF91T.open) + '|' + (o._undoSnapshot ? 1 : 0) + '|' + (o.history || []).length;
+  if(force || a.dataset.k !== k){ a.dataset.k = k; a.innerHTML = nf91TlHtml(o, NFF.sell); }
+  const u = sh.querySelector('.nff-top .nf89-undo'); if(u) u.style.display = 'none'; }
+(function(){ const b = nffRender; nffRender = function(){ const r = b.apply(this, arguments); try{ nf91TlPaint(true); }catch(e){ console.warn('timeline', e); } return r; }; window.nffRender = nffRender; })();
+setInterval(() => { try{ nf91TlPaint(); }catch(e){} }, 900);
+
+/* ===== Round 91: Import data =====
+   One page. Five big tabs (Utang, Sales, What I owe suppliers, Expenses, Stock count).
+   Type into a table that shows the columns and an example. Save keeps you on this page:
+   the lines land straight in the page you use every day, and the list below shows
+   everything imported so far, with Edit and Remove. No notebook reading, no other screens. */
+const NF91I_K = {
+  utang: {n: 1, label: 'Utang', sub: 'Customers who owe you', goes: 'Getting paid', page: 'collections', ic: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/>',
+    cols: [{k: 'who', l: 'Customer name', ex: 'Aling Nena Store', req: 1}, {k: 'amt', l: 'Amount owed (₱)', ex: '600', t: 'n', req: 1}, {k: 'date', l: 'Date of utang', ex: '10/15/2026', t: 'd', req: 1}, {k: 'due', l: 'Pay by', ex: '12/15/2026', t: 'd', req: 1}, {k: 'phone', l: 'Phone (optional)', ex: '0917 123 4567'}]},
+  sales: {n: 2, label: 'Sales', sub: 'Sales from before Nifti', goes: 'Walk-in sales', page: 'sales', ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>',
+    cols: [{k: 'date', l: 'Date', ex: '11/03/2026', t: 'd', req: 1}, {k: 'item', l: 'Item sold', ex: 'Portland Cement 40kg', req: 1}, {k: 'q', l: 'Qty', ex: '10', t: 'n', req: 1}, {k: 'price', l: 'Price each (₱)', ex: '228', t: 'n', req: 1}, {k: 'who', l: 'Customer (blank = walk-in)', ex: 'Mang Bert'}, {k: 'paid', l: 'Paid or utang?', ex: 'Paid', opts: ['Paid', 'Utang']}]},
+  bills: {n: 3, label: 'What I owe suppliers', sub: 'Unpaid supplier bills', goes: 'Expenses (bills to pay)', page: 'expenses', ic: '<rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
+    cols: [{k: 'who', l: 'Supplier', ex: 'Metro Steel Co.', req: 1}, {k: 'amt', l: 'Amount you owe (₱)', ex: '30800', t: 'n', req: 1}, {k: 'date', l: 'Bill date', ex: '11/10/2026', t: 'd', req: 1}, {k: 'due', l: 'Pay by (optional)', ex: '12/10/2026', t: 'd'}, {k: 'item', l: 'Bill no. or note (optional)', ex: 'Invoice 4471'}]},
+  exp: {n: 4, label: 'Expenses', sub: 'Money you spent', goes: 'Expenses', page: 'expenses', ic: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    cols: [{k: 'date', l: 'Date', ex: '11/01/2026', t: 'd', req: 1}, {k: 'item', l: 'What for', ex: 'Electricity', req: 1}, {k: 'amt', l: 'Amount (₱)', ex: '8940', t: 'n', req: 1}, {k: 'who', l: 'Paid to (optional)', ex: 'Meralco'}, {k: 'how', l: 'Paid how', ex: 'Cash', opts: ['Cash', 'Bank', 'GCash']}]},
+  stock: {n: 5, label: 'Stock count', sub: 'What you have now', goes: 'Stock', page: 'inventory', ic: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.3 7 12 12l8.7-5M12 22V12"/>',
+    cols: [{k: 'item', l: 'Item', ex: 'Portland Cement 40kg', req: 1}, {k: 'q', l: 'How many you have now', ex: '12', t: 'n', req: 1}, {k: 'unit', l: 'Unit', ex: 'bags'}, {k: 'price', l: 'Selling price (optional)', ex: '228', t: 'n'}, {k: 'cost', l: 'Cost each (optional)', ex: '205', t: 'n'}]}
+};
+const NF91I = {kind: (() => { try{ return localStorage.getItem('nf91-imp-kind') || 'utang'; }catch(e){ return 'utang'; } })(), rows: {}, edit: {}, err: {}, saving: false};
+function nf91E(s){ return escapeHtml(String(s == null ? '' : s)); }
+function nf91P(n){ return '₱' + (Math.round((Number(n) || 0) * 100) / 100).toLocaleString('en-PH', {maximumFractionDigits: 2}); }
+function nf91Real(){ return typeof myBusiness !== 'undefined' && !!myBusiness; }
+function nf91Rows(k){ if(!NF91I.rows[k]) NF91I.rows[k] = Array.from({length: 5}, () => ({})); return NF91I.rows[k]; }
+function nf91Num(v){ const s = String(v == null ? '' : v).replace(/[₱,\s]|php/gi, ''); if(s === '') return null; const n = Number(s); return isFinite(n) ? n : NaN; }
+/* mm/dd/yyyy only — anything else is flagged, so nobody saves 03/11 meaning 11 March */
+function nf91Date(v){ const m = String(v || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/); if(!m) return null; const mo = +m[1], d = +m[2], y = +m[3];
+  if(mo < 1 || mo > 12 || d < 1 || d > 31 || y < 1990 || y > 2100) return null; const dt = new Date(Date.UTC(y, mo - 1, d)); if(dt.getUTCMonth() !== mo - 1) return null;
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`; }
+function nf91Fmt(iso){ if(!iso) return ''; const [y, m, d] = String(iso).slice(0, 10).split('-'); return `${m}/${d}/${y}`; }
+function nf91Filled(r){ return Object.keys(r).some(k => !/^_/.test(k) && String(r[k] || '').trim()); }
+
+/* ---------- what's already imported (the masterlist) ---------- */
+function nf91List(k){
+  const out = [];
+  try{
+    if(k === 'sales') BK.sales.filter(s => s.note === 'Imported' && !s.voidedAt).forEach(s => { const l = (s.lines || [])[0] || {}; const credit = s.paidWith === 'credit';
+      out.push({id: s.id, date: s.date, cells: [nf91Fmt(s.date), l.product || 'Item', String(l.qty || 1), nf91P(l.unitPrice), s.customer || 'Walk-in', credit ? 'Utang' : 'Paid'], amt: s.total,
+        row: {date: nf91Fmt(s.date), item: l.product || '', q: String(l.qty || 1), price: String(l.unitPrice || ''), who: s.customer === 'Walk-in' ? '' : s.customer, paid: credit ? 'Utang' : 'Paid'}}); });
+    if(k === 'exp' || k === 'bills') BK.expenses.filter(e => /^Imported/.test(e.note || '') && !e.deletedAt && ((k === 'bills') === (e.category === 'Supplier bill' && e.paidFrom === 'credit'))).forEach(e => {
+      const due = ((e.note || '').match(/Pay by (\d{2}\/\d{2}\/\d{4})/) || [])[1] || '', ref = ((e.note || '').match(/· (.+)$/) || [])[1] || '';
+      if(k === 'bills') out.push({id: e.id, date: e.date, cells: [e.vendor || '—', nf91P(e.amount), nf91Fmt(e.date), due || '—', ref || '—'], amt: e.amount, row: {who: e.vendor || '', amt: String(e.amount), date: nf91Fmt(e.date), due, item: ref}});
+      else { const how = e.paidFrom === 'bank' ? 'Bank' : e.paidFrom === 'gcash' ? 'GCash' : 'Cash'; out.push({id: e.id, date: e.date, cells: [nf91Fmt(e.date), e.category, nf91P(e.amount), e.vendor || '—', how], amt: e.amount, row: {date: nf91Fmt(e.date), item: e.category, amt: String(e.amount), who: e.vendor || '', how}}); } });
+    if(k === 'utang') (purchaseOrders || []).filter(po => po.invoice && po.invoice.opening && po.status !== 'cancelled' && /^IMP-/.test(String(po.customerRef || po.invoice.number || ''))).forEach(po => { const amt = Number(po.invoice.statedTotal) || (po.lineItems || []).reduce((a, l) => a + l.qty * l.unitPrice, 0);
+      const b = (typeof buyersData !== 'undefined' ? buyersData : []).find(x => x.id === po.buyerId) || {}; const phone = b.phone || (b.outsideContact || {}).phone || '';
+      const on = String(po.customerRef || po.invoice.number || '').match(/^IMP-(\d{8})/); const day = on ? `${on[1].slice(0, 4)}-${on[1].slice(4, 6)}-${on[1].slice(6, 8)}` : po.createdDate;
+      const paid = (po.invoice.payments || []).length > 0;
+      out.push({id: po.id, date: day, cells: [po.buyerName || b.name || '—', nf91P(amt), nf91Fmt(day), nf91Fmt(po.invoice.dueDate), phone || '—'], amt, locked: paid ? 'A payment is already recorded, so it stays.' : '',
+        row: {who: po.buyerName || b.name || '', amt: String(amt), date: nf91Fmt(day), due: nf91Fmt(po.invoice.dueDate), phone}}); });
+    if(k === 'stock') (inventoryData || []).filter(i => i._nf91imp || (i.meta && i.meta.imported)).forEach(i => { const m = i._nf91imp || i.meta.imported;
+      out.push({id: i.id || i.code, date: m.at, cells: [i.name, String(i.onHand) + (i.unit ? ' ' + i.unit : ''), i.unit || '—', i.sellPrice ? nf91P(i.sellPrice) : '—', i.unitCost ? nf91P(i.unitCost) : '—'], amt: 0,
+        row: {item: i.name, q: String(i.onHand), unit: i.unit || '', price: i.sellPrice ? String(i.sellPrice) : '', cost: i.unitCost ? String(i.unitCost) : ''}}); });
+  }catch(e){ console.warn('nf91List', e); }
+  return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+
+/* ---------- the page ---------- */
+function nf91Imp(kind){
+  if(kind && NF91I_K[kind]){ NF91I.kind = kind; try{ localStorage.setItem('nf91-imp-kind', kind); }catch(e){} }
+  const k = NF91I.kind, K = NF91I_K[k], rows = nf91Rows(k), list = nf91List(k), ed = NF91I.edit[k], err = NF91I.err[k] || {};
+  const tabs = Object.entries(NF91I_K).map(([key, x]) => { const n = nf91List(key).length;
+    return `<button type="button" class="nf91-tab${key === k ? ' on' : ''}" onclick="nf91Imp('${key}')" aria-pressed="${key === k}"><span class="no">${x.n}</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ic}</svg></span><span class="tl">${nf91E(x.label)}</span><span class="sb">${nf91E(x.sub)}</span><em>${n ? n + ' imported' : 'Nothing yet'}</em></button>`; }).join('');
+  const filled = rows.filter(nf91Filled), tot = filled.reduce((a, r) => a + (k === 'sales' ? (nf91Num(r.q) || 0) * (nf91Num(r.price) || 0) : k === 'stock' ? 0 : (nf91Num(r.amt) || 0)), 0);
+  const head = K.cols.map(c => `<th class="${c.t === 'n' ? 'n' : ''}">${nf91E(c.l)}${c.req ? '<i class="rq" title="Needed">*</i>' : ''}${c.t === 'd' ? '<span class="df">(mm/dd/yyyy)</span>' : ''}</th>`).join('');
+  const cell = (r, i, c) => { const v = r[c.k] || '', bad = err[i + ':' + c.k];
+    if(c.opts) return `<td><select data-r="${i}" data-k="${c.k}" onchange="nf91Set(${i}, '${c.k}', this.value)" aria-label="${nf91E(c.l)}">${c.opts.map(o => `<option ${(v || c.opts[0]) === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>`;
+    return `<td${bad ? ' class="bad"' : ''}><input data-r="${i}" data-k="${c.k}" value="${nf91E(v)}" ${c.t === 'n' ? 'inputmode="decimal"' : ''} ${c.t === 'd' ? 'inputmode="numeric" maxlength="10"' : ''} placeholder="${c.t === 'd' ? 'mm/dd/yyyy' : ''}" aria-label="${nf91E(c.l)} line ${i + 1}" oninput="nf91Set(${i}, '${c.k}', this.value, this)" onkeydown="nf91Key(event, ${i}, '${c.k}')">${bad ? `<span class="em">${nf91E(bad)}</span>` : ''}</td>`; };
+  const listHtml = list.length ? `<div class="nf91-tw"><table class="nf91-t nf91-ml" data-nf86all="1"><thead><tr>${K.cols.map(c => `<th class="${c.t === 'n' ? 'n' : ''}">${nf91E(c.l.replace(/ \(optional\)| \(blank = walk-in\)/, ''))}</th>`).join('')}<th class="act"></th></tr></thead>
+      <tbody data-nf86all="1">${list.map(x => `<tr>${x.cells.map((c, j) => `<td class="${K.cols[j] && K.cols[j].t === 'n' ? 'n' : ''}">${nf91E(c)}</td>`).join('')}<td class="act">${x.locked ? `<small>${nf91E(x.locked)}</small>` : `<button type="button" class="nf91-lk" onclick="nf91Edit('${k}', '${x.id}')">Edit</button><button type="button" class="nf91-lk rm" onclick="nf91Remove('${k}', '${x.id}')">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`
+    : `<p class="nf91-none">Nothing imported here yet. What you save above shows up in this list, so you can check and fix it any time.</p>`;
+  const done = (() => { try{ return localStorage.getItem('nf91-setup-done-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo')) === '1'; }catch(e){ return false; } })();
+  const body = `
+    <div class="nf91-help"><div><b>Moving from a notebook or Excel?</b><span>Type your old records here once. Each kind goes straight to the page you'll use every day.</span></div>
+      <div class="a"><button type="button" class="btn btn-outline" onclick="nf91SetupForMe()">We'll set it up for you</button>${done ? '' : `<button type="button" class="btn btn-outline" onclick="nf91SetupDone()">I'm done setting up</button>`}</div></div>
+    <h2 class="nf91-q">1. What are you typing in?</h2>
+    <div class="nf91-tabs" data-nf86all="1" role="group" aria-label="What are you typing in">${tabs}</div>
+    <div class="nf91-now"><span class="no">${K.n}</span><div><span class="tl">You're typing: ${nf91E(K.label)}</span><span class="sb">${nf91E(K.sub)}. Saves to <strong>${nf91E(K.goes)}</strong>.</span></div></div>
+    <h2 class="nf91-q">2. Type one line per entry</h2>
+    ${ed ? `<div class="nf91-editing">Editing an entry. Saving replaces the old one. <button type="button" class="nf91-lk" onclick="nf91CancelEdit()">Cancel editing</button></div>` : ''}
+    <div class="nf91-tw"><table class="nf91-t nf91-in" data-nf86all="1"><thead><tr><th class="no">#</th>${head}</tr></thead>
+      <tbody data-nf86all="1"><tr class="ex"><td class="no">Example</td>${K.cols.map(c => `<td class="${c.t === 'n' ? 'n' : ''}">${nf91E(c.ex)}</td>`).join('')}</tr>
+        ${rows.map((r, i) => `<tr><td class="no">${i + 1}</td>${K.cols.map(c => cell(r, i, c)).join('')}</tr>`).join('')}</tbody></table></div>
+    <div class="nf91-bar"><button type="button" class="nf91-lk" onclick="nf91More()">+ Add 5 more lines</button><span class="tt" id="nf91Tot">${filled.length} line${filled.length === 1 ? '' : 's'}${tot ? ' · ' + nf91P(tot) : ''}</span>
+      <button type="button" class="btn btn-primary" onclick="nf91Save()" ${NF91I.saving ? 'disabled' : ''}>${NF91I.saving ? 'Saving…' : `Save to ${nf91E(K.goes.replace(/ \(.*\)$/, ''))}`}</button></div>
+    <p class="nf91-tpl">Have it in a spreadsheet already? <button type="button" class="nf91-lk" onclick="nf91Template()">Download this table</button>, fill it in, then <label class="nf91-lk">load it here<input type="file" accept=".csv,text/csv" hidden onchange="nf91Load(this)"></label>. The lines appear in the table above for you to check.</p>
+    <h2 class="nf91-q">3. Everything imported as ${nf91E(K.label.toLowerCase())} <small>${list.length}</small></h2>
+    ${listHtml}`;
+  nf45Pop('nf45Old', 'Import data', body, '', {wide: true});
+  const pg = document.getElementById('nf45Old'); if(pg) pg.classList.add('nf91-imp');
+}
+window.nf91Imp = nf91Imp;
+function nf91Set(i, k, v, el){ const r = nf91Rows(NF91I.kind)[i]; if(!r) return; r[k] = v;
+  if(el){ const td = el.closest('td'); if(td && td.classList.contains('bad')){ td.classList.remove('bad'); const em = td.querySelector('.em'); if(em) em.remove(); delete (NF91I.err[NF91I.kind] || {})[i + ':' + k]; } }
+  const c = NF91I_K[NF91I.kind].cols.find(x => x.k === k); if(el && c && c.t === 'd'){ const d = String(v).replace(/[^\d]/g, ''); if(/^\d{2}$/.test(v) || /^\d{2}\/\d{2}$/.test(v)){ el.value = v + '/'; r[k] = el.value; } else if(d.length === 8 && !v.includes('/')){ el.value = d.slice(0, 2) + '/' + d.slice(2, 4) + '/' + d.slice(4); r[k] = el.value; } }
+  const t = document.getElementById('nf91Tot'); if(t){ const kd = NF91I.kind, f = nf91Rows(kd).filter(nf91Filled), tot = f.reduce((a, x) => a + (kd === 'sales' ? (nf91Num(x.q) || 0) * (nf91Num(x.price) || 0) : kd === 'stock' ? 0 : (nf91Num(x.amt) || 0)), 0); t.textContent = `${f.length} line${f.length === 1 ? '' : 's'}${tot ? ' · ' + nf91P(tot) : ''}`; } }
+function nf91Key(e, i, k){ if(e.key !== 'Enter') return; e.preventDefault(); const rows = nf91Rows(NF91I.kind); if(i + 1 >= rows.length){ rows.push({}, {}, {}); nf91Imp(); }
+  setTimeout(() => { const n = document.querySelector(`#nf45Old .nf91-in [data-r="${i + 1}"][data-k="${NF91I_K[NF91I.kind].cols[0].k}"]`); if(n) n.focus(); }, 30); }
+function nf91More(){ nf91Rows(NF91I.kind).push({}, {}, {}, {}, {}); nf91Imp(); }
+function nf91CancelEdit(){ delete NF91I.edit[NF91I.kind]; NF91I.rows[NF91I.kind] = null; NF91I.err[NF91I.kind] = {}; nf91Imp(); }
+
+/* ---------- check every line before anything is saved ---------- */
+function nf91Check(k){
+  const K = NF91I_K[k], err = {}, good = [];
+  nf91Rows(k).forEach((r, i) => { if(!nf91Filled(r)) return; const o = {};
+    K.cols.forEach(c => { const v = String(r[c.k] == null ? '' : r[c.k]).trim();
+      if(c.opts){ o[c.k] = v || c.opts[0]; return; }
+      if(!v){ if(c.req) err[i + ':' + c.k] = 'Needed'; return; }
+      if(c.t === 'n'){ const n = nf91Num(v); if(!isFinite(n) || n < 0) err[i + ':' + c.k] = 'Numbers only'; else if(c.req && c.k !== 'q' && n <= 0) err[i + ':' + c.k] = 'More than 0'; else o[c.k] = n; return; }
+      if(c.t === 'd'){ const d = nf91Date(v); if(!d) err[i + ':' + c.k] = 'Use mm/dd/yyyy'; else if(d > addDaysIso(APP_TODAY, c.k === 'due' ? 730 : 0)) err[i + ':' + c.k] = 'Date is in the future'; else o[c.k] = d; return; }
+      o[c.k] = v.slice(0, 120); });
+    if(k === 'sales' && o.q != null && o.q <= 0) err[i + ':q'] = 'More than 0';
+    if(k === 'stock' && o.q != null && o.q < 0) err[i + ':q'] = '0 or more';
+    if((k === 'utang' || k === 'bills') && o.due && o.date && o.due < o.date) err[i + ':due'] = 'Before the date';
+    o._i = i; good.push(o); });
+  return {err, good};
+}
+async function nf91Save(){
+  const k = NF91I.kind, K = NF91I_K[k]; if(NF91I.saving) return;
+  const {err, good} = nf91Check(k); NF91I.err[k] = err;
+  if(!good.length){ showToast('Type at least one line first. The Example row shows what goes in each box.', 'warn'); return nf91Imp(); }
+  if(Object.keys(err).length){ const n = new Set(Object.keys(err).map(x => x.split(':')[0])).size; nf91Imp(); showToast(`Fix the ${n === 1 ? 'line' : n + ' lines'} marked in red, then save again.`, 'error');
+    setTimeout(() => { const b = document.querySelector('#nf45Old .nf91-in td.bad input'); if(b) b.focus(); }, 40); return; }
+  NF91I.saving = true; nf91Imp();
+  let ok = false, msg = '';
+  try{
+    const ed = NF91I.edit[k]; if(ed){ await nf91DoRemove(k, ed.id, true); }
+    await nf91Write(k, good); ok = true;
+  }catch(e){ msg = (e && e.message) || String(e); }
+  NF91I.saving = false;
+  if(!ok){ nf91Imp(); showToast(/closed/i.test(msg) ? 'That month is closed in your books. Reopen it first, or change the dates.' : "Couldn't save: " + msg, 'error'); return; }
+  delete NF91I.edit[k]; NF91I.rows[k] = null; NF91I.err[k] = {};
+  try{ nf91AfterWrite(k); }catch(e){}
+  nf91Imp();
+  showToast(`Saved ${good.length} line${good.length === 1 ? '' : 's'}. You'll see ${good.length === 1 ? 'it' : 'them'} in ${K.goes}, and in the list below.`, 'success');
+  setTimeout(() => { const l = document.querySelector('#nf45Old .nf91-ml'); if(l) l.scrollIntoView({behavior: 'smooth', block: 'nearest'}); }, 120);
+}
+function nf91Me(){ try{ return (myTeamMember && myTeamMember.name) || selfName(); }catch(e){ return 'You'; } }
+async function nf91Write(k, lines){
+  const real = nf91Real(), biz = real ? myBusiness.id : null, stamp = new Date().toISOString();
+  if(k === 'sales'){
+    const rows = lines.map(l => { const amt = Math.round(l.q * l.price * 100) / 100, credit = l.paid === 'Utang';
+      return {business_id: biz, sale_date: l.date, customer_name: l.who || 'Walk-in', line_items: [{product: l.item, qty: l.q, unitPrice: l.price, unitCost: 0}], payments: credit ? [] : [{method: 'cash', amount: amt, date: l.date}], total: amt, paid_with: credit ? 'credit' : 'cash', note: 'Imported'}; });
+    if(real){ const {data, error} = await sb.from('downstream_sales').insert(rows).select(); if(error) throw error; (data || []).forEach(r => BK.sales.push(bkRowSale(r))); }
+    else rows.forEach((r, i) => BK.sales.push(bkRowSale(Object.assign({id: 'imp-s-' + Date.now() + i, created_at: stamp, created_by_name: nf91Me()}, r))));
+  } else if(k === 'exp' || k === 'bills'){
+    const rows = lines.map(l => k === 'bills'
+      ? {business_id: biz, spent_on: l.date, category: 'Supplier bill', amount: l.amt, paid_from: 'credit', vendor: l.who, note: 'Imported' + (l.due ? ' · Pay by ' + nf91Fmt(l.due) : '') + (l.item ? ' · ' + l.item : ''), status: 'approved'}
+      : {business_id: biz, spent_on: l.date, category: l.item.slice(0, 40), amount: l.amt, paid_from: l.how === 'Bank' ? 'bank' : l.how === 'GCash' ? 'gcash' : 'cash', vendor: l.who || null, note: 'Imported', status: 'approved'});
+    if(real){ const {data, error} = await sb.from('expenses').insert(rows).select(); if(error) throw error; (data || []).forEach(r => BK.expenses.push(bkRowExpense(r))); }
+    else rows.forEach((r, i) => BK.expenses.push(bkRowExpense(Object.assign({id: 'imp-e-' + Date.now() + i, created_at: stamp, created_by_name: nf91Me()}, r))));
+  } else if(k === 'utang'){
+    const rows = lines.map((l, i) => ({buyer_id: null, name: l.who, phone: l.phone || null, email: null, amount: l.amt, due: l.due, ref: 'IMP-' + l.date.replace(/-/g, '') + '-' + String(Date.now()).slice(-5) + i}));
+    if(real){ const {data, error} = await sb.rpc('record_opening_balances', {p_rows: rows}); if(error) throw error;
+      try{ await loadMyConnections(); }catch(e){} try{ await refreshPOsById(((data && data.rows) || []).map(x => x.po_id)); }catch(e){} }
+    else rows.forEach((r, i) => { let b = (buyersData || []).find(x => x.name.toLowerCase() === r.name.toLowerCase());
+      if(!b){ b = {id: 'buy_imp_' + Date.now() + '_' + i, name: r.name, category: 'Customer', score: null, tier: 'mid', orders: 0, lastOrder: '—', since: APP_TODAY, isOutside: true, phone: r.phone}; buyersData.push(b); }
+      const poNumber = 'PO-2026-0' + (600 + Math.floor(Math.random() * 99));
+      purchaseOrders.push({id: 'po_imp_' + Date.now() + '_' + i, poNumber, buyerId: b.id, buyerName: b.name, supplierId: ME_SUPPLIER, supplierName: selfName(), type: 'local', status: 'invoiced', currency: 'PHP', taxRate: 0,
+        lineItems: [{product: 'Balance from before Nifti', qty: 1, unitPrice: r.amount}], createdDate: APP_TODAY, requestedDeliveryDate: null, deliveryAddress: null, notes: 'Balance carried over from before Nifti.', customerRef: r.ref, shipping: null, customs: null, counter: null, deliveryConfirmation: null, atRisk: false, riskNote: '', documents: [],
+        invoice: {number: r.ref, dueDate: r.due, issuedDate: APP_TODAY, status: 'unpaid', statedTotal: r.amount, payments: [], opening: true, attachmentName: null},
+        history: [{date: APP_TODAY, time: 'Just now', actor: 'supplier', action: `📒 Balance from before Nifti: ${fmtPHP(r.amount)}, due ${stmtDate(r.due)}`}]}); });
+  } else if(k === 'stock'){
+    for(const l of lines){ const it = (inventoryData || []).find(x => String(x.name).trim().toLowerCase() === l.item.toLowerCase());
+      const info = {at: APP_TODAY, before: it ? Number(it.onHand) || 0 : null, created: !it};
+      if(real){
+        if(it && it.id){ const meta = Object.assign({}, it.meta || {}, {imported: Object.assign({}, info, it.meta && it.meta.imported ? {before: it.meta.imported.before} : {})}); const up = {on_hand: l.q, meta}; if(l.unit) up.unit = l.unit; if(l.price != null) up.sell_price = l.price; if(l.cost != null) up.unit_cost = l.cost;
+          const {error} = await sb.from('inventory_items').update(up).eq('id', it.id); if(error) throw error; it.onHand = l.q; it.meta = meta; if(l.unit) it.unit = l.unit; if(l.price != null) it.sellPrice = l.price; if(l.cost != null) it.unitCost = l.cost; }
+        else { const {data, error} = await sb.from('inventory_items').insert({business_id: biz, sku_code: 'SKU-' + String(Date.now()).slice(-6), name: l.item, warehouse: 'main', on_hand: l.q, unit: l.unit || null, rop: 0, max_level: 0, status: 'healthy', rop_enabled: false, max_level_enabled: false, sell_price: l.price, unit_cost: l.cost, meta: {imported: info}}).select('id').single(); if(error) throw error; info.id = data && data.id; }
+      } else {
+        if(it){ if(!it._nf91imp) it._nf91imp = info; it.onHand = l.q; if(l.unit) it.unit = l.unit; if(l.price != null) it.sellPrice = l.price; if(l.cost != null) it.unitCost = l.cost; }
+        else inventoryData.push({id: 'inv-imp-' + Date.now(), code: generateUniqueSkuCode('SKU-', inventoryData, 1000, 8999), name: l.item, warehouse: (inventoryData[0] && inventoryData[0].warehouse) || 'main', onHand: l.q, unit: l.unit || '', rop: 0, maxLevel: 0, lot: null, exp: null, status: 'healthy', supplier: 'Not set', daysLeft: null, leadTime: 5, sellPrice: l.price, unitCost: l.cost, ropEnabled: false, maxLevelEnabled: false, _nf91imp: info});
+      } }
+    if(real){ try{ if(typeof loadRealInventory === 'function') await loadRealInventory(); }catch(e){} }
+  }
+}
+function nf91AfterWrite(k){ try{ if(!nf91Real()) bkSaveDemo(); }catch(e){} try{ if(typeof scheduleNiftiSave === 'function') scheduleNiftiSave(); }catch(e){} try{ if(typeof obRefreshViews === 'function') obRefreshViews(); }catch(e){} try{ nf91SyncStatus(); }catch(e){} }
+
+/* ---------- edit and remove ---------- */
+function nf91Edit(k, id){ const x = nf91List(k).find(y => String(y.id) === String(id)); if(!x) return; NF91I.kind = k; NF91I.edit[k] = {id};
+  NF91I.rows[k] = [Object.assign({}, x.row), {}, {}]; NF91I.err[k] = {}; nf91Imp(); setTimeout(() => { const i = document.querySelector('#nf45Old .nf91-in [data-r="0"]'); if(i){ i.scrollIntoView({behavior: 'smooth', block: 'center'}); i.focus(); } }, 60); }
+async function nf91DoRemove(k, id, quiet){
+  const real = nf91Real(), now = new Date().toISOString(); let undo = null;
+  if(k === 'sales'){ const s = BK.sales.find(x => String(x.id) === String(id)); if(!s) return;
+    if(real){ const {error} = await sb.from('downstream_sales').update({voided_at: now, voided_by_name: nf91Me(), void_reason: 'Removed in Import data'}).eq('id', id); if(error) throw error; }
+    s.voidedAt = now; undo = async () => { if(real) await sb.from('downstream_sales').update({voided_at: null, voided_by_name: null, void_reason: null}).eq('id', id); s.voidedAt = null; }; }
+  else if(k === 'exp' || k === 'bills'){ const e = BK.expenses.find(x => String(x.id) === String(id)); if(!e) return;
+    if(real){ const {error} = await sb.from('expenses').update({deleted_at: now, deleted_by_name: nf91Me(), delete_reason: 'Removed in Import data'}).eq('id', id); if(error) throw error; }
+    e.deletedAt = now; undo = async () => { if(real) await sb.from('expenses').update({deleted_at: null, deleted_by_name: null, delete_reason: null}).eq('id', id); e.deletedAt = null; }; }
+  else if(k === 'utang'){ const po = purchaseOrders.find(x => String(x.id) === String(id)); if(!po) return; const x = nf91List('utang').find(y => String(y.id) === String(id));
+    if(real){ const {error} = await sb.rpc('remove_opening_balance', {p_po: id}); if(error) throw error; }
+    const i = purchaseOrders.indexOf(po); if(i >= 0) purchaseOrders.splice(i, 1);
+    undo = async () => { const r = x.row; await nf91Write('utang', [{who: r.who, amt: nf91Num(r.amt), date: nf91Date(r.date) || APP_TODAY, due: nf91Date(r.due) || APP_TODAY, phone: r.phone}]); }; }
+  else if(k === 'stock'){ const it = inventoryData.find(x => String(x.id || x.code) === String(id)); if(!it) return; const m = it._nf91imp || (it.meta && it.meta.imported) || {}; const was = Object.assign({}, it);
+    if(m.created){ if(real && it.id){ const {error} = await sb.from('inventory_items').delete().eq('id', it.id); if(error) throw error; } inventoryData.splice(inventoryData.indexOf(it), 1);
+      undo = async () => { if(real){ await nf91Write('stock', [{item: was.name, q: was.onHand, unit: was.unit, price: was.sellPrice, cost: was.unitCost}]); } else inventoryData.push(was); }; }
+    else { const before = m.before != null ? m.before : it.onHand, meta = Object.assign({}, it.meta || {}); delete meta.imported;
+      if(real && it.id){ const {error} = await sb.from('inventory_items').update({on_hand: before, meta}).eq('id', it.id); if(error) throw error; }
+      const prevOn = it.onHand, prevMeta = it.meta, prevImp = it._nf91imp; it.onHand = before; it.meta = meta; delete it._nf91imp;
+      undo = async () => { if(real && it.id) await sb.from('inventory_items').update({on_hand: prevOn, meta: prevMeta}).eq('id', it.id); it.onHand = prevOn; it.meta = prevMeta; if(prevImp) it._nf91imp = prevImp; }; } }
+  nf91AfterWrite(k);
+  return undo;
+}
+async function nf91Remove(k, id){
+  let undo = null; try{ undo = await nf91DoRemove(k, id); }catch(e){ showToast("Couldn't remove it: " + ((e && e.message) || e), 'error'); return; }
+  nf91Imp(); const where = NF91I_K[k].goes;
+  if(typeof nf84Undo === 'function') nf84Undo(`Removed. It's gone from ${where} too.`, async () => { try{ if(undo) await undo(); nf91AfterWrite(k); nf91Imp(); showToast('Brought back.', 'success'); }catch(e){ showToast("Couldn't bring it back: " + ((e && e.message) || e), 'error'); } }, 8, 'Undo');
+  else showToast('Removed.', 'success');
+}
+
+/* ---------- spreadsheet template (same columns as the table) ---------- */
+function nf91Csv(v){ const s = String(v == null ? '' : v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function nf91Template(){ const K = NF91I_K[NF91I.kind]; const csv = [K.cols.map(c => nf91Csv(c.l + (c.t === 'd' ? ' (mm/dd/yyyy)' : ''))).join(','), K.cols.map(c => nf91Csv(c.ex)).join(',')].join('\r\n') + '\r\n';
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'Nifti - ' + K.label + ' template.csv'; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  showToast('Template saved. Keep the first row, replace the example line with yours, then load it here.', 'success'); }
+async function nf91Load(input){ const f = input.files && input.files[0]; if(!f) return; let rows = [];
+  try{ rows = colParseCsv(String(await f.text())); }catch(e){ showToast("Couldn't read that file. Save it as CSV and try again.", 'error'); return; }
+  const K = NF91I_K[NF91I.kind]; rows = (rows || []).map(r => (r || []).map(c => String(c == null ? '' : c).trim())).filter(r => r.some(Boolean));
+  if(rows.length && rows[0].join(' ').toLowerCase().includes(K.cols[0].l.toLowerCase().split(' ')[0])) rows.shift();
+  rows = rows.filter(r => !(r.every((c, j) => !K.cols[j] || c === K.cols[j].ex)));
+  if(!rows.length){ showToast('No lines found under the header row.', 'warn'); return; }
+  const mine = nf91Rows(NF91I.kind).filter(nf91Filled); NF91I.rows[NF91I.kind] = mine.concat(rows.slice(0, 500).map(r => { const o = {}; K.cols.forEach((c, j) => { o[c.k] = r[j] || ''; }); return o; })); nf91Rows(NF91I.kind).push({}, {});
+  NF91I.err[NF91I.kind] = {}; nf91Imp(); showToast(`${rows.length} line${rows.length === 1 ? '' : 's'} loaded into the table. Check them, then save.`, 'success'); }
+
+/* ---------- setup help (moved here from Home) ---------- */
+function nf91SetupForMe(){ try{ nf26OpenStart(); setTimeout(() => { const s = document.getElementById('nf30Setup'); if(s) s.scrollIntoView({behavior: 'smooth', block: 'center'}); }, 400); }catch(e){ showToast('Message us from Help and we will set it up with you.', 'success'); } }
+function nf91SetupDone(){ try{ localStorage.setItem('nf91-setup-done-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'), '1'); }catch(e){}
+  nf91Side(); nf91Imp(); showToast('Done. Import data now lives in Settings, out of your daily menu.', 'success'); }
+function nf91SetupIsDone(){ try{ return localStorage.getItem('nf91-setup-done-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo')) === '1'; }catch(e){ return false; } }
+
+/* the old entry points all open this page; the notebook reader is gone */
+nf45Old = function(){ nf91Imp(); }; window.nf45Old = nf45Old;
+nf45OldType = function(){ nf91Imp(); }; window.nf45OldType = nf45OldType;
+nf22NbOpen = function(){ nf91Imp(); }; window.nf22NbOpen = nf22NbOpen;
+if(typeof nf47Read === 'function'){ nf47Read = function(){ nf91Imp(); }; window.nf47Read = nf47Read; }
+try{ NF50P.oldrecords.name = 'Import data'; }catch(e){}
+function nf91NoNotebook(){ const nb = document.getElementById('nf22Nb'); if(nb) nb.remove(); }
+/* sidebar: "Import data" under Others while setting up; after "I'm done setting up" it lives in Settings */
+function nf91Side(){ const b = document.getElementById('nf73RecLink'); if(!b) return; const done = nf91SetupIsDone();
+  const want = done ? 'none' : ''; if(b.style.display !== want) b.style.display = want;
+  const lb = b.querySelector('b'); if(lb && lb.textContent !== 'Import data'){ lb.textContent = 'Import data'; }
+  if(!done && !b.querySelector('.nf91-chip')){ const c = document.createElement('span'); c.className = 'nf91-chip'; c.textContent = 'Setup'; b.appendChild(c); }
+  if(b.title !== 'Type in your old records') b.title = 'Type in your old records'; }
+function nf91SettingsLink(){ const pg = document.getElementById('page-settings'); if(!pg || !pg.classList.contains('active') || document.getElementById('nf91SetImp')) return;
+  const host = document.getElementById('nf90Pages') || pg.querySelector('.panel-card, .card'); if(!host) return;
+  const d = document.createElement('div'); d.id = 'nf91SetImp'; d.className = 'panel-card nf91-setimp';
+  d.innerHTML = `<div><b>Import data</b><span>Type in old utang, sales, supplier bills, expenses and stock counts.</span></div><button type="button" class="btn btn-outline" onclick="nf91Imp()">Open Import data</button>`;
+  host.after(d); }
+setInterval(() => { try{ nf91NoNotebook(); nf91Side(); nf91SettingsLink(); }catch(e){} }, 1000);
+try{ NF45_AFTER.push(() => { try{ nf91NoNotebook(); nf91Side(); }catch(e){} }); }catch(e){}
+try{ NF26_FIND.forEach(f => { if(f.p === '@records'){ f.t = 'Import data'; f.d = 'Type in old utang, sales, bills, expenses and stock'; } }); }catch(e){}
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
