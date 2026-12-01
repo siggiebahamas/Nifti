@@ -79,3 +79,64 @@ function nf90SetPages(){ const pg = document.getElementById('page-settings'); if
   c.innerHTML = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Turn on only what you use. Nothing is deleted; switch a page back on any time.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; }
 NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .sect button').forEach(b => { if(/^Show all \d+$/.test(b.textContent.trim()) && b.closest('.sect') && b.closest('.sect').querySelector('.sr-list')) b.style.display = 'none'; }); }, 900);
+
+/* ================= MESSAGES ================= */
+/* demo: two customer chats that show everything (Bayview: Viber, photos, new order; Riverside: order tabs, payments) */
+function nf90DemoChats(){ if(!nf90Demo() || window._nf90Chats) return; try{
+  if(typeof supplierConversations !== 'undefined' && supplierConversations.length > 2){ const keep = ['buy_bayview', 'buy_riverside']; const cut = supplierConversations.filter(c => !keep.includes(c.id)); if(cut.length) supplierConversations.splice(0, supplierConversations.length, ...supplierConversations.filter(c => keep.includes(c.id))); }
+  if(typeof NF36V !== 'undefined' && NF36V.threads && NF36V.threads.length){ NF36V.threads = NF36V.threads.filter(t => t.id !== 'vt3' && !/^ld_/.test(t.id)); window._nf90Chats = true; try{ nf36vChanged(); }catch(e){} }
+}catch(e){} }
+setInterval(() => { try{ nf90DemoChats(); }catch(e){} }, 1000);
+
+/* order tabs: messages sent in an order tab carry that order; others are matched by order number or product */
+function nf90Plain(m){ return String(m._plain || (m.vb && m.vb.body) || m.text || '').replace(/<[^>]+>/g, ' '); }
+function nf90TagPo(list, conv){ let pos = []; try{ pos = getConvRelatedPOs(conv) || []; }catch(e){} if(!pos.length) return;
+  const words = pos.map(po => ({po, no: String(po.poNumber || ''), short: String(po.poNumber || '').replace(/^PO-\d{4}-/, ''), items: (po.lineItems || []).map(l => String(l.product || '').toLowerCase().split(/\s+/).filter(w => w.length >= 4 && !/^\d/.test(w))).flat()}));
+  list.forEach(m => { if(m.poRef || m._poTried) return; m._poTried = true; const t = nf90Plain(m).toLowerCase(); if(!t.trim()) return;
+    let hit = words.find(w => w.no && t.includes(w.no.toLowerCase())) || words.find(w => w.short && new RegExp('(order|po|#)\\s*' + w.short + '\\b').test(t));
+    if(!hit){ const by = words.filter(w => w.items.some(x => t.includes(x))); if(by.length === 1) hit = by[0]; }
+    if(hit){ m.poRef = hit.no; m._poAuto = true; } }); }
+(function(){ if(typeof nf36vMerged !== 'function') return; const base = nf36vMerged; nf36vMerged = function(conv){ const r = base.apply(this, arguments); try{ if(conv && !conv._vb){ const real = (supplierConversations || []).concat(buyerConversations || []).find(c => c.id === conv.id) || conv; nf90TagPo(r, real); } }catch(e){} return r; }; window.nf36vMerged = nf36vMerged; })();
+(function(){ const base = window.renderThread; if(typeof base !== 'function') return; const w = function(conv){ try{ if(conv && conv.messages) nf90TagPo(conv.messages, conv); }catch(e){} const r = base.apply(this, arguments); try{ nf90PoCard(conv); }catch(e){} return r; }; Object.keys(base).forEach(k => { w[k] = base[k]; }); window.renderThread = w; try{ renderThread = w; }catch(e){} })();
+/* the order card above the chat shows what's paid and what's left */
+function nf90PoCard(conv){ const el = document.getElementById('msgPoSummaryCard'); if(!el) return; if(typeof msgPoFilter === 'undefined' || msgPoFilter === 'all'){ el.innerHTML = ''; return; }
+  const po = purchaseOrders.find(p => p.poNumber === msgPoFilter); if(!po) return; const sell = currentAppRole === 'supplier';
+  const total = typeof poTotal === 'function' ? poTotal(po) : 0; let paid = 0, pays = [];
+  try{ const c = computeInvoicePayments(po); paid = Math.max(0, total - c.balance); pays = (po.invoice && po.invoice.payments || []).filter(p => Number(p.amount) > 0); }catch(e){}
+  const left = Math.max(0, total - paid), pct = total ? Math.min(100, Math.round(paid / total * 100)) : 0, no = String(po.poNumber).replace(/^PO-\d{4}-/, 'Order ');
+  const st = p => p.checkStatus === 'bounced' || p.confirmStatus === 'rejected' ? ['Bounced', 'r'] : p.confirmStatus === 'confirmed' || p.checkStatus === 'cleared' ? ['Received', 'g'] : ['To confirm', 'y'];
+  el.innerHTML = `<div class="nf90-po"><div class="h"><div><b>${nf90E(no)}</b><span>${nf90E((po.lineItems || []).map(l => l.qty + ' × ' + l.product).join(', '))}</span></div><button type="button" class="nf82-btn s" onclick="openOrderDetailModal('${po.id}', ${sell})">Open this order</button></div>
+    ${po.invoice ? `<div class="m"><div class="bar"><i style="width:${pct}%"></i></div><div class="n"><span>Paid <b>${nf90P(paid)}</b></span><span>Total <b>${nf90P(total)}</b></span><span class="${left > 0 ? 'lf' : 'ok'}">${left > 0 ? 'Still owed <b>' + nf90P(left) + '</b>' : '✓ Fully paid'}</span></div></div>
+      ${pays.length ? `<div class="ps">${pays.slice(-4).map(p => { const s = st(p); return `<span class="p ${s[1]}">${nf90E(String(p.method || 'payment').replace(/_/g, ' '))} ${nf90P(p.amount)} · ${nf90E(s[0])}</span>`; }).join('')}</div>` : ''}` : `<div class="m"><span>Not billed yet · total ${nf90P(total)}</span></div>`}</div>`; }
+/* auto-matched messages say so in All messages */
+setInterval(() => { try{ if(!document.querySelector('#page-messages.active')) return; document.querySelectorAll('#threadBody .msg-po-chip').forEach(c => { if(c.dataset.nf90) return; c.dataset.nf90 = 1; c.textContent = String(c.textContent).replace(/^PO-\d{4}-/, 'Order '); }); }catch(e){} }, 900);
+
+/* Follow-ups: after sending, open that chat */
+(function(){ if(typeof nf89FuSend !== 'function') return; const base = nf89FuSend;
+  nf89FuSend = async function(){ const it = window._nf75It; const conv = it ? nf89FuConv(it) : null; await base.apply(this, arguments);
+    let where = conv ? conv.id : null; if(!where && it){ const t = nf89LeadThread(it, false); if(t) where = 'vb_' + t.id; }
+    document.getElementById('nf84Toast') && document.getElementById('nf84Toast').remove();
+    if(where){ navigate('messages'); setTimeout(() => { try{ renderConversationList(); selectConversation(where); }catch(e){} }, 250); } };
+  window.nf89FuSend = nf89FuSend; })();
+
+/* Team chat: bigger text, photos and files */
+function nf90TeamTools(){ const c = document.querySelector('.team-chat-compose'); if(!c || c.querySelector('.nf90-tt')) return;
+  c.insertAdjacentHTML('afterbegin', `<span class="nf90-tt"><label class="tb" title="Take a photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><input type="file" accept="image/*" capture="environment" data-nf-cam="1" hidden onchange="nf90TeamFile(this)"></label><label class="tb" title="Attach a file"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.4 11-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg><input type="file" data-nf-cam="1" hidden onchange="nf90TeamFile(this)"></label></span>`); }
+async function nf90TeamFile(inp){ const f = inp.files && inp.files[0]; if(!f) return; inp.value = '';
+  if(f.size > 10 * 1048576){ showToast('That file is over 10 MB. Try a smaller one.', 'warn'); return; }
+  let ref = '', img = /^image\//.test(f.type);
+  try{ if(img){ const d = await bkCompressImage(f, 1400); ref = myBusiness ? await bkUploadPhoto(d, 'team_' + Date.now()) : d; }
+    else if(myBusiness){ const path = myBusiness.id + '/team/' + Date.now() + '-' + f.name.replace(/[^\w.\-]/g, '_'); const { error } = await sb.storage.from('receipts').upload(path, f, {contentType: f.type || 'application/octet-stream'}); if(error) throw error; ref = path; }
+    else ref = URL.createObjectURL(f); }catch(e){ showToast("Couldn't send the file. Try again.", 'warn'); return; }
+  const size = f.size >= 1048576 ? (f.size / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(f.size / 1024)) + ' KB';
+  const inp2 = document.getElementById('teamChatInput'); const keep = inp2.value; inp2.value = `[${img ? 'photo' : 'file'}:${f.name}|${size}|${ref}]` + (keep ? ' ' + keep : ''); await submitTeamChatMessage(); }
+function nf90TeamRender(){ document.querySelectorAll('#teamChatThread .team-bubble-text').forEach(t => { if(t.dataset.nf90) return; const m = t.textContent.match(/^\[(photo|file):([^|]*)\|([^|]*)\|([^\]]*)\]\s*([\s\S]*)$/); t.dataset.nf90 = 1; if(!m) return;
+  const [, kind, name, size, ref, rest] = m; const open = `bkShowPhoto(${nf90E(JSON.stringify(ref))})`;
+  t.innerHTML = (kind === 'photo' ? `<button type="button" class="nf90-tph" onclick='${/^(data:|blob:)/.test(ref) ? `window.open(${nf90E(JSON.stringify(ref))})` : open}'>${/^(data:|blob:)/.test(ref) ? `<img alt="${nf90E(name)}" src="${nf90E(ref)}">` : '📷 ' + nf90E(name)}</button>` : `<button type="button" class="nf90-tfl" onclick='${/^blob:/.test(ref) ? `window.open(${nf90E(JSON.stringify(ref))})` : open}'>📎 <b>${nf90E(name)}</b> <small>${nf90E(size)}</small></button>`) + (rest ? `<div>${nf90E(rest)}</div>` : ''); }); }
+setInterval(() => { try{ nf90TeamTools(); nf90TeamRender(); }catch(e){} }, 800);
+
+/* ================= ORDER POPUP: every step can be taken back ================= */
+(function(){ ['nffAct', 'nffRun'].forEach(fn => { if(typeof window[fn] !== 'function') return; const base = window[fn];
+  const w = function(x){ try{ const o = getPO(NFF.id); if(o){ snapshotPO(o); const sp = nffSpec(o, NFF.sell); const lbl = (sp.primary && sp.primary.label) || (typeof x === 'string' ? x : ''); o._undoLabel = String(lbl).replace(/<[^>]+>/g, '').slice(0, 40); } }catch(e){} return base.apply(this, arguments); };
+  window[fn] = w; try{ if(fn === 'nffAct') nffAct = w; else nffRun = w; }catch(e){} }); })();
+setInterval(() => { try{ const u = document.querySelector('#orderDetailModal .nf89-undo'); if(!u) return; const o = getPO(NFF.id); const l = o && o._undoLabel; const want = l ? `↩ Undo “${l}”` : '↩ Go back a step'; if(u.textContent !== want) u.textContent = want; }catch(e){} }, 600);

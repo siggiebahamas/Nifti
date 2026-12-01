@@ -88,7 +88,7 @@ async function nf89FuSend(){
 /* demo: leads with a phone show up in Messages under "New on Viber" */
 function nf89SeedLeads(){ if(!nf89Demo() || window._nf89Ld || typeof nf45FuItems !== 'function' || typeof NF36V === 'undefined' || !NF36V.threads || !NF36V.threads.length) return;
   try{ const items = nf45FuItems().filter(x => x.k === 'lead' && nf75ItemPhone(x)); if(!items.length) return; window._nf89Ld = true; items.slice(0, 3).forEach(it => nf89LeadThread(it, true)); try{ nf36vChanged(); }catch(e){} }catch(e){} }
-setInterval(() => { try{ if(document.querySelector('#page-messages.active') || document.querySelector('#page-followups.active')) nf89SeedLeads(); }catch(e){} }, 1500);
+/* lead chats are created when you message them (no automatic seeding) */
 
 /* ================= QUICK FIXES ================= */
 /* --- "Today" rolls over at midnight even if Nifti was left open overnight --- */

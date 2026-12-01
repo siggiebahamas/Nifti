@@ -13,7 +13,7 @@ function nf88Demo(){ return !(typeof myBusiness !== 'undefined' && myBusiness); 
     const drop = new Set();
     all.forEach(m => { if(m.vb || m.from !== 'me' || !m.text) return; const t = String(m.text).trim(), ts = nf36vTs(m);
       const twin = vbOut.find(v => !v._twin && String(v.vb.body || '').trim() === t && Math.abs((v._ts || 0) - ts) < 26 * 3600000);
-      if(twin){ twin._twin = true; twin.vb._both = true; drop.add(m); } });
+      if(twin){ twin._twin = true; twin.vb._both = true; if(m.poRef) twin.poRef = m.poRef; drop.add(m); } });
     return all.filter(m => !drop.has(m));
   };
   window.nf36vMerged = nf36vMerged;
