@@ -46,7 +46,7 @@ window.srLevelsPanel = srLevelsPanel;
 (function(){ const base = srSection; srSection = function(){ srMode = 'days'; let h = base.apply(this, arguments); const L = srLevels();
     h = h.replace(/<span class="sr-seg"[\s\S]*?<\/span>\s*(?=<button type="button" class="sch-btn")/, '')
       .replace(/Stock levels: \d+-day critical/, `Colours: red ≤${L.red} days · yellow ≤${L.yellow}`)
-      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less, or at your reorder level: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
+      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
       .replace(/title="Reorder line: \d+ days"/g, `title="Red line: ${L.red} days"`);
     return h; }; window.srSection = srSection; })();
 /* demo: three items — one red, one yellow, one green — the same on Home and Stock */

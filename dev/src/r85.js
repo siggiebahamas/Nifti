@@ -242,7 +242,7 @@ if(typeof nf75Board === 'function' && !nf75Board._nf85){
     const r = _b85.apply(this, arguments);
     try{
       body.querySelectorAll('.nf75-lane.t-y header b').forEach(b => { if(b.textContent.trim() === 'To go') b.textContent = 'Pending'; });
-      body.querySelectorAll('.nf75-lane.t-r header small').forEach(s => { s.textContent = 'Move it back to Pending or to another day'; });
+      body.querySelectorAll('.nf75-lane.t-r header small').forEach(s => { s.textContent = 'Try again or move the day'; });
       const planner = typeof isRoutePlanner !== 'function' || isRoutePlanner();
       body.querySelectorAll('.nf75-sc').forEach(card => {
         const m = (card.getAttribute('onclick') || '').match(/nf45StopOpen\('([^']+)', '([^']+)'\)/); if(!m || card.querySelector('.nf85-sa')) return;

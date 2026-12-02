@@ -4,22 +4,27 @@ function nf92Demo(){ return !(typeof myBusiness !== 'undefined' && myBusiness); 
 
 /* ================= STOCK: bar = what's on the shelf out of YOUR full level; colour = status; label = "240 pcs" ================= */
 /* reorder level you set also turns an item red, so changing it always does something */
-nf91Risk = function(days, on, rop){ const L = srLevels(); if(rop && on <= rop) return 'r'; if(days == null) return 'n'; return days <= L.red ? 'r' : days <= L.yellow ? 'y' : 'g'; };
+nf91Risk = function(days, on, rop){ const L = srLevels(); if(days == null) return rop && on <= rop ? 'r' : 'n'; return days <= L.red ? 'r' : days <= L.yellow ? 'y' : 'g'; };
 window.nf91Risk = nf91Risk;
 function nf92Full(it){ const m = Number(it && it.maxLevel) || 0, on = Number(it && it.onHand) || 0; return m > 0 ? Math.max(m, 1) : Math.max(on, (Number(it && it.rop) || 0) * 2, 1); }
+function nf92Pct(it, on){ return Math.max(2, Math.min(100, (Number(on) || 0) / nf92Full(it) * 100)); }
 function nf92Unit(it){ return (it && it.unit) || 'pcs'; }
 /* demo: shelves about 80% full (240 on hand → full level 300) */
+const NF92_DEMO_DAYS = {'Portland Cement 40kg': 4, 'Structural I-Beams': 75};
 function nf92DemoFull(){ if(!nf92Demo() || window._nf92Full || typeof inventoryData === 'undefined' || inventoryData.length > 6 || !inventoryData.length) return;
-  inventoryData.forEach(i => { const on = Number(i.onHand) || 0; if(on > 0){ i.maxLevel = Math.max(5, Math.round(on / 0.8 / 5) * 5); i.maxLevelEnabled = true; } }); window._nf92Full = true;
-  try{ if(document.querySelector('#page-inventory.active')) renderInventoryTable(); srRefresh(); }catch(e){} }
+  inventoryData.forEach(i => { const want = NF92_DEMO_DAYS[i.name]; if(want){ let rate = null; try{ rate = srRate(i.name); }catch(e){} if(rate > 0) i.onHand = Math.max(1, Math.round(rate * want)); }
+    const on = Number(i.onHand) || 0; if(on > 0){ i.maxLevel = Math.max(5, Math.round(on / 0.8 / 5) * 5); i.maxLevelEnabled = true; } }); window._nf92Full = true;
+  try{ nf91SyncStatus(); }catch(e){} try{ if(document.querySelector('#page-inventory.active')) renderInventoryTable(); srRefresh(); }catch(e){} }
+/* demo items show exactly the days asked for (rounding pieces can't hit it exactly) */
+(function(){ const base = srRows; srRows = function(){ const rows = base.apply(this, arguments); if(!nf92Demo() || !window._nf92Full) return rows;
+  return rows.map(r => { const want = NF92_DEMO_DAYS[r.name]; if(want && r.on > 0){ r.rate = r.on / want; r.days = want; r.risk = nf91Risk(want, r.on, 0); r.orderIn = Math.floor(want - srLevels().red); r.suggest = Math.max(0, Math.ceil(r.rate * (r.lead + 30) - r.on)); } return r; }); }; window.srRows = srRows; })();
 setInterval(() => { try{ nf92DemoFull(); }catch(e){} }, 1000);
 const NF92_COL = {r: '#D92D20', y: '#FFEF00', g: '#1F9D55', n: '#94A3B8'};
 /* Home "What runs out": each row's bar becomes on hand ÷ full level, with a tick at the reorder level */
 (function(){ const base = srSection; srSection = function(){ let h = base.apply(this, arguments); let rows = []; try{ rows = srRows(); }catch(e){ return h; }
   h = h.replace(/(srToggle\('([^']+)'\)">[\s\S]*?)<span class="sr-t"[^>]*>[\s\S]*?<\/span>/g, (m, pre, code) => { const r = rows.find(x => x.code === code), it = (inventoryData || []).find(i => i.code === code); if(!r || !it) return m;
-      const full = nf92Full(it), pct = Math.max(2, Math.min(100, r.on / full * 100)), rop = Number(it.rop) || 0, rp = rop && rop < full ? rop / full * 100 : null;
-      return pre + `<span class="sr-t nf92-bar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%;background:${NF92_COL[r.risk] || NF92_COL.n}"></i>${rp != null ? `<u style="left:${rp.toFixed(1)}%" title="Reorder at ${rop}"></u>` : ''}</span>`; });
-  h = h + (`<p class="nf92-axis">Each bar is what's on your shelf out of your <b>full level</b>. The black tick is your <b>reorder level</b>. Tap an item to change either one.</p>`);
+      const pct = nf92Pct(it, r.on);
+      return pre + `<span class="sr-t" aria-hidden="true"><i style="width:${pct.toFixed(1)}%"></i></span>`; });
   return h; }; window.srSection = srSection; })();
 /* Home panel: full level + reorder level, both editable, saved straight away */
 async function nf92SetLevel(code, field, v){ const it = (inventoryData || []).find(i => i.code === code); if(!it) return; const n = Math.max(0, Math.round(Number(v) || 0));
@@ -29,15 +34,14 @@ async function nf92SetLevel(code, field, v){ const it = (inventoryData || []).fi
   showToast(field === 'max' ? `Full level for ${it.name}: ${n} ${nf92Unit(it)}. The bar now measures against this.` : `${it.name} turns red at ${n} ${nf92Unit(it)} or less.`, 'success'); }
 nf90SetRop = function(code, v){ return nf92SetLevel(code, 'rop', v); }; window.nf90SetRop = nf90SetRop;
 (function(){ const base = srPanel; srPanel = function(r){ let h = base.apply(this, arguments); const it = (inventoryData || []).find(i => i.code === r.code) || {}, u = nf92E(nf92Unit(it));
-  h = h.replace(/<div class="ed"><small>Reorder when down to<\/small>[\s\S]*?<\/b><\/div>/, `<div class="ed"><small>Full level (bar = 100%)</small><b><input type="number" min="0" inputmode="numeric" value="${nf92Full(it)}" aria-label="Full level" onchange="nf92SetLevel('${r.code}', 'max', this.value)"> ${u}</b></div><div class="ed"><small>Reorder when down to (turns red)</small><b><input type="number" min="0" inputmode="numeric" value="${Number(it.rop) || 0}" aria-label="Reorder level" onchange="nf92SetLevel('${r.code}', 'rop', this.value)"> ${u}</b></div>`);
+  h = h.replace(/<div class="ed"><small>Reorder when down to<\/small>[\s\S]*?<\/b><\/div>/, `<div class="ed"><small>Full level (bar = 100%)</small><b><input type="number" min="0" inputmode="numeric" value="${nf92Full(it)}" aria-label="Full level" onchange="nf92SetLevel('${r.code}', 'max', this.value)"> ${u}</b></div>`);
   return h; }; window.srPanel = srPanel; })();
 /* Stock table: one number ("240 pcs"), bar measured against the full level, colour = status */
 function nf92StockCells(){ const tb = document.querySelector('#page-inventory table tbody'); if(!tb) return; let rows = []; try{ rows = srRows(); }catch(e){ return; }
   [...tb.querySelectorAll(':scope > tr')].forEach(tr => { const cell = tr.querySelector('.stock-cell'); if(!cell) return; const r = rows.find(x => tr.textContent.includes(x.name)); if(!r) return; const it = inventoryData.find(i => i.code === r.code); if(!it) return;
-    const k = r.on + '|' + nf92Full(it) + '|' + r.risk + '|' + it.rop; if(cell.dataset.nf92 === k) return; cell.dataset.nf92 = k;
-    const pct = Math.max(2, Math.min(100, r.on / nf92Full(it) * 100)), rp = it.rop && it.rop < nf92Full(it) ? it.rop / nf92Full(it) * 100 : null, inb = cell.querySelector('.nf-inb, [class*="inbound"]');
-    cell.innerHTML = `<div class="bar-wrap nf92-bar"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${NF92_COL[r.risk] || NF92_COL.n}"></div>${rp != null ? `<u style="left:${rp.toFixed(1)}%"></u>` : ''}</div><div class="nf92-q">${r.on} ${nf92E(nf92Unit(it))}</div>`;
-    if(inb) cell.appendChild(inb); }); }
+    const pct = nf92Pct(it, r.on), lab = `${r.on} ${nf92Unit(it)}`, fill = cell.querySelector('.bar-fill'), sub = cell.querySelector('.inv-row-sub');
+    if(fill && fill.style.width !== pct.toFixed(1) + '%') fill.style.width = pct.toFixed(1) + '%';
+    if(sub && /^\s*\d+(\.\d+)?\s*\/\s*\d+/.test(sub.textContent) && sub.textContent !== lab) sub.textContent = lab; }); }
 (function(){ const b = renderInventoryTable; renderInventoryTable = function(){ const x = b.apply(this, arguments); try{ nf92StockCells(); nf92StockTidy(); }catch(e){} return x; }; window.renderInventoryTable = renderInventoryTable; })();
 /* Stock page: no "Count all stock"; Add items = type or import only */
 function nf92StockTidy(){ const pg = document.getElementById('page-inventory'); if(!pg) return;
@@ -57,7 +61,7 @@ setInterval(() => { try{ nf92PayrollPills(); }catch(e){} }, 800);
 /* Pay your staff: entries. One entry = one pay (rate, days, extras, deductions) + the names it applies to. */
 const NF92P = {g: null};
 function nf92PrBlank(){ return {basis: 'day', rate: '', days: '', extra: '', contrib: '', other: '', names: []}; }
-function nf92PrFrom(){ const by = {}, out = [];
+function nf92PrFrom(){ if(!PRF.id){ const g = nf92PrBlank(); g.names = PRF.lines.map(l => String(l.staff_name || '').trim()).filter(Boolean); return [g]; } const by = {}, out = [];
   PRF.lines.forEach(l => { const n = String(l.staff_name || '').trim(); if(!n) return; const filled = Number(l.rate) > 0;
     const k = filled ? [l.basis || 'day', l.rate, l.days, l.extra || '', l.contrib_employee || '', l.other_deduct || ''].join('|') : 'empty';
     if(!by[k]){ by[k] = {basis: l.basis || 'day', rate: filled ? String(l.rate) : '', days: filled ? String(l.days || '') : '', extra: filled ? String(l.extra || '') : '', contrib: filled ? String(l.contrib_employee || '') : '', other: filled ? String(l.other_deduct || '') : '', names: []}; out.push(by[k]); }
@@ -70,14 +74,15 @@ function nf92PrLine(g, n){ const k = (NF92P.base || []).find(l => l.staff_name =
 (function(){ const old = prFormRender; prFormRender = function(){
   if(PRF.orig) return old.apply(this, arguments);   // corrections keep the per-person form with the old values shown
   if(!NF92P.g || NF92P.run !== PRF){ NF92P.run = PRF; NF92P.base = PRF.lines.map(l => Object.assign({}, l)); NF92P.all = PRF.lines.map(l => String(l.staff_name || '').trim()).filter(Boolean); NF92P.g = nf92PrFrom(); }
-  nf92PrSync(); const tot = PRF.lines.reduce((a, l) => a + prCalc(l).net, 0), inAny = new Set(NF92P.g.flatMap(g => g.names)), left = nf92PrPeople().filter(n => !inAny.has(n));
+  nf92PrSync(); const tot = Math.max(0, PRF.lines.reduce((a, l) => a + Math.max(0, prCalc(l).net), 0)), inAny = new Set(NF92P.g.flatMap(g => g.names)), left = nf92PrPeople().filter(n => !inAny.has(n));
   const m = String(APP_TODAY).slice(0, 7), pm = bkPrevMonth(m), eomOf = mm => { const x = new Date(mm + '-01T00:00:00'); return new Date(x.getFullYear(), x.getMonth() + 1, 0).toLocaleDateString('en-CA'); };
   const periods = [[pm + '-16', eomOf(pm)], [m + '-01', m + '-15'], [m + '-16', eomOf(m)]], pl = ([a, b]) => new Date(a + 'T00:00:00').toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}) + '–' + Number(b.slice(8, 10));
   const inp = (gi, k, ph, peso, lab) => `<label><small>${lab}</small><span class="nf86-pin">${peso ? '<em>₱</em>' : ''}<input inputmode="decimal" value="${nf92E(NF92P.g[gi][k] || '')}" placeholder="${ph}" oninput="NF92P.g[${gi}].${k}=this.value; nf92PrLive()"></span></label>`;
-  const entry = (g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + prCalc(nf92PrLine(g, n)).net, 0);
+  const entry = (g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + Math.max(0, prCalc(nf92PrLine(g, n)).net), 0);
     return `<section class="nf92-pe"><div class="h"><b>Entry ${gi + 1}</b><span>${g.names.length} ${g.names.length === 1 ? 'person' : 'people'} · total <b id="nf92PeT${gi}">${bkPeso(sum)}</b></span>${NF92P.g.length > 1 ? `<button type="button" class="x" onclick="NF92P.g.splice(${gi},1); prFormRender()" aria-label="Remove entry">Remove entry</button>` : ''}</div>
       <div class="pay"><div class="seg"><button type="button" class="${g.basis !== 'month' ? 'on' : ''}" onclick="NF92P.g[${gi}].basis='day'; prFormRender()">Per day</button><button type="button" class="${g.basis === 'month' ? 'on' : ''}" onclick="NF92P.g[${gi}].basis='month'; prFormRender()">Per month</button></div>
-        <div class="g5">${inp(gi, 'rate', '0', 1, g.basis === 'month' ? 'Monthly rate' : 'Daily rate')}${inp(gi, 'days', g.basis === 'month' ? '0.5' : '0', 0, g.basis === 'month' ? 'Months (0.5 = half)' : 'Days worked')}${inp(gi, 'extra', '0', 1, 'Overtime or extra')}${inp(gi, 'contrib', '0', 1, 'SSS, PhilHealth, Pag-IBIG')}${inp(gi, 'other', '0', 1, 'Other deductions')}</div>
+        <div class="grps"><div class="grp add"><span class="gl">+ Pay</span><div class="g3">${inp(gi, 'rate', '0', 1, g.basis === 'month' ? 'Monthly rate' : 'Daily rate')}${inp(gi, 'days', g.basis === 'month' ? '0.5' : '0', 0, g.basis === 'month' ? 'Months (0.5 = half)' : 'Days worked')}${inp(gi, 'extra', '0', 1, 'Overtime or extra')}</div></div>
+          <div class="grp sub"><span class="gl">− Takes off</span><div class="g2">${inp(gi, 'contrib', '0', 1, "Gov't contributions")}${inp(gi, 'other', '0', 1, 'Other deductions')}</div></div></div>
         <div class="each" id="nf92PeE${gi}">Each person: pay <b>${bkPeso(c.gross)}</b> − deductions <b>${bkPeso((Number(g.contrib) || 0) + (Number(g.other) || 0))}</b> = take home <b>${bkPeso(c.net)}</b></div></div>
       <div class="who"><span class="lb">Applies to</span>${g.names.map((n, ni) => { const v = Number(((NF92P.base || []).find(l => l.staff_name === n) || {}).vale_deduct) || 0; return `<span class="chip">${nf92E(n)}${v ? ` <small>− ${bkPeso(v)} advance</small>` : ''}<button type="button" onclick="NF92P.g[${gi}].names.splice(${ni},1); prFormRender()" aria-label="Remove ${nf92E(n)}">✕</button></span>`; }).join('')}
         ${left.length ? `<select onchange="if(this.value==='*'){ NF92P.g[${gi}].names.push(...nf92PrLeft()); } else if(this.value){ NF92P.g[${gi}].names.push(this.value); } prFormRender()" aria-label="Add a person"><option value="">+ Add people</option>${left.length > 1 ? `<option value="*">Everyone not in an entry (${left.length})</option>` : ''}${left.map(n => `<option>${nf92E(n)}</option>`).join('')}</select>` : ''}
@@ -98,10 +103,10 @@ function nf92PrLine(g, n){ const k = (NF92P.base || []).find(l => l.staff_name =
   const sh = document.querySelector('#prModal .sl-sheet'); if(sh) sh.classList.add('nf86-sheet', 'nf92-sheet'); };
   prFormRender._nf86 = 1; window.prFormRender = prFormRender; })();
 function nf92PrLeft(){ const inAny = new Set(NF92P.g.flatMap(g => g.names)); return nf92PrPeople().filter(n => !inAny.has(n)); }
-function nf92PrLive(){ nf92PrSync(); NF92P.g.forEach((g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + prCalc(nf92PrLine(g, n)).net, 0);
+function nf92PrLive(){ nf92PrSync(); NF92P.g.forEach((g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + Math.max(0, prCalc(nf92PrLine(g, n)).net), 0);
     const e = document.getElementById('nf92PeE' + gi); if(e) e.innerHTML = `Each person: pay <b>${bkPeso(c.gross)}</b> − deductions <b>${bkPeso((Number(g.contrib) || 0) + (Number(g.other) || 0))}</b> = take home <b>${bkPeso(c.net)}</b>`;
     const t = document.getElementById('nf92PeT' + gi); if(t) t.textContent = bkPeso(sum); });
-  const tot = PRF.lines.reduce((a, l) => a + prCalc(l).net, 0), t = document.getElementById('prTot'); if(t) t.textContent = bkPeso(tot);
+  const tot = PRF.lines.reduce((a, l) => a + Math.max(0, prCalc(l).net), 0), t = document.getElementById('prTot'); if(t) t.textContent = bkPeso(tot);
   const b = document.querySelector('#prModal .nf92-prf .ac .btn-primary'); if(b && !PRF.saving) b.textContent = `Pay ${bkPeso(tot)} now`; }
 (function(){ const s = prSave; prSave = function(){ try{ if(!PRF.orig) nf92PrSync(); }catch(e){} return s.apply(this, arguments); }; window.prSave = prSave; })();
 (function(){ const n = prNew; prNew = function(){ NF92P.g = null; return n.apply(this, arguments); }; window.prNew = prNew; const o = prOpenRun; prOpenRun = function(){ NF92P.g = null; return o.apply(this, arguments); }; window.prOpenRun = prOpenRun; })();
