@@ -351,7 +351,7 @@ function nf18CloseTeam(){ NF18T.on = false; const shell = document.querySelector
 
 /* ---------- 3. Chat with the order beside it: why you came, 3 ready messages, the order on the right ---------- */
 const NF18M = {po: null, conv: null, sell: false, sent: false, lang: 'en', open: false, last: null, undoT: 0};
-const NF18_STEPS = ['To confirm', 'Preparing', 'On the way', 'Delivered', 'Billed', 'Paid'];
+const NF18_STEPS = ['Ordered', 'Confirmed', 'Sent out', 'Delivered', 'Billed', 'Paid'];
 function nf18Peso(n){ return '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH'); }
 function nf18Day(d){ try{ return d ? (typeof hmDay === 'function' ? hmDay(String(d).slice(0, 10)) : String(d).slice(0, 10)) : ''; }catch(e){ return String(d || ''); } }
 function nf18Row(o){ try{ return nfoAll().find(r => r.o.id === o.id) || null; }catch(e){ return null; } }
@@ -446,7 +446,7 @@ function nf18Ctx(){
   const ch = get('nf18Ch', 'div', comp, comp ? comp.querySelector('.composer-row') : null), op = get('nf18Op', 'aside', shell, null);
   const band = r ? r.band : 'blue', stage = typeof mhStageOf === 'function' ? mhStageOf(o) : -1;
   const itemsH = `<div class="nf18-items">${(o.lineItems || []).map(l => `<div><span>${escapeHtml(String(l.qty))} × ${escapeHtml(l.product)}</span><b>${nf18Peso((Number(l.qty) || 0) * (Number(l.unitPrice) || 0))}</b></div>`).join('')}<div class="tot"><span>Total</span><b>${nf18Peso(poTotal(o))}</b></div></div>`;
-  const stepsH = `<div class="nf18-steps">${NF18_STEPS.map((s, i) => `<div class="${i < stage ? 'done' : i === stage ? 'now' : ''}"><i></i><span>${s}</span></div>`).join('')}</div>`;
+  const stepsH = `<div class="nf18-steps">${NF18_STEPS.map((s, i) => `<div class="${i <= stage ? 'done' : i === stage + 1 ? 'now' : ''}"><i></i><span>${s}</span></div>`).join('')}</div>`;
   const alertH = r ? `<div class="nf18-alert b-${band}"><b>${escapeHtml(r.when || '')}</b> ${escapeHtml(r.todo || '')}</div>` : '';
   const actsH = `<div class="nf18-acts">${r && r.btn && r.act !== 'msg' ? `<button type="button" class="btn btn-primary" onclick="nfoOpen('${o.id}')">${escapeHtml(r.btn)}</button>` : ''}<button type="button" class="btn btn-outline" onclick="nfoOpen('${o.id}')">Open the full order</button></div>`;
   // the order, on the right (laptop) or as a card you can open (phone)
@@ -463,7 +463,7 @@ function nf18Ctx(){
     : `<div class="nf18-task"><small>Why you're here</small><b>${escapeHtml(o.poNumber)} · ${escapeHtml(r ? r.step : o.status)}</b><span>${escapeHtml(r ? `${r.when} ${r.todo}` : '')}</span><button type="button" class="nf18-all" onclick="nf18CtxClear()">See all chats</button></div>`;
   if(task.dataset.k !== taskH){ task.innerHTML = taskH; task.dataset.k = taskH; }
   const chH = NF18M.sent ? '' : `<div class="nf18-chh"><b>Tap Send on the one you like</b><span class="lang-switch nf18-lsw" role="group" aria-label="Message language"><button type="button" class="${fil ? '' : 'active'}" aria-pressed="${!fil}" onclick="NF18M.lang='en'; nf18Ctx()">English</button><button type="button" class="${fil ? 'active' : ''}" aria-pressed="${fil}" onclick="NF18M.lang='fil'; nf18Ctx()">Filipino</button></span></div>
-    <div class="nf18-chl">${T.map((t, i) => `<div class="nf18-c"><div><small>${escapeHtml(fil ? t[2] : t[0])}</small><p>${escapeHtml(fil ? t[3] : t[1])}</p></div><div class="nf18-cb"><button type="button" class="nf18-edit" onclick="nf18Edit(${i})">Edit first</button><button type="button" class="btn btn-primary btn-sm" onclick="nf18Send(${i})">Send</button></div></div>`).join('')}</div>`;
+    <div class="nf18-chl">${T.map((t, i) => `<div class="nf18-c"><div><small>${escapeHtml(fil ? t[2] : t[0])}</small><p>${escapeHtml(fil ? t[3] : t[1])}</p></div><div class="nf18-cb"><button type="button" class="nf18-edit" onclick="nf18Edit(${i})">Edit</button><button type="button" class="btn btn-primary btn-sm" onclick="nf18Send(${i})">Send</button></div></div>`).join('')}</div>`;
   if(ch.dataset.k !== chH){ ch.innerHTML = chH; ch.dataset.k = chH; }
 }
 function nf18Next(o){

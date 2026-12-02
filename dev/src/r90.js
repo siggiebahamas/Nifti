@@ -179,7 +179,7 @@ async function nf90StoreSaveForm(){ const v = id => (document.getElementById(id)
 nf89StorePaint = function(force){
   const root = document.getElementById('storeContent'); if(!root || !root.offsetParent) return; const home = typeof NF49S === 'undefined' || !NF49S.view || NF49S.view === 'home';
   root.classList.toggle('nf90-on', home); if(!home) return;
-  const cur = root.querySelector(':scope > .nf90-st'); const html = nf90StoreHtml(); const sig = (html.match(/data-sig="([^"]*)"/) || [])[1];
+  const cur = root.querySelector(':scope > .nf90-st'); const html = nf90StoreHtml(); const sig = ((html.match(/data-sig="([^"]*)"/) || [])[1] || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if(cur && !force && cur.dataset.sig === sig) return; if(cur){ const a = document.activeElement; if(a && cur.contains(a) && a.tagName === 'INPUT' && !force) return; cur.outerHTML = html; return; }
   root.insertAdjacentHTML('afterbegin', html); };
 window.nf89StorePaint = nf89StorePaint;

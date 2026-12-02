@@ -866,3 +866,17 @@ New: `dev/src/u86_app.py` (injects `r86.css/js`). No migrations. `sw.js` → nif
 - Order popup (option 3): left = next step; right = "Order journey" timeline (6 steps, dates, tap to expand who/what/when, payments with status, undo). Popup 1160px; stacks on phones. Payment cards put buttons beside the text; footer in one row.
 - Lending (admin_lending v2): money actually received (cash sales + customer payments), 5 × 20 points (sells steadily, customers pay, pays its suppliers, keeps money, stable), needs 2+ months, 15 selling days in 60 and money in, else "Not enough data". Limit = 25% of a month's money in × score, only for 50+.
 - Founder Setups: fixed 8-step checklist (Mark as done locked until all ticked), utang total check against the notebook, standard handoff message to copy.
+
+## 29. Round 92 (dev/src/r92.js, r92.css, u92_app.py; edits in r18/r89/r90/r91/r91i; founder.html; migration r92_admin_lending_v3)
+- Stock bars (Home + Stock page): bar = on hand ÷ the item's full level (maxLevel, editable in the Home panel "Full level (bar = 100%)"); colour = status; black tick = reorder level; label "240 pcs". Reorder level now also turns an item red (nf91Risk override), so editing it always does something. Yellow is #FFEF00 (bars, dots, days-left pills with black text). Demo full levels = on hand ÷ 0.8 (rebar 240 → 300).
+- Stock page: "Count all stock" hidden; Add items keeps Type one item / Upload Excel or CSV / Save my list (photo reader, ready list and "Bring in old records" hidden by CSS).
+- Popups everywhere: backdrop blur removed (main cause of lag), plain light veil. Background timers made lighter (books tidy only runs on books popups and skips unchanged ones).
+- Order journey uses milestones: Ordered, Confirmed, Sent out, Delivered, Billed, Paid. Done = green, the next one = bright orange "In progress" (#F97316/#EA580C). Top progress bar matches. "More" view: photos fold into an optional "Photos and proof"; jump bar removed.
+- Chat opened from an order: no right-side order panel; suggestions are full-width rows (Edit puts the text in the box, Send sends); typing box has its own full-width line.
+- Payroll: header boxes no longer cut by the 3-example limit. "Pay your staff" = entries: one entry holds rate/days/extra/contributions/other deductions + the names it applies to; cash advances stay per person; people not in an entry are listed as "not paid this time". Corrections still use the per-person form. Pay area is light blue.
+- Getting paid: who-owes amounts same size in one column; every-payment rows = name + amount, then details + coloured status (data-k by chip text).
+- Delivery orders cards: bigger text, date / details / amount grid, actions under.
+- Online store: the repaint loop is fixed (data-sig compared escaped vs unescaped → repainted forever → shaking + star unclickable).
+- Import data list: shows everything on file per kind with a "From" column (Imported / Walk-in sales / Expenses / Delivery orders / Stock); only imported lines can be edited or removed there; 25 rows then "Show more".
+- Links: NIFTI_PUBLIC_URL in r92.js (empty = current domain). Set it to the official address at launch; reminders, pay links and store links follow. Also change the hard-coded siggiebahamas links: canonical/og meta tags, NF36V_APK, the "Order managed with Nifti" footers.
+- Lending v3: needs ₱10,000+ money in over 90 days; fewer than 5 bills lean toward 10/20; no money in for 14+ days caps the score at 40; limit capped at ₱500,000; future-dated rows ignored.

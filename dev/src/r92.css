@@ -1,0 +1,111 @@
+/* ===== R92 ===== */
+:root{--lowstock-fill:#FFEF00 !important;}
+html body .nf92-bar{position:relative;overflow:visible !important;}
+html body .nf92-bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#0B0F14;border-radius:2px;}
+html body #page-inventory .stock-cell .bar-wrap.nf92-bar{height:12px;border-radius:99px;background:#EEF1F4;border:1px solid #D0D5DD;}
+html body #page-inventory .stock-cell .bar-wrap.nf92-bar .bar-fill{height:100%;border-radius:99px;}
+html body .nf92-q{margin-top:6px;font-size:15px;font-weight:800;color:#0B0F14;text-align:center;}
+html body .nf92-axis{margin:10px 2px 0;font-size:14px;color:#0B0F14;}
+/* yellow #FFEF00: bars, dots, and days-left pills (black text so it reads) */
+html body .nf91-key i.y,html body .nf91-dot.y{background:#FFEF00 !important;border:1px solid #C9B800;}
+html body .nf91-dl.y{display:inline-block;background:#FFEF00;color:#0B0F14 !important;padding:2px 8px;border-radius:999px;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-v b{display:inline-block;background:#FFEF00;color:#0B0F14 !important;padding:1px 9px;border-radius:999px;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-act.y{background:#FFEF00 !important;color:#0B0F14 !important;}
+html body #nf47Add .nf47-ai,html body #nf47Add .nf47-way[onclick*="nf26OpenStart"],html body #nf47Add .nf43-pb > p.nf45-sm{display:none !important;}
+html body :is(#mhHome,.nf18-mh) .sr-axis{display:none !important;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-v b{display:inline-block !important;background:#FFEF00 !important;color:#0B0F14 !important;padding:1px 9px !important;border-radius:999px !important;}
+/* R92 smoothness: blur behind popups is very costly on normal laptops and phones; use a plain light veil */
+html body *,html body *::before,html body *::after{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+html body .share-modal-backdrop,html body .rt-dim,html body .stk-sheet-bg{background:rgba(241,245,249,.86) !important;}
+html body #orderDetailModal .nff *{transition-duration:0s !important;}
+html body #orderDetailModal .nff-body,html body #orderDetailModal .nf91-tlp{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+/* R92 journey: done = green, in progress = bright orange */
+html body .nf91-tl .tl-s.n .dot{background:#F97316 !important;border-color:#F97316 !important;box-shadow:0 0 0 5px rgba(249,115,22,.22) !important;}
+html body .nf91-tl .tl-s.n .tl-h small{color:#EA580C !important;}
+html body .nf91-tl .tl-s.n::before{background:#D0D5DD;}
+html body #orderDetailModal .nff-segs i.n{background:#F97316 !important;}
+html body #orderDetailModal .nff-segs i.d{background:#1F9D55 !important;}
+html body #orderDetailModal .nff-morep{display:flex !important;flex-direction:column;gap:14px;}
+html body #orderDetailModal .nff-morep > .nf89-jump{display:none !important;}
+html body #orderDetailModal .nff-morep > .nf92-ph{order:99;border:1px solid #E4E8E6;border-radius:12px;padding:12px 14px;background:#FFFFFF;}
+html body #orderDetailModal .nf92-ph > summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none;}
+html body #orderDetailModal .nf92-ph > summary::-webkit-details-marker{display:none;}
+html body #orderDetailModal .nf92-ph > summary b{font-size:15.5px;} html body #orderDetailModal .nf92-ph > summary span{font-size:13.5px;}
+html body #orderDetailModal .nf92-ph > summary b::after{content:' ›';}
+html body #orderDetailModal .nf92-ph[open] .nfo-photos{margin-top:10px;border:0;padding:0;}
+/* R92 chat opened from an order: no side panel; suggestions are tidy full-width rows; you can always type */
+html body #page-messages .messages-shell.nf18-ctx #nf18Op{display:none !important;}
+html body #page-messages .messages-shell.nf18-ctx #nf18Card{display:block !important;}
+html body #nf18Ch{width:100%;padding:10px 12px 0;box-sizing:border-box;}
+html body #nf18Ch .nf18-chh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+html body #nf18Ch .nf18-chh b{font-size:14px;}
+html body #nf18Ch .nf18-chl{display:grid !important;grid-template-columns:1fr !important;gap:6px !important;overflow:visible !important;max-height:none !important;flex-wrap:nowrap;}
+html body #nf18Ch .nf18-c{display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;align-items:center !important;gap:10px !important;width:100% !important;min-width:0 !important;max-width:none !important;padding:8px 10px !important;border-radius:10px !important;box-sizing:border-box;}
+html body #nf18Ch .nf18-c > div:first-child{min-width:0;}
+html body #nf18Ch .nf18-c small{display:block;font-size:12.5px !important;font-weight:800;}
+html body #nf18Ch .nf18-c p{margin:2px 0 0 !important;font-size:14px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset !important;display:block !important;}
+html body #nf18Ch .nf18-cb{display:flex !important;gap:6px !important;flex-wrap:nowrap;}
+html body #nf18Ch .nf18-cb .nf18-edit{white-space:nowrap;}
+html body #page-messages .msg-composer{display:flex !important;flex-direction:column !important;width:100% !important;}
+html body #page-messages .msg-composer .composer-row{display:flex !important;width:100% !important;box-sizing:border-box;}
+html body #page-messages .msg-composer .composer-row textarea,html body #page-messages .msg-composer .composer-row #msgInput{flex:1 1 auto !important;width:auto !important;min-width:0 !important;max-width:none !important;}
+html body #view-app #page-messages .messages-shell.nf18-ctx #nf18Ch .nf18-chl{display:grid !important;grid-template-columns:1fr !important;overflow:visible !important;gap:6px !important;}
+html body #view-app #page-messages .messages-shell.nf18-ctx #nf18Ch .nf18-c{flex:none !important;width:100% !important;max-width:none !important;}
+/* the typing box gets its own full-width line; buttons sit under it */
+html body #view-app #page-messages .msg-composer .composer-row{flex-wrap:wrap !important;gap:8px !important;align-items:center !important;}
+html body #view-app #page-messages .msg-composer .composer-row #msgInput{order:-1 !important;flex:1 1 100% !important;width:100% !important;max-width:none !important;box-sizing:border-box !important;}
+html body #view-app #page-messages .msg-composer .composer-row > :last-child{margin-left:auto !important;}
+/* R92 payroll entries */
+html body #prModal .nf92-sheet{width:min(980px,96vw) !important;max-width:min(980px,96vw) !important;}
+html body .nf92-tip{margin:0;font-size:14.5px;color:#0B0F14;background:#F7F9FB;border-radius:10px;padding:10px 12px;}
+html body .nf92-pe{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 14px;display:grid;gap:10px;background:#FFFFFF;}
+html body .nf92-pe .h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;} html body .nf92-pe .h > b{font-size:16px;} html body .nf92-pe .h span{font-size:14.5px;margin-left:auto;}
+html body .nf92-pe .h .x{border:0;background:none;color:#B42318;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;}
+html body .nf92-pe .pay{background:#EAF2FD;border:1px solid #C9DCF6;border-radius:12px;padding:10px 12px;display:grid;gap:8px;}
+html body .nf92-pe .seg{display:inline-flex;gap:4px;justify-self:start;} html body .nf92-pe .seg button{border:1.5px solid #D0D5DD;background:#FFFFFF;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;color:#0B0F14;} html body .nf92-pe .seg button.on{background:#DBEAFE;border-color:#2563EB;}
+html body .nf92-pe .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;} html body .nf92-pe .g5 label{display:grid;gap:4px;min-width:0;} html body .nf92-pe .g5 small{font-size:12.5px;font-weight:800;color:#0B0F14;line-height:1.2;min-height:30px;display:flex;align-items:flex-end;}
+html body .nf92-pe .g5 .nf86-pin{width:100%;min-width:0 !important;box-sizing:border-box;} html body .nf92-pe .g5 .nf86-pin input{width:100%;min-width:0;}
+html body .nf92-pe .each{font-size:14.5px;color:#0B0F14;}
+html body .nf92-pe .who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;} html body .nf92-pe .who .lb{font-size:13px;font-weight:800;margin-right:4px;}
+html body .nf92-pe .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:999px;background:#E8F3EC;font-weight:700;font-size:14px;color:#0B0F14;} html body .nf92-pe .chip small{font-weight:600;font-size:12.5px;} html body .nf92-pe .chip button{border:0;background:#FFFFFF;border-radius:50%;width:22px;height:22px;cursor:pointer;color:#B42318;font-weight:800;}
+html body .nf92-pe .who select,html body .nf92-pe .who .nw input{height:34px;border:1.5px dashed #9FCBB0;border-radius:999px;padding:0 12px;font:inherit;font-size:14px;background:#FFFFFF;color:#0B0F14;} html body .nf92-pe .who .nw input{width:130px;}
+html body .nf92-left{font-size:14px;padding:10px 12px;background:#FEF3C7;border-radius:10px;color:#0B0F14;}
+@media(max-width:760px){html body .nf92-pe .g5{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* R92 Getting paid: same size amounts, ₱ lined up in one column */
+html body #page-collections .nf85-sum li,html body .nf85-sum li{display:grid !important;grid-template-columns:38px minmax(0,1fr) 128px 84px !important;align-items:center !important;gap:12px !important;}
+html body .nf85-sum li > b{font-size:21px !important;font-weight:800 !important;text-align:left !important;justify-self:start !important;font-variant-numeric:tabular-nums;white-space:nowrap;}
+html body .nf85-sum li > em{text-align:right !important;justify-self:end !important;font-style:normal;white-space:nowrap;}
+html body .nf85-sum li > .l{min-width:0;}
+@media(max-width:600px){html body .nf85-sum li{grid-template-columns:32px minmax(0,1fr) auto !important;} html body .nf85-sum li > em{grid-column:2 / -1;justify-self:start !important;text-align:left !important;}}
+/* Every payment: name + amount on top; details + coloured status underneath */
+html body #page-collections .rw{display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;grid-template-areas:"n a" "d c" !important;align-items:center !important;gap:4px 14px !important;}
+html body #page-collections .rw > .w{display:contents !important;}
+html body #page-collections .rw > .w > b{grid-area:n;min-width:0;}
+html body #page-collections .rw > .w > small{grid-area:d;min-width:0;}
+html body #page-collections .rw > .am{grid-area:a;justify-self:end;font-size:18px !important;white-space:nowrap;}
+html body #page-collections .rw > .chip{grid-area:c;justify-self:end;font-size:12.5px !important;font-weight:800 !important;padding:3px 10px !important;border-radius:999px !important;white-space:nowrap;}
+html body #page-collections .rw > .chip[data-k="confirmed"],html body #page-collections .rw > .chip[data-k="received"],html body #page-collections .rw > .chip[data-k="cleared"]{background:#DCF5E5 !important;color:#14532D !important;}
+html body #page-collections .rw > .chip[data-k="cash"]{background:#DBEAFE !important;color:#1E3A8A !important;}
+html body #page-collections .rw > .chip[data-k="to confirm"],html body #page-collections .rw > .chip[data-k="check to clear"]{background:#FFEF00 !important;color:#0B0F14 !important;}
+html body #page-collections .rw > .chip[data-k="bounced"],html body #page-collections .rw > .chip[data-k="not received"]{background:#FEE4E2 !important;color:#A3160C !important;}
+html body #page-collections .rw > .chip[data-k="gcash"],html body #page-collections .rw > .chip[data-k="bank"]{background:#EDE9FE !important;color:#4C1D95 !important;}
+/* R92 Delivery orders cards: bigger, calmer, no wasted space */
+html body #page-orders .nf84-row{display:grid !important;grid-template-columns:54px minmax(0,1fr) auto !important;grid-template-areas:"dt m a" ". x x" !important;column-gap:14px !important;row-gap:10px !important;padding:14px 16px !important;align-items:start !important;}
+html body #page-orders .nf84-row > .nfo-dt{grid-area:dt;width:54px !important;min-width:0 !important;height:auto !important;padding:6px 0 !important;margin:0 !important;align-self:start;}
+html body #page-orders .nf84-row > .nfo-dt .m{font-size:11.5px !important;} html body #page-orders .nf84-row > .nfo-dt .d{font-size:22px !important;line-height:1.05;}
+html body #page-orders .nf84-row > .m{grid-area:m;min-width:0;display:grid;gap:4px;}
+html body #page-orders .nf84-row > .m .nm b{font-size:17px !important;line-height:1.25;}
+html body #page-orders .nf84-row > .m .o{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:15px !important;line-height:1.35;}
+html body #page-orders .nf84-row > .m .o .n{font-weight:800;font-size:15px !important;}
+html body #page-orders .nf84-row > .m .o .it{font-size:15px !important;}
+html body #page-orders .nf84-row > .m .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14.5px !important;line-height:1.4;}
+html body #page-orders .nf84-row > .m .s .nfo-step{font-size:13px !important;padding:3px 10px !important;}
+html body #page-orders .nf84-row > .m .s .when{font-weight:800 !important;font-size:14.5px !important;}
+html body #page-orders .nf84-row > .m .s .td{font-weight:500 !important;font-size:14.5px !important;}
+html body #page-orders .nf84-row > .a{grid-area:a;text-align:right;display:grid;justify-items:end;gap:2px;}
+html body #page-orders .nf84-row > .a b{font-size:19px !important;white-space:nowrap;} html body #page-orders .nf84-row > .a span{font-size:13.5px !important;}
+html body #page-orders .nf84-row > .x{grid-area:x;display:flex !important;justify-content:flex-end !important;align-items:center;gap:8px;margin:0 !important;}
+html body #page-orders .nf84-row > .x .nf84-b{min-height:40px;font-size:14.5px !important;padding:0 16px !important;}
+html body .nf91-ml td.src span{font-size:12.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F2F4F7;white-space:nowrap;} html body .nf91-ml td.src span.is-imp{background:#E8F3EC;color:#14532D;}
+html body .nf91-ml td.act small{font-size:13px;}
+html body .nf92-more{margin-top:10px;}

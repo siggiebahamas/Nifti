@@ -46,7 +46,7 @@ window.srLevelsPanel = srLevelsPanel;
 (function(){ const base = srSection; srSection = function(){ srMode = 'days'; let h = base.apply(this, arguments); const L = srLevels();
     h = h.replace(/<span class="sr-seg"[\s\S]*?<\/span>\s*(?=<button type="button" class="sch-btn")/, '')
       .replace(/Stock levels: \d+-day critical/, `Colours: red ≤${L.red} days · yellow ≤${L.yellow}`)
-      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
+      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less, or at your reorder level: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
       .replace(/title="Reorder line: \d+ days"/g, `title="Red line: ${L.red} days"`);
     return h; }; window.srSection = srSection; })();
 /* demo: three items — one red, one yellow, one green — the same on Home and Stock */
@@ -85,7 +85,7 @@ try{ const hit = NF45_INFO.find(x => x.page === 'inventory' && x.re.test('Reorde
 nf88PayLinkSend = function(){ }; window.nf88PayLinkSend = nf88PayLinkSend;
 /* "Bring in old records" buttons anywhere now say "Import data" */
 function nf91Rename(){ document.querySelectorAll('#view-app button, #view-app a').forEach(b => { if(b.children.length > 2) return; const t = b.textContent.trim(); if(/^(Bring in old records|Import from Excel or a list|Bring in records)$/.test(t)){ const w = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) || [...b.querySelectorAll('span,b')].find(n => n.textContent.trim() === t); if(w) w.textContent = 'Import data'; } }); }
-setInterval(() => { try{ nf91Rename(); }catch(e){} }, 1500);
+setInterval(() => { try{ if(!document.hidden && !document.querySelector('#orderDetailModal:not(.hidden)')) nf91Rename(); }catch(e){} }, 2500);
 
 /* ================= Weekly price list: clean picture sized to the items, one simple popup ================= */
 nf48DrawList = async function(items, page, pages, last){
@@ -150,7 +150,7 @@ function nf91PriceCards(){ const pg = document.getElementById('page-profit'); if
     ov.querySelectorAll(':scope > span').forEach((s, i) => s.classList.add('bx')); const sp = ov.querySelectorAll(':scope > span'); if(sp[1]) sp[1].classList.add('nw');
     const u = pr.querySelector('.u'); if(u && sp[1]) sp[1].appendChild(u);
     const pct = r.querySelector(':scope > .pct'); const ft = document.createElement('div'); ft.className = 'nf91-ft'; if(pct) ft.appendChild(pct); r.appendChild(ft); }); }
-setInterval(() => { try{ nf91PriceCards(); }catch(e){} }, 700); try{ NF45_AFTER.push(() => setTimeout(nf91PriceCards, 120)); }catch(e){}
+setInterval(() => { try{ if(!document.hidden) nf91PriceCards(); }catch(e){} }, 900); try{ NF45_AFTER.push(() => setTimeout(nf91PriceCards, 120)); }catch(e){}
 
 /* ================= Settings: one page list, plain words ================= */
 const NF91_SET_TXT = {
@@ -180,8 +180,8 @@ function nf91SettingsTidy(){ const pg = document.getElementById('page-settings')
 setInterval(() => { try{ nf91SettingsTidy(); }catch(e){} }, 800);
 
 /* ================= Books popups: no account numbers, no repeated "Balance", clear money in/out, hover rows ================= */
-function nf91BooksTidy(){ const pops = [...document.querySelectorAll('.sl-modal, .nf45-pop, .share-modal, #page-ledger, #page-books, #page-money')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed'); if(!pops.length) return;
-  pops.forEach(root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const fix = [];
+function nf91BooksTidy(){ const pops = [...document.querySelectorAll('#nf90Bs, #nf90Gl, #page-ledger.active, #page-books.active, #page-money.active, .sl-modal, .nf45-pop')].filter(e => (e.offsetParent || getComputedStyle(e).position === 'fixed') && !e.closest('#orderDetailModal') && /Balance|Money in|MONEY IN|\d{4} · /.test(e.textContent)); if(!pops.length) return;
+  pops.forEach(root => { const sig = root.innerHTML.length; if(root.dataset.nf91s == sig) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const fix = [];
     while((n = w.nextNode())){ const t = n.textContent; let v = t;
       if(/^\s*\d{4} · /.test(v)) v = v.replace(/^(\s*)\d{4} · /, '$1');
       v = v.replace(/Customers owe you \(what customers owe you\)/, 'Customers owe you').replace(/You owe suppliers \(what you owe suppliers\)/, 'You owe suppliers').replace(/Staff advances \(vale\)/, 'Staff advances').replace(/Staff advance \(vale\)/, 'Staff advance');
@@ -190,8 +190,8 @@ function nf91BooksTidy(){ const pops = [...document.querySelectorAll('.sl-modal,
     fix.forEach(([node, v]) => { if(v === '' && node.parentElement && node.parentElement.childNodes.length === 1) node.parentElement.remove(); else node.textContent = v; });
     root.querySelectorAll('table').forEach(tb => { if(tb.dataset.nf91) return; const h = tb.querySelector('thead') ? tb.querySelector('thead').textContent : ''; if(!/money\s*in/i.test(h)) return; tb.dataset.nf91 = 1; tb.classList.add('nf91-led');
       [...tb.querySelectorAll('thead th')].forEach(th => { const t = th.textContent.trim().toLowerCase(); if(/money\s*in/.test(t)) th.classList.add('in'); else if(/money\s*out/.test(t)) th.classList.add('out'); else if(/balance/.test(t)) th.classList.add('bal'); }); });
-    root.querySelectorAll('p, small, div').forEach(p => { if(p.children.length === 0 && /^Tap a line to see where it came from/.test(p.textContent.trim()) && !p.classList.contains('nf91-fn')) p.classList.add('nf91-fn'); }); }); }
-setInterval(() => { try{ nf91BooksTidy(); }catch(e){} }, 700);
+    root.querySelectorAll('p, small, div').forEach(p => { if(p.children.length === 0 && /^Tap a line to see where it came from/.test(p.textContent.trim()) && !p.classList.contains('nf91-fn')) p.classList.add('nf91-fn'); }); root.dataset.nf91s = root.innerHTML.length; }); }
+setInterval(() => { try{ if(!document.hidden) nf91BooksTidy(); }catch(e){} }, 1200);
 /* Money overview: "Coming in" / "Going out" lists get column headers */
 function nf91NextHeads(){ document.querySelectorAll('#page-money .nf77-ng').forEach(g => { if(g.querySelector('.nf91-nh')) return; const gh = g.querySelector('.gh'); if(!gh) return; const out = g.classList.contains('out');
   gh.insertAdjacentHTML('afterend', `<div class="nf91-nh"><span>${out ? 'What you pay' : 'What'}</span><span>${out ? 'To' : 'From'}</span><span>When</span><span>Status</span><span class="a">Amount</span></div>`); }); }
@@ -199,6 +199,7 @@ setInterval(() => { try{ if(document.querySelector('#page-money.active')) nf91Ne
 
 /* ================= Order popup (option 3): the work on the left, the order's journey on the right ================= */
 const NF91T = {open: {}};
+const NF92_MS = ['Ordered', 'Confirmed', 'Sent out', 'Delivered', 'Billed', 'Paid'];
 function nf91Hist(o){ const rx = [/order (placed|created|sent|received)|new order|placed an order|sent (a|the) (po|purchase order)|created/i, /confirm|accept|preparing|packing|ready/i, /ship|out for delivery|on the way|dispatch|driver|loaded|pick(ed)? ?up/i, /deliver|arrived|received the goods|proof of delivery/i, /invoice|bill(ed)?\b|statement/i, /paid|payment|gcash|check|cheque|deposit|bank|cash|balance/i];
   let last = 0; return (o.history || []).map((h, i) => { const t = String(h.action || ''); let s = -1; for(let k = 5; k >= 0; k--){ if(rx[k].test(t)){ s = k; break; } } if(/cancel/i.test(t)) s = last; if(s < 0) s = last; last = Math.max(last, s); return {h, s, i}; }); }
 function nf91DayLbl(d){ try{ return nffDay(d); }catch(e){ return String(d || ''); } }
@@ -207,8 +208,8 @@ function nf91TlHtml(o, sell){
   const pays = (o.invoice && o.invoice.payments || []).filter(p => Number(p.amount) > 0);
   let paid = 0, total = 0; try{ total = poTotal(o); paid = Math.max(0, total - computeInvoicePayments(o).balance); }catch(e){}
   const stepDate = k => { const x = hist.filter(e => e.s === k).pop(); return x ? x.h.date : (k === 0 ? o.createdDate : null); };
-  const rows = NFF_STEPS.map((name, k) => { const done = !cancelled && (k < step || (k === step && k === 5)), now = !cancelled && k === step && k !== 5, ev = hist.filter(e => e.s === k);
-    const d = stepDate(k), open = NF91T.open[o.id + ':' + k] != null ? NF91T.open[o.id + ':' + k] : now;
+  const rows = NF92_MS.map((name, k) => { const done = !cancelled && k <= step, now = !cancelled && k === step + 1, ev = hist.filter(e => e.s === k);
+    const d = stepDate(k), open = NF91T.open[o.id + ':' + k] != null ? NF91T.open[o.id + ':' + k] : (k === step && step >= 0);
     let extra = '';
     if(k === 4 && o.invoice){ extra = `<div class="tl-pay"><div class="bar"><i style="width:${total ? Math.min(100, Math.round(paid / total * 100)) : 0}%"></i></div><span>Paid <b>${nf90P(paid)}</b> of ${nf90P(total)}${total - paid > 0.5 ? ` · <b class="lf">${nf90P(total - paid)} still owed</b>` : ' · fully paid'}</span></div>`; }
     if(k === 5 && pays.length){ extra = `<ul class="tl-pays">${pays.map(p => { const st = p.checkStatus === 'bounced' || p.confirmStatus === 'rejected' ? ['Bounced', 'r'] : p.confirmStatus === 'confirmed' || p.checkStatus === 'cleared' ? ['Received', 'g'] : ['To confirm', 'y'];
@@ -216,9 +217,9 @@ function nf91TlHtml(o, sell){
     const det = ev.length ? `<ul class="tl-ev">${ev.slice().reverse().map(e => `<li><span class="when">${nf90E(nf91DayLbl(e.h.date))}${e.h.time ? ' · ' + nf90E(e.h.time) : ''}</span><span class="what">${nf90E(String(e.h.action || '').replace(/^[^\w₱]+/, ''))}</span>${e.h.actor ? `<span class="by">${e.h.actor === 'supplier' ? (sell ? 'You' : nf90E(o.supplierName || 'Supplier')) : e.h.actor === 'buyer' ? (sell ? nf90E(o.buyerName || 'Customer') : 'You') : nf90E(e.h.actor)}</span>` : ''}</li>`).join('')}</ul>` : '';
     const canOpen = !!(det || extra);
     return `<li class="tl-s ${done ? 'd' : now ? 'n' : 'w'}"><span class="dot" aria-hidden="true">${done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : k + 1}</span>
-      <div class="tx"><button type="button" class="tl-h" ${canOpen ? `onclick="nf91TlToggle('${o.id}', ${k})" aria-expanded="${open}"` : 'disabled'}><b>${nf90E(name)}</b><small>${now ? 'Now' : done ? (d ? nf90E(nf91DayLbl(d)) : 'Done') : 'Next'}</small>${canOpen ? `<i class="cv${open ? ' up' : ''}" aria-hidden="true">›</i>` : ''}</button>
+      <div class="tx"><button type="button" class="tl-h" ${canOpen ? `onclick="nf91TlToggle('${o.id}', ${k})" aria-expanded="${open}"` : 'disabled'}><b>${nf90E(name)}</b><small>${now ? 'In progress' : done ? (d ? nf90E(nf91DayLbl(d)) : 'Done') : 'Not yet'}</small>${canOpen ? `<i class="cv${open ? ' up' : ''}" aria-hidden="true">›</i>` : ''}</button>
       ${extra && (open || k === 4) ? extra : ''}${open ? det : ''}</div></li>`; }).join('');
-  return `<div class="nf91-tlh"><b>Order journey</b><span>${cancelled ? 'Cancelled' : step === 5 ? 'Complete' : 'Step ' + (step + 1) + ' of 6'}</span></div>
+  return `<div class="nf91-tlh"><b>Order journey</b><span>${cancelled ? 'Cancelled' : step === 5 ? 'All done' : (step + 1) + ' of 6 done'}</span></div>
     ${cancelled ? `<div class="nf91-tlx">This order was cancelled${hist.length ? ' on ' + nf90E(nf91DayLbl(hist[hist.length - 1].h.date)) : ''}.</div>` : ''}
     <ol class="nf91-tl">${rows}</ol>
     ${o._undoSnapshot ? `<button type="button" class="nf91-tlb" onclick="nf89PoUndo()">↩ Undo the last step${o._undoLabel ? ': ' + nf90E(o._undoLabel) : ''}</button>` : ''}
@@ -229,6 +230,8 @@ function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal
   if(!split && body){ split = document.createElement('div'); split.className = 'nf91-split'; body.before(split); split.appendChild(body); const a = document.createElement('aside'); a.className = 'nf91-tlp'; a.setAttribute('aria-label', 'Order journey'); split.appendChild(a); sh.classList.add('nf91-on'); force = true; }
   const a = split && split.querySelector('.nf91-tlp'); if(!a) return; const k = nffKey(o) + '|' + JSON.stringify(NF91T.open) + '|' + (o._undoSnapshot ? 1 : 0) + '|' + (o.history || []).length;
   if(force || a.dataset.k !== k){ a.dataset.k = k; a.innerHTML = nf91TlHtml(o, NFF.sell); }
-  const u = sh.querySelector('.nff-top .nf89-undo'); if(u) u.style.display = 'none'; }
+  const u = sh.querySelector('.nff-top .nf89-undo'); if(u) u.style.display = 'none';
+  const st = nffStepOf(o, NFF.sell), segs = sh.querySelectorAll('.nff-segs i'); segs.forEach((g, i) => { const c = st < 0 ? 'x' : i <= st ? 'd' : i === st + 1 ? 'n' : ''; if(g.className !== c) g.className = c; });
+  const pl = sh.querySelector('.nff-pl > span'); if(pl && st >= 0){ const t = st === 5 ? '<b>Paid</b> · all done' : `<b>${NF92_MS[st]}</b> · next: ${NF92_MS[st + 1].toLowerCase()}`; if(pl.innerHTML !== t) pl.innerHTML = t; } }
 (function(){ const b = nffRender; nffRender = function(){ const r = b.apply(this, arguments); try{ nf91TlPaint(true); }catch(e){ console.warn('timeline', e); } return r; }; window.nffRender = nffRender; })();
 setInterval(() => { try{ nf91TlPaint(); }catch(e){} }, 900);

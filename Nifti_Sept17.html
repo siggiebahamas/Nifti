@@ -16859,6 +16859,119 @@ html body #orderDetailModal .nff-foot > .nff-btn1{order:-1;}
 html body .ob-peso input,html body .nf43-amt input,html body .nf85-pin input{padding-right:12px !important;min-width:0;}
 
 
+/* ===== R92 ===== */
+:root{--lowstock-fill:#FFEF00 !important;}
+html body .nf92-bar{position:relative;overflow:visible !important;}
+html body .nf92-bar u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1.5px;background:#0B0F14;border-radius:2px;}
+html body #page-inventory .stock-cell .bar-wrap.nf92-bar{height:12px;border-radius:99px;background:#EEF1F4;border:1px solid #D0D5DD;}
+html body #page-inventory .stock-cell .bar-wrap.nf92-bar .bar-fill{height:100%;border-radius:99px;}
+html body .nf92-q{margin-top:6px;font-size:16px;font-weight:800;color:#0B0F14;text-align:center;}
+html body .nf92-axis{margin:10px 2px 0;font-size:14px;color:#0B0F14;}
+/* yellow #FFEF00: bars, dots, and days-left pills (black text so it reads) */
+html body .nf91-key i.y,html body .nf91-dot.y{background:#FFEF00 !important;border:1px solid #C9B800;}
+html body .nf91-dl.y{display:inline-block;background:#FFEF00;color:#0B0F14 !important;padding:2px 8px;border-radius:999px;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-v b{display:inline-block;background:#FFEF00;color:#0B0F14 !important;padding:1px 9px;border-radius:999px;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-act.y{background:#FFEF00 !important;color:#0B0F14 !important;}
+html body #nf47Add .nf47-ai,html body #nf47Add .nf47-way[onclick*="nf26OpenStart"],html body #nf47Add .nf43-pb > p.nf45-sm{display:none !important;}
+html body :is(#mhHome,.nf18-mh) .sr-axis{display:none !important;}
+html body :is(#mhHome,.nf18-mh) .sr-row.is-y .sr-v b{display:inline-block !important;background:#FFEF00 !important;color:#0B0F14 !important;padding:1px 9px !important;border-radius:999px !important;}
+/* R92 smoothness: blur behind popups is very costly on normal laptops and phones; use a plain light veil */
+html body *,html body *::before,html body *::after{backdrop-filter:none !important;-webkit-backdrop-filter:none !important;}
+html body .share-modal-backdrop,html body .rt-dim,html body .stk-sheet-bg{background:rgba(241,245,249,.86) !important;}
+html body #orderDetailModal .nff *{transition-duration:0s !important;}
+html body #orderDetailModal .nff-body,html body #orderDetailModal .nf91-tlp{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;}
+/* R92 journey: done = green, in progress = bright orange */
+html body .nf91-tl .tl-s.n .dot{background:#F97316 !important;border-color:#F97316 !important;box-shadow:0 0 0 5px rgba(249,115,22,.22) !important;}
+html body .nf91-tl .tl-s.n .tl-h small{color:#EA580C !important;}
+html body .nf91-tl .tl-s.n::before{background:#D0D5DD;}
+html body #orderDetailModal .nff-segs i.n{background:#F97316 !important;}
+html body #orderDetailModal .nff-segs i.d{background:#1F9D55 !important;}
+html body #orderDetailModal .nff-morep{display:flex !important;flex-direction:column;gap:14px;}
+html body #orderDetailModal .nff-morep > .nf89-jump{display:none !important;}
+html body #orderDetailModal .nff-morep > .nf92-ph{order:99;border:1px solid #E4E8E6;border-radius:12px;padding:12px 14px;background:#FFFFFF;}
+html body #orderDetailModal .nf92-ph > summary{cursor:pointer;display:flex;flex-direction:column;gap:2px;list-style:none;}
+html body #orderDetailModal .nf92-ph > summary::-webkit-details-marker{display:none;}
+html body #orderDetailModal .nf92-ph > summary b{font-size:16px;} html body #orderDetailModal .nf92-ph > summary span{font-size:14px;}
+html body #orderDetailModal .nf92-ph > summary b::after{content:' ›';}
+html body #orderDetailModal .nf92-ph[open] .nfo-photos{margin-top:10px;border:0;padding:0;}
+/* R92 chat opened from an order: no side panel; suggestions are tidy full-width rows; you can always type */
+html body #page-messages .messages-shell.nf18-ctx #nf18Op{display:none !important;}
+html body #page-messages .messages-shell.nf18-ctx #nf18Card{display:block !important;}
+html body #nf18Ch{width:100%;padding:10px 12px 0;box-sizing:border-box;}
+html body #nf18Ch .nf18-chh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+html body #nf18Ch .nf18-chh b{font-size:14px;}
+html body #nf18Ch .nf18-chl{display:grid !important;grid-template-columns:1fr !important;gap:6px !important;overflow:visible !important;max-height:none !important;flex-wrap:nowrap;}
+html body #nf18Ch .nf18-c{display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;align-items:center !important;gap:10px !important;width:100% !important;min-width:0 !important;max-width:none !important;padding:8px 10px !important;border-radius:10px !important;box-sizing:border-box;}
+html body #nf18Ch .nf18-c > div:first-child{min-width:0;}
+html body #nf18Ch .nf18-c small{display:block;font-size:14px !important;font-weight:800;}
+html body #nf18Ch .nf18-c p{margin:2px 0 0 !important;font-size:14px !important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset !important;display:block !important;}
+html body #nf18Ch .nf18-cb{display:flex !important;gap:6px !important;flex-wrap:nowrap;}
+html body #nf18Ch .nf18-cb .nf18-edit{white-space:nowrap;}
+html body #page-messages .msg-composer{display:flex !important;flex-direction:column !important;width:100% !important;}
+html body #page-messages .msg-composer .composer-row{display:flex !important;width:100% !important;box-sizing:border-box;}
+html body #page-messages .msg-composer .composer-row textarea,html body #page-messages .msg-composer .composer-row #msgInput{flex:1 1 auto !important;width:auto !important;min-width:0 !important;max-width:none !important;}
+html body #view-app #page-messages .messages-shell.nf18-ctx #nf18Ch .nf18-chl{display:grid !important;grid-template-columns:1fr !important;overflow:visible !important;gap:6px !important;}
+html body #view-app #page-messages .messages-shell.nf18-ctx #nf18Ch .nf18-c{flex:none !important;width:100% !important;max-width:none !important;}
+/* the typing box gets its own full-width line; buttons sit under it */
+html body #view-app #page-messages .msg-composer .composer-row{flex-wrap:wrap !important;gap:8px !important;align-items:center !important;}
+html body #view-app #page-messages .msg-composer .composer-row #msgInput{order:-1 !important;flex:1 1 100% !important;width:100% !important;max-width:none !important;box-sizing:border-box !important;}
+html body #view-app #page-messages .msg-composer .composer-row > :last-child{margin-left:auto !important;}
+/* R92 payroll entries */
+html body #prModal .nf92-sheet{width:min(980px,96vw) !important;max-width:min(980px,96vw) !important;}
+html body .nf92-tip{margin:0;font-size:14px;color:#0B0F14;background:#F7F9FB;border-radius:10px;padding:10px 12px;}
+html body .nf92-pe{border:1.5px solid #D0D5DD;border-radius:14px;padding:12px 14px;display:grid;gap:10px;background:#FFFFFF;}
+html body .nf92-pe .h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;} html body .nf92-pe .h > b{font-size:16px;} html body .nf92-pe .h span{font-size:14px;margin-left:auto;}
+html body .nf92-pe .h .x{border:0;background:none;color:#B42318;font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;}
+html body .nf92-pe .pay{background:#EAF2FD;border:1px solid #C9DCF6;border-radius:12px;padding:10px 12px;display:grid;gap:8px;}
+html body .nf92-pe .seg{display:inline-flex;gap:4px;justify-self:start;} html body .nf92-pe .seg button{border:1.5px solid #D0D5DD;background:#FFFFFF;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#0B0F14;} html body .nf92-pe .seg button.on{background:#DBEAFE;border-color:#2563EB;}
+html body .nf92-pe .g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;} html body .nf92-pe .g5 label{display:grid;gap:4px;min-width:0;} html body .nf92-pe .g5 small{font-size:14px;font-weight:800;color:#0B0F14;line-height:1.2;min-height:30px;display:flex;align-items:flex-end;}
+html body .nf92-pe .g5 .nf86-pin{width:100%;min-width:0 !important;box-sizing:border-box;} html body .nf92-pe .g5 .nf86-pin input{width:100%;min-width:0;}
+html body .nf92-pe .each{font-size:14px;color:#0B0F14;}
+html body .nf92-pe .who{display:flex;flex-wrap:wrap;gap:6px;align-items:center;} html body .nf92-pe .who .lb{font-size:14px;font-weight:800;margin-right:4px;}
+html body .nf92-pe .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:999px;background:#E8F3EC;font-weight:700;font-size:14px;color:#0B0F14;} html body .nf92-pe .chip small{font-weight:600;font-size:14px;} html body .nf92-pe .chip button{border:0;background:#FFFFFF;border-radius:50%;width:22px;height:22px;cursor:pointer;color:#B42318;font-weight:800;}
+html body .nf92-pe .who select,html body .nf92-pe .who .nw input{height:34px;border:1.5px dashed #9FCBB0;border-radius:999px;padding:0 12px;font:inherit;font-size:14px;background:#FFFFFF;color:#0B0F14;} html body .nf92-pe .who .nw input{width:130px;}
+html body .nf92-left{font-size:14px;padding:10px 12px;background:#FEF3C7;border-radius:10px;color:#0B0F14;}
+@media(max-width:760px){html body .nf92-pe .g5{grid-template-columns:repeat(2,minmax(0,1fr));}}
+/* R92 Getting paid: same size amounts, ₱ lined up in one column */
+html body #page-collections .nf85-sum li,html body .nf85-sum li{display:grid !important;grid-template-columns:38px minmax(0,1fr) 128px 84px !important;align-items:center !important;gap:12px !important;}
+html body .nf85-sum li > b{font-size:24px !important;font-weight:800 !important;text-align:left !important;justify-self:start !important;font-variant-numeric:tabular-nums;white-space:nowrap;}
+html body .nf85-sum li > em{text-align:right !important;justify-self:end !important;font-style:normal;white-space:nowrap;}
+html body .nf85-sum li > .l{min-width:0;}
+@media(max-width:600px){html body .nf85-sum li{grid-template-columns:32px minmax(0,1fr) auto !important;} html body .nf85-sum li > em{grid-column:2 / -1;justify-self:start !important;text-align:left !important;}}
+/* Every payment: name + amount on top; details + coloured status underneath */
+html body #page-collections .rw{display:grid !important;grid-template-columns:minmax(0,1fr) auto !important;grid-template-areas:"n a" "d c" !important;align-items:center !important;gap:4px 14px !important;}
+html body #page-collections .rw > .w{display:contents !important;}
+html body #page-collections .rw > .w > b{grid-area:n;min-width:0;}
+html body #page-collections .rw > .w > small{grid-area:d;min-width:0;}
+html body #page-collections .rw > .am{grid-area:a;justify-self:end;font-size:18px !important;white-space:nowrap;}
+html body #page-collections .rw > .chip{grid-area:c;justify-self:end;font-size:14px !important;font-weight:800 !important;padding:3px 10px !important;border-radius:999px !important;white-space:nowrap;}
+html body #page-collections .rw > .chip[data-k="confirmed"],html body #page-collections .rw > .chip[data-k="received"],html body #page-collections .rw > .chip[data-k="cleared"]{background:#DCF5E5 !important;color:#14532D !important;}
+html body #page-collections .rw > .chip[data-k="cash"]{background:#DBEAFE !important;color:#1E3A8A !important;}
+html body #page-collections .rw > .chip[data-k="to confirm"],html body #page-collections .rw > .chip[data-k="check to clear"]{background:#FFEF00 !important;color:#0B0F14 !important;}
+html body #page-collections .rw > .chip[data-k="bounced"],html body #page-collections .rw > .chip[data-k="not received"]{background:#FEE4E2 !important;color:#A3160C !important;}
+html body #page-collections .rw > .chip[data-k="gcash"],html body #page-collections .rw > .chip[data-k="bank"]{background:#EDE9FE !important;color:#4C1D95 !important;}
+/* R92 Delivery orders cards: bigger, calmer, no wasted space */
+html body #page-orders .nf84-row{display:grid !important;grid-template-columns:54px minmax(0,1fr) auto !important;grid-template-areas:"dt m a" ". x x" !important;column-gap:14px !important;row-gap:10px !important;padding:14px 16px !important;align-items:start !important;}
+html body #page-orders .nf84-row > .nfo-dt{grid-area:dt;width:54px !important;min-width:0 !important;height:auto !important;padding:6px 0 !important;margin:0 !important;align-self:start;}
+html body #page-orders .nf84-row > .nfo-dt .m{font-size:14px !important;} html body #page-orders .nf84-row > .nfo-dt .d{font-size:24px !important;line-height:1.05;}
+html body #page-orders .nf84-row > .m{grid-area:m;min-width:0;display:grid;gap:4px;}
+html body #page-orders .nf84-row > .m .nm b{font-size:18px !important;line-height:1.25;}
+html body #page-orders .nf84-row > .m .o{display:flex;flex-wrap:wrap;gap:2px 8px;font-size:16px !important;line-height:1.35;}
+html body #page-orders .nf84-row > .m .o .n{font-weight:800;font-size:16px !important;}
+html body #page-orders .nf84-row > .m .o .it{font-size:16px !important;}
+html body #page-orders .nf84-row > .m .s{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:14px !important;line-height:1.4;}
+html body #page-orders .nf84-row > .m .s .nfo-step{font-size:14px !important;padding:3px 10px !important;}
+html body #page-orders .nf84-row > .m .s .when{font-weight:800 !important;font-size:14px !important;}
+html body #page-orders .nf84-row > .m .s .td{font-weight:500 !important;font-size:14px !important;}
+html body #page-orders .nf84-row > .a{grid-area:a;text-align:right;display:grid;justify-items:end;gap:2px;}
+html body #page-orders .nf84-row > .a b{font-size:18px !important;white-space:nowrap;} html body #page-orders .nf84-row > .a span{font-size:14px !important;}
+html body #page-orders .nf84-row > .x{grid-area:x;display:flex !important;justify-content:flex-end !important;align-items:center;gap:8px;margin:0 !important;}
+html body #page-orders .nf84-row > .x .nf84-b{min-height:40px;font-size:14px !important;padding:0 16px !important;}
+html body .nf91-ml td.src span{font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;background:#F2F4F7;white-space:nowrap;} html body .nf91-ml td.src span.is-imp{background:#E8F3EC;color:#14532D;}
+html body .nf91-ml td.act small{font-size:14px;}
+html body .nf92-more{margin-top:10px;}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -38316,7 +38429,7 @@ function nf18CloseTeam(){ NF18T.on = false; const shell = document.querySelector
 
 /* ---------- 3. Chat with the order beside it: why you came, 3 ready messages, the order on the right ---------- */
 const NF18M = {po: null, conv: null, sell: false, sent: false, lang: 'en', open: false, last: null, undoT: 0};
-const NF18_STEPS = ['To confirm', 'Preparing', 'On the way', 'Delivered', 'Billed', 'Paid'];
+const NF18_STEPS = ['Ordered', 'Confirmed', 'Sent out', 'Delivered', 'Billed', 'Paid'];
 function nf18Peso(n){ return '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH'); }
 function nf18Day(d){ try{ return d ? (typeof hmDay === 'function' ? hmDay(String(d).slice(0, 10)) : String(d).slice(0, 10)) : ''; }catch(e){ return String(d || ''); } }
 function nf18Row(o){ try{ return nfoAll().find(r => r.o.id === o.id) || null; }catch(e){ return null; } }
@@ -38411,7 +38524,7 @@ function nf18Ctx(){
   const ch = get('nf18Ch', 'div', comp, comp ? comp.querySelector('.composer-row') : null), op = get('nf18Op', 'aside', shell, null);
   const band = r ? r.band : 'blue', stage = typeof mhStageOf === 'function' ? mhStageOf(o) : -1;
   const itemsH = `<div class="nf18-items">${(o.lineItems || []).map(l => `<div><span>${escapeHtml(String(l.qty))} × ${escapeHtml(l.product)}</span><b>${nf18Peso((Number(l.qty) || 0) * (Number(l.unitPrice) || 0))}</b></div>`).join('')}<div class="tot"><span>Total</span><b>${nf18Peso(poTotal(o))}</b></div></div>`;
-  const stepsH = `<div class="nf18-steps">${NF18_STEPS.map((s, i) => `<div class="${i < stage ? 'done' : i === stage ? 'now' : ''}"><i></i><span>${s}</span></div>`).join('')}</div>`;
+  const stepsH = `<div class="nf18-steps">${NF18_STEPS.map((s, i) => `<div class="${i <= stage ? 'done' : i === stage + 1 ? 'now' : ''}"><i></i><span>${s}</span></div>`).join('')}</div>`;
   const alertH = r ? `<div class="nf18-alert b-${band}"><b>${escapeHtml(r.when || '')}</b> ${escapeHtml(r.todo || '')}</div>` : '';
   const actsH = `<div class="nf18-acts">${r && r.btn && r.act !== 'msg' ? `<button type="button" class="btn btn-primary" onclick="nfoOpen('${o.id}')">${escapeHtml(r.btn)}</button>` : ''}<button type="button" class="btn btn-outline" onclick="nfoOpen('${o.id}')">Open the full order</button></div>`;
   // the order, on the right (laptop) or as a card you can open (phone)
@@ -38428,7 +38541,7 @@ function nf18Ctx(){
     : `<div class="nf18-task"><small>Why you're here</small><b>${escapeHtml(o.poNumber)} · ${escapeHtml(r ? r.step : o.status)}</b><span>${escapeHtml(r ? `${r.when} ${r.todo}` : '')}</span><button type="button" class="nf18-all" onclick="nf18CtxClear()">See all chats</button></div>`;
   if(task.dataset.k !== taskH){ task.innerHTML = taskH; task.dataset.k = taskH; }
   const chH = NF18M.sent ? '' : `<div class="nf18-chh"><b>Tap Send on the one you like</b><span class="lang-switch nf18-lsw" role="group" aria-label="Message language"><button type="button" class="${fil ? '' : 'active'}" aria-pressed="${!fil}" onclick="NF18M.lang='en'; nf18Ctx()">English</button><button type="button" class="${fil ? 'active' : ''}" aria-pressed="${fil}" onclick="NF18M.lang='fil'; nf18Ctx()">Filipino</button></span></div>
-    <div class="nf18-chl">${T.map((t, i) => `<div class="nf18-c"><div><small>${escapeHtml(fil ? t[2] : t[0])}</small><p>${escapeHtml(fil ? t[3] : t[1])}</p></div><div class="nf18-cb"><button type="button" class="nf18-edit" onclick="nf18Edit(${i})">Edit first</button><button type="button" class="btn btn-primary btn-sm" onclick="nf18Send(${i})">Send</button></div></div>`).join('')}</div>`;
+    <div class="nf18-chl">${T.map((t, i) => `<div class="nf18-c"><div><small>${escapeHtml(fil ? t[2] : t[0])}</small><p>${escapeHtml(fil ? t[3] : t[1])}</p></div><div class="nf18-cb"><button type="button" class="nf18-edit" onclick="nf18Edit(${i})">Edit</button><button type="button" class="btn btn-primary btn-sm" onclick="nf18Send(${i})">Send</button></div></div>`).join('')}</div>`;
   if(ch.dataset.k !== chH){ ch.innerHTML = chH; ch.dataset.k = chH; }
 }
 function nf18Next(o){
@@ -57675,7 +57788,7 @@ async function nf90StoreSaveForm(){ const v = id => (document.getElementById(id)
 nf89StorePaint = function(force){
   const root = document.getElementById('storeContent'); if(!root || !root.offsetParent) return; const home = typeof NF49S === 'undefined' || !NF49S.view || NF49S.view === 'home';
   root.classList.toggle('nf90-on', home); if(!home) return;
-  const cur = root.querySelector(':scope > .nf90-st'); const html = nf90StoreHtml(); const sig = (html.match(/data-sig="([^"]*)"/) || [])[1];
+  const cur = root.querySelector(':scope > .nf90-st'); const html = nf90StoreHtml(); const sig = ((html.match(/data-sig="([^"]*)"/) || [])[1] || '').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
   if(cur && !force && cur.dataset.sig === sig) return; if(cur){ const a = document.activeElement; if(a && cur.contains(a) && a.tagName === 'INPUT' && !force) return; cur.outerHTML = html; return; }
   root.insertAdjacentHTML('afterbegin', html); };
 window.nf89StorePaint = nf89StorePaint;
@@ -57794,7 +57907,7 @@ window.srLevelsPanel = srLevelsPanel;
 (function(){ const base = srSection; srSection = function(){ srMode = 'days'; let h = base.apply(this, arguments); const L = srLevels();
     h = h.replace(/<span class="sr-seg"[\s\S]*?<\/span>\s*(?=<button type="button" class="sch-btn")/, '')
       .replace(/Stock levels: \d+-day critical/, `Colours: red ≤${L.red} days · yellow ≤${L.yellow}`)
-      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
+      .replace(/<div class="sr-key">[\s\S]*?<\/ul><\/div>/, `<div class="sr-key nf91-key"><span><i class="r"></i><b>Red</b> ${L.red} days left or less, or at your reorder level: order today</span><span><i class="y"></i><b>Yellow</b> ${L.red + 1}–${L.yellow} days: order soon</span><span><i class="g"></i><b>Green</b> more than ${L.yellow} days</span></div>`)
       .replace(/title="Reorder line: \d+ days"/g, `title="Red line: ${L.red} days"`);
     return h; }; window.srSection = srSection; })();
 /* demo: three items — one red, one yellow, one green — the same on Home and Stock */
@@ -57833,7 +57946,7 @@ try{ const hit = NF45_INFO.find(x => x.page === 'inventory' && x.re.test('Reorde
 nf88PayLinkSend = function(){ }; window.nf88PayLinkSend = nf88PayLinkSend;
 /* "Bring in old records" buttons anywhere now say "Import data" */
 function nf91Rename(){ document.querySelectorAll('#view-app button, #view-app a').forEach(b => { if(b.children.length > 2) return; const t = b.textContent.trim(); if(/^(Bring in old records|Import from Excel or a list|Bring in records)$/.test(t)){ const w = [...b.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()) || [...b.querySelectorAll('span,b')].find(n => n.textContent.trim() === t); if(w) w.textContent = 'Import data'; } }); }
-setInterval(() => { try{ nf91Rename(); }catch(e){} }, 1500);
+setInterval(() => { try{ if(!document.hidden && !document.querySelector('#orderDetailModal:not(.hidden)')) nf91Rename(); }catch(e){} }, 2500);
 
 /* ================= Weekly price list: clean picture sized to the items, one simple popup ================= */
 nf48DrawList = async function(items, page, pages, last){
@@ -57898,7 +58011,7 @@ function nf91PriceCards(){ const pg = document.getElementById('page-profit'); if
     ov.querySelectorAll(':scope > span').forEach((s, i) => s.classList.add('bx')); const sp = ov.querySelectorAll(':scope > span'); if(sp[1]) sp[1].classList.add('nw');
     const u = pr.querySelector('.u'); if(u && sp[1]) sp[1].appendChild(u);
     const pct = r.querySelector(':scope > .pct'); const ft = document.createElement('div'); ft.className = 'nf91-ft'; if(pct) ft.appendChild(pct); r.appendChild(ft); }); }
-setInterval(() => { try{ nf91PriceCards(); }catch(e){} }, 700); try{ NF45_AFTER.push(() => setTimeout(nf91PriceCards, 120)); }catch(e){}
+setInterval(() => { try{ if(!document.hidden) nf91PriceCards(); }catch(e){} }, 900); try{ NF45_AFTER.push(() => setTimeout(nf91PriceCards, 120)); }catch(e){}
 
 /* ================= Settings: one page list, plain words ================= */
 const NF91_SET_TXT = {
@@ -57928,8 +58041,8 @@ function nf91SettingsTidy(){ const pg = document.getElementById('page-settings')
 setInterval(() => { try{ nf91SettingsTidy(); }catch(e){} }, 800);
 
 /* ================= Books popups: no account numbers, no repeated "Balance", clear money in/out, hover rows ================= */
-function nf91BooksTidy(){ const pops = [...document.querySelectorAll('.sl-modal, .nf45-pop, .share-modal, #page-ledger, #page-books, #page-money')].filter(e => e.offsetParent || getComputedStyle(e).position === 'fixed'); if(!pops.length) return;
-  pops.forEach(root => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const fix = [];
+function nf91BooksTidy(){ const pops = [...document.querySelectorAll('#nf90Bs, #nf90Gl, #page-ledger.active, #page-books.active, #page-money.active, .sl-modal, .nf45-pop')].filter(e => (e.offsetParent || getComputedStyle(e).position === 'fixed') && !e.closest('#orderDetailModal') && /Balance|Money in|MONEY IN|\d{4} · /.test(e.textContent)); if(!pops.length) return;
+  pops.forEach(root => { const sig = root.innerHTML.length; if(root.dataset.nf91s == sig) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; const fix = [];
     while((n = w.nextNode())){ const t = n.textContent; let v = t;
       if(/^\s*\d{4} · /.test(v)) v = v.replace(/^(\s*)\d{4} · /, '$1');
       v = v.replace(/Customers owe you \(what customers owe you\)/, 'Customers owe you').replace(/You owe suppliers \(what you owe suppliers\)/, 'You owe suppliers').replace(/Staff advances \(vale\)/, 'Staff advances').replace(/Staff advance \(vale\)/, 'Staff advance');
@@ -57938,8 +58051,8 @@ function nf91BooksTidy(){ const pops = [...document.querySelectorAll('.sl-modal,
     fix.forEach(([node, v]) => { if(v === '' && node.parentElement && node.parentElement.childNodes.length === 1) node.parentElement.remove(); else node.textContent = v; });
     root.querySelectorAll('table').forEach(tb => { if(tb.dataset.nf91) return; const h = tb.querySelector('thead') ? tb.querySelector('thead').textContent : ''; if(!/money\s*in/i.test(h)) return; tb.dataset.nf91 = 1; tb.classList.add('nf91-led');
       [...tb.querySelectorAll('thead th')].forEach(th => { const t = th.textContent.trim().toLowerCase(); if(/money\s*in/.test(t)) th.classList.add('in'); else if(/money\s*out/.test(t)) th.classList.add('out'); else if(/balance/.test(t)) th.classList.add('bal'); }); });
-    root.querySelectorAll('p, small, div').forEach(p => { if(p.children.length === 0 && /^Tap a line to see where it came from/.test(p.textContent.trim()) && !p.classList.contains('nf91-fn')) p.classList.add('nf91-fn'); }); }); }
-setInterval(() => { try{ nf91BooksTidy(); }catch(e){} }, 700);
+    root.querySelectorAll('p, small, div').forEach(p => { if(p.children.length === 0 && /^Tap a line to see where it came from/.test(p.textContent.trim()) && !p.classList.contains('nf91-fn')) p.classList.add('nf91-fn'); }); root.dataset.nf91s = root.innerHTML.length; }); }
+setInterval(() => { try{ if(!document.hidden) nf91BooksTidy(); }catch(e){} }, 1200);
 /* Money overview: "Coming in" / "Going out" lists get column headers */
 function nf91NextHeads(){ document.querySelectorAll('#page-money .nf77-ng').forEach(g => { if(g.querySelector('.nf91-nh')) return; const gh = g.querySelector('.gh'); if(!gh) return; const out = g.classList.contains('out');
   gh.insertAdjacentHTML('afterend', `<div class="nf91-nh"><span>${out ? 'What you pay' : 'What'}</span><span>${out ? 'To' : 'From'}</span><span>When</span><span>Status</span><span class="a">Amount</span></div>`); }); }
@@ -57947,6 +58060,7 @@ setInterval(() => { try{ if(document.querySelector('#page-money.active')) nf91Ne
 
 /* ================= Order popup (option 3): the work on the left, the order's journey on the right ================= */
 const NF91T = {open: {}};
+const NF92_MS = ['Ordered', 'Confirmed', 'Sent out', 'Delivered', 'Billed', 'Paid'];
 function nf91Hist(o){ const rx = [/order (placed|created|sent|received)|new order|placed an order|sent (a|the) (po|purchase order)|created/i, /confirm|accept|preparing|packing|ready/i, /ship|out for delivery|on the way|dispatch|driver|loaded|pick(ed)? ?up/i, /deliver|arrived|received the goods|proof of delivery/i, /invoice|bill(ed)?\b|statement/i, /paid|payment|gcash|check|cheque|deposit|bank|cash|balance/i];
   let last = 0; return (o.history || []).map((h, i) => { const t = String(h.action || ''); let s = -1; for(let k = 5; k >= 0; k--){ if(rx[k].test(t)){ s = k; break; } } if(/cancel/i.test(t)) s = last; if(s < 0) s = last; last = Math.max(last, s); return {h, s, i}; }); }
 function nf91DayLbl(d){ try{ return nffDay(d); }catch(e){ return String(d || ''); } }
@@ -57955,8 +58069,8 @@ function nf91TlHtml(o, sell){
   const pays = (o.invoice && o.invoice.payments || []).filter(p => Number(p.amount) > 0);
   let paid = 0, total = 0; try{ total = poTotal(o); paid = Math.max(0, total - computeInvoicePayments(o).balance); }catch(e){}
   const stepDate = k => { const x = hist.filter(e => e.s === k).pop(); return x ? x.h.date : (k === 0 ? o.createdDate : null); };
-  const rows = NFF_STEPS.map((name, k) => { const done = !cancelled && (k < step || (k === step && k === 5)), now = !cancelled && k === step && k !== 5, ev = hist.filter(e => e.s === k);
-    const d = stepDate(k), open = NF91T.open[o.id + ':' + k] != null ? NF91T.open[o.id + ':' + k] : now;
+  const rows = NF92_MS.map((name, k) => { const done = !cancelled && k <= step, now = !cancelled && k === step + 1, ev = hist.filter(e => e.s === k);
+    const d = stepDate(k), open = NF91T.open[o.id + ':' + k] != null ? NF91T.open[o.id + ':' + k] : (k === step && step >= 0);
     let extra = '';
     if(k === 4 && o.invoice){ extra = `<div class="tl-pay"><div class="bar"><i style="width:${total ? Math.min(100, Math.round(paid / total * 100)) : 0}%"></i></div><span>Paid <b>${nf90P(paid)}</b> of ${nf90P(total)}${total - paid > 0.5 ? ` · <b class="lf">${nf90P(total - paid)} still owed</b>` : ' · fully paid'}</span></div>`; }
     if(k === 5 && pays.length){ extra = `<ul class="tl-pays">${pays.map(p => { const st = p.checkStatus === 'bounced' || p.confirmStatus === 'rejected' ? ['Bounced', 'r'] : p.confirmStatus === 'confirmed' || p.checkStatus === 'cleared' ? ['Received', 'g'] : ['To confirm', 'y'];
@@ -57964,9 +58078,9 @@ function nf91TlHtml(o, sell){
     const det = ev.length ? `<ul class="tl-ev">${ev.slice().reverse().map(e => `<li><span class="when">${nf90E(nf91DayLbl(e.h.date))}${e.h.time ? ' · ' + nf90E(e.h.time) : ''}</span><span class="what">${nf90E(String(e.h.action || '').replace(/^[^\w₱]+/, ''))}</span>${e.h.actor ? `<span class="by">${e.h.actor === 'supplier' ? (sell ? 'You' : nf90E(o.supplierName || 'Supplier')) : e.h.actor === 'buyer' ? (sell ? nf90E(o.buyerName || 'Customer') : 'You') : nf90E(e.h.actor)}</span>` : ''}</li>`).join('')}</ul>` : '';
     const canOpen = !!(det || extra);
     return `<li class="tl-s ${done ? 'd' : now ? 'n' : 'w'}"><span class="dot" aria-hidden="true">${done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>' : k + 1}</span>
-      <div class="tx"><button type="button" class="tl-h" ${canOpen ? `onclick="nf91TlToggle('${o.id}', ${k})" aria-expanded="${open}"` : 'disabled'}><b>${nf90E(name)}</b><small>${now ? 'Now' : done ? (d ? nf90E(nf91DayLbl(d)) : 'Done') : 'Next'}</small>${canOpen ? `<i class="cv${open ? ' up' : ''}" aria-hidden="true">›</i>` : ''}</button>
+      <div class="tx"><button type="button" class="tl-h" ${canOpen ? `onclick="nf91TlToggle('${o.id}', ${k})" aria-expanded="${open}"` : 'disabled'}><b>${nf90E(name)}</b><small>${now ? 'In progress' : done ? (d ? nf90E(nf91DayLbl(d)) : 'Done') : 'Not yet'}</small>${canOpen ? `<i class="cv${open ? ' up' : ''}" aria-hidden="true">›</i>` : ''}</button>
       ${extra && (open || k === 4) ? extra : ''}${open ? det : ''}</div></li>`; }).join('');
-  return `<div class="nf91-tlh"><b>Order journey</b><span>${cancelled ? 'Cancelled' : step === 5 ? 'Complete' : 'Step ' + (step + 1) + ' of 6'}</span></div>
+  return `<div class="nf91-tlh"><b>Order journey</b><span>${cancelled ? 'Cancelled' : step === 5 ? 'All done' : (step + 1) + ' of 6 done'}</span></div>
     ${cancelled ? `<div class="nf91-tlx">This order was cancelled${hist.length ? ' on ' + nf90E(nf91DayLbl(hist[hist.length - 1].h.date)) : ''}.</div>` : ''}
     <ol class="nf91-tl">${rows}</ol>
     ${o._undoSnapshot ? `<button type="button" class="nf91-tlb" onclick="nf89PoUndo()">↩ Undo the last step${o._undoLabel ? ': ' + nf90E(o._undoLabel) : ''}</button>` : ''}
@@ -57977,7 +58091,9 @@ function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal
   if(!split && body){ split = document.createElement('div'); split.className = 'nf91-split'; body.before(split); split.appendChild(body); const a = document.createElement('aside'); a.className = 'nf91-tlp'; a.setAttribute('aria-label', 'Order journey'); split.appendChild(a); sh.classList.add('nf91-on'); force = true; }
   const a = split && split.querySelector('.nf91-tlp'); if(!a) return; const k = nffKey(o) + '|' + JSON.stringify(NF91T.open) + '|' + (o._undoSnapshot ? 1 : 0) + '|' + (o.history || []).length;
   if(force || a.dataset.k !== k){ a.dataset.k = k; a.innerHTML = nf91TlHtml(o, NFF.sell); }
-  const u = sh.querySelector('.nff-top .nf89-undo'); if(u) u.style.display = 'none'; }
+  const u = sh.querySelector('.nff-top .nf89-undo'); if(u) u.style.display = 'none';
+  const st = nffStepOf(o, NFF.sell), segs = sh.querySelectorAll('.nff-segs i'); segs.forEach((g, i) => { const c = st < 0 ? 'x' : i <= st ? 'd' : i === st + 1 ? 'n' : ''; if(g.className !== c) g.className = c; });
+  const pl = sh.querySelector('.nff-pl > span'); if(pl && st >= 0){ const t = st === 5 ? '<b>Paid</b> · all done' : `<b>${NF92_MS[st]}</b> · next: ${NF92_MS[st + 1].toLowerCase()}`; if(pl.innerHTML !== t) pl.innerHTML = t; } }
 (function(){ const b = nffRender; nffRender = function(){ const r = b.apply(this, arguments); try{ nf91TlPaint(true); }catch(e){ console.warn('timeline', e); } return r; }; window.nffRender = nffRender; })();
 setInterval(() => { try{ nf91TlPaint(); }catch(e){} }, 900);
 
@@ -58038,7 +58154,7 @@ function nf91List(k){
 /* ---------- the page ---------- */
 function nf91Imp(kind){
   if(kind && NF91I_K[kind]){ NF91I.kind = kind; try{ localStorage.setItem('nf91-imp-kind', kind); }catch(e){} }
-  const k = NF91I.kind, K = NF91I_K[k], rows = nf91Rows(k), list = nf91List(k), ed = NF91I.edit[k], err = NF91I.err[k] || {};
+  const k = NF91I.kind, K = NF91I_K[k], rows = nf91Rows(k), mine = nf91List(k).map(x => Object.assign({src: 'Imported'}, x)), list = mine.concat(typeof nf92OnFile === 'function' ? nf92OnFile(k) : []), ed = NF91I.edit[k], err = NF91I.err[k] || {}, shown = (NF91I.show || {})[k] || 25;
   const tabs = Object.entries(NF91I_K).map(([key, x]) => { const n = nf91List(key).length;
     return `<button type="button" class="nf91-tab${key === k ? ' on' : ''}" onclick="nf91Imp('${key}')" aria-pressed="${key === k}"><span class="no">${x.n}</span><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ic}</svg></span><span class="tl">${nf91E(x.label)}</span><span class="sb">${nf91E(x.sub)}</span><em>${n ? n + ' imported' : 'Nothing yet'}</em></button>`; }).join('');
   const filled = rows.filter(nf91Filled), tot = filled.reduce((a, r) => a + (k === 'sales' ? (nf91Num(r.q) || 0) * (nf91Num(r.price) || 0) : k === 'stock' ? 0 : (nf91Num(r.amt) || 0)), 0);
@@ -58046,9 +58162,9 @@ function nf91Imp(kind){
   const cell = (r, i, c) => { const v = r[c.k] || '', bad = err[i + ':' + c.k];
     if(c.opts) return `<td><select data-r="${i}" data-k="${c.k}" onchange="nf91Set(${i}, '${c.k}', this.value)" aria-label="${nf91E(c.l)}">${c.opts.map(o => `<option ${(v || c.opts[0]) === o ? 'selected' : ''}>${o}</option>`).join('')}</select></td>`;
     return `<td${bad ? ' class="bad"' : ''}><input data-r="${i}" data-k="${c.k}" value="${nf91E(v)}" ${c.t === 'n' ? 'inputmode="decimal"' : ''} ${c.t === 'd' ? 'inputmode="numeric" maxlength="10"' : ''} placeholder="${c.t === 'd' ? 'mm/dd/yyyy' : ''}" aria-label="${nf91E(c.l)} line ${i + 1}" oninput="nf91Set(${i}, '${c.k}', this.value, this)" onkeydown="nf91Key(event, ${i}, '${c.k}')">${bad ? `<span class="em">${nf91E(bad)}</span>` : ''}</td>`; };
-  const listHtml = list.length ? `<div class="nf91-tw"><table class="nf91-t nf91-ml" data-nf86all="1"><thead><tr>${K.cols.map(c => `<th class="${c.t === 'n' ? 'n' : ''}">${nf91E(c.l.replace(/ \(optional\)| \(blank = walk-in\)/, ''))}</th>`).join('')}<th class="act"></th></tr></thead>
-      <tbody data-nf86all="1">${list.map(x => `<tr>${x.cells.map((c, j) => `<td class="${K.cols[j] && K.cols[j].t === 'n' ? 'n' : ''}">${nf91E(c)}</td>`).join('')}<td class="act">${x.locked ? `<small>${nf91E(x.locked)}</small>` : `<button type="button" class="nf91-lk" onclick="nf91Edit('${k}', '${x.id}')">Edit</button><button type="button" class="nf91-lk rm" onclick="nf91Remove('${k}', '${x.id}')">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>`
-    : `<p class="nf91-none">Nothing imported here yet. What you save above shows up in this list, so you can check and fix it any time.</p>`;
+  const listHtml = list.length ? `<div class="nf91-tw"><table class="nf91-t nf91-ml" data-nf86all="1"><thead><tr>${K.cols.map(c => `<th class="${c.t === 'n' ? 'n' : ''}">${nf91E(c.l.replace(/ \(optional\)| \(blank = walk-in\)/, ''))}</th>`).join('')}<th>From</th><th class="act"></th></tr></thead>
+      <tbody data-nf86all="1">${list.slice(0, shown).map(x => `<tr class="${x.src === 'Imported' ? 'imp' : ''}">${x.cells.map((c, j) => `<td class="${K.cols[j] && K.cols[j].t === 'n' ? 'n' : ''}">${nf91E(c)}</td>`).join('')}<td class="src"><span class="${x.src === 'Imported' ? 'is-imp' : ''}">${nf91E(x.src || '')}</span></td><td class="act">${x.locked ? `<small>${nf91E(x.locked)}</small>` : `<button type="button" class="nf91-lk" onclick="nf91Edit('${k}', '${x.id}')">Edit</button><button type="button" class="nf91-lk rm" onclick="nf91Remove('${k}', '${x.id}')">Remove</button>`}</td></tr>`).join('')}</tbody></table></div>${list.length > shown ? `<button type="button" class="nf91-lk nf92-more" onclick="NF91I.show = NF91I.show || {}; NF91I.show['${k}'] = ${shown} + 50; nf91Imp()">Show ${Math.min(50, list.length - shown)} more of ${list.length}</button>` : ''}`
+    : `<p class="nf91-none">Nothing on file here yet. What you save above shows up in this list, so you can check and fix it any time.</p>`;
   const done = (() => { try{ return localStorage.getItem('nf91-setup-done-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo')) === '1'; }catch(e){ return false; } })();
   const body = `
     <div class="nf91-help"><div><b>Moving from a notebook or Excel?</b><span>Type your old records here once. Each kind goes straight to the page you'll use every day.</span></div>
@@ -58064,7 +58180,7 @@ function nf91Imp(kind){
     <div class="nf91-bar"><button type="button" class="nf91-lk" onclick="nf91More()">+ Add 5 more lines</button><span class="tt" id="nf91Tot">${filled.length} line${filled.length === 1 ? '' : 's'}${tot ? ' · ' + nf91P(tot) : ''}</span>
       <button type="button" class="btn btn-primary" onclick="nf91Save()" ${NF91I.saving ? 'disabled' : ''}>${NF91I.saving ? 'Saving…' : `Save to ${nf91E(K.goes.replace(/ \(.*\)$/, ''))}`}</button></div>
     <p class="nf91-tpl">Have it in a spreadsheet already? <button type="button" class="nf91-lk" onclick="nf91Template()">Download this table</button>, fill it in, then <label class="nf91-lk">load it here<input type="file" accept=".csv,text/csv" hidden onchange="nf91Load(this)"></label>. The lines appear in the table above for you to check.</p>
-    <h2 class="nf91-q">3. Everything imported as ${nf91E(K.label.toLowerCase())} <small>${list.length}</small></h2>
+    <h2 class="nf91-q">3. Everything on file: ${nf91E(K.label.toLowerCase())} <small>${list.length}</small></h2><p class="nf91-tpl">Every record Nifti has, imported or not. Lines you imported can be edited or removed here; the rest are changed on their own page.</p>
     ${listHtml}`;
   nf45Pop('nf45Old', 'Import data', body, '', {wide: true});
   const pg = document.getElementById('nf45Old'); if(pg) pg.classList.add('nf91-imp');
@@ -58229,6 +58345,141 @@ function nf91SettingsLink(){ const pg = document.getElementById('page-settings')
 setInterval(() => { try{ nf91NoNotebook(); nf91Side(); nf91SettingsLink(); }catch(e){} }, 1000);
 try{ NF45_AFTER.push(() => { try{ nf91NoNotebook(); nf91Side(); }catch(e){} }); }catch(e){}
 try{ NF26_FIND.forEach(f => { if(f.p === '@records'){ f.t = 'Import data'; f.d = 'Type in old utang, sales, bills, expenses and stock'; } }); }catch(e){}
+
+/* ===== Round 92 ===== */
+function nf92E(s){ return escapeHtml(String(s == null ? '' : s)); }
+function nf92Demo(){ return !(typeof myBusiness !== 'undefined' && myBusiness); }
+
+/* ================= STOCK: bar = what's on the shelf out of YOUR full level; colour = status; label = "240 pcs" ================= */
+/* reorder level you set also turns an item red, so changing it always does something */
+nf91Risk = function(days, on, rop){ const L = srLevels(); if(rop && on <= rop) return 'r'; if(days == null) return 'n'; return days <= L.red ? 'r' : days <= L.yellow ? 'y' : 'g'; };
+window.nf91Risk = nf91Risk;
+function nf92Full(it){ const m = Number(it && it.maxLevel) || 0, on = Number(it && it.onHand) || 0; return m > 0 ? Math.max(m, 1) : Math.max(on, (Number(it && it.rop) || 0) * 2, 1); }
+function nf92Unit(it){ return (it && it.unit) || 'pcs'; }
+/* demo: shelves about 80% full (240 on hand → full level 300) */
+function nf92DemoFull(){ if(!nf92Demo() || window._nf92Full || typeof inventoryData === 'undefined' || inventoryData.length > 6 || !inventoryData.length) return;
+  inventoryData.forEach(i => { const on = Number(i.onHand) || 0; if(on > 0){ i.maxLevel = Math.max(5, Math.round(on / 0.8 / 5) * 5); i.maxLevelEnabled = true; } }); window._nf92Full = true;
+  try{ if(document.querySelector('#page-inventory.active')) renderInventoryTable(); srRefresh(); }catch(e){} }
+setInterval(() => { try{ nf92DemoFull(); }catch(e){} }, 1000);
+const NF92_COL = {r: '#D92D20', y: '#FFEF00', g: '#1F9D55', n: '#94A3B8'};
+/* Home "What runs out": each row's bar becomes on hand ÷ full level, with a tick at the reorder level */
+(function(){ const base = srSection; srSection = function(){ let h = base.apply(this, arguments); let rows = []; try{ rows = srRows(); }catch(e){ return h; }
+  h = h.replace(/(srToggle\('([^']+)'\)">[\s\S]*?)<span class="sr-t"[^>]*>[\s\S]*?<\/span>/g, (m, pre, code) => { const r = rows.find(x => x.code === code), it = (inventoryData || []).find(i => i.code === code); if(!r || !it) return m;
+      const full = nf92Full(it), pct = Math.max(2, Math.min(100, r.on / full * 100)), rop = Number(it.rop) || 0, rp = rop && rop < full ? rop / full * 100 : null;
+      return pre + `<span class="sr-t nf92-bar" aria-hidden="true"><i style="width:${pct.toFixed(1)}%;background:${NF92_COL[r.risk] || NF92_COL.n}"></i>${rp != null ? `<u style="left:${rp.toFixed(1)}%" title="Reorder at ${rop}"></u>` : ''}</span>`; });
+  h = h + (`<p class="nf92-axis">Each bar is what's on your shelf out of your <b>full level</b>. The black tick is your <b>reorder level</b>. Tap an item to change either one.</p>`);
+  return h; }; window.srSection = srSection; })();
+/* Home panel: full level + reorder level, both editable, saved straight away */
+async function nf92SetLevel(code, field, v){ const it = (inventoryData || []).find(i => i.code === code); if(!it) return; const n = Math.max(0, Math.round(Number(v) || 0));
+  if(field === 'max'){ it.maxLevel = n; it.maxLevelEnabled = n > 0; } else { it.rop = n; it.ropEnabled = true; }
+  try{ if(!nf92Demo() && it.id){ await sb.from('inventory_items').update(field === 'max' ? {max_level: n, max_level_enabled: n > 0} : {rop: n, rop_enabled: true}).eq('id', it.id); } }catch(e){}
+  try{ if(typeof scheduleNiftiSave === 'function') scheduleNiftiSave(); }catch(e){} try{ nf91SyncStatus(); }catch(e){} try{ srRefresh(); }catch(e){} try{ if(document.querySelector('#page-inventory.active')) renderInventoryTable(); }catch(e){}
+  showToast(field === 'max' ? `Full level for ${it.name}: ${n} ${nf92Unit(it)}. The bar now measures against this.` : `${it.name} turns red at ${n} ${nf92Unit(it)} or less.`, 'success'); }
+nf90SetRop = function(code, v){ return nf92SetLevel(code, 'rop', v); }; window.nf90SetRop = nf90SetRop;
+(function(){ const base = srPanel; srPanel = function(r){ let h = base.apply(this, arguments); const it = (inventoryData || []).find(i => i.code === r.code) || {}, u = nf92E(nf92Unit(it));
+  h = h.replace(/<div class="ed"><small>Reorder when down to<\/small>[\s\S]*?<\/b><\/div>/, `<div class="ed"><small>Full level (bar = 100%)</small><b><input type="number" min="0" inputmode="numeric" value="${nf92Full(it)}" aria-label="Full level" onchange="nf92SetLevel('${r.code}', 'max', this.value)"> ${u}</b></div><div class="ed"><small>Reorder when down to (turns red)</small><b><input type="number" min="0" inputmode="numeric" value="${Number(it.rop) || 0}" aria-label="Reorder level" onchange="nf92SetLevel('${r.code}', 'rop', this.value)"> ${u}</b></div>`);
+  return h; }; window.srPanel = srPanel; })();
+/* Stock table: one number ("240 pcs"), bar measured against the full level, colour = status */
+function nf92StockCells(){ const tb = document.querySelector('#page-inventory table tbody'); if(!tb) return; let rows = []; try{ rows = srRows(); }catch(e){ return; }
+  [...tb.querySelectorAll(':scope > tr')].forEach(tr => { const cell = tr.querySelector('.stock-cell'); if(!cell) return; const r = rows.find(x => tr.textContent.includes(x.name)); if(!r) return; const it = inventoryData.find(i => i.code === r.code); if(!it) return;
+    const k = r.on + '|' + nf92Full(it) + '|' + r.risk + '|' + it.rop; if(cell.dataset.nf92 === k) return; cell.dataset.nf92 = k;
+    const pct = Math.max(2, Math.min(100, r.on / nf92Full(it) * 100)), rp = it.rop && it.rop < nf92Full(it) ? it.rop / nf92Full(it) * 100 : null, inb = cell.querySelector('.nf-inb, [class*="inbound"]');
+    cell.innerHTML = `<div class="bar-wrap nf92-bar"><div class="bar-fill" style="width:${pct.toFixed(1)}%;background:${NF92_COL[r.risk] || NF92_COL.n}"></div>${rp != null ? `<u style="left:${rp.toFixed(1)}%"></u>` : ''}</div><div class="nf92-q">${r.on} ${nf92E(nf92Unit(it))}</div>`;
+    if(inb) cell.appendChild(inb); }); }
+(function(){ const b = renderInventoryTable; renderInventoryTable = function(){ const x = b.apply(this, arguments); try{ nf92StockCells(); nf92StockTidy(); }catch(e){} return x; }; window.renderInventoryTable = renderInventoryTable; })();
+/* Stock page: no "Count all stock"; Add items = type or import only */
+function nf92StockTidy(){ const pg = document.getElementById('page-inventory'); if(!pg) return;
+  pg.querySelectorAll('button').forEach(b => { if(/^Count all stock$/.test(b.textContent.trim()) && b.style.display !== 'none') b.style.setProperty('display', 'none', 'important'); }); }
+setInterval(() => { try{ if(document.querySelector('#page-inventory.active')){ nf92StockCells(); nf92StockTidy(); } nf92AddItemsTidy(); }catch(e){} }, 900);
+function nf92AddItemsTidy(){ }
+
+/* ================= Order popup "More": photos fold away (optional), the important parts first ================= */
+(function(){ const base = nfOpCardHtml; nfOpCardHtml = function(o, sell){ return `<details class="nf92-ph"><summary><b>Photos and proof</b><span>Optional. Add a photo of the signed receipt if you have one.</span></summary>${base.apply(this, arguments)}</details>`; }; window.nfOpCardHtml = nfOpCardHtml; })();
+
+/* ================= PAYROLL ================= */
+/* the "People on payroll" box was being cut by the 3-example limit */
+function nf92PayrollPills(){ const pg = document.getElementById('page-payroll'); if(!pg || !pg.classList.contains('active')) return;
+  pg.querySelectorAll('.nf86-cut').forEach(e => { const c = e.parentElement; if(c && c.dataset.nf86all !== '1') c.dataset.nf86all = '1'; e.classList.remove('nf86-cut'); });
+  pg.querySelectorAll('.nf86-seeall').forEach(b => b.remove()); }
+setInterval(() => { try{ nf92PayrollPills(); }catch(e){} }, 800);
+/* Pay your staff: entries. One entry = one pay (rate, days, extras, deductions) + the names it applies to. */
+const NF92P = {g: null};
+function nf92PrBlank(){ return {basis: 'day', rate: '', days: '', extra: '', contrib: '', other: '', names: []}; }
+function nf92PrFrom(){ const by = {}, out = [];
+  PRF.lines.forEach(l => { const n = String(l.staff_name || '').trim(); if(!n) return; const filled = Number(l.rate) > 0;
+    const k = filled ? [l.basis || 'day', l.rate, l.days, l.extra || '', l.contrib_employee || '', l.other_deduct || ''].join('|') : 'empty';
+    if(!by[k]){ by[k] = {basis: l.basis || 'day', rate: filled ? String(l.rate) : '', days: filled ? String(l.days || '') : '', extra: filled ? String(l.extra || '') : '', contrib: filled ? String(l.contrib_employee || '') : '', other: filled ? String(l.other_deduct || '') : '', names: []}; out.push(by[k]); }
+    by[k].names.push(n); });
+  return out.length ? out : [nf92PrBlank()]; }
+function nf92PrPeople(){ const s = new Set(); (NF92P.all || []).forEach(n => s.add(n)); PRF.lines.forEach(l => { if(String(l.staff_name || '').trim()) s.add(String(l.staff_name).trim()); }); return [...s]; }
+function nf92PrSync(){ if(!NF92P.g) return; const keep = {}; (NF92P.base || []).forEach(l => { keep[l.staff_name] = l; });
+  PRF.lines = NF92P.g.flatMap(g => g.names.map(n => Object.assign({contrib_employer: '', note: ''}, keep[n] || {}, {staff_name: n, basis: g.basis, rate: g.rate, days: g.days, extra: g.extra, contrib_employee: g.contrib, other_deduct: g.other, vale_deduct: keep[n] ? keep[n].vale_deduct || '' : ''}))); }
+function nf92PrLine(g, n){ const k = (NF92P.base || []).find(l => l.staff_name === n) || {}; return {basis: g.basis, rate: g.rate, days: g.days, extra: g.extra, contrib_employee: g.contrib, other_deduct: g.other, vale_deduct: k.vale_deduct || ''}; }
+(function(){ const old = prFormRender; prFormRender = function(){
+  if(PRF.orig) return old.apply(this, arguments);   // corrections keep the per-person form with the old values shown
+  if(!NF92P.g || NF92P.run !== PRF){ NF92P.run = PRF; NF92P.base = PRF.lines.map(l => Object.assign({}, l)); NF92P.all = PRF.lines.map(l => String(l.staff_name || '').trim()).filter(Boolean); NF92P.g = nf92PrFrom(); }
+  nf92PrSync(); const tot = PRF.lines.reduce((a, l) => a + prCalc(l).net, 0), inAny = new Set(NF92P.g.flatMap(g => g.names)), left = nf92PrPeople().filter(n => !inAny.has(n));
+  const m = String(APP_TODAY).slice(0, 7), pm = bkPrevMonth(m), eomOf = mm => { const x = new Date(mm + '-01T00:00:00'); return new Date(x.getFullYear(), x.getMonth() + 1, 0).toLocaleDateString('en-CA'); };
+  const periods = [[pm + '-16', eomOf(pm)], [m + '-01', m + '-15'], [m + '-16', eomOf(m)]], pl = ([a, b]) => new Date(a + 'T00:00:00').toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}) + '–' + Number(b.slice(8, 10));
+  const inp = (gi, k, ph, peso, lab) => `<label><small>${lab}</small><span class="nf86-pin">${peso ? '<em>₱</em>' : ''}<input inputmode="decimal" value="${nf92E(NF92P.g[gi][k] || '')}" placeholder="${ph}" oninput="NF92P.g[${gi}].${k}=this.value; nf92PrLive()"></span></label>`;
+  const entry = (g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + prCalc(nf92PrLine(g, n)).net, 0);
+    return `<section class="nf92-pe"><div class="h"><b>Entry ${gi + 1}</b><span>${g.names.length} ${g.names.length === 1 ? 'person' : 'people'} · total <b id="nf92PeT${gi}">${bkPeso(sum)}</b></span>${NF92P.g.length > 1 ? `<button type="button" class="x" onclick="NF92P.g.splice(${gi},1); prFormRender()" aria-label="Remove entry">Remove entry</button>` : ''}</div>
+      <div class="pay"><div class="seg"><button type="button" class="${g.basis !== 'month' ? 'on' : ''}" onclick="NF92P.g[${gi}].basis='day'; prFormRender()">Per day</button><button type="button" class="${g.basis === 'month' ? 'on' : ''}" onclick="NF92P.g[${gi}].basis='month'; prFormRender()">Per month</button></div>
+        <div class="g5">${inp(gi, 'rate', '0', 1, g.basis === 'month' ? 'Monthly rate' : 'Daily rate')}${inp(gi, 'days', g.basis === 'month' ? '0.5' : '0', 0, g.basis === 'month' ? 'Months (0.5 = half)' : 'Days worked')}${inp(gi, 'extra', '0', 1, 'Overtime or extra')}${inp(gi, 'contrib', '0', 1, 'SSS, PhilHealth, Pag-IBIG')}${inp(gi, 'other', '0', 1, 'Other deductions')}</div>
+        <div class="each" id="nf92PeE${gi}">Each person: pay <b>${bkPeso(c.gross)}</b> − deductions <b>${bkPeso((Number(g.contrib) || 0) + (Number(g.other) || 0))}</b> = take home <b>${bkPeso(c.net)}</b></div></div>
+      <div class="who"><span class="lb">Applies to</span>${g.names.map((n, ni) => { const v = Number(((NF92P.base || []).find(l => l.staff_name === n) || {}).vale_deduct) || 0; return `<span class="chip">${nf92E(n)}${v ? ` <small>− ${bkPeso(v)} advance</small>` : ''}<button type="button" onclick="NF92P.g[${gi}].names.splice(${ni},1); prFormRender()" aria-label="Remove ${nf92E(n)}">✕</button></span>`; }).join('')}
+        ${left.length ? `<select onchange="if(this.value==='*'){ NF92P.g[${gi}].names.push(...nf92PrLeft()); } else if(this.value){ NF92P.g[${gi}].names.push(this.value); } prFormRender()" aria-label="Add a person"><option value="">+ Add people</option>${left.length > 1 ? `<option value="*">Everyone not in an entry (${left.length})</option>` : ''}${left.map(n => `<option>${nf92E(n)}</option>`).join('')}</select>` : ''}
+        <span class="nw"><input placeholder="New name" aria-label="New name" onkeydown="if(event.key==='Enter'&&this.value.trim()){ NF92P.all.push(this.value.trim()); NF92P.g[${gi}].names.push(this.value.trim()); prFormRender(); }"></span></div></section>`; };
+  slModal('prModal', `<div class="sl-sheet-h"><b>${PRF.id ? 'Payroll (draft)' : 'Pay your staff'}</b><button class="sl-x" onclick="slClose('prModal')">✕</button></div>
+    <div class="nf86-prf nf92-prf">
+      <div class="per"><span class="lb">Pay period</span><div class="qk">${periods.map(p => `<button type="button" class="${PRF.from === p[0] && PRF.to === p[1] ? 'on' : ''}" onclick="PRF.from='${p[0]}'; PRF.to='${p[1]}'; prFormRender()">${pl(p)}</button>`).join('')}</div>
+        <div class="dt"><input type="date" value="${PRF.from}" onchange="PRF.from=this.value" aria-label="From"><span>to</span><input type="date" value="${PRF.to}" onchange="PRF.to=this.value" aria-label="To"></div></div>
+      <p class="nf92-tip">People with the same pay go in one entry. Someone with a different rate or days? Remove them here and add a new entry for them.</p>
+      ${NF92P.g.map(entry).join('')}
+      <button type="button" class="nf86-add" onclick="NF92P.g.push(nf92PrBlank()); prFormRender()">+ Add an entry (different pay)</button>
+      ${left.length ? `<div class="nf92-left"><b>Not in any entry, so not paid this time:</b> ${left.map(nf92E).join(', ')}</div>` : ''}
+      <div class="tot"><span>Total take-home pay · ${inAny.size} ${inAny.size === 1 ? 'person' : 'people'}</span><b id="prTot">${bkPeso(tot)}</b></div>
+      <div class="pf"><span class="lb">Paid from</span><span class="seg">${[['cash', 'Cash drawer'], ['gcash', 'GCash'], ['bank', 'Bank']].map(([k, l]) => `<button type="button" class="${(PRF.payFrom || 'cash') === k ? 'on' : ''}" onclick="PRF.payFrom='${k}'; prFormRender()">${l}</button>`).join('')}</span></div>
+      <div class="sl-err" id="prErr">${nf92E(PRF.err || '')}</div>
+      <div class="ac"><button class="btn btn-outline" onclick="nf92PrSync(); prSave(false)" ${PRF.saving ? 'disabled' : ''}>Save as draft</button><button class="btn btn-primary" onclick="nf92PrSync(); nf86PrPay()" ${PRF.saving ? 'disabled' : ''}>${PRF.saving ? 'Saving…' : `Pay ${bkPeso(tot)} now`}</button></div>
+    </div>`);
+  const sh = document.querySelector('#prModal .sl-sheet'); if(sh) sh.classList.add('nf86-sheet', 'nf92-sheet'); };
+  prFormRender._nf86 = 1; window.prFormRender = prFormRender; })();
+function nf92PrLeft(){ const inAny = new Set(NF92P.g.flatMap(g => g.names)); return nf92PrPeople().filter(n => !inAny.has(n)); }
+function nf92PrLive(){ nf92PrSync(); NF92P.g.forEach((g, gi) => { const one = nf92PrLine(g, g.names[0] || ''), c = prCalc(Object.assign({}, one, {vale_deduct: ''})), sum = g.names.reduce((a, n) => a + prCalc(nf92PrLine(g, n)).net, 0);
+    const e = document.getElementById('nf92PeE' + gi); if(e) e.innerHTML = `Each person: pay <b>${bkPeso(c.gross)}</b> − deductions <b>${bkPeso((Number(g.contrib) || 0) + (Number(g.other) || 0))}</b> = take home <b>${bkPeso(c.net)}</b>`;
+    const t = document.getElementById('nf92PeT' + gi); if(t) t.textContent = bkPeso(sum); });
+  const tot = PRF.lines.reduce((a, l) => a + prCalc(l).net, 0), t = document.getElementById('prTot'); if(t) t.textContent = bkPeso(tot);
+  const b = document.querySelector('#prModal .nf92-prf .ac .btn-primary'); if(b && !PRF.saving) b.textContent = `Pay ${bkPeso(tot)} now`; }
+(function(){ const s = prSave; prSave = function(){ try{ if(!PRF.orig) nf92PrSync(); }catch(e){} return s.apply(this, arguments); }; window.prSave = prSave; })();
+(function(){ const n = prNew; prNew = function(){ NF92P.g = null; return n.apply(this, arguments); }; window.prNew = prNew; const o = prOpenRun; prOpenRun = function(){ NF92P.g = null; return o.apply(this, arguments); }; window.prOpenRun = prOpenRun; })();
+/* Getting paid: status chips carry their word as a key so each gets its own colour */
+function nf92Chips(){ document.querySelectorAll('#page-collections .rw > .chip:not([data-k])').forEach(c => { c.dataset.k = c.textContent.trim().toLowerCase(); }); }
+setInterval(() => { try{ if(document.querySelector('#page-collections.active')) nf92Chips(); }catch(e){} }, 900);
+
+/* ================= Import data: the list shows everything on file, not only what was imported ================= */
+function nf92Fd(d){ try{ return nf91Fmt(String(d || '').slice(0, 10)); }catch(e){ return String(d || ''); } }
+function nf92OnFile(k){ const out = [], P = n => nf91P(n);
+  try{
+    if(k === 'sales') bkLiveSales().filter(s => s.note !== 'Imported').forEach(s => { const l = (s.lines || [])[0] || {}, more = (s.lines || []).length > 1 ? ` +${s.lines.length - 1} more` : '';
+      out.push({id: s.id, date: s.date, src: 'Walk-in sales', locked: '—', cells: [nf92Fd(s.date), (l.product || 'Item') + more, String(l.qty || ''), P(l.unitPrice), s.customer || 'Walk-in', s.paidWith === 'credit' ? 'Utang' : 'Paid']}); });
+    if(k === 'exp') BK.expenses.filter(e => !e.deletedAt && !/^Imported/.test(e.note || '') && !(e.category === 'Supplier bill' && e.paidFrom === 'credit')).forEach(e => {
+      out.push({id: e.id, date: e.date, src: 'Expenses', locked: '—', cells: [nf92Fd(e.date), e.category, P(e.amount), e.vendor || '—', e.paidFrom === 'bank' ? 'Bank' : e.paidFrom === 'gcash' ? 'GCash' : e.paidFrom === 'credit' ? 'Not paid yet' : 'Cash']}); });
+    if(k === 'bills'){ BK.expenses.filter(e => !e.deletedAt && !/^Imported/.test(e.note || '') && e.category === 'Supplier bill' && e.paidFrom === 'credit').forEach(e => out.push({id: e.id, date: e.date, src: 'Expenses', locked: '—', cells: [e.vendor || '—', P(e.amount), nf92Fd(e.date), '—', e.note || '—']}));
+      (typeof getBuyerPOs === 'function' ? getBuyerPOs() : []).filter(po => po.invoice && po.status !== 'cancelled').forEach(po => { let bal = 0; try{ bal = computeInvoicePayments(po).balance; }catch(e){} if(!(bal > 0.5)) return;
+        out.push({id: po.id, date: po.invoice.issuedDate || po.createdDate, src: 'Delivery orders', locked: '—', cells: [po.supplierName || '—', P(bal), nf92Fd(po.invoice.issuedDate || po.createdDate), nf92Fd(po.invoice.dueDate) || '—', String(po.poNumber || '').replace(/^PO-\d{4}-/, 'Order ')]}); }); }
+    if(k === 'utang'){ (typeof getSupplierPOs === 'function' ? getSupplierPOs() : []).filter(po => po.invoice && po.status !== 'cancelled' && !/^IMP-/.test(String(po.customerRef || po.invoice.number || ''))).forEach(po => { let bal = 0; try{ bal = computeInvoicePayments(po).balance; }catch(e){} if(!(bal > 0.5)) return;
+        out.push({id: po.id, date: po.invoice.issuedDate || po.createdDate, src: po.invoice.opening ? 'Getting paid (balance from before)' : 'Delivery orders', locked: '—', cells: [po.buyerName || '—', P(bal), nf92Fd(po.invoice.issuedDate || po.createdDate), nf92Fd(po.invoice.dueDate) || '—', '—']}); });
+      bkLiveSales().filter(s => s.paidWith === 'credit' && s.note !== 'Imported').forEach(s => { const paid = (s.payments || []).reduce((a, p) => a + (Number(p.amount) || 0), 0), bal = (Number(s.total) || 0) - paid; if(!(bal > 0.5)) return;
+        out.push({id: s.id, date: s.date, src: 'Walk-in sales (utang)', locked: '—', cells: [s.customer || 'Walk-in', P(bal), nf92Fd(s.date), '—', '—']}); }); }
+    if(k === 'stock') (inventoryData || []).filter(i => !(i._nf91imp || (i.meta && i.meta.imported))).forEach(i => out.push({id: i.code, date: '', src: 'Stock', locked: '—', cells: [i.name, String(i.onHand) + ' ' + (i.unit || 'pcs'), i.unit || 'pcs', i.sellPrice ? P(i.sellPrice) : '—', i.unitCost ? P(i.unitCost) : '—']}));
+  }catch(e){ console.warn('nf92OnFile', e); }
+  return out.sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))); }
+
+/* ================= Links in reminders: set the official web address here once it's live (e.g. 'https://nifti.ph/').
+   Every reminder, pay link and store link then uses it. Each customer's link stays unique (#ut/<their code>). ================= */
+const NIFTI_PUBLIC_URL = '';
+appBaseUrl = function(){ return NIFTI_PUBLIC_URL || (location.origin + location.pathname); }; window.appBaseUrl = appBaseUrl;
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
