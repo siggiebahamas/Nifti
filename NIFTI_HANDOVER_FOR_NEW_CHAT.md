@@ -892,3 +892,17 @@ New: `dev/src/u86_app.py` (injects `r86.css/js`). No migrations. `sw.js` → nif
 - Demo who-owes: late and due-in-7-days capped at 3 each (nf82Open wrapper moves extra rows' dates).
 - Cash, bank & deposits (nf93BankRender replaces nf87BankRender): flow strip 1 Cash with team → 2 Deposited, not checked → 3 Not in bank statement (opens nf87Unmatched). Under it one table at a time (tabs: Cash with the team / Deposits / Payments 30 days), search box, 10 rows then "Show 25 more". Container query stacks it in narrow columns.
 - Deliveries: stop cards rebuilt (nf75StopCard override) — same height, status pill (yellow/green/red), Items / Money / Address box, always filled ("Nothing to collect", "Payment pickup only"). Driver and "why not done" moved to the stop popup (nf45StopOpen override: status, reason box, Driver, Money, Where + Maps/Call, To deliver table, actions incl. Change day or rider).
+
+## 31. Round 94 (Dec 2026)
+
+Files: `dev/src/r94.js/.css` (stock rule + order builder), `r94b.js/.css` (payroll popup), `r94c.js/.css` (Payments rows, Deliveries, Online store owner page), `u94_app.py` loads all six. `u99zz_pet.py` runs last and renames the demo to a pet food store (exact string swaps over the final HTML). `store.js` (the buyer page at /s/<slug>/) has the store features. sw.js cache: `nifti-app-v94`.
+
+- **What runs out:** colour = quantity left as % of the full level. Red below 20%, yellow below 50%, green above. A restock number set on the Stock page (saved in `bkSettings().stock_restock`) replaces the 20% red line for that item. A black line marks the restock level on every bar. Real accounts: an item with no full level takes its current stock as full.
+- **One order screen:** `nf88Paint` override. Walk-in sale / Delivery order switch on the sell side; line subtotals; "When do they need it?" box; walk-in shows payment + change. `openQuickSale` opens it in walk-in mode.
+- **Lag fix:** several page-wide MutationObservers were rewriting the same value forever (r22 nf22Words, r83 orders header, r43 pills). Rule: always compare before writing innerHTML/textContent/nodeValue/dataset.
+- **Delivery orders:** the 3-example cut no longer hides orders (`nf94OrdersAll`).
+- **Payroll popup:** `NF94P = {g: rates, p: people}`. Days to pay come from the date range minus Saturdays/Sundays (toggles) and holidays. Rates are set once (Rate A, B…); the roster (search, filters, tick to pay, own days, advance to take back) assigns them. `nf92PrSync` now calls `nf94PrSync`. Corrections of paid payroll still use the old per-person form.
+- **Payments:** red is `#FEE2E2` (same as Home). Rows show amount with the status chip under it (container query for narrow columns).
+- **Deliveries:** bigger name/status/button; card details are label-left, value-right; popup uses line items (`dl.li`).
+- **Online store (DB migration `r94_store_options`):** `set_store` now keeps `hidden`, `sold_out`, `cats`, `cutoff`, `pickup`, `pickup_where`, `delivery_fee`, `confirm_msg`. `get_store` returns them plus `category` and `sold_out` per item (sold out = manual list OR total stock ≤ 0 in inventory_items, via `nifti_store_soldout`). `submit_store_order_v2` refuses sold-out items, handles `p_area='Pickup'` (free, needs pickup on) and `p_area='Delivery'` (flat fee), tags after-cut-off orders, and returns `confirm_msg`, `pickup_where`, `after_cutoff`.
+- **Tests:** t92/t93 updated for pet names and the new payroll; contrast.js popup step uses the new order screen.

@@ -393,7 +393,7 @@ async function nfwCreate(){
     } else {
       if(NFW.newWho){ buyerId = 'buy_new_' + Date.now(); buyersData.push({id: buyerId, name: NFW.name, category: 'New customer', score: null, tier: 'mid', orders: 1, lastOrder: 'Today', since: APP_TODAY, isOutside: true, phone: NFW.phone}); } else buyerId = NFW.who;
       buyerName = (buyersData.find(b => b.id === buyerId) || {}).name || NFW.name;
-      poId = 'po_cpo_' + Date.now(); poNumber = 'PO-2026-0' + (900 + Math.floor(Math.random() * 90));
+      poId = 'po_cpo_' + Date.now(); poNumber = 'PO-' + String(APP_TODAY).slice(0, 4) + '-' + String(1 + Math.max(900, ...purchaseOrders.map(p => Number(String(p.poNumber || '').split('-').pop()) || 0))).padStart(4, '0');
       purchaseOrders.push({id: poId, poNumber, buyerId, buyerName, supplierId: ME_SUPPLIER, supplierName: selfName(), type: 'local', status: NFW.tentative ? 'quote' : 'confirmed', currency: 'PHP', taxRate: NFW.vat ? 0.12 : 0,
         quote: NFW.tentative ? {sent_at: APP_TODAY, hold_until: holdUntil, allow_edit: true, nudges: []} : null, lineItems: items, createdDate: APP_TODAY, requestedDeliveryDate: NFW.neededBy || null, deliveryAddress: NFW.address || null, notes: '', customerRef: NFW.ref || null, atRisk: false, documents: [],
         history: [{date: APP_TODAY, time: nfwTimeNow(), actor: 'supplier', action: `📄 Entered from ${buyerName}'s order${NFW.ref ? ' #' + NFW.ref : ''} by ${slMemberName()} · ${NFW.tentative ? 'waiting for their OK' : 'confirmed'}`}]});

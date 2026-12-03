@@ -132,9 +132,9 @@ function nf22Words(root){
   const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null); const fix = [];
   while(w.nextNode()){ const n = w.currentNode, v = n.nodeValue; if(!v || v.length > 400) continue;
     if(/(\b\d+d\b)|~\d|(\d)\.0 days/.test(v) && !n.parentElement.closest('input,textarea,script,style,svg,code,.nf22-keep')) fix.push(n); }
-  fix.forEach(n => { n.nodeValue = n.nodeValue
+  fix.forEach(n => { const nv = n.nodeValue
     .replace(/\b1d\b/g, '1 day').replace(/\b(\d+)d\b/g, '$1 days')
-    .replace(/~\s?(\d+)\.0 days/g, 'about $1 days').replace(/~\s?(\d+(?:\.\d)?) days/g, 'about $1 days').replace(/(\d)\.0 days/g, '$1 days'); });
+    .replace(/~\s?(\d+)\.0 days/g, 'about $1 days').replace(/~\s?(\d+(?:\.\d)?) days/g, 'about $1 days').replace(/(\d)\.0 days/g, '$1 days'); if(nv !== n.nodeValue) n.nodeValue = nv; });
 }
 function nf22Zeros(root){
   root.querySelectorAll(':is(.sl-tile,.bk-tile,.nf-tile) > :is(b,strong,.v,.val)').forEach(v => {

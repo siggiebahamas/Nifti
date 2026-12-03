@@ -1,0 +1,70 @@
+/* ===== R94 · Payments rows: bigger text, amount with its status chip under it ===== */
+html body .nf93-tbl .tr.r94{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(150px,auto) !important;gap:16px;padding:14px 16px;align-items:center;}
+html body .nf93-tbl.t-cash .tr.r94{grid-template-columns:minmax(0,1.5fr) minmax(0,1.1fr) minmax(150px,auto) auto !important;}
+html body .nf93-tbl .tr.r94 .who{display:flex;align-items:center;gap:12px;min-width:0;} html body .nf93-tbl .tr.r94 .who > span{display:grid;gap:2px;min-width:0;}
+html body .nf93-tbl .tr.r94 .who i{width:40px;height:40px;font-size:17px;} html body .nf93-tbl .tr.r94 .who i.b{background:#EAF2FD;color:#0B0F14;}
+html body .nf93-tbl .tr.r94 .who b{font-size:17.5px;font-weight:800;color:#0B0F14;}
+html body .nf93-tbl .tr.r94 small{font-size:14.5px;color:#0B0F14;line-height:1.35;}
+html body .nf93-tbl .tr.r94 .mid{display:grid;gap:1px;min-width:0;} html body .nf93-tbl .tr.r94 .mid small:first-child{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;} html body .nf93-tbl .tr.r94 .mid b{font-size:16.5px;font-weight:800;}
+html body .nf93-tbl .tr.r94 .end{display:grid;justify-items:end;gap:6px;text-align:right;}
+html body .nf93-tbl .tr.r94 .amt{font-size:23px;font-weight:800;white-space:nowrap;color:#0B0F14;}
+html body .nf93-tbl .tr.r94 .pl{font-size:14px;padding:5px 12px;color:#0B0F14;}
+html body .nf93-tbl .tr.r94 .act .nf82-btn{min-height:44px;font-size:15px;}
+html body .nf93-bank{container-type:inline-size;}
+@container (max-width:720px){
+  html body .nf93-tbl .tr.r94,html body .nf93-tbl.t-cash .tr.r94{grid-template-columns:minmax(0,1fr) auto !important;gap:8px 12px;}
+  html body .nf93-tbl .tr.r94 > .who{grid-column:1;grid-row:1;} html body .nf93-tbl .tr.r94 > .end{grid-column:2;grid-row:1 / span 2;align-self:start;}
+  html body .nf93-tbl .tr.r94 > .mid{grid-column:1;grid-row:2;font-size:14px;} html body .nf93-tbl .tr.r94 > .act{grid-column:1 / -1;grid-row:3;justify-self:start;}
+  html body .nf93-tbl .tr.r94 .amt{font-size:20px;} html body .nf93-tbl .tr.r94 > .mid,html body .nf93-tbl .tr.r94 > .act{padding-left:52px;}
+}
+@media(max-width:760px){ html body .nf93-tbl .tr.r94,html body .nf93-tbl.t-cash .tr.r94{grid-template-columns:minmax(0,1fr) auto !important;}
+  html body .nf93-tbl .tr.r94 > .who{grid-column:1;grid-row:1;} html body .nf93-tbl .tr.r94 > .end{grid-column:2;grid-row:1 / span 2;align-self:start;} html body .nf93-tbl .tr.r94 > .mid{grid-column:1;grid-row:2;} html body .nf93-tbl .tr.r94 > .act{grid-column:1 / -1;grid-row:3;justify-self:start;} }
+
+/* ===== R94 · Deliveries: bigger name, status and button text; detail lines use the full width; popup as line items ===== */
+html body #page-routes .nf93-sc header b{font-size:19px !important;line-height:1.25;}
+html body #page-routes .nf93-sc header em{font-size:15px !important;padding:5px 12px !important;}
+html body #page-routes .nf93-sc header .dot{width:30px;height:30px;font-size:15px;}
+html body #page-routes .nf93-sc dl{gap:8px !important;padding:12px 14px !important;}
+html body #page-routes .nf93-sc dl div{grid-template-columns:auto minmax(0,1fr) !important;gap:12px !important;align-items:baseline !important;}
+html body #page-routes .nf93-sc dt{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;white-space:nowrap;align-self:center;}
+html body #page-routes .nf93-sc dd{text-align:right;font-size:15.5px !important;white-space:normal !important;overflow:visible !important;overflow-wrap:anywhere;}
+html body #page-routes .nf93-sc .nf85-sa,html body #page-routes .nf93-sc .nf85-sa *{font-size:16.5px !important;font-weight:800 !important;}
+html body #page-routes .nf75-sc button.nf82-btn,html body #page-routes .nf75-sc .nf85-sa button{font-size:16.5px !important;font-weight:800 !important;}
+html body .nf93-stop .hd .pl{font-size:15px;padding:5px 14px;} html body .nf93-stop .hd{font-size:15.5px;}
+html body .nf93-stop dl.li{margin:0;display:grid;border-top:1px solid #E4E8E6;}
+html body .nf93-stop dl.li > div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:12px 2px;border-bottom:1px solid #E4E8E6;}
+html body .nf93-stop dl.li dt{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;color:#0B0F14;padding-top:3px;}
+html body .nf93-stop dl.li dd{margin:0;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-width:0;}
+html body .nf93-stop dl.li dd b{font-size:17px;font-weight:800;color:#0B0F14;display:inline-flex;align-items:center;gap:8px;overflow-wrap:anywhere;} html body .nf93-stop dl.li dd b.m{color:#B42318;}
+html body .nf93-stop dl.li dd > span{font-size:15px;color:#0B0F14;}
+html body .nf93-stop dl.li dd b i{font-style:normal;width:30px;height:30px;border-radius:50%;background:#E8F3EC;color:#14532D;font-size:12px;font-weight:800;display:grid;place-items:center;flex:none;}
+html body .nf93-stop dl.li .ac{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 0 auto;}
+@media(max-width:600px){ html body .nf93-stop dl.li > div{grid-template-columns:1fr;gap:4px;} html body .nf93-stop dl.li .ac{margin:4px 0 0;} }
+
+/* ===== R94 · Online store owner page ===== */
+html body .nf94-st .nf94-tf{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 10px;}
+html body .nf94-st .nf94-tf input{flex:1 1 220px;min-width:0;height:42px;border:1.5px solid #D0D5DD;border-radius:999px;padding:0 16px;font:inherit;font-size:15px;color:#0B0F14;box-sizing:border-box;}
+html body .nf94-st .nf94-tf > span:not(.nf94-ck){font-weight:800;font-size:14px;}
+html body .nf94-st .nf94-ck{display:flex;gap:6px;flex-wrap:wrap;} html body .nf94-st .nf94-ck button{border:1.5px solid #D0D5DD;background:#FFFFFF;border-radius:999px;padding:6px 12px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#0B0F14;} html body .nf94-st .nf94-ck em{font-style:normal;font-size:14px;color:#0B0F14;}
+html body .nf94-st .nf94-cat{width:100%;min-width:110px;height:38px;border:1.5px solid #D0D5DD;border-radius:10px;padding:0 10px;font:inherit;font-size:14.5px;color:#0B0F14;box-sizing:border-box;background:#FFFFFF;}
+html body .nf94-st .nf94-so{font-size:12.5px;font-weight:800;background:#FEE2E2;color:#0B0F14;border-radius:999px;padding:2px 9px;margin-left:4px;white-space:nowrap;}
+html body .nf94-st .nf94-auto{font-size:13px;font-weight:800;color:#0B0F14;background:#FEE2E2;border-radius:999px;padding:4px 10px;white-space:nowrap;}
+html body .nf94-st tr.so td.nm b{color:#0B0F14;}
+html body .nf94-op .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:12px;}
+html body .nf94-op .g > label,html body .nf94-op .g > .pk{display:grid;gap:6px;align-content:start;border:1px solid #E4E8E6;border-radius:12px;padding:12px 14px;min-width:0;}
+html body .nf94-op .g b{font-size:15.5px;color:#0B0F14;} html body .nf94-op .g small{font-size:14px;color:#0B0F14;line-height:1.35;}
+html body .nf94-op .g input[type=time],html body .nf94-op .g .pk > input,html body .nf94-op textarea{height:44px;border:1.5px solid #D0D5DD;border-radius:10px;padding:0 12px;font:inherit;font-size:16px;color:#0B0F14;box-sizing:border-box;width:100%;background:#FFFFFF;}
+html body .nf94-op textarea{height:auto;padding:10px 12px;resize:vertical;line-height:1.4;}
+html body .nf94-op .g .pk > input:disabled{background:#F7F9FB;}
+html body .nf94-op .tg{display:flex;align-items:center;gap:8px;cursor:pointer;} html body .nf94-op .tg input{width:20px;height:20px;accent-color:#1F6B45;margin:0;}
+html body .nf94-op .cf{grid-column:1 / -1;}
+html body .nf94-op .cf .pv{display:grid;gap:4px;background:#E8F3EC;border:1px solid #B7E1C6;border-radius:10px;padding:10px 12px;} html body .nf94-op .cf .pv span{font-size:15.5px;font-weight:600;color:#0B0F14;white-space:pre-line;}
+@media(max-width:760px){ html body .nf94-op .g{grid-template-columns:1fr;} }
+html body .nf94-op .g{grid-template-columns:repeat(3,minmax(0,1fr));}
+html body .nf94-op .g small{font-size:14px !important;font-weight:500 !important;}
+@media(max-width:1100px){ html body .nf94-op .g{grid-template-columns:repeat(2,minmax(0,1fr));} html body .nf94-op .g > .pk{grid-column:1 / -1;} }
+@media(max-width:760px){ html body .nf94-op .g{grid-template-columns:1fr;} }
+html body #page-routes .nf93-sc header{min-height:50px !important;}
+html body #page-routes .nf93-sc header b{-webkit-line-clamp:2;}
+html body #page-routes .nf93-sc{min-height:236px !important;}
+html body #page-routes .nf93-sc dd{white-space:nowrap !important;overflow:hidden !important;text-overflow:ellipsis !important;}

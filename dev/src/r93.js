@@ -88,7 +88,7 @@ try{ NF45_AFTER.push(page => { try{ nf93Rename(); if(page) nf93RenameIn(page); }
 try{ NF91I_K.utang.goes = 'Payments'; }catch(e){}
 
 /* ================= Theme 1: one bar split by status, three boxes, biggest first ================= */
-const NF93C3 = {r: '#F7B9B2', y: '#FFE38A', g: '#B7E4C7', n: '#D9DEE5'};
+const NF93C3 = {r: '#FEE2E2', y: '#FFE38A', g: '#B7E4C7', n: '#D9DEE5'};
 function nf93P(n){ return '₱' + Math.round(Number(n) || 0).toLocaleString('en-PH'); }
 function nf93Bar(parts){ const tot = parts.reduce((a, p) => a + p.v, 0) || 1; return `<div class="nf93-bar" role="img" aria-label="${parts.map(p => p.l + ' ' + Math.round(p.v / tot * 100) + ' percent').join(', ')}">${parts.filter(p => p.v > 0).map(p => `<i style="width:${(p.v / tot * 100).toFixed(2)}%;background:${p.c}" title="${nf93E(p.l)}"></i>`).join('')}</div>`; }
 function nf93Tiles(parts){ return `<div class="nf93-t3">${parts.map(p => `<div class="t" style="background:${p.c}"><small>${nf93E(p.l)}</small><b>${p.money === false ? p.v : nf93P(p.v)}</b><span>${nf93E(p.n)}</span></div>`).join('')}</div>`; }
@@ -154,20 +154,28 @@ function nf93BankRender(host){
   const tabs = [['cash', 'Cash with the team', R.cash.length], ['deps', 'Deposits', R.deps.length], ['pays', 'Payments, last 30 days', R.pays.length]];
   let head = '', body = '', total = 0, empty = '';
   if(NF93B.tab === 'cash'){ total = R.cash.length; empty = 'All cash is in the bank.';
-    head = '<span>Who has it</span><span>Payments</span><span>Oldest</span><span class="r">Amount</span><span></span>';
-    body = cut(R.cash).map(r => `<div class="tr"><span class="who"><i>${nf87E(String(r.h).slice(0, 1))}</i><b>${nf87E(r.h)}</b></span><span>${r.n}</span><span>${nf87E(nf85Day(r.old))}${r.road ? ' · on the road' : ''}</span><b class="r">${nf93P(r.a)}</b><span class="r"><button type="button" class="nf82-btn p" onclick="colDeposit()">Record deposit</button></span></div>`).join('');
+    head = '';
+    body = cut(R.cash).map(r => { const d = Math.max(0, slDaysAgo(r.old)), from = [...new Set(r.xs.map(x => (x.po && x.po.buyerName) || 'Walk-in'))], c = d <= 1 ? NF93C3.g : d <= 3 ? NF93C3.y : NF93C3.r;
+      return `<div class="tr r94"><span class="who"><i>${nf87E(String(r.h).slice(0, 1))}</i><span><b>${nf87E(r.h)}</b><small>${nf93Pp(r.n, 'payment', 'payments')} from ${nf87E(from.slice(0, 2).join(', '))}${from.length > 2 ? ` +${from.length - 2} more` : ''}</small></span></span>
+        <span class="mid"><small>Holding since</small><b>${nf87E(nf85Day(r.old))}</b><small>${d === 0 ? 'today' : d === 1 ? '1 day ago' : d + ' days ago'}${r.road ? ' · still on the road' : ' · not deposited yet'}</small></span>
+        <span class="end"><b class="amt">${nf93P(r.a)}</b><em class="pl" style="background:${c}">Cash · ${d <= 1 ? 'fresh' : 'held ' + d + ' days'}</em></span>
+        <span class="act"><button type="button" class="nf82-btn p" onclick="colDeposit()">Record deposit</button></span></div>`; }).join('');
   } else if(NF93B.tab === 'deps'){ total = R.deps.length; empty = 'No deposits yet.';
-    head = '<span>Date</span><span>Bank · slip no.</span><span>Recorded by</span><span class="r">Amount</span><span class="r">Status</span>';
-    body = cut(R.deps).map(d => `<div class="tr ck" onclick="nf87DepOpen('${d.id}')"><span>${nf87E(nf85Day(d.deposited_on))}</span><span><b>${nf87E(d.bank || 'Bank')}</b>${d.reference ? ' #' + nf87E(d.reference) : ''}${d.note ? `<em class="bad">${nf87E(d.note)}</em>` : ''}</span><span>${nf87E(d.created_by || 'staff')}</span><b class="r">${nf93P(d.amount)}</b><span class="r"><em class="pl" style="background:${d.checked_by ? NF93C3.g : NF93C3.y}">${d.checked_by ? 'Checked' : 'Not checked'}</em></span></div>`).join('');
+    head = '';
+    body = cut(R.deps).map(d => `<div class="tr r94 ck" onclick="nf87DepOpen('${d.id}')"><span class="who"><i class="b">₱</i><span><b>${nf87E(d.bank || 'Bank')}${d.reference ? ' · slip #' + nf87E(d.reference) : ''}</b><small>Recorded by ${nf87E(d.created_by || 'staff')}${(d.edits || []).length ? ` · edited ${d.edits.length}×` : ''}</small>${d.note ? `<em class="bad">${nf87E(d.note)}</em>` : ''}</span></span>
+        <span class="mid"><small>Deposited</small><b>${nf87E(nf85Day(d.deposited_on))}</b><small>${d.checked_by ? 'Checked by ' + nf87E(d.checked_by) : 'Waiting for someone to check the slip'}</small></span>
+        <span class="end"><b class="amt">${nf93P(d.amount)}</b><em class="pl" style="background:${d.checked_by ? NF93C3.g : NF93C3.y}">${d.checked_by ? 'Checked' : 'Not checked'}</em></span></div>`).join('');
   } else { total = R.pays.length; empty = 'No payments in the last 30 days.';
-    head = '<span>Date</span><span>Customer · order</span><span>How · who got it</span><span class="r">Amount</span><span class="r">Status</span>';
-    body = cut(R.pays).map(x => `<div class="tr ck" onclick="openOrderDetailModal('${x.po.id}', true)"><span>${nf87E(nf85Day(x.date))}</span><span><b>${nf87E(x.po.buyerName)}</b> · ${nf87E(String(x.po.poNumber || '').replace(/^PO-\d{4}-/, 'Order '))}</span><span>${nf87E(PAYMENT_METHOD_LABELS[x.method] || x.method)} · ${nf87E(x.collector)}</span><b class="r">${nf93P(x.amount)}</b><span class="r"><em class="pl" style="background:${x.pending ? NF93C3.y : !x.counted ? NF93C3.r : NF93C3.g}">${x.pending ? 'To confirm' : !x.counted ? 'Rejected' : x.method === 'cash' ? 'Cash' : 'Confirmed'}</em></span></div>`).join('');
+    head = '';
+    body = cut(R.pays).map(x => `<div class="tr r94 ck" onclick="openOrderDetailModal('${x.po.id}', true)"><span class="who"><i>${nf87E(String(x.po.buyerName || '?').slice(0, 1))}</i><span><b>${nf87E(x.po.buyerName)}</b><small>${nf87E(String(x.po.poNumber || '').replace(/^PO-\d{4}-/, 'Order '))} · paid ${nf87E(nf85Day(x.date))}</small></span></span>
+        <span class="mid"><small>How</small><b>${nf87E(PAYMENT_METHOD_LABELS[x.method] || x.method)}${x.ref ? ' · ref ' + nf87E(x.ref) : ''}</b><small>${/^paid online$/i.test(String(x.collector || '')) ? 'Paid online by the customer' : 'Received by ' + nf87E(x.collector)}</small></span>
+        <span class="end"><b class="amt">${nf93P(x.amount)}</b><em class="pl" style="background:${x.pending ? NF93C3.y : !x.counted ? NF93C3.r : NF93C3.g}">${x.pending ? 'To confirm' : !x.counted ? 'Rejected' : x.method === 'cash' ? 'Cash' : 'Confirmed'}</em></span></div>`).join('');
   }
   const shown = demo ? Math.min(3, total) : Math.min(NF93B.n, total);
   host.innerHTML = `<div class="nf93-bank" data-nf86all="1">${flow}
     <div class="nf93-bt"><div class="tb">${tabs.map(([k, l, n]) => `<button type="button" class="${NF93B.tab === k ? 'on' : ''}" onclick="nf93BankTab('${k}')">${l} <em>${n}</em></button>`).join('')}</div>
       <input type="search" id="nf93BkQ" placeholder="Search name, bank, slip no., amount" value="${nf87E(NF93B.q)}" oninput="NF93B.q = this.value; NF93B.n = 10; nf93BankSoft()"></div>
-    <div class="nf93-tbl t-${NF93B.tab}"><div class="th">${head}</div>${body || `<p class="em">${empty}</p>`}</div>
+    <div class="nf93-tbl t-${NF93B.tab}">${head ? `<div class="th">${head}</div>` : ''}${body || `<p class="em">${empty}</p>`}</div>
     <div class="nf93-bf"><span>Showing ${shown} of ${total}</span>${!demo && total > NF93B.n ? `<button type="button" class="nf82-btn s" onclick="NF93B.n += 25; nf87BankRefresh()">Show 25 more</button>` : ''}</div></div>`;
   const sec = host.closest('.nf86-bank'), p = sec && sec.querySelector('.nf86-bh p'); if(p && !p.dataset.nf93){ p.dataset.nf93 = 1; p.textContent = 'Follow each peso: collected by your team, deposited, then matched with your bank statement.'; }
 }
@@ -190,9 +198,9 @@ nf75StopCard = function(r, s, i){
   const ic = (p, n) => `<svg width="${n || 16}" height="${n || 16}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   return `<article class="nf75-sc nf93-sc t-${lane}${B.st === 'next' ? ' next' : ''}" data-nf90="1" role="button" tabindex="0" onclick="if(!event.target.closest('button')) nf45StopOpen('${r.id}', '${s.id}')" onkeydown="if(event.key==='Enter') nf45StopOpen('${r.id}', '${s.id}')">
     <header><span class="dot">${B.st === 'done' ? '✓' : B.st === 'fail' ? '✕' : i + 1}</span><b>${nf75E(s.buyer_name)}</b><em class="c-${lane}">${nf75E(chip)}</em></header>
-    <dl><div><dt>${ic('<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/>')}</dt><dd>${nf75E(B.items)}</dd></div>
-      <div><dt>${ic('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>')}</dt><dd class="${B.owe ? 'm' : ''}">${nf75E(B.money)}</dd></div>
-      <div><dt>${ic('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}</dt><dd>${nf75E(s.address ? String(s.address).split(',')[0] : 'No address yet')}</dd></div></dl>
+    <dl><div><dt>${ic('<path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/>')}<span>Items</span></dt><dd>${nf75E(B.items)}</dd></div>
+      <div><dt>${ic('<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/>')}<span>Money</span></dt><dd class="${B.owe ? 'm' : ''}">${nf75E(B.money)}</dd></div>
+      <div><dt>${ic('<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>')}<span>Where</span></dt><dd>${nf75E(s.address ? String(s.address).split(',')[0] : 'No address yet')}</dd></div></dl>
     <footer hidden></footer></article>`;
 };
 try{ window.nf75StopCard = nf75StopCard; }catch(e){}
@@ -210,13 +218,13 @@ nf45StopOpen = function(routeId, stopId){
   nf45Pop('nf45Stop', nf45Esc(s.buyer_name), `<div class="nf93-stop">
     <div class="hd"><span class="pl c-${lbl[0]}">${lbl[1]}${B.t ? ' · ' + nf45Esc(B.t) : ''}</span><span>Stop ${n} of ${tot}</span></div>
     ${B.st === 'fail' ? `<div class="why"><b>Why it wasn't done</b><span>${nf45Esc(res.reason || s.fail_reason || 'Not done')}${res.note ? ' · ' + nf45Esc(res.note) : ''}</span></div>` : ''}
-    <div class="g">
-      <div><small>Driver</small><b><i>${nf45Esc(nf75Ini(r.driver_name))}</i>${nf45Esc(r.driver_name || 'No driver yet')}</b>${r.vehicle ? `<span>${nf45Esc(r.vehicle)}</span>` : ''}</div>
-      <div><small>Money</small><b class="${B.owe ? 'm' : ''}">${nf45Esc(moneyTxt)}</b>${cpos.length ? `<span>for ${cpos.map(po => nf45Esc(String(po.poNumber).replace(/^PO-\d{4}-/, 'order '))).join(', ')}</span>` : col && B.due && Math.abs(Number(col.amount) - B.due) >= 1 ? `<span>They owed ${nfP(B.due)}</span>` : ''}</div>
-      <div class="w"><small>Where</small><b>${nf45Esc(s.address || 'No address yet')}</b><span class="ac">${s.address ? `<a class="nf82-btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}">Open in Maps</a>` : ''}${s.phone ? `<a class="nf82-btn s" href="tel:${nf45Esc(s.phone)}">Call ${nf45Esc(s.phone)}</a>` : ''}${s.has_proof ? `<button type="button" class="nf82-btn s" onclick="viewStopProof('${s.id}')">See the photo</button>` : ''}</span></div>
-    </div>
+    <dl class="li">
+      <div><dt>Driver</dt><dd><b><i>${nf45Esc(nf75Ini(r.driver_name))}</i>${nf45Esc(r.driver_name || 'No driver yet')}</b>${r.vehicle ? `<span>${nf45Esc(r.vehicle)}</span>` : ''}</dd></div>
+      <div><dt>Money</dt><dd><b class="${B.owe ? 'm' : ''}">${nf45Esc(moneyTxt)}</b>${cpos.length ? `<span>for ${cpos.map(po => nf45Esc(String(po.poNumber).replace(/^PO-\d{4}-/, 'order '))).join(', ')}</span>` : col && B.due && Math.abs(Number(col.amount) - B.due) >= 1 ? `<span>They owed ${nfP(B.due)}</span>` : ''}</dd></div>
+      <div><dt>Where</dt><dd><b>${nf45Esc(s.address || 'No address yet')}</b><span class="ac">${s.address ? `<a class="nf82-btn s" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.address)}">Open in Maps</a>` : ''}${s.phone ? `<a class="nf82-btn s" href="tel:${nf45Esc(s.phone)}">Call ${nf45Esc(s.phone)}</a>` : ''}${s.has_proof ? `<button type="button" class="nf82-btn s" onclick="viewStopProof('${s.id}')">See the photo</button>` : ''}</span></dd></div>
+      ${B.st === 'done' && res.received_by ? `<div><dt>Received by</dt><dd><b>${nf45Esc(res.received_by)}</b></dd></div>` : ''}
+    </dl>
     ${rows.length ? `<div class="tb"><b>To deliver</b><table><thead><tr><th>Order</th><th>Item</th><th class="n">Qty</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>` : ''}
-    ${B.st === 'done' && res.received_by ? `<p class="rc">Received by <b>${nf45Esc(res.received_by)}</b>.</p>` : ''}
   </div>`, acts);
 };
 try{ window.nf45StopOpen = nf45StopOpen; }catch(e){}

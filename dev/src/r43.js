@@ -117,7 +117,7 @@ function nf43PillsFor(box, cfg){
     row.addEventListener('click', e => { const b = e.target.closest('.nf43-pill'); if(!b) return; if(b.dataset.go){ try{ (new Function(b.dataset.go))(); }catch(err){} return; } const t = [...box.children].filter(el => !el.classList.contains('nf43-pills'))[Number(b.dataset.i)]; if(t){ const c = t.matches('button,[onclick],a') ? t : t.querySelector('button,[onclick],a'); if(c) c.click(); else t.click(); } });
     try{ new ResizeObserver(() => nf43Fit(row)).observe(row); }catch(e){} }
   if(row.dataset.k !== html){ row.dataset.k = html; row.innerHTML = html; }
-  row.dataset.n = allZero ? 0 : pills.length;
+  if(row.dataset.n !== String(allZero ? 0 : pills.length)) row.dataset.n = allZero ? 0 : pills.length;
   box.classList.add('nf43-old'); box.style.setProperty('display', 'none', 'important'); nf43Fit(row);
 }
 function nf43Fit(row){

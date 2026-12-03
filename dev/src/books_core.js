@@ -66,7 +66,7 @@ function bkSeedDemo(){
   BK.expenses = [
     ex(1, 'Electricity', 8940, 'bank', 'Meralco', 'Dela Cruz', {repeat: true}), ex(4, 'Water', 820, 'gcash', 'Maynilad', 'Dela Cruz', {repeat: true}),
     ex(6, 'Internet & phone', 1299, 'bank', 'PLDT', 'Dela Cruz', {repeat: true}), ex(20, 'Rent', 18000, 'bank', 'Bldg. owner', 'Dela Cruz', {repeat: true}),
-    ex(1, 'Repairs', 3200, 'cash', 'Mang Ben welding', 'Rico', {status: 'submitted', note: 'gate hinge'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Rico'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Liza'}), ex(3, 'Staff advance (vale)', 1500, 'cash', '', 'Liza', {staff: 'Rico'}),
+    ex(1, 'Repairs', 3200, 'cash', 'Mang Ben welding', 'Rico', {status: 'submitted', note: 'gate hinge'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Rico Reyes'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Liza Santos'}), ex(3, 'Staff advance (vale)', 1500, 'cash', '', 'Liza', {staff: 'Rico Reyes'}),
     ex(0, 'Fuel & transport', 1200, 'cash', 'Petron', 'Rico'), ex(2, 'Delivery & shipping', 850, 'cash', 'Lalamove', 'Liza'), ex(5, 'Supplies', 640, 'cash', 'National Book Store', 'Liza'),
     ex(8, 'Repairs', 2300, 'cash', 'Mang Tonyo', 'Dela Cruz'), ex(1, 'Food & meals', 480, 'cash', '', 'Rico'), ex(12, 'Bank & GCash fees', 150, 'gcash', 'GCash', 'Dela Cruz'),
     ex(2, 'Owner took money', 5000, 'cash', '', 'Dela Cruz'),
