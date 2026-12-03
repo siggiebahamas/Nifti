@@ -86,7 +86,7 @@ nf88DoneHtml = (function(base){ return function(){ const r = NF88O.done; if(!r |
   return `<div class="nf96-dn"><div class="top"><span class="ok">✓</span><div><b>Sale saved · ${nf88P(r.total)}</b><small>${nf88E(r.who)} · stock updated${r.pending ? ' · uploads when the internet is back' : ''}</small></div></div>
     ${ut ? `<div class="nf96-noted"><span class="ic">📒</span><div><b>Utang noted: ${nf88E(r.who)} owes ${nf88P(r.utang)}</b>
         <small>${r.paid > 0 ? `Paid ${nf88P(r.paid)} by ${nf96MName(r.method)} now · ` : ''}pay by ${nf96Day(r.due || nf96DueDate())}</small>
-        <small>It’s in <b>Who owes you</b> on Home and Payments. You’ll get a reminder when it’s due.</small></div></div>`
+        <small>It’s in <b>Who owes you</b> on Home and Payments, marked New. You’ll get a reminder when it’s due.</small><button type="button" class="nf97-see" onclick="nf97SeeUt(this.dataset.n)" data-n="${nf88E(r.who)}">See it in Who owes you ›</button></div></div>`
       : r.change > 0 ? `<div class="nf96-res chg"><span>Give change (sukli)</span><b>${nf88P(r.change)}</b></div>` : `<div class="nf96-res ok"><span>Paid in full</span><b>✓ ${nf88P(r.total)}</b></div>`}
     <div class="ac"><button type="button" class="nf82-btn s nf96-undo" onclick="nf96Undo()">Undo sale</button><button type="button" class="nf82-btn s" onclick="bkReceipt('${nf88E(r.saleId)}')">Receipt</button><button type="button" class="nf82-btn s" onclick="nf88Close(); nf94NewSale()">New sale</button><button type="button" class="nf82-btn p" onclick="nf88Close()">Done</button></div></div>`; }; })(nf88DoneHtml);
 window.nf88DoneHtml = nf88DoneHtml;

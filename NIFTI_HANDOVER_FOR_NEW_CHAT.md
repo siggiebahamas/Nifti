@@ -930,3 +930,16 @@ Files: `dev/src/r96.js` (order screen + utang), `r96b.js` (Payments, Prices, dem
 - **Payroll list:** pay period without weekday, Status ("Paid Nov 23"), Paid with (Drawer, GCash / e-wallet, Bank).
 - **Maps:** every Google Maps link opens a draggable map inside the page (popup, or under the link when a popup is open). ", Philippines" is added to queries, zoom 16. Deliveries run card has a Map button (all stops, tap one to move the map). Ready table: spaced columns, centred headers, mint colours.
 - **Online store:** pickup map has "This is the spot"; a new address has "Save address". "Other time" cut-off opens an hour/minute/AM-PM picker. Bigger black cut-off title; bigger delivery fee box; sale End link under the date.
+
+## 34. Round 97 (Dec 2026)
+
+Files: `dev/src/r97.js` + `r97.css`, loaded by `u97_app.py` (no core patches). sw.js cache: `nifti-app-v97`. Small edit in `r96.js` (Utang noted box has "See it in Who owes you ›").
+
+- **New utang always shows:** sales saved with utang are remembered for 3 days (localStorage `nf97-new-ut`, sale ids). `nf83Rows` puts them first inside their column with a "New" tag (`nf86MiniCard`, `nf85Card`), so Home's one-per-column view and the Payments demo cut show them. Before this, Home showed only the earliest-due person per column, so a new utang looked lost.
+- **Order screen:** the name box is a combobox (`nf97WhoDd`, runs after every `nf88Paint`): type to filter, ▾ opens the full scrollable list, arrow keys and Enter work. The datalist is removed. The amount sat high because a page-wide `.sub{margin-bottom:30px}` (landing rule) hit `.nf95-ls .sub`; reset there and on the Home board `.ln .sub`.
+- **Payments:** `nf93Big` lists everyone (10 rows, then "Show N more" `<details>`), count badge, Home colours via `nf95Hue`. `nf96PayAlign` measures natural height (`nf97NatH`) and writes min-height only when it changes, so both top cards stay equal even after content loads late.
+- **Deliveries ready table:** `nf95ReadyTable` override, class `nf97-rt`. Columns: #, Customer (name only), Order (number + item count), Item / Qty (one line per item, all items, 16px), Amount, Where (address wraps). Phone: items in a mint box under the name.
+- **Maps:** `nf96MapFrame` override. Our own card covers Google's info box (address, "drag to move", Open in Waze). Tested with a real address: the pin shows correctly.
+- **Online store:** category column 150px (input max 140px), Sale column min 150px, "Put on sale" 16px. Category boxes use our own list (`#nf97CatDl`, fixed position): it opens on tap and filters while typing. Emptying the box closes it (no stuck datalist). `list=` is stripped from `nf90StoreHtml`.
+- **Colour:** "12 days left" amber → #B54708. Note: the gray converter turns any low-saturation colour into black, so a gray icon colour can't be set.
+- **Storage facts (for answers):** no auto-delete jobs. Per-file caps: chat-files and viber-media 25 MB, receipts 15 MB. DB is 34 MB. Supabase Pro: 100 GB files, then $0.021/GB-month; 8 GB DB, then $0.125/GB; 250 GB egress.

@@ -17720,6 +17720,77 @@ html body .nf96-mw .cv{position:absolute;top:6px;left:6px;z-index:2;display:inli
 html body .nf96-mw .cv svg{color:#B42318;}
 
 
+/* ===== Round 97 ===== */
+/* order screen: amount sits in the middle of its row (a page-wide .sub rule added a bottom margin) */
+html body .nf95-ls .sub{margin:0 !important;}
+/* name box: type or open the list */
+html body .nf95-who .f .nf97-cb{position:relative;flex:1 1 260px;min-width:0;display:flex;align-items:center;}
+html body .nf95-who .f .nf97-cb input{flex:1 1 auto;width:100%;padding-right:88px !important;}
+html body .nf95-who .f .nf97-cb .clr{position:absolute;right:50px;top:50%;transform:translateY(-50%);margin:0;}
+html body .nf95-who .f .nf97-cb .dd{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:10px;border:1.5px solid #CFE8D8;background:#E8F3EC;color:#14532D;display:grid;place-items:center;cursor:pointer;padding:0;}
+html body .nf95-who .f .nf97-cb .dd[aria-expanded="true"] svg{transform:rotate(180deg);}
+html body .nf97-dl{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#FFFFFF;border:1.5px solid #D0D5DD;border-radius:12px;box-shadow:0 12px 28px rgba(16,24,40,.16);max-height:280px;overflow-y:auto;padding:6px;}
+html body .nf97-dl[hidden]{display:none;}
+html body .nf97-dl button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:11px 12px;border-radius:9px;font:inherit;font-size:16px;font-weight:700;color:#0B0F14;cursor:pointer;}
+html body .nf97-dl button:hover, html body .nf97-dl button.on{background:#E8F3EC;}
+html body .nf97-dl .em{margin:0;padding:12px;font-size:16px;color:#0B0F14;}
+/* new utang tag + flash */
+html body .nf97-new{display:inline-block;margin-left:8px;font-style:normal;font-size:14px;font-weight:800;background:#E8F3EC;color:#14532D;border:1px solid #A6D8B8;border-radius:999px;padding:1px 8px;vertical-align:middle;}
+html body .nf97-flash{box-shadow:0 0 0 3px #34A853 !important;transition:box-shadow .3s;}
+html body .nf96-noted .nf97-see{margin-top:8px;align-self:flex-start;border:1.5px solid #E2C044;background:#FFFFFF;color:#0B0F14;font:inherit;font-size:16px;font-weight:800;border-radius:10px;padding:7px 12px;cursor:pointer;}
+/* Payments: everyone listed, same height cards */
+html body .nf93-big h4 .nf97-n{font-style:normal;font-size:14px;font-weight:800;background:#E8F3EC;color:#14532D;border-radius:999px;padding:1px 8px;margin-left:4px;vertical-align:middle;}
+html body .nf97-more > div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px;color:#0B0F14;margin-top:8px;}
+html body .nf97-more > div > span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html body .nf97-more summary{cursor:pointer;font-size:14px;font-weight:800;color:#14532D;list-style:none;padding:4px 0;}
+html body .nf97-more summary::-webkit-details-marker{display:none;}
+html body .nf97-more summary::after{content:' ›';}
+html body .nf97-more[open] summary{display:none;}
+/* Deliveries ready table: one line per item, qty beside each item */
+html body .nf97-rt .th, html body .nf97-rt .tr{grid-template-columns:40px minmax(0,1fr) 92px minmax(0,2.3fr) 120px minmax(0,1.2fr) !important;gap:18px !important;align-items:start !important;padding:14px 18px !important;}
+html body .nf97-rt .th{align-items:center !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(n){text-align:center !important;justify-self:stretch !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span.it:nth-child(n), html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(2){text-align:left !important;}
+html body .nf97-rt .tr > span{font-size:16px;line-height:1.35;}
+html body .nf97-rt .tr .n{align-self:start;}
+html body .nf97-rt .tr .c{padding-top:3px;align-self:start;} html body .nf97-rt .tr .c b{white-space:normal !important;overflow-wrap:anywhere;font-size:16px;}
+html body .nf97-rt .tr .od{display:grid;justify-items:center;text-align:center;padding-top:3px;} html body .nf97-rt .tr .od b{font-size:16px;font-weight:800;} html body .nf97-rt .tr .od small{font-size:14px;color:#0B0F14;}
+html body .nf97-rt .it{display:grid !important;gap:0 !important;justify-items:stretch !important;text-align:left !important;min-width:0;}
+html body .nf97-rt .it .ln{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:12px;align-items:center;padding:3px 0;}
+html body .nf97-rt .tr .it .ln + .ln{border-top:1px dashed #DDE7E1;}
+html body .nf97-rt .it .ln .p{font-size:16px;font-weight:600;color:#0B0F14;overflow-wrap:anywhere;}
+html body .nf97-rt .it .ln .qq{text-align:center;font-size:16px;color:#0B0F14;} html body .nf97-rt .it .ln .qq b{font-weight:800;} html body .nf97-rt .it .ln .qq small{font-size:14px;}
+html body .nf97-rt .th .it .ln{padding:0;} html body .nf97-rt .th .it .ln .p, html body .nf97-rt .th .it .ln .qq{font-size:16px;font-weight:800;}
+html body .nf97-rt .tr .a{padding-top:3px;justify-self:center !important;}
+html body .nf97-rt .tr .wh{padding-top:1px;}
+@media (max-width:760px){
+  html body .nf97-rt .tr{grid-template-columns:30px minmax(0,1fr) auto !important;gap:6px 10px !important;padding:12px 14px !important;}
+  html body .nf97-rt .tr .n{grid-row:1 / span 2;} html body .nf97-rt .tr .c{grid-column:2;grid-row:1;} html body .nf97-rt .tr .a{grid-column:3;grid-row:1;}
+  html body .nf97-rt .tr .od{grid-column:2 / -1;grid-row:2;display:flex;gap:8px;justify-items:start;text-align:left;padding:0;} html body .nf97-rt .tr .od b::before{content:'Order ';font-weight:700;}
+  html body .nf97-rt .tr .it{grid-column:1 / -1;grid-row:3;background:#F6FBF8;border-radius:10px;padding:6px 10px;}
+  html body .nf97-rt .tr .wh{grid-column:1 / -1;grid-row:4;justify-self:start !important;text-align:left !important;}
+}
+html body .nf97-rt .tr .wh a, html body .nf97-rt .tr .wh a *{white-space:normal !important;overflow:visible !important;text-overflow:clip !important;}
+html body .nf97-rt .tr .wh{justify-self:start !important;text-align:left !important;}
+html body .nf97-rt .tr .wh .nf95-pin{align-items:flex-start;} html body .nf97-rt .tr .wh .nf95-pin svg{margin-top:3px;}
+/* map: our card covers Google's info box (top-left) so nothing jumps to Google Maps */
+html body .nf96-mw .cv.nf97-cv{top:0;left:0;width:300px;max-width:calc(100% - 64px);height:auto;min-height:138px;box-sizing:border-box;padding:12px 14px;border-radius:0 0 12px 0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;box-shadow:2px 2px 8px rgba(16,24,40,.16);}
+html body .nf97-cv .ad{display:flex;align-items:flex-start;gap:6px;font-size:14px;line-height:1.3;} html body .nf97-cv .ad svg{flex:none;margin-top:2px;color:#B42318;}
+html body .nf97-cv .ad b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:800;color:#0B0F14;}
+html body .nf97-cv small{font-size:14px;font-weight:600;color:#0B0F14;}
+html body .nf97-cv .wz{margin-top:auto;display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:9px;background:#E8F3EC;border:1.5px solid #A6D8B8;color:#14532D;font-size:14px;font-weight:800;text-decoration:none;}
+/* online store: narrower category box, roomier Sale column */
+html body .nf94-st .tw table th:nth-child(2), html body .nf94-st .tw table td:nth-child(2){width:150px;}
+html body .nf94-st .nf94-cat{min-width:0 !important;max-width:140px;margin:0 auto;display:block;}
+html body .nf94-st .tw table th:nth-child(4), html body .nf94-st .tw table td:nth-child(4){min-width:150px;}
+html body .nf94-st .tw table td:nth-child(4) .lk{font-size:16px !important;font-weight:800;}
+html body .nf94-st .tw table td:nth-child(4) .sl{font-size:16px !important;}
+html body .nf97-dl.nf97-fx{position:fixed;right:auto;z-index:9999;max-height:240px;}
+html body #view-app .ln .sub{margin:0 !important;}
+/* readable colour: days-left value */
+html body #view-app :is(#mhHome, .nf18-mh) .sr-row.is-y .sr-v b{color:#B54708 !important;}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -60408,7 +60479,7 @@ nf88DoneHtml = (function(base){ return function(){ const r = NF88O.done; if(!r |
   return `<div class="nf96-dn"><div class="top"><span class="ok">✓</span><div><b>Sale saved · ${nf88P(r.total)}</b><small>${nf88E(r.who)} · stock updated${r.pending ? ' · uploads when the internet is back' : ''}</small></div></div>
     ${ut ? `<div class="nf96-noted"><span class="ic">📒</span><div><b>Utang noted: ${nf88E(r.who)} owes ${nf88P(r.utang)}</b>
         <small>${r.paid > 0 ? `Paid ${nf88P(r.paid)} by ${nf96MName(r.method)} now · ` : ''}pay by ${nf96Day(r.due || nf96DueDate())}</small>
-        <small>It’s in <b>Who owes you</b> on Home and Payments. You’ll get a reminder when it’s due.</small></div></div>`
+        <small>It’s in <b>Who owes you</b> on Home and Payments, marked New. You’ll get a reminder when it’s due.</small><button type="button" class="nf97-see" onclick="nf97SeeUt(this.dataset.n)" data-n="${nf88E(r.who)}">See it in Who owes you ›</button></div></div>`
       : r.change > 0 ? `<div class="nf96-res chg"><span>Give change (sukli)</span><b>${nf88P(r.change)}</b></div>` : `<div class="nf96-res ok"><span>Paid in full</span><b>✓ ${nf88P(r.total)}</b></div>`}
     <div class="ac"><button type="button" class="nf82-btn s nf96-undo" onclick="nf96Undo()">Undo sale</button><button type="button" class="nf82-btn s" onclick="bkReceipt('${nf88E(r.saleId)}')">Receipt</button><button type="button" class="nf82-btn s" onclick="nf88Close(); nf94NewSale()">New sale</button><button type="button" class="nf82-btn p" onclick="nf88Close()">Done</button></div></div>`; }; })(nf88DoneHtml);
 window.nf88DoneHtml = nf88DoneHtml;
@@ -60545,6 +60616,110 @@ async function nf96PickSave(){ const v = id => ((document.getElementById(id) || 
 window.nf96Spot = nf96Spot; window.nf96PickSave = nf96PickSave;
 /* cut-off box: bigger black title on its own line, no extra line under it */
 (function(){ const base = nf90StoreHtml; nf90StoreHtml = function(){ let h = base.apply(this, arguments); return h.replace('<b>Order cut-off time</b><small>Buyers see it before they order.</small>', '<b class="nf96-ct">Order cut-off time</b>'); }; window.nf90StoreHtml = nf90StoreHtml; })();
+
+/* ===== Round 97 ===== */
+function nf97E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
+/* ---------- New utang always shows ----------
+   Home shows one person per column, so a new utang used to hide behind older ones. Anything added in the last 3 days
+   now goes first in its column with a "New" tag, on Home and in Payments. */
+function nf97NewIds(){ try{ const o = JSON.parse(localStorage.getItem('nf97-new-ut') || '{}'), now = Date.now(); let ch = false;
+  Object.keys(o).forEach(k => { if(!(now - o[k] < 3 * 864e5)){ delete o[k]; ch = true; } }); if(ch) localStorage.setItem('nf97-new-ut', JSON.stringify(o)); return o; }catch(e){ return {}; } }
+function nf97MarkNew(id){ if(!id) return; try{ const o = nf97NewIds(); o[id] = Date.now(); localStorage.setItem('nf97-new-ut', JSON.stringify(o)); }catch(e){} }
+function nf97IsNew(g){ const o = nf97NewIds(); return !!(g && (g.items || []).some(i => o[i.id] || (i.sale && o[i.sale.id]))); }
+(function(){ const base = nf83Rows; nf83Rows = function(){ const rows = base.apply(this, arguments), o = nf97NewIds(); if(!Object.keys(o).length) return rows;
+  rows.forEach((g, i) => { g.fresh = nf97IsNew(g); g._i = i; });
+  const rk = {late: 0, soon: 1, later: 2}; return rows.sort((a, b) => (rk[a.bucket] - rk[b.bucket]) || ((b.fresh ? 1 : 0) - (a.fresh ? 1 : 0)) || (a._i - b._i)); }; window.nf83Rows = nf83Rows; })();
+function nf97Tag(h, g){ if(!g || !g.fresh) return h; const n = '<b>' + nf86E(g.name) + '</b>'; const i = h.indexOf(n); return i < 0 ? h : h.slice(0, i + n.length) + '<em class="nf97-new">New</em>' + h.slice(i + n.length); }
+(function(){ const a = nf86MiniCard; nf86MiniCard = function(g){ return nf97Tag(a.apply(this, arguments), g); }; window.nf86MiniCard = nf86MiniCard;
+  const b = nf85Card; nf85Card = function(g){ return nf97Tag(b.apply(this, arguments), g); }; window.nf85Card = nf85Card; })();
+(function(){ const base = nf94SaveWalk; nf94SaveWalk = async function(){ const r = await base.apply(this, arguments); try{ const d = NF88O && NF88O.done; if(d && d.utang > 0) nf97MarkNew(d.saleId); }catch(e){} return r; }; window.nf94SaveWalk = nf94SaveWalk; })();
+/* from the "Utang noted" box: close the popup and show the person on Home */
+function nf97SeeUt(name){ try{ nf88Close(); }catch(e){} go('dashboard');
+  setTimeout(() => { const w = document.querySelector('#page-dashboard .nf86-who'); if(!w) return; w.scrollIntoView({behavior: 'smooth', block: 'center'});
+    const c = [...w.querySelectorAll('.nf86-mc')].find(x => (x.querySelector('.n b') || {}).textContent === name); if(c){ c.classList.add('nf97-flash'); setTimeout(() => c.classList.remove('nf97-flash'), 2600); } }, 700); }
+window.nf97SeeUt = nf97SeeUt;
+
+/* ---------- Order screen: name box has its own dropdown ----------
+   Type to search, or tap ▾ to scroll through every saved customer / supplier. */
+function nf97DdNames(){ try{ return nf95WhoNames(); }catch(e){ return []; } }
+function nf97DdFill(q, open){ const box = document.querySelector('.nf97-dl'); if(!box) return; const all = nf97DdNames(), k = String(q || '').trim().toLowerCase();
+  const ls = (k ? all.filter(n => n.toLowerCase().includes(k)) : all).slice(0, 200); window._nf97dd = ls;
+  const html = ls.length ? ls.map((n, i) => `<button type="button" role="option" data-i="${i}" onmousedown="event.preventDefault()" onclick="nf97DdPick(${i})">${nf97E(n)}</button>`).join('')
+    : `<p class="em">${k ? 'No match. It will be saved as a new name.' : 'No saved names yet. Type a name.'}</p>`;
+  if(box.innerHTML !== html) box.innerHTML = html;
+  if(open != null){ box.hidden = !open; const b = document.querySelector('.nf97-cb .dd'); if(b) b.setAttribute('aria-expanded', String(!!open)); } }
+function nf97DdToggle(){ const box = document.querySelector('.nf97-dl'), inp = document.getElementById('nf95Who'); if(!box) return;
+  if(box.hidden){ nf97DdFill('', true); if(inp) inp.focus(); } else nf97DdFill('', false); }
+function nf97DdPick(i){ const n = (window._nf97dd || [])[i]; if(n == null) return; const inp = document.getElementById('nf95Who'); if(inp) inp.value = n; nf97DdFill('', false); nf95WhoSet(n); }
+function nf97WhoDd(){ const inp = document.getElementById('nf95Who'); if(!inp || inp.dataset.nf97) return; inp.dataset.nf97 = '1'; inp.removeAttribute('list'); if(/^Walk-in —/.test(inp.placeholder)) inp.placeholder = 'Walk-in, or type a name';
+  const p = inp.parentElement; if(!p) return; const f = document.createElement('span'); f.className = 'nf97-cb'; p.insertBefore(f, inp); f.appendChild(inp);
+  const clr = p.querySelector(':scope > .clr'); if(clr) f.appendChild(clr);
+  f.insertAdjacentHTML('beforeend', `<button type="button" class="dd" aria-label="Show all names" aria-haspopup="listbox" aria-expanded="false" onmousedown="event.preventDefault()" onclick="nf97DdToggle()"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="nf97-dl" role="listbox" hidden></div>`);
+  inp.addEventListener('input', () => nf97DdFill(inp.value, true));
+  inp.addEventListener('blur', () => setTimeout(() => nf97DdFill('', false), 150));
+  inp.addEventListener('keydown', e => { const box = document.querySelector('.nf97-dl'); if(!box) return;
+    if(e.key === 'Escape' && !box.hidden){ e.stopPropagation(); nf97DdFill('', false); return; }
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); if(box.hidden) nf97DdFill(inp.value, true); const bs = [...box.querySelectorAll('button')]; if(!bs.length) return;
+      let j = bs.findIndex(b => b.classList.contains('on')); j = e.key === 'ArrowDown' ? Math.min(bs.length - 1, j + 1) : Math.max(0, j - 1); bs.forEach((b, x) => b.classList.toggle('on', x === j)); bs[j].scrollIntoView({block: 'nearest'}); return; }
+    if(e.key === 'Enter' && !box.hidden){ const on = box.querySelector('button.on'); if(on){ e.preventDefault(); e.stopPropagation(); nf97DdPick(+on.dataset.i); } } }, true); }
+(function(){ const base = nf88Paint; nf88Paint = function(){ const r = base.apply(this, arguments); try{ nf97WhoDd(); }catch(e){} return r; }; window.nf88Paint = nf88Paint; })();
+window.nf97DdToggle = nf97DdToggle; window.nf97DdPick = nf97DdPick;
+
+/* ---------- Payments: everyone shows in "Biggest first" (10 rows, then "Show N more"), both top cards same height ---------- */
+nf93Big = function(title, rows, note){ const mx = Math.max(1, ...rows.map(r => r.v)), lim = 10;
+  const row = r => `<div><span title="${nf93E(r.l)}">${nf93E(r.l)}</span><s style="width:${Math.max(4, r.v / mx * 100).toFixed(1)}%;background:${typeof nf95Hue === 'function' ? nf95Hue(r.c) : r.c}"></s><b>${r.money === false ? r.v : nf93P(r.v)}</b></div>`;
+  const more = rows.length - lim;
+  return `<div class="nf93-big nf95-big"><h4>${nf93E(title)}${rows.length > 1 ? ` <em class="nf97-n">${rows.length}</em>` : ''}</h4>${rows.slice(0, lim).map(row).join('') || '<p class="nf93-none">Nothing here.</p>'}${more > 0 ? `<details class="nf97-more"><summary>Show ${more} more</summary>${rows.slice(lim).map(row).join('')}</details>` : ''}${note ? `<p class="nf93-tip">${note}</p>` : ''}</div>`; };
+window.nf93Big = nf93Big;
+function nf97NatH(card){ const cs = getComputedStyle(card), n = v => parseFloat(v) || 0; let h = n(cs.paddingTop) + n(cs.paddingBottom) + n(cs.borderTopWidth) + n(cs.borderBottomWidth);
+  const kids = [...card.children].filter(k => getComputedStyle(k).display !== 'none'), gap = n(cs.rowGap);
+  kids.forEach(k => { if(k.classList.contains('nf93-big')){ const bs = getComputedStyle(k), bk = [...k.children].filter(x => getComputedStyle(x).display !== 'none');
+      h += bk.reduce((a, x) => a + x.getBoundingClientRect().height, 0) + n(bs.rowGap) * Math.max(0, bk.length - 1) + n(bs.paddingTop) + n(bs.paddingBottom); }
+    else { const ks = getComputedStyle(k); h += k.getBoundingClientRect().height + n(ks.marginTop) + n(ks.marginBottom); } });
+  return Math.ceil(h + gap * Math.max(0, kids.length - 1)); }
+nf96PayAlign = function(){ const pg = document.getElementById('page-collections'); if(!pg || !pg.classList.contains('active')) return;
+  const c = pg.querySelector('#nf93ThC .nf93-th'), s = pg.querySelector('#nf93ThS .nf93-th'); if(!c || !s) return;
+  const a = c.getBoundingClientRect(), b = s.getBoundingClientRect(), side = Math.abs(a.top - b.top) < 4 && Math.abs(a.left - b.left) > 40;
+  const v = side ? Math.max(nf97NatH(c), nf97NatH(s)) + 'px' : '';
+  if(c.style.minHeight !== v) c.style.minHeight = v; if(s.style.minHeight !== v) s.style.minHeight = v; };
+window.nf96PayAlign = nf96PayAlign;
+document.addEventListener('toggle', e => { if(e.target && e.target.classList && e.target.classList.contains('nf97-more')) try{ nf96PayAlign(); }catch(x){} }, true);
+
+/* ---------- Deliveries: ready table — customer alone, order in its own column, one line per item with its own qty ---------- */
+nf95ReadyTable = function(){ const ready = nf75Ready(); if(!ready.length) return '';
+  const rows = ready.map((po, i) => { const b = (buyersData || []).find(x => x.id === po.buyerId) || {}, addr = po.deliveryAddress || b.location || '', ls = po.lineItems || [], amt = typeof poTotal === 'function' ? poTotal(po) : 0;
+    const lines = ls.map(l => `<span class="ln"><span class="p">${nf95DE(l.product)}</span><span class="qq"><b>${nf95DE(l.qty)}</b>${l.unit ? ` <small>${nf95DE(l.unit)}</small>` : ''}</span></span>`).join('') || '<span class="ln"><span class="p">No items yet</span><span class="qq">—</span></span>';
+    return `<div class="tr" role="button" tabindex="0" onclick="if(!event.target.closest('a,button')) openOrderDetailModal('${po.id}', true)" onkeydown="if(event.key==='Enter') openOrderDetailModal('${po.id}', true)"><span class="n">${i + 1}</span><span class="c"><b>${nf95DE(po.buyerName)}</b></span>
+      <span class="od"><b>${nf95DE(String(po.poNumber || '').replace(/^PO-\d{4}-/, '') || '—')}</b><small>${ls.length} item${ls.length === 1 ? '' : 's'}</small></span>
+      <span class="it">${lines}</span><span class="a">${nfP(amt)}</span><span class="wh">${nf95Pin(addr)}</span></div>`; }).join('');
+  return `<div class="nf95-rt-tbl nf97-rt"><div class="th"><span>#</span><span>Customer</span><span class="od">Order</span><span class="it"><span class="ln"><span class="p">Item</span><span class="qq">Qty</span></span></span><span class="a">Amount</span><span class="wh">Where</span></div>${rows}</div>`; };
+window.nf95ReadyTable = nf95ReadyTable;
+
+/* ---------- Maps: our own address card covers Google's "Open in Maps" box; Waze button for drivers ---------- */
+nf96MapFrame = function(a, h, id){ if(!a) return ''; const wz = 'https://waze.com/ul?q=' + encodeURIComponent(a) + '&navigate=yes';
+  return `<div class="nf96-mw"><iframe class="nf96-map"${id ? ` id="${id}"` : ''} style="height:${h || 340}px" title="Map of ${nf96E(a)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="${nf96MapSrc(a)}"></iframe>
+    <div class="cv nf97-cv"><span class="ad">${typeof nf95DI === 'function' ? nf95DI('pin', 15) : ''}<b>${nf96E(a)}</b></span><small>Drag the map to move · + and − to zoom</small><a class="wz" href="${wz}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open in Waze</a></div></div>`; };
+window.nf96MapFrame = nf96MapFrame;
+
+/* ---------- Online store: category box opens its list only when tapped; clearing it just empties it ---------- */
+function nf97CatList(){ try{ return [...new Set(Object.values((nf89St().cats) || {}).filter(Boolean))].sort(); }catch(e){ return []; } }
+function nf97CatBox(){ let b = document.getElementById('nf97CatDl'); if(!b){ b = document.createElement('div'); b.id = 'nf97CatDl'; b.className = 'nf97-dl nf97-fx'; b.setAttribute('role', 'listbox'); b.hidden = true; document.body.appendChild(b); } return b; }
+function nf97CatShow(inp, q){ const b = nf97CatBox(), k = String(q || '').trim().toLowerCase(), all = nf97CatList().filter(c => c.toLowerCase() !== String(inp.value || '').trim().toLowerCase() || !k);
+  const ls = k ? all.filter(c => c.toLowerCase().includes(k)) : all; if(!ls.length){ b.hidden = true; return; }
+  window._nf97cat = {inp, ls}; b.innerHTML = ls.map((c, i) => `<button type="button" role="option" onmousedown="event.preventDefault()" onclick="nf97CatPick(${i})">${nf97E(c)}</button>`).join('');
+  const r = inp.getBoundingClientRect(); b.style.left = Math.max(8, r.left) + 'px'; b.style.top = (r.bottom + 4) + 'px'; b.style.width = Math.max(180, r.width) + 'px'; b.hidden = false; }
+function nf97CatHide(){ const b = document.getElementById('nf97CatDl'); if(b && !b.hidden) b.hidden = true; }
+function nf97CatPick(i){ const s = window._nf97cat; if(!s) return; const v = s.ls[i]; s.inp.value = v; nf97CatHide(); s.inp.dispatchEvent(new Event('change', {bubbles: true})); s.inp.blur(); }
+window.nf97CatPick = nf97CatPick;
+document.addEventListener('mousedown', e => { const t = e.target; if(t && t.matches && t.matches('input.nf94-cat')){ if(t.getAttribute('list')) t.removeAttribute('list'); setTimeout(() => nf97CatShow(t, ''), 0); }
+  else if(!(t && t.closest && t.closest('#nf97CatDl'))) nf97CatHide(); }, true);
+document.addEventListener('input', e => { const t = e.target; if(!(t && t.matches && t.matches('input.nf94-cat'))) return; if(t.getAttribute('list')) t.removeAttribute('list');
+  if(!t.value.trim()) nf97CatHide(); else nf97CatShow(t, t.value); }, true);
+document.addEventListener('focusin', e => { const t = e.target; if(t && t.matches && t.matches('input.nf94-cat') && t.getAttribute('list')) t.removeAttribute('list'); }, true);
+document.addEventListener('focusout', e => { const t = e.target; if(t && t.matches && t.matches('input.nf94-cat')) setTimeout(nf97CatHide, 120); }, true);
+document.addEventListener('keydown', e => { const t = e.target; if(!(t && t.matches && t.matches('input.nf94-cat'))) return; if(e.key === 'Escape') nf97CatHide(); if(e.key === 'Enter'){ e.preventDefault(); nf97CatHide(); t.blur(); } }, true);
+window.addEventListener('scroll', nf97CatHide, true);
+(function(){ const base = nf90StoreHtml; nf90StoreHtml = function(){ return base.apply(this, arguments).split(' list="nf94Cats"').join(''); }; window.nf90StoreHtml = nf90StoreHtml; })();
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
