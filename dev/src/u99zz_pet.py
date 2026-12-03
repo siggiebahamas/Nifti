@@ -57,6 +57,10 @@ import json
 pairs = json.dumps([[a, b] for a, b in R if a not in ('bags cement',)], ensure_ascii=False).replace('</', '<\\/')
 mig = ("<script>(function(){try{if(localStorage.getItem('nifti-pet-v95'))return;var R=" + pairs +
   ";var ks=[];for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){if(!/demo|nf20-rp|nifti-op/i.test(k))return;var v=localStorage.getItem(k),n=v;if(!v)return;R.forEach(function(p){n=n.split(p[0]).join(p[1]);});if(n!==v)localStorage.setItem(k,n);});localStorage.setItem('nifti-pet-v95','1');}catch(e){}})();</script>")
+# Round 96: the demo's saved app state (stock, catalog, store items) lives under nifti-app-state-*, which the first
+# pass missed. Rename there too, but only when it is the demo's own saved state (it names the demo shop or its items).
+mig2 = ("<script>(function(){try{if(localStorage.getItem('nifti-pet-v96'))return;var R=" + pairs +
+  ";var ks=[];for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){var v=localStorage.getItem(k);if(!v)return;var demo=/demo|nf20-rp|nifti-op/i.test(k)||(/nifti-app-state|nifti-store|nf89|nf90|nf94/i.test(k)&&(v.indexOf('Dela Cruz Hardware')>=0||(v.indexOf('Portland Cement')>=0&&v.indexOf('Steel Rebar')>=0)||v.indexOf('Riverside Builders')>=0||v.indexOf('dela-cruz-hardware')>=0));if(!demo)return;var n=v;R.forEach(function(p){n=n.split(p[0]).join(p[1]);});if(n!==v)localStorage.setItem(k,n);});localStorage.setItem('nifti-pet-v96','1');}catch(e){}})();</script>")
 i = t.index('<script')
-t = t[:i] + mig + t[i:]
+t = t[:i] + mig + mig2 + t[i:]
 S['text'] = t
