@@ -62,8 +62,8 @@ function nfDemoPayroll(){
   const mk = (id, from, to, paid) => Object.assign({id, business_id: 'demo', status: paid ? 'paid' : 'draft', period_from: from, period_to: to, created_by_name: 'Dela Cruz'}, paid ? {paid_on: paid, paid_from: 'cash', paid_by_name: 'Dela Cruz'} : {});
   const ln = (run, i, name, rate, days, extra, vale, contrib) => { const x = {id: run + ':' + i, run_id: run, staff_name: name, basis: 'day', rate, days, extra, vale_deduct: vale, contrib_employee: contrib, contrib_employer: 0, other_deduct: 0, note: null}; const c = prCalc(x); x.gross = c.gross; x.net = c.net; return x; };
   PR.runs.push(mk('PRdemo1', nfDay(-25), nfDay(-11), nfDay(-10)), mk('PRdemo2', nfDay(-10), nfDay(3), null));
-  PR.lines.push(ln('PRdemo1', 0, 'Liza Santos', 650, 13, 300, 0, 450), ln('PRdemo1', 1, 'Rico Reyes', 600, 12, 0, 0, 420),
-    ln('PRdemo2', 0, 'Liza Santos', 650, 11, 0, 0, 450), ln('PRdemo2', 1, 'Rico Reyes', 600, 11, 0, 500, 420));
+  PR.lines.push(ln('PRdemo1', 0, 'Liza Santos', 650, 13, 300, 0, 450), ln('PRdemo1', 1, 'Rico Reyes', 650, 12, 0, 0, 450),
+    ln('PRdemo2', 0, 'Liza Santos', 650, 11, 0, 0, 450), ln('PRdemo2', 1, 'Rico Reyes', 650, 11, 0, 500, 450));
   try{ prSaveDemo(); }catch(e){}
 }
 

@@ -56,14 +56,14 @@ function nf47PriceRow(tr){
   const ci = tr.querySelector('td.nf47-cost input'), si = tr.querySelector('td.nf47-sell input'); if(!ci || !si) return;
   const cost = Number(ci.value), sell = Number(si.value), ok = cost > 0 && sell > 0, each = sell - cost, mg = ok ? Math.round(each / sell * 100) : null;
   const pe = tr.querySelector('td.nf47-pe');
-  const peHtml = ok ? `<span class="${each < 0 ? 'nf47-neg' : ''}">${each < 0 ? '−' : ''}₱${Math.abs(Math.round(each * 100) / 100).toLocaleString('en-PH')}</span>` : '<span class="nf47-dim">—</span>';
+  const peHtml = ok ? `<span class="${each < 0 ? 'nf47-neg' : ''}">${each < 0 ? '−' : ''}₱${Math.abs(Math.round(each * 100) / 100).toLocaleString('en-PH')}</span>` : '<span class="nf95-dash">—</span>';
   if(pe && pe.dataset.k47 !== peHtml){ pe.dataset.k47 = peHtml; pe.innerHTML = peHtml; }
   const m = tr.querySelector('td.nf47-mgc');
   if(m){ const cls = mg == null ? 'n' : mg < 0 ? 'r' : mg < 20 ? 'y' : 'g'; const mh = `<span class="nf47-mg ${cls}">${mg == null ? 'No cost yet' : mg < 0 ? 'Losing ' + Math.abs(mg) + '%' : mg + '%'}</span>`; if(m.dataset.k47 !== mh){ m.dataset.k47 = mh; m.innerHTML = mh; } }
   const p = tr.querySelector('td.nf47-pl');
   if(p){ const txt = p.textContent.replace(/−/g, '-'), v = nf43Num(txt), loss = v < 0 || /-\s*₱/.test(txt);
     if(p.classList.contains('nf47-loss') !== (loss && v !== 0)) p.classList.toggle('nf47-loss', loss && v !== 0); if(p.classList.contains('nf47-gain') !== (!loss && v > 0)) p.classList.toggle('nf47-gain', !loss && v > 0); }
-  [['nf47-cost', 'Cost'], ['nf47-sell', 'You sell at'], ['nf47-pe', 'Profit each'], ['nf47-mgc', 'Margin'], ['nf47-sold', 'Qty sold'], ['nf47-pl', 'Profit / loss']].forEach(([c, l]) => { const td = tr.querySelector('td.' + c); if(td && td.dataset.label !== l) td.dataset.label = l; });
+  [['nf47-cost', 'Cost'], ['nf47-sell', 'Revenue (selling price)'], ['nf47-pe', 'Profit per item'], ['nf47-mgc', 'Margin'], ['nf47-sold', 'Qty sold'], ['nf47-pl', 'Profit / loss']].forEach(([c, l]) => { const td = tr.querySelector('td.' + c); if(td && td.dataset.label !== l) td.dataset.label = l; });
 }
 function nf47Prices(page){
   if(!page || page.id !== 'page-profit') return;
@@ -72,9 +72,9 @@ function nf47Prices(page){
   // find each column by its heading, leaving out the one this pass adds
   const base = [...hr.children].filter(th => !th.classList.contains('nf47-pe')), nm = base.map(th => th.textContent.trim().toLowerCase());
   const ix = re => nm.findIndex(x => re.test(x));
-  const iC = ix(/^cost$/), iS = ix(/^you sell at$/), iM = ix(/^(profit per ₱100|margin)$/), iQ = ix(/^(sold|qty sold)$/), iP = ix(/^(profit|profit \/ loss)$/);
+  const iC = ix(/^cost$/), iS = ix(/^(you sell at|revenue \(selling price\))$/), iM = ix(/^(profit per ₱100|margin)$/), iQ = ix(/^(sold|qty sold)$/), iP = ix(/^(profit|profit \/ loss)$/);
   if(iC < 0 || iS < 0) return;
-  if(!hr.querySelector('.nf47-pe')){ const th = document.createElement('th'); th.className = 'r nf47-pe'; th.textContent = 'Profit each'; base[iS].after(th); }
+  if(!hr.querySelector('.nf47-pe')){ const th = document.createElement('th'); th.className = 'r nf47-pe'; th.textContent = 'Profit per item'; base[iS].after(th); }
   base.forEach((th, i) => { const to = i === iM ? 'Margin' : i === iQ ? 'Qty sold' : i === iP ? 'Profit / loss' : null; if(to && th.textContent !== to) th.textContent = to; });
   t.querySelectorAll('tbody tr').forEach(tr => {
     if(!tr.querySelector('td.nf47-pe')){ const tds = [...tr.children]; if(tds.length !== base.length) return;

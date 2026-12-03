@@ -16,10 +16,10 @@ function nf94PrInit(){ NF94P.run = PRF; NF94P.base = PRF.lines.map(l => Object.a
   if(PRF.sat == null) PRF.sat = true; if(PRF.sun == null) PRF.sun = false; if(PRF.hol == null) PRF.hol = 0;
   const by = {}, g = [], p = [];
   PRF.lines.forEach(l => { const n = String(l.staff_name || '').trim(); if(!n) return; const filled = Number(l.rate) > 0;
-    const k = filled ? [l.basis || 'day', Number(l.rate), PRF.id ? Number(l.extra) || 0 : 0, Number(l.contrib_employee) || 0, PRF.id ? Number(l.other_deduct) || 0 : 0].join('|') : 'empty';
-    if(by[k] == null){ by[k] = g.length; g.push({basis: l.basis || 'day', rate: filled ? String(l.rate) : '', extra: filled && PRF.id ? String(l.extra || '') : '', contrib: filled ? String(l.contrib_employee || '') : '', other: filled && PRF.id ? String(l.other_deduct || '') : ''}); }
+    const k = filled ? [l.basis || 'day', Number(l.rate), (PRF.id || PRF.replaces) ? Number(l.extra) || 0 : 0, Number(l.contrib_employee) || 0, (PRF.id || PRF.replaces) ? Number(l.other_deduct) || 0 : 0].join('|') : 'empty';
+    if(by[k] == null){ by[k] = g.length; g.push({basis: l.basis || 'day', rate: filled ? String(l.rate) : '', extra: filled && (PRF.id || PRF.replaces) ? String(l.extra || '') : '', contrib: filled ? String(l.contrib_employee || '') : '', other: filled && (PRF.id || PRF.replaces) ? String(l.other_deduct || '') : ''}); }
     const def = nf94PrDef(l.basis || 'day'), dv = String(l.days || '').trim();
-    p.push({n, inc: true, g: by[k], days: PRF.id && dv !== '' && Number(dv) !== def ? dv : '', adv: String(l.vale_deduct || '')}); });
+    p.push({n, inc: true, g: by[k], days: (PRF.id || PRF.replaces) && dv !== '' && Number(dv) !== def ? dv : '', adv: String(l.vale_deduct || '')}); });
   if(!g.length) g.push(nf94PrBlankG());
   NF94P.g = g; NF94P.p = p; }
 function nf94PrLine(pp){ const g = NF94P.g[pp.g] || NF94P.g[0], k = (NF94P.base || []).find(l => l.staff_name === pp.n) || {};
@@ -49,10 +49,10 @@ function nf94PrCalc(g, gi){ const def = nf94PrDef(g.basis), c = prCalc({basis: g
   const opts = sel => NF94P.g.map((g, gi) => `<option value="${gi}" ${sel === gi ? 'selected' : ''}>${nf92E(nf94PrRateLab(g, gi))}</option>`).join('');
   const row = (pp, i) => { const g = NF94P.g[pp.g] || NF94P.g[0], l = nf94PrLine(pp), cc = prCalc(l), def = nf94PrDef(g.basis), o = Number(owe[pp.n]) || 0;
     return `<div class="tr ${pp.inc ? '' : 'off'}" data-i="${i}"><label class="ck" title="Pay this person"><input type="checkbox" ${pp.inc ? 'checked' : ''} onchange="NF94P.p[${i}].inc=this.checked; prFormRender()" aria-label="Pay ${nf92E(pp.n)}"></label>
-      <b class="nm">${nf92E(pp.n)}${pp.inc ? '' : '<small>not paid this time</small>'}</b>
+      <b class="nm"><span>${nf92E(pp.n)}</span>${pp.inc ? '' : '<small>not paid</small>'}</b>
       <select class="gs" onchange="NF94P.p[${i}].g=Number(this.value); prFormRender()" aria-label="Rate for ${nf92E(pp.n)}">${opts(pp.g)}</select>
       <span class="nf86-pin dy"><input inputmode="decimal" value="${nf92E(pp.days)}" placeholder="${def}" oninput="NF94P.p[${i}].days=this.value.trim(); nf94PrLive()" aria-label="${g.basis === 'month' ? 'Months' : 'Days'} for ${nf92E(pp.n)}"><em>${g.basis === 'month' ? 'mo' : 'days'}</em></span>
-      <span class="av"><span class="nf86-pin"><em>₱</em><input inputmode="decimal" value="${nf92E(pp.adv)}" placeholder="0" oninput="NF94P.p[${i}].adv=this.value; nf94PrLive()" aria-label="Advance to take back from ${nf92E(pp.n)}"></span>${o > 0 ? `<small>owes ${bkPeso(o)}</small>` : ''}</span>
+      <span class="av"><span class="nf86-pin"><em>₱</em><input inputmode="decimal" value="${nf92E(pp.adv)}" placeholder="0" oninput="NF94P.p[${i}].adv=this.value; nf94PrLive()" aria-label="Advance to take back from ${nf92E(pp.n)}">${o > 0 ? `<i class="ow" title="They still owe ${bkPeso(o)}">of ${bkPeso(o)}</i>` : ''}</span></span>
       <b class="th ${cc.net < 0 ? 'bad' : ''}" id="nf94PrR${i}">${pp.inc ? bkPeso(cc.net) : '—'}</b>
       ${pp.added ? `<button type="button" class="rm" onclick="nf94PrDropP(${i})" aria-label="Remove ${nf92E(pp.n)}">✕</button>` : '<span class="rm"></span>'}</div>`; };
   const dd = (c.all ? [`${c.all} ${c.all === 1 ? 'day' : 'days'} in range`] : []).concat(PRF.sat === false && c.sat ? [`− ${c.sat} Sat`] : [], !PRF.sun && c.sun ? [`− ${c.sun} Sun`] : [], Number(PRF.hol) ? [`− ${PRF.hol} ${Number(PRF.hol) === 1 ? 'holiday' : 'holidays'}`] : []);
@@ -74,11 +74,11 @@ function nf94PrCalc(g, gi){ const def = nf94PrDef(g.basis), c = prCalc({basis: g
       <section class="ros"><div class="hd"><h3>Who gets paid</h3><button type="button" class="btn btn-primary nf94-addp" onclick="NF94P.add=!NF94P.add; prFormRender(); setTimeout(()=>{ const e=document.getElementById('nf94PrNew'); if(e) e.focus(); }, 30)">+ Add people</button></div>
         <small class="hint">Untick anyone not paid this time. Type in Days only for someone who worked a different number. Advance = cash you lent them, taken back from this pay.</small>
         ${NF94P.add ? `<div class="addp"><input id="nf94PrNew" placeholder="Type a name. Add several with commas: Ana, Ben, Carlo" onkeydown="if(event.key==='Enter') nf94PrAddNames()"><button type="button" class="btn btn-primary" onclick="nf94PrAddNames()">Add</button></div>` : ''}
-        ${miss.length ? `<div class="miss"><span><b>${miss.length} not being paid:</b> ${miss.slice(0, 6).map(pp => nf92E(pp.n)).join(', ')}${miss.length > 6 ? ` and ${miss.length - 6} more` : ''}</span><button type="button" onclick="NF94P.p.forEach(pp=>pp.inc=true); prFormRender()">Pay them too</button></div>` : ''}
         <div class="tb"><input type="search" placeholder="Search a name" value="${nf92E(NF94P.q)}" oninput="NF94P.q=this.value; nf94PrFilter()" aria-label="Search a name">
           <div class="fl">${fl.map(([k, l, n]) => `<button type="button" data-f="${k}" class="${NF94P.f === k ? 'on' : ''}" onclick="NF94P.f='${k}'; nf94PrFilter()">${l} <b>${n}</b></button>`).join('')}</div></div>
         <div class="tbl"><div class="hr"><span>Pay</span><span>Name</span><span>Rate</span><span>Days</span><span>Advance</span><span>Take home</span><span></span></div>
           ${NF94P.p.map(row).join('') || '<div class="none">No one yet. Tap Add people.</div>'}<div class="none nf94-nf" hidden>No one matches.</div></div>
+        ${miss.length ? `<div class="miss"><span><b>${miss.length} not being paid:</b> ${miss.slice(0, 6).map(pp => nf92E(pp.n)).join(', ')}${miss.length > 6 ? ` and ${miss.length - 6} more` : ''}</span><button type="button" onclick="NF94P.p.forEach(pp=>pp.inc=true); prFormRender()">Pay them too</button></div>` : ''}
       </section>
       <div class="pf"><span class="lb">Paid from</span><span class="seg">${[['cash', 'Cash drawer'], ['gcash', 'GCash'], ['bank', 'Bank']].map(([k, l]) => `<button type="button" class="${(PRF.payFrom || 'cash') === k ? 'on' : ''}" onclick="PRF.payFrom='${k}'; prFormRender()">${l}</button>`).join('')}</span></div>
       <div class="sl-err" id="prErr">${nf92E(PRF.err || '')}</div>

@@ -5,6 +5,9 @@ from patchlib import S
 R = [
  ('Dela Cruz Hardware Supply', 'Dela Cruz Pet Supply'), ('Dela Cruz Hardware', 'Dela Cruz Pet Supplies'),
  ('Portland Cement 40kg', 'Adult Dog Food 1kg'), ('Portland cement 40kg', 'Adult dog food 1kg'), ('Portland Cement (₱/bag)', 'Adult Dog Food (₱/bag)'),
+ ('3 bent angle bars returned', '3 torn dog food sacks returned'), ('2 rolls of wire missing', '2 bags of cat litter missing'), ('Short delivery, 2 rolls of wire', 'Short delivery, 2 bags of cat litter'),
+ ('A couple of the angle bars had minor surface rust', 'A couple of the dog food sacks had small tears'), ('Price on the angle bars', 'Price on the dog food sacks'),
+ ('5 rolls wire, 20 pcs rebar 12mm', '5 bags cat litter, 20 pcs cat food pouch'), ('Magkano po ang 1/2 plywood? 30 pcs sana', 'Magkano po ang dog food 20kg? 3 sacks sana'),
  ('20 bags Portland cement', '20 bags dog food'), ('Portland Cement', 'Adult Dog Food'), ('Cement 40kg', 'Dog Food 1kg'),
  ('Steel Rebar 12mm', 'Cat Food Pouch 85g'), ('Steel Rebar 10mm', 'Kitten Food Pouch 85g'), ('Steel Rebar (₱/length)', 'Cat Food Pouch (₱/pc)'),
  ('Rebar 16mm', 'Dog Food Can 400g'), ('Rebar 12mm', 'Cat Food Pouch 85g'), ('Rebar 10mm', 'Kitten Food Pouch 85g'),
@@ -39,9 +42,21 @@ R = [
  ('Juan Hardware', 'Juan Pet Shop'), ('JV Hardware', 'JV Pet Shop'), ('Gonzales Hardware', 'Gonzales Pet Shop'), ('Sta. Rosa Hardware Center', 'Sta. Rosa Pet Center'),
  ('Rizal Hardware Wholesale', 'Rizal Pet Wholesale'), ('Marikina Hardware Depot', 'Marikina Pet Depot'), ('Kuya Ben Hardware', 'Kuya Ben Pet Shop'), ('Boy Hardware', 'Boy Pet Shop'),
  ('Looking for a second steel supplier', 'Looking for a second pet food supplier'),
+ ('JM Builders', 'JM Pet Shop'), ('JRC Builders', 'JRC Pet Clinic'), ('Riverside Builders', 'Riverside Pet Shop'), ('cement and rebar', 'dog food and cat litter'),
+ ('Cheaper cement for bulk orders (500+ bags)', 'Cheaper dog food for bulk orders (50+ sacks)'),
 ]
 t = S['text']
 for a, b in R:
     t = t.replace(a, b)
     if '&' in a and '&' in b: t = t.replace(a.replace('&', '&amp;'), b.replace('&', '&amp;'))
+S['text'] = t
+
+# Round 95: browsers that opened the demo before the switch kept the old names in their saved demo data.
+# Rename them once (only keys that hold demo data; a real account's data lives on the server, not here).
+import json
+pairs = json.dumps([[a, b] for a, b in R if a not in ('bags cement',)], ensure_ascii=False).replace('</', '<\\/')
+mig = ("<script>(function(){try{if(localStorage.getItem('nifti-pet-v95'))return;var R=" + pairs +
+  ";var ks=[];for(var i=0;i<localStorage.length;i++)ks.push(localStorage.key(i));ks.forEach(function(k){if(!/demo|nf20-rp|nifti-op/i.test(k))return;var v=localStorage.getItem(k),n=v;if(!v)return;R.forEach(function(p){n=n.split(p[0]).join(p[1]);});if(n!==v)localStorage.setItem(k,n);});localStorage.setItem('nifti-pet-v95','1');}catch(e){}})();</script>")
+i = t.index('<script')
+t = t[:i] + mig + t[i:]
 S['text'] = t
