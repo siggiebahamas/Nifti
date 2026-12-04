@@ -104,7 +104,7 @@ async function nf100Poster(d, o){
   c.fillStyle = '#FFFFFF'; c.font = '800 46px Inter, system-ui, sans-serif'; c.fillText('Order anytime', 96, fy + 72);
   c.font = '600 28px Inter, system-ui, sans-serif'; c.fillStyle = '#DCFCE7'; c.fillText(nf100Fit(c, String(d.link || '').replace(/^https?:\/\//, ''), 620, 28, 600), 96, fy + 116);
   c.font = '700 24px Inter, system-ui, sans-serif'; c.fillStyle = '#FACC15'; c.fillText('Made with Nifti · free for shops', 96, fy + 160);
-  let qr = null; try{ if(d.link && typeof qrDataUrl === 'function') qr = await nf100Img(qrDataUrl(d.link, 6)); }catch(e){}
+  let qr = null; try{ if(d.link && typeof qrDataUrl === 'function') qr = await nf100Img(await qrDataUrl(d.link, 6)); }catch(e){}
   if(qr){ c.fillStyle = '#FFFFFF'; nf100Round(c, W - 290, fy + 17, 156, 156, 20); c.fill(); c.drawImage(qr, W - 281, fy + 26, 138, 138); }
   return c0;
 }
@@ -178,7 +178,7 @@ function nf100OutRow(link, msg){
   const b = (ic, t, a, cls) => `<button type="button" class="sh ${cls || ''}" onclick="${a}"><span class="si">${nf100Ic(ic, 18)}</span><span>${t}</span></button>`;
   return `<div class="shs">${b('fb', 'Facebook', `window.open('https://www.facebook.com/sharer/sharer.php?u=${L}','_blank','noopener')`, 'fb')}${b('wa', 'WhatsApp', `window.open('https://wa.me/?text=${M}','_blank','noopener')`, 'wa')}${b('vb', 'Viber', `nf98gViber(decodeURIComponent('${M}'))`, 'vb')}${b('mail', 'Email', `location.href='mailto:?subject=${encodeURIComponent('Order from ' + nf98gShopName())}&body=${M}'`)}${b('copy', 'Copy link', `nf98gCopy(decodeURIComponent('${L}'), 'Link copied. Paste it anywhere.')`)}${b('qr', 'Save QR', `nf100SaveQr(decodeURIComponent('${L}'))`)}</div>`;
 }
-function nf100SaveQr(link){ try{ const a = document.createElement('a'); a.href = qrDataUrl(link, 10); a.download = 'order-link-qr.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 800); showToast('QR saved. Print it or post it.', 'success'); }catch(e){ showToast("Couldn't make the QR. Try again.", 'error'); } }
+async function nf100SaveQr(link){ try{ const a = document.createElement('a'); a.href = await qrDataUrl(link, 10); a.download = 'order-link-qr.png'; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 800); showToast('QR saved. Print it or post it.', 'success'); }catch(e){ showToast("Couldn't make the QR. Try again.", 'error'); } }
 window.nf100SaveQr = nf100SaveQr;
 function nf100Customers(){ let cs = []; try{ cs = (getConversations() || []).filter(c => c && !c.isTeam && !c._vb && nf88Kind(c.id) === 'customer'); }catch(e){} return cs.slice(0, 6); }
 function nf100StoreShare(){

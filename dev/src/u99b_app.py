@@ -11,7 +11,10 @@ P("function renderSidebarForViewAsRole(){", rd('r100.js') + "\nfunction renderSi
 import base64, re
 land = rd('r100_land.html')
 img = 'data:image/webp;base64,' + base64.b64encode(open(os.path.join(HERE, 'assets', 'hero-owner.webp'), 'rb').read()).decode()
-part = lambda k: land[land.index('<!--%s-->' % k) + len('<!--%s-->' % k):land.index('<!--/%s-->' % k)].replace('{{HERO_IMG}}', img)
+import importlib.util as _iu
+_sp = _iu.spec_from_file_location('r102_icons', os.path.join(HERE, 'r102_icons.py')); _m = _iu.module_from_spec(_sp); _sp.loader.exec_module(_m)
+ICONS = _m.build()
+part = lambda k: land[land.index('<!--%s-->' % k) + len('<!--%s-->' % k):land.index('<!--/%s-->' % k)].replace('{{HERO_IMG}}', img).replace('{{ICONS}}', ICONS)
 t = S['text']; k = t.index('</style>')
 t = t[:k] + '\n' + rd('r100_land.css') + '\n' + t[k:]
 def put(pat, new, label):
