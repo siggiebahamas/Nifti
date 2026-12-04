@@ -17791,6 +17791,503 @@ html body #view-app .ln .sub{margin:0 !important;}
 html body #view-app :is(#mhHome, .nf18-mh) .sr-row.is-y .sr-v b{color:#B54708 !important;}
 
 
+/* ===== Round 98 ===== */
+
+/* ---------- Delivery orders: "+ New order" sits on the right, the same space above and below ---------- */
+html body #view-app #page-orders .nf20-ch{row-gap:14px !important;padding:4px 4px 14px !important;align-content:start;}
+html body #view-app #page-orders .nf20-ch .nf20-ct{display:flex;flex-direction:column;justify-content:center;}
+html body #view-app #page-orders .nf20-ch .nf20-cm{align-self:center;}
+html body #view-app #page-orders .nf20-col .nf20-new{grid-area:b;justify-self:end !important;align-self:center;margin:0 !important;}
+html.nf-phone body #view-app #page-orders .nf20-col .nf20-new{justify-self:end !important;min-width:150px;}
+
+/* ---------- Delivery orders: bigger text inside each order, the amount most of all ---------- */
+html body #page-orders .nf84-row{column-gap:16px !important;}
+html body #page-orders .nf84-row > .m{gap:5px !important;}
+html body #page-orders .nf84-row > .m .nm b{font-size:18px !important;}
+html body #page-orders .nf84-row > .m .o, html body #page-orders .nf84-row > .m .o .n, html body #page-orders .nf84-row > .m .o .it{font-size:18px !important;}
+html body #page-orders .nf84-row > .m .s{font-size:16px !important;}
+html body #page-orders .nf84-row > .m .s .nfo-step, html body #page-orders .nf84-row > .m .s .when, html body #page-orders .nf84-row > .m .s .td{font-size:16px !important;}
+html body #page-orders .nf84-row > .a{gap:3px !important;padding-top:1px;}
+html body #page-orders .nf84-row > .a b{font-size:24px !important;line-height:1.1;letter-spacing:-.2px;font-variant-numeric:tabular-nums;}
+html body #page-orders .nf84-row > .a span{font-size:16px !important;font-weight:700;}
+html body #page-orders .nf84-hd .nm b{font-size:18px !important;}
+html body #page-orders .nf84-row > .x .nf84-b{font-size:16px !important;}
+html body #page-orders .nf84-prev{font-size:16px !important;}
+html.nf-phone body #page-orders .nf84-row > .a b{font-size:24px !important;}
+
+/* ---------- Deliveries: ready table — even spacing, text left, numbers right ---------- */
+html body .nf97-rt .th, html body .nf97-rt .tr{grid-template-columns:34px minmax(0,1.2fr) 96px minmax(0,1.8fr) 112px minmax(0,1.5fr) !important;gap:22px !important;padding:14px 20px !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(n){text-align:left !important;justify-self:stretch !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(1){text-align:center !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span.a:nth-child(n){text-align:right !important;}
+html body .nf97-rt .tr .n{justify-self:center;}
+html body .nf97-rt .tr .od{justify-items:start !important;text-align:left !important;}
+html body .nf97-rt .it .ln{grid-template-columns:minmax(0,1fr) 92px !important;gap:16px !important;padding:4px 0 !important;}
+html body .nf97-rt .it .ln .qq{text-align:right !important;white-space:nowrap;}
+html body .nf97-rt .th .it .ln .qq{text-align:right !important;}
+html body .nf97-rt .tr .a{justify-self:end !important;text-align:right !important;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- Deliveries: Money collected — the part not yet collected is white ---------- */
+html body .nf95-prog .bar{background:#FFFFFF !important;box-shadow:inset 0 0 0 1px #A6DDBD;}
+html body .nf97-rt .tr .wh, html body .nf97-rt.nf95-rt-tbl .th > span.wh:nth-child(n){padding-left:10px !important;}
+
+/* ===== Round 98: Files & storage, Archived files, Bring in from Viber ===== */
+html body .nf98-sheet{max-width:min(720px, calc(100vw - 32px)) !important;}
+html body .nf98-sheet > .nf43-pb{padding-left:22px !important;padding-right:22px !important;}
+#nf98Storage{display:flex;flex-direction:column;gap:12px;}
+.nf98-demo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font:600 14px/1.3 Inter,sans-serif;color:#101828;}
+.nf98-demo button{border:1.5px solid #CFE8DA;background:#FFFFFF;color:#101828;border-radius:999px;padding:6px 12px;font:700 14px/1 Inter,sans-serif;cursor:pointer;}
+.nf98-demo button.on{background:#E6F4EC;border-color:#1B6B40;color:#0F5132;}
+.nf98-mt{display:flex;flex-direction:column;gap:12px;border:1.5px solid #DCEFE3;border-radius:14px;padding:16px 18px;background:#FFFFFF;}
+.nf98-mt .top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;}
+.nf98-mt .n{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+.nf98-mt .n b{font:800 28px/1 'Plus Jakarta Sans',Inter,sans-serif;color:#101828;font-variant-numeric:tabular-nums;}
+.nf98-mt .n span{font:600 16px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-mt .pl{font-style:normal;font:700 14px/1 Inter,sans-serif;color:#0F5132;background:#E6F4EC;border:1px solid #A6DDBD;padding:7px 12px;border-radius:999px;white-space:nowrap;}
+.nf98-mt .bar{display:flex;height:14px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #CFE8DA;overflow:hidden;}
+.nf98-mt .bar i{display:block;height:100%;min-width:3px;}
+.nf98-mt .bar i + i{box-shadow:-1px 0 0 #FFFFFF;}
+.nf98-mt .bar.near{box-shadow:inset 0 0 0 1.5px #F5B544;}
+.nf98-mt .ks{display:flex;flex-wrap:wrap;gap:8px 16px;font:600 14px/1.3 Inter,sans-serif;color:#101828;}
+.nf98-mt .ks span{display:inline-flex;align-items:center;gap:6px;}
+.nf98-mt .ks i{width:10px;height:10px;border-radius:3px;display:inline-block;}
+.nf98-mt .ks b{font-weight:800;}
+.nf98-mt .note{margin:0;font:500 14px/1.45 Inter,sans-serif;color:#101828;background:#F3FAF6;border-radius:10px;padding:10px 12px;}
+.nf98-mt .caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.nf98-mt .caps span{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid #E4E7EC;border-radius:10px;padding:9px 6px;font:600 14px/1.2 Inter,sans-serif;color:#101828;text-align:center;}
+.nf98-mt .caps span b{font:800 14px/1.1 Inter,sans-serif;}
+.nf98-mt .caps span.on{border-color:#1B6B40;background:#E6F4EC;}
+.nf98-mt .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;}
+.nf98-mt .acts .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;}
+.nf98-warn{display:flex;gap:8px;align-items:flex-start;margin:0;background:#FFF7E0;border:1px solid #F5D27A;color:#101828;border-radius:10px;padding:10px 12px;font:600 14px/1.4 Inter,sans-serif;}
+.nf98-warn svg{color:#B45309;flex:none;margin-top:1px;}
+.nf98-err{margin:0;font:600 14px/1.4 Inter,sans-serif;color:#101828;}
+.nf98-lk{border:0;background:none;color:#1B6B40;font:700 14px/1 Inter,sans-serif;text-decoration:underline;cursor:pointer;padding:2px 4px;}
+
+/* Archived popup */
+.nf98-arch{display:flex;flex-direction:column;gap:12px;}
+.nf98-arch .lead,.nf98-lead{margin:0;font:500 16px/1.5 Inter,sans-serif;color:#101828;}
+.nf98-q{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:10px;padding:11px 14px;font:500 16px/1.2 Inter,sans-serif;color:#101828;background:#FFFFFF;}
+.nf98-q:focus{outline:none;border-color:#1B6B40;}
+.nf98-al{display:flex;flex-direction:column;border:1.5px solid #E4E7EC;border-radius:12px;overflow:hidden;}
+.nf98-ar{display:grid;grid-template-columns:36px minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 14px;background:#FFFFFF;}
+.nf98-ar + .nf98-ar{border-top:1px solid #EEF0F3;}
+.nf98-ar .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#EEF4FF;color:#2563EB;}
+.nf98-ar .ic.t-video{background:#F3EEFF;color:#7C3AED;}
+.nf98-ar .ic.t-file{background:#FFF4E5;color:#B45309;}
+.nf98-ar .w{min-width:0;display:flex;flex-direction:column;gap:3px;}
+.nf98-ar .w b{font:700 16px/1.25 Inter,sans-serif;color:#101828;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-ar .w small{font:500 14px/1.3 Inter,sans-serif;color:#101828;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-ar .sz{font:700 14px/1 Inter,sans-serif;color:#101828;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.nf98-ar .btn{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;}
+.nf98-more{align-self:center;border:1.5px solid #CFE8DA;background:#FFFFFF;color:#0F5132;border-radius:999px;padding:9px 16px;font:700 14px/1 Inter,sans-serif;cursor:pointer;}
+.nf98-empty{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 14px;border:1.5px dashed #CFE8DA;border-radius:12px;background:#F3FAF6;font:600 16px/1.4 Inter,sans-serif;color:#101828;text-align:center;}
+.nf98-empty svg{color:#1B6B40;flex:none;}
+.nf98-sum{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:700 14px/1.3 Inter,sans-serif;color:#101828;padding:2px 4px;}
+
+/* Bring in from Viber */
+#nf98ImpB{display:flex;flex-direction:column;gap:14px;}
+.nf98-f{display:flex;flex-direction:column;gap:6px;}
+.nf98-f span{font:700 14px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-f select{width:100%;box-sizing:border-box;border:1.5px solid #D0D5DD;border-radius:10px;padding:11px 12px;font:600 16px/1.2 Inter,sans-serif;color:#101828;background:#FFFFFF;}
+.nf98-drop{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 14px;border:2px dashed #A6DDBD;border-radius:14px;background:#F3FAF6;text-align:center;transition:background .15s, border-color .15s;}
+.nf98-drop.on{background:#E6F4EC;border-color:#1B6B40;}
+.nf98-drop small{font:500 14px/1.35 Inter,sans-serif;color:#101828;}
+.nf98-pick{display:inline-flex !important;align-items:center;gap:8px;cursor:pointer;min-height:44px;padding:0 18px !important;}
+.nf98-help{border:1.5px solid #E4E7EC;border-radius:12px;padding:10px 14px;background:#FFFFFF;}
+.nf98-help summary{cursor:pointer;font:700 14px/1.3 Inter,sans-serif;color:#0F5132;}
+.nf98-help ol{margin:10px 0 2px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font:500 14px/1.5 Inter,sans-serif;color:#101828;}
+.nf98-sumr{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#E6F4EC;border-radius:12px;padding:12px 14px;}
+.nf98-sumr b{font:800 16px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-sumr span{font:600 14px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-sumr .nf98-lk{margin-left:auto;}
+.nf98-prob{display:flex;gap:8px;align-items:flex-start;background:#FFF1F0;border:1px solid #F7C6C2;border-radius:10px;padding:10px 12px;font:500 14px/1.45 Inter,sans-serif;color:#101828;}
+.nf98-prob svg{color:#B42318;flex:none;margin-top:2px;}
+.nf98-prob.soft{background:#F3FAF6;border-color:#CFE8DA;}
+.nf98-prob.soft svg{color:#1B6B40;}
+.nf98-room{display:flex;gap:10px;align-items:flex-start;border-radius:12px;padding:12px 14px;font:600 14px/1.45 Inter,sans-serif;color:#101828;background:#F8FAFC;border:1px solid #E4E7EC;}
+.nf98-room b{font:800 16px/1.3 Inter,sans-serif;display:block;}
+.nf98-room p{margin:4px 0 0;font:500 14px/1.45 Inter,sans-serif;}
+.nf98-room svg{flex:none;margin-top:1px;}
+.nf98-room.g{background:#E6F4EC;border-color:#A6DDBD;}
+.nf98-room.g svg{color:#1B6B40;}
+.nf98-room.y{background:#FFF7E0;border-color:#F5D27A;}
+.nf98-room.y svg{color:#B45309;}
+.nf98-run{display:flex;flex-direction:column;gap:8px;padding:6px 0;}
+.nf98-run b{font:800 18px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-run > span{font:600 14px/1.2 Inter,sans-serif;color:#101828;}
+.nf98-run .bar{height:12px;border-radius:999px;background:#FFFFFF;box-shadow:inset 0 0 0 1.5px #A6DDBD;overflow:hidden;}
+.nf98-run .bar i{display:block;height:100%;background:#1B6B40;border-radius:999px;transition:width .2s;}
+.nf98-run p{margin:0;font:500 14px/1.45 Inter,sans-serif;color:#101828;}
+.nf98-run p.bad{color:#B42318;font-weight:700;}
+.nf98-done{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;}
+.nf98-done .big{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:#E6F4EC;color:#1B6B40;}
+.nf98-done > b{font:800 18px/1.2 'Plus Jakarta Sans',Inter,sans-serif;color:#101828;}
+.nf98-done > p{margin:0;font:500 16px/1.5 Inter,sans-serif;color:#101828;max-width:520px;}
+.nf98-done p.soft{background:#F3FAF6;border-radius:10px;padding:9px 12px;font-size:14px;}
+.nf98-fails{width:100%;box-sizing:border-box;text-align:left;border:1px solid #F7C6C2;background:#FFF1F0;border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;}
+.nf98-fails > b{font:800 16px/1.2 Inter,sans-serif;color:#B42318;}
+.nf98-fails div{display:flex;justify-content:space-between;gap:12px;font:500 14px/1.35 Inter,sans-serif;color:#101828;}
+.nf98-fails div span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-fails div em{font-style:normal;font-weight:700;white-space:nowrap;}
+.nf98-imp{display:flex;flex-direction:column;gap:16px;padding-bottom:6px;}
+.nf98-ft{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;width:100%;}
+.nf98-ft:empty{display:none;}
+
+/* Messages → Files */
+.nf98-vb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid #D9CCF7;background:#F6F1FF;color:#5B21B6;border-radius:999px;padding:7px 12px;font:700 14px/1 Inter,sans-serif;cursor:pointer;margin-right:10px;white-space:nowrap;}
+.nf98-vb:hover{background:#EEE5FF;}
+.nf98-archtag{font-style:normal;margin-left:8px;font:700 14px/1 Inter,sans-serif;color:#101828;background:#F2F4F7;border:1px solid #D0D5DD;border-radius:999px;padding:4px 8px;white-space:nowrap;}
+
+@media (max-width: 640px){
+  html body .nf98-sheet > .nf43-pb{padding-left:16px !important;padding-right:16px !important;}
+  .nf98-mt{padding:14px;}
+  .nf98-mt .n b{font-size:24px;}
+  .nf98-ar{grid-template-columns:32px minmax(0,1fr) auto;row-gap:8px;padding:10px 12px;}
+  .nf98-ar .ic{width:32px;height:32px;}
+  .nf98-ar .btn{grid-column:2 / -1;justify-self:start;}
+  .nf98-mt .acts .btn{flex:1 1 100%;}
+}
+
+/* ===== Round 98: inbox, Do these 3 now, one-tap confirm, close the day, quick sale, tucked pages ===== */
+
+/* ---------- Home: Do these 3 now ---------- */
+html body #mhHome .nf98-now{background:#FFFFFF;border:1px solid #D6E4DA;border-radius:18px;padding:20px 22px 18px;margin:0 0 18px;box-shadow:0 1px 2px rgba(16,40,26,.05);box-sizing:border-box;}
+.nf98-now .h{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:14px;}
+html body #view-app #mhHome .nf98-now .h h2{margin:0 0 3px !important;font-size:24px !important;font-weight:900 !important;color:#0B0F14 !important;letter-spacing:-.2px;line-height:1.25 !important;}
+html body #view-app #mhHome .nf98-now .h p{margin:0 !important;font-size:16px !important;color:#0B0F14 !important;line-height:1.4 !important;}
+.nf98-now .nf98-all{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 14px;border-radius:999px;border:1.5px solid #1F6B45;background:#FFFFFF;color:#1F6B45;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;}
+.nf98-now .nf98-all:hover{background:#EAF6EE;}
+.nf98-now .nf98-all em, .nf98-now .chips em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#1F6B45;color:#FFFFFF;font-size:14px;font-weight:900;box-sizing:border-box;}
+.nf98-now .l{display:grid;gap:10px;}
+.nf98-ir{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid #E3ECE6;background:#FFFFFF;box-sizing:border-box;}
+.nf98-ir .no{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#EAF6EE;color:#14532D;font-size:14px;font-weight:900;}
+.nf98-ir .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#EAF6EE;color:#1F6B45;}
+.nf98-ir.t-r .ic{background:#FDECEA;color:#B42318;}
+.nf98-ir.t-y .ic{background:#FEF3C7;color:#92400E;}
+.nf98-ir.t-b .ic{background:#E0EDFF;color:#1D4ED8;}
+.nf98-ir.t-n .ic{background:#EEF2F0;color:#0B0F14;}
+.nf98-ir.t-r{border-color:#F6D3CF;}
+.nf98-ir .w{min-width:0;display:grid;gap:2px;}
+.nf98-ir .w b{font-size:16px;font-weight:800;color:#0B0F14;line-height:1.3;overflow-wrap:anywhere;}
+.nf98-ir .w small{font-size:14px;color:#0B0F14;line-height:1.35;overflow-wrap:anywhere;}
+.nf98-ir > .nf82-btn{min-height:40px;padding:7px 14px;font-size:14px;white-space:nowrap;justify-self:end;}
+.nf98-ir:not(:has(.no)){grid-template-columns:auto minmax(0,1fr) auto;}
+.nf98-clear{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:14px;background:#EAF6EE;color:#14532D;font-size:16px;font-weight:800;}
+.nf98-now .more{margin-top:16px;padding-top:14px;border-top:1px solid #E3ECE6;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+html body #mhHome .nf98-now .more > b{font-size:16px;font-weight:900;color:#0B0F14;white-space:nowrap;}
+.nf98-now .chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;}
+.nf98-now .chips button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid #CFE0D5;background:#FFFFFF;color:#0B0F14;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;}
+.nf98-now .chips button:hover{border-color:#1F6B45;}
+.nf98-now .chips button.on{background:#DCF3E4;border-color:#1F6B45;color:#14532D;}
+.nf98-now .chips button.all{border-style:dashed;color:#1F6B45;font-weight:800;}
+.nf98-now .chips button.all.on{border-style:solid;}
+html body #mhHome.nf98-fold .nf98-sec:not(.nf98-open){display:none !important;}
+
+/* ---------- Popups shared ---------- */
+.nf98-lead{margin:0 0 14px;font-size:16px;color:#0B0F14;line-height:1.45;}
+.nf98-empty2{display:grid;justify-items:center;text-align:center;gap:8px;padding:30px 16px;color:#1F6B45;}
+.nf98-empty2 b{font-size:18px;color:#0B0F14;}
+.nf98-empty2 span{font-size:16px;color:#0B0F14;max-width:420px;line-height:1.45;}
+
+/* ---------- Inbox ---------- */
+.nf98-inbox h4{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:16px;font-weight:900;color:#0B0F14;text-transform:none;}
+.nf98-inbox h4:first-of-type{margin-top:4px;}
+.nf98-inbox h4 span{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#DCF3E4;color:#14532D;font-size:14px;font-weight:900;box-sizing:border-box;}
+.nf98-inbox .nf98-ir + .nf98-ir{margin-top:8px;}
+
+/* ---------- Confirm payments ---------- */
+.nf98-conf .sum{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px;}
+.nf98-conf .sum span{padding:8px 14px;border-radius:12px;background:#EAF6EE;color:#14532D;font-size:16px;}
+.nf98-conf .sum b{font-weight:900;}
+.nf98-cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;padding:14px 16px;border-radius:14px;border:1px solid #E3ECE6;background:#FFFFFF;box-sizing:border-box;}
+.nf98-cr + .nf98-cr{margin-top:10px;}
+.nf98-cr.hl{border-color:#1F6B45;box-shadow:0 0 0 3px #DCF3E4;}
+.nf98-cr .app{align-self:start;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;border-radius:12px;font-size:14px;font-weight:900;box-sizing:border-box;}
+.nf98-cr .app.say{background:#EAF6EE;color:#1F6B45;}
+.nf98-cr .w{min-width:0;display:grid;gap:3px;}
+.nf98-cr .w b{font-size:16px;font-weight:800;color:#0B0F14;line-height:1.3;overflow-wrap:anywhere;}
+.nf98-cr .w small{font-size:14px;color:#0B0F14;line-height:1.4;overflow-wrap:anywhere;}
+.nf98-cr .mt{display:grid;gap:4px;margin-top:8px;}
+.nf98-cr .mt span{font-size:14px;font-weight:800;color:#0B0F14;}
+.nf98-cr .mt select{width:100%;max-width:100%;min-height:42px;padding:8px 10px;border-radius:10px;border:1px solid #CFE0D5;background:#FFFFFF;color:#0B0F14;font-size:16px;font-family:inherit;box-sizing:border-box;}
+.nf98-cr .bt{grid-column:1 / -1;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:6px;}
+.nf98-cr .bt .nf82-btn{min-height:42px;padding:8px 16px;font-size:16px;display:inline-flex;align-items:center;gap:6px;}
+.nf98-cr .bt .nf82-btn[disabled]{opacity:.55;cursor:not-allowed;}
+.nf98-tip{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#EAF6EE;color:#14532D;font-size:14px;line-height:1.45;}
+.nf98-tip svg{flex:0 0 auto;margin-top:2px;}
+.nf98-sw{cursor:pointer;}
+.nf98-sw input{flex:0 0 auto;width:20px;height:20px;margin:2px 0 0;accent-color:#1F6B45;}
+.nf98-sw b{color:#0B0F14;}
+.nf98-lk2{justify-self:start;margin-top:4px;padding:0;border:0;background:none;color:#1F6B45;font-size:14px;font-weight:800;text-decoration:underline;cursor:pointer;font-family:inherit;}
+.nf98-why{display:grid;gap:8px;}
+.nf98-why label{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid #E3ECE6;font-size:16px;color:#0B0F14;cursor:pointer;}
+.nf98-why label:has(input:checked){border-color:#1F6B45;background:#EAF6EE;}
+.nf98-why textarea, .nf98-why input[type=text]{width:100%;box-sizing:border-box;min-height:42px;padding:9px 11px;border-radius:10px;border:1px solid #CFE0D5;font-size:16px;font-family:inherit;color:#0B0F14;}
+
+/* ---------- Close the day ---------- */
+.nf98-steps{list-style:none;display:flex;gap:8px;margin:0 0 18px;padding:0;}
+.nf98-steps li{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:6px 10px;border-radius:999px;border:1px solid #E3ECE6;background:#FFFFFF;color:#0B0F14;font-size:14px;font-weight:800;box-sizing:border-box;}
+.nf98-steps li > span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#EEF2F0;color:#0B0F14;font-size:14px;font-weight:900;flex:0 0 auto;}
+.nf98-steps li.on{border-color:#1F6B45;background:#DCF3E4;color:#14532D;}
+.nf98-steps li.on > span{background:#1F6B45;color:#FFFFFF;}
+.nf98-steps li.done > span{background:#DCF3E4;color:#14532D;}
+.nf98-cd{display:grid;gap:12px;}
+.nf98-cd .q{margin:0;font-size:18px;color:#0B0F14;line-height:1.4;}
+.nf98-cd .sub{margin:0;font-size:14px;color:#0B0F14;line-height:1.4;}
+.nf98-cd .amt{display:grid;gap:6px;max-width:360px;width:100%;justify-self:center;}
+.nf98-cd .amt > span{font-size:14px;font-weight:800;color:#0B0F14;text-align:center;}
+.nf98-cd .amt > div{display:flex;align-items:center;gap:8px;padding:0 14px;min-height:56px;border-radius:14px;border:2px solid #1F6B45;background:#FFFFFF;box-sizing:border-box;}
+.nf98-cd .amt i{font-style:normal;font-size:24px;font-weight:900;color:#0B0F14;}
+html body .nf98-cd .amt input{flex:1;min-width:0;border:0 !important;outline:0;box-shadow:none !important;background:transparent !important;font-size:28px !important;padding:0 !important;font-weight:900;color:#0B0F14;text-align:center;font-family:inherit;font-variant-numeric:tabular-nums;}
+.nf98-cd .acts, .nf98-done2 .acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:4px;}
+.nf98-cd .acts .nf82-btn, .nf98-done2 .acts .nf82-btn{min-height:46px;padding:9px 18px;font-size:16px;display:inline-flex;align-items:center;gap:6px;}
+.nf98-cd .ok{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:#EAF6EE;color:#1F6B45;}
+.nf98-cd .ok div{display:grid;gap:2px;}
+.nf98-cd .ok b{font-size:16px;color:#0B0F14;}
+.nf98-cd .ok span{font-size:14px;color:#0B0F14;}
+.nf98-cd .err{margin:0;min-height:0;font-size:14px;font-weight:700;color:#B42318;text-align:center;}
+.nf98-cd .err:empty{display:none;}
+.nf98-ul{display:grid;gap:8px;}
+.nf98-ul .r{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;border:1px solid #E3ECE6;background:#FFFFFF;}
+.nf98-ul .r .w{min-width:0;display:grid;gap:2px;}
+.nf98-ul .r .w b{font-size:16px;font-weight:800;color:#0B0F14;overflow-wrap:anywhere;}
+.nf98-ul .r .w small{font-size:14px;color:#0B0F14;overflow-wrap:anywhere;}
+.nf98-ul .r .a{font-size:16px;font-weight:900;color:#0B0F14;font-variant-numeric:tabular-nums;white-space:nowrap;}
+.nf98-ul .r .b{display:flex;gap:6px;}
+.nf98-ul .r .b:empty{display:none;}
+.nf98-ul .r .b .nf82-btn{min-height:36px;padding:6px 11px;font-size:14px;white-space:nowrap;}
+.nf98-done2{display:grid;justify-items:center;text-align:center;gap:8px;padding:12px 8px 4px;}
+.nf98-done2 .big{display:grid;place-items:center;width:62px;height:62px;border-radius:50%;background:#DCF3E4;color:#14532D;}
+.nf98-done2 b{font-size:18px;font-weight:900;color:#0B0F14;}
+.nf98-done2 p{margin:0;font-size:16px;color:#0B0F14;line-height:1.45;max-width:440px;}
+.nf98-done2 p.sub{font-size:14px;}
+
+/* ---------- New sale: last 5 customers, same as last time ---------- */
+.nf98-rc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 2px;}
+.nf98-rc > span{font-size:14px;font-weight:800;color:#0B0F14;}
+.nf98-rc button{min-height:36px;padding:6px 13px;border-radius:999px;border:1px solid #CFE0D5;background:#FFFFFF;color:#0B0F14;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-rc button:hover{border-color:#1F6B45;background:#EAF6EE;}
+.nf98-same{display:flex !important;align-items:center;gap:8px;flex-wrap:wrap;}
+.nf98-same small, .nf88-q .nf98-same small{font-size:14px;font-weight:600;color:#0B0F14;}
+
+/* ---------- Sidebar: tucked-away pages ---------- */
+html body .nav-item.nf98-tuck, html body .sidebar .nf19-nav .nav-item.nf98-tuck, html body .sidebar .nf20-nav .nf20-gi .nav-item.nf98-tuck, html body .sidebar .nf20-nav .nf20-g.nf98-gtuck{display:none !important;}
+html body #mhHome.nf98-fold #getStartedCard{display:none !important;}
+.nf98-tg{margin:6px 10px 10px;border-top:1px solid #E3ECE6;padding-top:8px;}
+.nf98-tg .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:#0B0F14;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:left;}
+.nf98-tg .hd:hover{background:#EAF6EE;}
+.nf98-tg .hd em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#EEF2F0;color:#0B0F14;font-size:14px;font-weight:900;box-sizing:border-box;}
+.nf98-tg .ls{display:none;padding:4px 0 0;}
+.nf98-tg.open .ls{display:grid;gap:2px;}
+.nf98-tg .ls button{display:block;width:100%;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:#0B0F14;font-size:14px;font-weight:700;text-align:left;cursor:pointer;font-family:inherit;}
+.nf98-tg .ls button:hover{background:#EAF6EE;}
+.nf98-tg .ls p{margin:4px 12px 2px;font-size:14px;color:#0B0F14;line-height:1.4;}
+
+/* ---------- Phone bottom bar: + New sale in the middle ---------- */
+html body #bottomNav.nf83-bb .nf98-sell{color:#0B0F14 !important;}
+#bottomNav.nf83-bb .nf98-sell .pl{display:grid;place-items:center;width:44px;height:44px;margin-top:-16px;border-radius:50%;background:#1F6B45;color:#FFFFFF;box-shadow:0 4px 12px rgba(31,107,69,.35);border:3px solid #FFFFFF;box-sizing:content-box;}
+#bottomNav.nf83-bb .nf98-sell .pl svg{width:24px;height:24px;stroke:#FFFFFF;}
+#bottomNav.nf83-bb .nf98-sell.active::before{display:none;}
+
+/* ---------- Phone ---------- */
+@media (max-width: 720px){
+  html body #mhHome .nf98-now{padding:16px 14px 14px;border-radius:16px;}
+  .nf98-now .h{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:4px 10px;}
+  .nf98-now .h > div{display:contents;}
+  html body #view-app #mhHome .nf98-now .h h2{grid-column:1;grid-row:1;align-self:center;}
+  html body #view-app #mhHome .nf98-now .h p{grid-column:1 / -1;grid-row:2;font-size:14px !important;}
+  .nf98-now .nf98-all{grid-column:2;grid-row:1;min-height:36px;padding:5px 12px;font-size:14px;}
+  html body #view-app #mhHome .nf98-now .h h2{font-size:18px !important;}
+  .nf98-ir{grid-template-columns:auto minmax(0,1fr);gap:8px 10px;padding:12px;}
+  .nf98-ir .no{display:none;}
+  .nf98-ir > .nf82-btn{grid-column:1 / -1;justify-self:stretch;}
+  .nf98-ir:not(:has(.no)){grid-template-columns:auto minmax(0,1fr);}
+  .nf98-now .more{flex-direction:column;align-items:flex-start;gap:8px;}
+  .nf98-cr{padding:12px;gap:8px 10px;}
+  .nf98-cr .bt .nf82-btn{flex:1 1 100%;justify-content:center;}
+  .nf98-cr .mt{margin-left:-48px;}
+  .nf98-cr .app{min-width:38px;height:38px;font-size:14px;}
+  .nf98-rc button:nth-of-type(n+4){display:none;}
+  .nf98-rc button{font-size:14px;padding:5px 11px;min-height:34px;}
+  .nf98-steps li{font-size:14px;padding:6px;gap:5px;}
+  .nf98-steps li > span{width:20px;height:20px;font-size:14px;}
+  .nf98-ul .r{grid-template-columns:minmax(0,1fr) auto;}
+  .nf98-ul .r .b{grid-column:1 / -1;}
+  .nf98-ul .r .b .nf82-btn{flex:1;}
+  .nf98-cd .acts .nf82-btn{flex:1 1 100%;justify-content:center;}
+}
+html body .nf98-cd .amt input#nf98Cash, html.nf-phone body .share-modal .nf98-cd .amt input#nf98Cash, html.nf-phone body .share-modal-backdrop .nf98-cd .amt input#nf98Cash{font-size:28px !important;font-weight:900 !important;}
+
+/* ===== Round 98 growth: beta banner, invite, public footer, shops list, kit + poster, Monday recap, report card, first win, trade list, landing calculator ===== */
+/* beta */
+.nf98-betaban{display:flex;gap:12px;align-items:flex-start;margin:0 0 16px;padding:14px 16px;border-radius:14px;background:#EAF6EE;border:1px solid #CBE6D4;color:#0B0F14;box-sizing:border-box;}
+.nf98-betaban svg{flex:0 0 auto;color:#1F6B45;margin-top:1px;}
+.nf98-betaban b{display:block;font-size:16px;color:#0B0F14;}
+.nf98-betaban span{display:block;font-size:14px;line-height:1.45;color:#0B0F14;margin-top:2px;}
+html body #nf26Plans button.nf98-betab{background:#EAF6EE !important;color:#14532D !important;border:1px solid #BFE0CB !important;font-weight:800;}
+
+/* shared popup bits */
+.nf98-fl{display:block;margin:14px 0 6px;font-size:14px;font-weight:800;color:#0B0F14;}
+.nf98-note{margin:10px 0 0;font-size:14px;line-height:1.45;color:#0B0F14;}
+.nf98-sheet textarea#nf98InvMsg,.nf98-sheet textarea#nf98KitMsg{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid #CFDCD3;border-radius:12px;font:500 16px/1.45 Inter,sans-serif;color:#0B0F14;background:#fff;resize:vertical;}
+.nf98-linkbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;}
+.nf98-linkbox input{min-width:0;width:100%;box-sizing:border-box;height:44px;padding:0 12px;border:1px solid #CFDCD3;border-radius:12px;font:600 14px Inter,sans-serif;color:#0B0F14;background:#F7FAF8;}
+.nf98-linkbox .btn,.nf98-sheet .sl-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;}
+
+/* invite */
+.nf98-invh{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:#EAF6EE;border:1px solid #CBE6D4;}
+.nf98-invh .ic{display:grid;place-items:center;flex:0 0 auto;width:48px;height:48px;border-radius:14px;background:#fff;color:#1F6B45;border:1px solid #BFE0CB;}
+.nf98-invh b{display:block;font-size:18px;color:#0B0F14;}
+.nf98-invh span{display:block;margin-top:3px;font-size:14px;line-height:1.45;color:#0B0F14;}
+.nf98-invs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 0;}
+.nf98-invs div{padding:12px 14px;border-radius:12px;border:1px solid #E3ECE6;background:#fff;text-align:center;}
+.nf98-invs b{display:block;font-size:24px;font-weight:900;color:#0B0F14;}
+.nf98-invs span{display:block;font-size:14px;color:#0B0F14;}
+
+/* public footer on statements, bills, order and delivery pages */
+.nf98-pf{max-width:640px;margin:14px auto 30px;padding:0 16px;box-sizing:border-box;display:grid;gap:12px;justify-items:center;}
+.nf98-pf .cta{width:100%;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 16px;border-radius:16px;background:#EAF6EE;border:1px solid #CBE6D4;text-align:left;}
+.nf98-pf .cta .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff;color:#1B6B40;border:1px solid #BFE0CB;}
+.nf98-pf .cta b{display:block;font-size:16px;color:#0B0F14;}
+.nf98-pf .cta span{display:block;font-size:14px;color:#0B0F14;line-height:1.4;margin-top:2px;}
+.nf98-pf .cta .btn{white-space:nowrap;text-decoration:none;color:#fff;}
+.nf98-pf .by{font-size:14px;color:#0B0F14;text-decoration:none;}
+.nf98-pf .by b{color:#1B6B40;}
+.nf98-pf .by:hover{text-decoration:underline;}
+.nf98-pf-shops{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid #BFE0CB;background:#fff;color:#14532D;font:800 14px Inter,sans-serif;cursor:pointer;}
+#statementView .nf98-pf{margin-top:18px;}
+@media (max-width:560px){ .nf98-pf .cta{grid-template-columns:auto minmax(0,1fr);} .nf98-pf .cta .btn{grid-column:1 / -1;width:100%;} }
+@media print{ .nf98-pf{display:none !important;} }
+
+/* their shops list */
+.nf98-shops .l{display:grid;gap:8px;}
+.nf98-shr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;border:1px solid #E3ECE6;background:#fff;text-decoration:none;color:#0B0F14;box-sizing:border-box;}
+.nf98-shr:hover{border-color:#BFE0CB;background:#F7FBF8;}
+.nf98-shr .ic{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#EAF6EE;color:#1F6B45;}
+.nf98-shr .w b{display:block;font-size:16px;color:#0B0F14;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-shr .w small,.nf98-shr .am small{display:block;font-size:14px;color:#0B0F14;}
+.nf98-shr .am{text-align:right;}
+.nf98-shr .am b{display:block;font-size:16px;font-weight:900;color:#B42318;}
+.nf98-shcta{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#EAF6EE;text-align:center;}
+.nf98-shcta b{display:block;color:#0B0F14;font-size:16px;}
+.nf98-shcta span{display:block;color:#0B0F14;font-size:14px;}
+
+/* chat header: Send order link */
+html body #page-messages .nf88-ha .nf98-olink{display:inline-flex;align-items:center;gap:6px;}
+
+/* online store page: kit bar */
+.nf98-kitbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;margin:0 0 16px;padding:14px 18px;border-radius:16px;background:#EAF6EE;border:1px solid #CBE6D4;box-sizing:border-box;}
+.nf98-kitbar .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#fff;color:#1F6B45;border:1px solid #BFE0CB;}
+.nf98-kitbar b{display:block;font-size:16px;color:#0B0F14;}
+.nf98-kitbar span{display:block;font-size:14px;color:#0B0F14;line-height:1.4;margin-top:2px;}
+.nf98-kitbar .btn{white-space:nowrap;}
+@media (max-width:720px){ .nf98-kitbar{grid-template-columns:auto minmax(0,1fr);} .nf98-kitbar .btn{grid-column:1 / -1;width:100%;} }
+.nf98-kit{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start;}
+.nf98-kit .qr{display:grid;justify-items:center;text-align:center;gap:6px;padding:14px;border-radius:14px;border:1px solid #E3ECE6;background:#fff;}
+.nf98-kit .qrbox{display:grid;place-items:center;width:180px;height:180px;}
+.nf98-kit .qrbox img{width:180px;height:180px;image-rendering:pixelated;}
+.nf98-kit .qr b{font-size:16px;color:#0B0F14;}
+.nf98-kit .qr span{font-size:14px;color:#0B0F14;line-height:1.4;}
+.nf98-kit .msg .nf98-fl{margin-top:0;}
+@media (max-width:720px){ .nf98-kit{grid-template-columns:minmax(0,1fr);} }
+.nf98-poster{text-align:center;padding:40px 24px !important;}
+.nf98-poster .nm{font-size:36px;font-weight:800;color:#0B0F14;}
+.nf98-poster .hl{font-size:36px;font-weight:900;margin:14px 0 6px;color:#1B6B40;}
+.nf98-poster .sub{font-size:24px;color:#0B0F14;}
+.nf98-poster img{width:340px;max-width:80%;margin:24px auto 16px;display:block;image-rendering:pixelated;}
+.nf98-poster .bal{font-size:18px;font-weight:700;color:#0B0F14;}
+.nf98-poster .url{margin-top:10px;font-size:18px;font-weight:700;word-break:break-all;color:#0B0F14;}
+.nf98-poster .by{margin-top:18px;font-size:14px;color:#0B0F14;}
+
+/* Monday money recap */
+.nf98-week{margin:0 0 16px;padding:18px 20px !important;box-sizing:border-box;}
+.nf98-week .h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;}
+.nf98-week .h .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#EAF6EE;color:#1F6B45;}
+html body #view-app #mhHome .nf98-week .h h2{margin:0;font-size:18px !important;font-weight:900;color:#0B0F14;}
+.nf98-week .h p{margin:2px 0 0;font-size:14px;color:#0B0F14;}
+.nf98-week .h .x{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:0;background:#FDECEC;color:#B42318;cursor:pointer;}
+.nf98-week .t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;}
+.nf98-week .t > div{padding:12px 14px;border-radius:14px;border:1px solid #E3ECE6;background:#fff;min-width:0;}
+.nf98-week .t .g{background:#F1F9F3;border-color:#CBE6D4;}
+.nf98-week .t .r{background:#FFF6F5;border-color:#F6D3CF;}
+.nf98-week .t .b{background:#F3F7FD;border-color:#D6E3F5;}
+.nf98-week .t span{display:block;font-size:14px;font-weight:700;color:#0B0F14;}
+.nf98-week .t b{display:block;margin-top:4px;font-size:24px;font-weight:900;color:#0B0F14;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.nf98-week .t small{display:block;margin-top:2px;font-size:14px;color:#0B0F14;}
+.nf98-week .t small.up{color:#166534;font-weight:800;}
+.nf98-week .t small.dn{color:#B42318;font-weight:800;}
+.nf98-week .a{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 0;}
+.nf98-week .a .btn{display:inline-flex;align-items:center;gap:7px;}
+@media (max-width:720px){ .nf98-week .t{grid-template-columns:minmax(0,1fr);} .nf98-week .t b{font-size:18px;} .nf98-week .a .btn{width:100%;justify-content:center;} }
+
+/* report card */
+.nf98-rc{display:grid;gap:12px;justify-items:center;}
+.nf98-rc img{width:100%;max-width:360px;height:auto;border-radius:14px;border:1px solid #E3ECE6;box-shadow:0 10px 30px -18px rgba(20,55,34,.45);}
+.nf98-rc .nf98-tip{width:100%;max-width:420px;box-sizing:border-box;margin:0;}
+.nf98-rc .nf98-tip small{display:block;color:#0B0F14;font-size:14px;}
+
+/* first win */
+.nf98-steps2{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px;}
+.nf98-steps2 span{padding:6px 12px;border-radius:999px;background:#F2F5F3;color:#0B0F14;font-size:14px;font-weight:800;}
+.nf98-steps2 span.on{background:#DCF3E4;color:#14532D;}
+.nf98-steps2 span.done{background:#EAF6EE;color:#166534;}
+.nf98-first .rows{display:grid;gap:10px;}
+.nf98-first .r{display:grid;grid-template-columns:28px minmax(0,1fr) 150px;gap:10px;align-items:center;}
+.nf98-first .r .no{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#EAF6EE;color:#14532D;font-weight:900;font-size:14px;}
+.nf98-first .r input{width:100%;min-width:0;box-sizing:border-box;height:46px;padding:0 12px;border:1px solid #CFDCD3;border-radius:12px;font:600 16px Inter,sans-serif;color:#0B0F14;background:#fff;}
+.nf98-first .r .pe{position:relative;display:block;}
+.nf98-first .r .pe i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-weight:800;color:#0B0F14;}
+.nf98-first .r .pe input{padding-left:28px;text-align:right;}
+.nf98-first .list{display:grid;gap:8px;}
+.nf98-first .nf98-err{margin-top:10px;color:#B42318;}
+@media (max-width:560px){ .nf98-first .r{grid-template-columns:24px minmax(0,1fr) 112px;gap:8px;} }
+
+/* trade list */
+.nf98-nethd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 8px;align-items:center;margin:10px 0 2px;padding:10px 12px;border-radius:12px;background:#EAF6EE;color:#14532D;grid-column:1 / -1;}
+.nf98-nethd b{color:#0B0F14;font-size:16px;}
+.nf98-nethd span{grid-column:2;font-size:14px;color:#0B0F14;}
+#nf26StartOv label.nf26-item.nf98-net small{color:#14532D;font-weight:700;}
+
+/* landing: the new sub + "what chaos costs you" calculator */
+#view-index .f4-hero p.r72-deck.nf98-sub{font-family:Inter,var(--font-b,sans-serif);font-weight:600;font-size:20px;line-height:1.45;letter-spacing:0;color:#0B0F14;max-width:560px;}
+.nf98-calc{padding:64px 0;background:#fff;}
+.nf98-calc .wrap{max-width:1080px;margin:0 auto;padding:0 20px;box-sizing:border-box;}
+.nf98-calc .box{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:stretch;margin-top:26px;}
+.nf98-calc .sl{display:grid;gap:22px;padding:24px;border-radius:20px;border:1px solid #DCE7E0;background:#fff;box-shadow:0 18px 36px -30px rgba(20,55,34,.45);}
+.nf98-calc .sl label{display:grid;gap:8px;}
+.nf98-calc .sl .lt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px;font-weight:700;color:#0B0F14;}
+.nf98-calc .sl .lt b{font-size:18px;font-weight:900;color:#1B6B40;white-space:nowrap;}
+.nf98-calc input[type=range]{width:100%;accent-color:#1B6B40;height:28px;margin:0;}
+.nf98-calc .res{display:grid;align-content:start;gap:12px;padding:24px;border-radius:20px;background:#EAF4EE;border:1px solid #CBE6D4;}
+.nf98-calc .res .big span{display:block;font-size:16px;font-weight:700;color:#0B0F14;}
+.nf98-calc .res .big b{display:block;font-family:var(--font-h,inherit);font-size:36px;line-height:1.05;font-weight:800;color:#B42318;margin-top:4px;}
+.nf98-calc .res ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;}
+.nf98-calc .res li{display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:12px;background:#fff;font-size:16px;color:#0B0F14;}
+.nf98-calc .res li b{white-space:nowrap;}
+.nf98-calc .res .note{font-size:14px;line-height:1.45;color:#0B0F14;}
+.nf98-calc .res .btn{justify-self:center;margin-top:4px;}
+@media (max-width:860px){ .nf98-calc{padding:44px 0;} .nf98-calc .box{grid-template-columns:minmax(0,1fr);} .nf98-calc .res .big b{font-size:36px;} }
+/* Settings: invite card */
+#nf98InvCard .nf98-invp{margin:0 0 12px;font-size:16px;line-height:1.5;color:#0B0F14;}
+#nf98InvCard .nf98-invbtn{display:flex;justify-content:center;}
+/* this round's popups: buttons centred under the data */
+#nf98Inv .sl-actions,#nf98KitPop .sl-actions,#nf98RcPop .sl-actions,#nf98FirstPop .sl-actions,#nf98ShopsPop .sl-actions{justify-content:center !important;flex-wrap:wrap;gap:10px;}
+#nf98Inv .sl-actions .btn,#nf98KitPop .sl-actions .btn,#nf98RcPop .sl-actions .btn,#nf98FirstPop .sl-actions .btn,#nf98ShopsPop .sl-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;}
+html body #view-app #nf98Week .a .btn-primary{background:#1F6B45 !important;color:#fff !important;border:1px solid #1F6B45 !important;}
+html body #view-app #nf98Week .a .btn-outline{background:#fff !important;color:#14532D !important;border:1px solid #BFE0CB !important;}
+html body #view-app #nf98Week .t > div{text-align:left;}
+
+html body #nf98Inv .nf43-pfr,html body #nf98KitPop .nf43-pfr,html body #nf98RcPop .nf43-pfr,html body #nf98FirstPop .nf43-pfr,html body #nf98ShopsPop .nf43-pfr{justify-content:center !important;flex-wrap:wrap;gap:10px;width:100%;}
+html body #nf98Inv .nf43-pf,html body #nf98KitPop .nf43-pf,html body #nf98RcPop .nf43-pf,html body #nf98FirstPop .nf43-pf,html body #nf98ShopsPop .nf43-pf{justify-content:center !important;}
+html body #nf98Inv .nf43-pfr .btn,html body #nf98KitPop .nf43-pfr .btn,html body #nf98RcPop .nf43-pfr .btn,html body #nf98FirstPop .nf43-pfr .btn,html body #nf98ShopsPop .nf43-pfr .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;}
+.nf98-poster .sub,.nf98-poster .bal{max-width:640px;margin-left:auto !important;margin-right:auto !important;text-align:center;}
+html body #view-index .nf98-calc .sl label{display:grid !important;gap:10px !important;margin:0 !important;padding:0 !important;}
+html body #view-index .nf98-calc .sl input[type=range]{display:block;margin:0 !important;padding:0 !important;height:24px !important;min-height:0 !important;border:0 !important;background:transparent !important;box-shadow:none !important;}
+html body #nf26Plans .nf98-betaban{margin:0 24px 16px;}
+@media (max-width:600px){ html body #nf26Plans .nf98-betaban{margin:0 14px 14px;} }
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -17829,8 +18326,8 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
   <div class="wrap f4-hero-grid">
     <div>
       <div class="p2-burst">ONE APP · BOTH SIDES</div>
-      <h1 class="r72-h1">Run your business. <span>Not the daily chaos.</span></h1>
-      <p class="r72-deck">Orders. Stock. Cash. <span>Under control.</span></p>
+      <h1 class="r72-h1">Stop chasing <span>utang on Viber.</span></h1>
+      <p class="r72-deck nf98-sub">Every order, every peso owed and every file in one place, with reminders sent for you.</p>
       <ul class="r72-ben" aria-label="What Nifti does for you"><li><span class="r72-ben-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 1.9-1.4L21 8H6"/><circle cx="10" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></span><span><b>Sell with confidence</b><small>Every customer order, clearly accounted for.</small></span><span class="r72-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></li><li><span class="r72-ben-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4v10l-8 4-8-4z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg></span><span><b>Keep stock moving</b><small>Purchases, stock and deliveries connected.</small></span><span class="r72-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></li><li><span class="r72-ben-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 6-7"/></svg></span><span><b>Know your numbers</b><small>See sales, costs, collections and profit.</small></span><span class="r72-tick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></li></ul>
       <div class="f4-hero-cta"><a onclick="navigate('login')" class="btn btn-hero-primary">Start free</a><a onclick="startDemoOrder()" class="btn btn-hero-outline">Try the demo</a></div>
       <div class="f5-proof"><span><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Works on any phone</span><span><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>Customers don’t need an app</span><span><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>You get paid directly</span></div>
@@ -17841,6 +18338,24 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
       <div class="c2"><div class="v-stat green"><small>OWED TO YOU</small><b>₱84,200</b><span>3 customers · 1 late</span></div></div>
       <div class="c3"><div class="v-notif ok"><span class="v-nic"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg></span><div><div class="v-ntop"><b>Nifti</b><em>2m</em></div><strong>Riverside paid ₱6,000</strong><small>GCash · confirm in one tap</small></div></div></div>
       <div class="c4"><div class="v-notif ok"><span class="v-nic"><svg class="mi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg></span><div><div class="v-ntop"><b>Nifti</b><em>5m</em></div><strong>Delivered: Order 0855</strong><small>Signed at Bayview · photo saved</small></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="nf98-calc" id="mkCost" aria-labelledby="nf98CalcH">
+  <div class="wrap">
+    <div class="f5-head"><div class="p2-burst">WHAT CHAOS COSTS YOU</div><h2 id="nf98CalcH">Chasing utang by chat <span>costs real money.</span></h2><p>Move the sliders to match your shop.</p></div>
+    <div class="box">
+      <div class="sl">
+        <label for="nf98cU"><span class="lt">Money customers owe you now <b id="nf98cUv">₱60,000</b></span><input type="range" id="nf98cU" min="0" max="500000" step="5000" value="60000" oninput="nf98Calc()"></label>
+        <label for="nf98cH"><span class="lt">Hours a week chasing payments <b id="nf98cHv">6 hours</b></span><input type="range" id="nf98cH" min="0" max="30" step="1" value="6" oninput="nf98Calc()"></label>
+        <label for="nf98cO"><span class="lt">Orders a week <b id="nf98cOv">80 orders</b></span><input type="range" id="nf98cO" min="0" max="500" step="10" value="80" oninput="nf98Calc()"></label>
+      </div>
+      <div class="res" aria-live="polite">
+        <div class="big"><span>You likely lose every month</span><b id="nf98cT">₱4,296</b></div>
+        <ul><li><span>Utang that never comes back</span><b id="nf98cA">₱1,200</b></li><li><span>Your time spent chasing</span><b id="nf98cB">₱2,064</b></li><li><span>Order mistakes</span><b id="nf98cC">₱1,032</b></li></ul>
+        <p class="note">Estimates: 2% of what's owed goes unpaid each month, your time at ₱80 an hour, and 2 in every 100 orders have a ₱150 mistake (wrong item, wrong price or a missed charge). Your numbers will differ.</p>
+        <a onclick="navigate('login'); try{ nf20ToSignup(); }catch(e){}" class="btn btn-primary">Start free</a>
+      </div>
     </div>
   </div>
 </section>
@@ -19424,6 +19939,17 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
           <div id="billingPlanContent"></div>
         </div>
 
+        <div class="settings-card" id="nf98StoreCard">
+          <h2>🗂 Files &amp; storage</h2>
+          <div id="nf98Storage"></div>
+        </div>
+
+        <div class="settings-card" id="nf98InvCard">
+          <h2>🎁 Invite a shop</h2>
+          <p class="nf98-invp">When a shop you know signs up with your link, you both get 2 months of Pro free after beta. It's plan time, not cash.</p>
+          <div class="nf98-invbtn"><button type="button" class="btn btn-primary" onclick="nf98Invite()">Get my invite link</button></div>
+        </div>
+
         <div class="settings-card">
           <h2>💬 Help &amp; support</h2>
           <div class="sub">A real person reads this — not a ticket queue. For anything urgent (fraud, a payment gone wrong, a dispute that isn't resolving between you and the other party), this is the fastest way to actually reach us.</div>
@@ -19486,6 +20012,7 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
 
       <div id="page-store" class="app-page">
         <div class="page-head"><h1 id="storePageTitle">Your online store</h1><p id="storePageSub">One link for Facebook, Viber and Messenger. Buyers order in a minute, and it lands here.</p></div>
+        <div class="nf98-kitbar" id="nf98KitBar"><span class="ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span><div><b>Get your customers ordering from your link</b><span>A QR poster for the counter and one Viber message for all your buyers.</span></div><button type="button" class="btn btn-primary" onclick="nf98Kit()">Get my poster &amp; message</button></div>
         <div id="storeContent"></div>
       </div>
 
@@ -43473,7 +44000,7 @@ function nf27Settings(page){
   if(!page || page.id !== 'page-settings') return;
   const cards = [...page.querySelectorAll('.settings-card')].filter(c => !c.classList.contains('owner-only'));
   let more = 0;
-  cards.forEach(c => { const t = ((c.querySelector('h2, summary, h3') || {}).textContent || '').trim(); const keep = NF27_KEEP.test(t) || c.id === 'nf26WhoCard';
+  cards.forEach(c => { const t = ((c.querySelector('h2, summary, h3') || {}).textContent || '').trim(); const keep = NF27_KEEP.test(t) || c.id === 'nf26WhoCard' || c.id === 'nf98StoreCard' || c.id === 'nf98InvCard';
     if(c.classList.contains('nf27-more') === keep) c.classList.toggle('nf27-more', !keep); if(!keep && c.offsetParent !== null || (!keep && page.classList.contains('nf27-closed'))) more++; });
   page.querySelectorAll('.settings-section-title').forEach(h => h.classList.add('nf27-more'));
   let b = document.getElementById('nf27MoreBtn');
@@ -55859,7 +56386,7 @@ function nf82SettingsCard(){
   if(!c){ c = document.createElement('div'); c.id = 'nf82SetCard'; c.className = 'settings-card no-acc nf82-setcard'; }
   const anchor = document.getElementById('nf47Pages') || pg.querySelector(':scope > .nf18-ss') || pg.querySelector(':scope > .page-head');
   if(anchor && anchor.parentElement === pg){ if(anchor.id === 'nf47Pages'){ if(anchor.previousElementSibling !== c) anchor.insertAdjacentElement('beforebegin', c); } else if(anchor.nextElementSibling !== c) anchor.insertAdjacentElement('afterend', c); } else if(!c.isConnected) pg.prepend(c);
-  c.classList.remove('nf27-more'); c.hidden = false;
+  if(c.classList.contains('nf27-more')) c.classList.remove('nf27-more'); if(c.hidden) c.hidden = false;
   if(c.dataset.k !== html){ c.dataset.k = html; c.innerHTML = html; }
 }
 
@@ -55937,7 +56464,8 @@ function nf82StartPaint(force){
   if(!w){ w = document.createElement('div'); w.id = 'nf82StartW'; }
   if(w.dataset.k !== html){ const keep = document.activeElement && w.contains(document.activeElement) && document.activeElement.id; w.dataset.k = html; w.innerHTML = html; if(keep){ const e = document.getElementById(keep); if(e) e.focus(); } }
   const old26 = document.getElementById('nf26Start'); if(old26) old26.classList.add('nf82-merged');
-  const head = home.querySelector('.hero, .page-head'); if(head){ if(head.nextElementSibling !== w) head.insertAdjacentElement('afterend', w); } else if(!w.isConnected) home.prepend(w);
+  let head = home.querySelector('.hero, .page-head'); const now98 = head && head.nextElementSibling && head.nextElementSibling.id === 'nf98Now' ? head.nextElementSibling : null; if(now98) head = now98; const wk98 = head && head.nextElementSibling && head.nextElementSibling.id === 'nf98Week' ? head.nextElementSibling : null; if(wk98) head = wk98;
+  if(head){ if(head.nextElementSibling !== w) head.insertAdjacentElement('afterend', w); } else if(!w.isConnected) home.prepend(w);
 }
 NF45_AFTER.push(page => { try{ if(page && page.id === 'page-dashboard' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#nf82StartW .pf'))) nf82StartPaint(); }catch(e){} });
 
@@ -56399,13 +56927,14 @@ NF45_AFTER.push(page => { try{ if(page && page.id === 'page-expenses'){ nf83XPai
 (function(){ if(typeof exRender !== 'function' || exRender._nf83) return; const _er = exRender; exRender = function(){ const r = _er.apply(this, arguments); try{ document.querySelectorAll('.share-modal-backdrop').forEach(m => nf83Vale(m)); }catch(e){} return r; }; exRender._nf83 = true; window.exRender = exRender; })();
 
 /* ---------- Phone: 5 buttons for the daily jobs. Everything else is in Menu (with its red counts). ---------- */
-const NF83_BB = [['dashboard', 'Home', '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'], ['sales', 'Sell', '<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>'], ['collections', 'Get paid', '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>'], ['inventory', 'Stock', '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>']];
+// Round 98: "+ New sale" sits in the middle of the bar, always one tap away (Walk-in sales is in Menu)
+const NF83_BB = [['dashboard', 'Home', '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'], ['collections', 'Get paid', '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/>'], ['inventory', 'Stock', '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>']];
 function nf83Num(id){ const b = document.getElementById(id); return b && b.style.display !== 'none' ? (parseInt(b.textContent, 10) || 0) : 0; }
 function nf83BottomBar(){
   const bn = document.getElementById('bottomNav'); if(!bn) return;
   bn.classList.add('nf83-bb');
   [...bn.children].forEach(c => { if(!c.classList.contains('nf83-b') && !c.classList.contains('nf83-hid')) c.classList.add('nf83-hid'); });
-  let wrap = bn.querySelector('.nf83-b'); if(!wrap){ NF83_BB.forEach(([p, l, ic]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'bnav-item nf83-b'; b.dataset.page = p; b.setAttribute('aria-label', l); b.onclick = () => { go(p); }; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span class="bnav-label">${l}</span>`; bn.appendChild(b); });
+  let wrap = bn.querySelector('.nf83-b'); if(!wrap){ NF83_BB.forEach(([p, l, ic], idx) => { if(idx === 2){ const n = document.createElement('button'); n.type = 'button'; n.className = 'bnav-item nf83-b nf98-sell'; n.setAttribute('aria-label', 'New sale'); n.onclick = () => { if(typeof nf94NewSale === 'function') nf94NewSale(); else go('sales'); }; n.innerHTML = '<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="bnav-label">New sale</span>'; bn.appendChild(n); } const b = document.createElement('button'); b.type = 'button'; b.className = 'bnav-item nf83-b'; b.dataset.page = p; b.setAttribute('aria-label', l); b.onclick = () => { go(p); }; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg><span class="bnav-label">${l}</span>`; bn.appendChild(b); });
     const m = document.createElement('button'); m.type = 'button'; m.className = 'bnav-item nf83-b nf83-menu'; m.setAttribute('aria-label', 'Menu: every page'); m.onclick = () => { if(typeof toggleMobileSidebar === 'function') toggleMobileSidebar(); else if(typeof openMoreSheet === 'function') openMoreSheet(); };
     m.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span class="bnav-label">Menu</span><span class="nf83-bd" hidden></span>'; bn.appendChild(m); }
   const n = nf83Num('ordersNavBadge') + nf83Num('messagesNavBadge'), bd = bn.querySelector('.nf83-bd'); if(bd){ bd.hidden = !n; bd.textContent = n > 99 ? '99+' : String(n); }
@@ -58504,7 +59033,7 @@ setInterval(() => { try{ nf90Side(); }catch(e){} }, 1000);
 function nf90SetPages(){ const pg = document.getElementById('page-settings'); if(!pg) return; let c = document.getElementById('nf90Pages');
   if(!c){ c = document.createElement('section'); c.id = 'nf90Pages'; c.className = 'panel-card'; const first = pg.querySelector('.panel-card, section'); if(first) first.before(c); else pg.appendChild(c); }
   const hid = new Set(nf82Hidden());
-  c.innerHTML = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; }
+  const html = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; if(c._nf90k !== html){ c._nf90k = html; c.innerHTML = html; } }
 NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .sect button').forEach(b => { if(/^Show all \d+$/.test(b.textContent.trim()) && b.closest('.sect') && b.closest('.sect').querySelector('.sr-list')) b.style.display = 'none'; }); }, 900);
 
@@ -59830,7 +60359,7 @@ nf90StoreHtml = function(){
   const copyBtn = t => `<button type="button" class="cp" onclick='nf33RCopy(${nf90E(JSON.stringify(t))}).then(ok => showToast(ok ? "Copied. Paste it in Facebook or Viber." : "Copy the text above.", ok ? "success" : "warn"))'>Copy</button>`;
   const row = i => { const kq = nf90E(JSON.stringify(i.name)), out = i.onHand != null && i.onHand <= 0, man = sold.includes(i.name), so = out || man;
     return `<tr class="${i.hidden ? 'off' : ''}${so ? ' so' : ''}" data-n="${nf90E((i.name + ' ' + (cats[i.name] || '')).toLowerCase())}"><td class="nm"><b>${nf90E(i.name)}${so ? ' <span class="nf94-so">Sold out</span>' : ''}</b><small>${nf90E(i.unit || 'pc')}</small></td>
-      <td><input class="nf94-cat" list="nf94Cats" value="${nf90E(cats[i.name] || '')}" placeholder="Add a category" onchange='nf94StoreCat(${kq}, this.value)' aria-label="Category for ${nf90E(i.name)}"></td>
+      <td><input class="nf94-cat" list="nf94Cats" value="${nf90E(cats[i.name] || '')}" placeholder="Add entry" onchange='nf94StoreCat(${kq}, this.value)' aria-label="Category for ${nf90E(i.name)}"></td>
       <td class="r">${i.promo ? `<s>${nf90P(i.price)}</s> <b class="sale">${nf90P(i.promo.price)}</b>` : nf90P(i.price)}</td>
       <td>${i.promo ? `<span class="sl">Until ${nf90E(bkDayLabel(i.promo.until))}</span> <button type="button" class="lk" onclick='nf89StoreSale(${kq})'>End</button>` : `<button type="button" class="lk" onclick='nf89StoreSale(${kq})'>Put on sale</button>`}</td>
       <td class="r">${i.onHand != null ? (i.onHand > 0 ? i.onHand : '0') : '—'}</td>
@@ -60720,6 +61249,1074 @@ document.addEventListener('focusout', e => { const t = e.target; if(t && t.match
 document.addEventListener('keydown', e => { const t = e.target; if(!(t && t.matches && t.matches('input.nf94-cat'))) return; if(e.key === 'Escape') nf97CatHide(); if(e.key === 'Enter'){ e.preventDefault(); nf97CatHide(); t.blur(); } }, true);
 window.addEventListener('scroll', nf97CatHide, true);
 (function(){ const base = nf90StoreHtml; nf90StoreHtml = function(){ return base.apply(this, arguments).split(' list="nf94Cats"').join(''); }; window.nf90StoreHtml = nf90StoreHtml; })();
+
+/* ===== Round 98 ===== */
+function nf98E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]); }
+
+/* ---------- Units read right: 1 bag, 30 bags, 4 rolls, 2 boxes, 5 kg ---------- */
+const NF98_SAME = new Set(['kg', 'g', 'mg', 'l', 'ml', 'lb', 'lbs', 'oz', 'm', 'cm', 'mm', 'ft', 'in', 'dozen', 'pcs', 'gal', 'sq m', 'sqm']);
+function nf98Unit(u, q){ const s = String(u == null ? '' : u).trim(); if(!s) return s; const n = Number(String(q).replace(/,/g, ''));
+  if(!(isFinite(n) && Math.abs(n) > 1)) return s;
+  const m = s.match(/^(.*?)([A-Za-z]+)(\W*)$/); if(!m) return s; const [, pre, w, post] = m, lw = w.toLowerCase();
+  if(NF98_SAME.has(lw) || NF98_SAME.has(s.toLowerCase()) || w.length < 2) return s;
+  const up = w === w.toUpperCase() && w.length > 1; let r;
+  if(lw === 'pc') r = 'pcs'; else if(lw === 'piece') r = 'pieces'; else if(/(?:s|x|z|ch|sh)$/.test(lw)){ if(/(?:ss|x|z|ch|sh)$/.test(lw)) r = lw + 'es'; else r = lw; }
+  else if(/[^aeiou]y$/.test(lw)) r = lw.slice(0, -1) + 'ies'; else r = lw + 's';
+  if(up) r = r.toUpperCase(); else if(w[0] === w[0].toUpperCase()) r = r[0].toUpperCase() + r.slice(1);
+  return pre + r + post; }
+window.nf98Unit = nf98Unit;
+
+/* ---------- Deliveries ready table: plural units ---------- */
+try{ if(typeof nf95ReadyTable === 'function' && !nf95ReadyTable._nf98){ const o98 = nf95ReadyTable; nf95ReadyTable = function(){ let h = o98.apply(this, arguments);
+  try{ const ready = nf75Ready(); const lines = []; ready.forEach(po => (po.lineItems || []).forEach(l => lines.push(l)));
+    let i = 0; h = h.replace(/<span class="qq"><b>([^<]*)<\/b> <small>([^<]*)<\/small><\/span>/g, (all, q, u) => { const l = lines[i++]; const qq = l ? l.qty : q; return `<span class="qq"><b>${q}</b> <small>${nf98E(nf98Unit(u.replace(/&amp;/g, '&'), qq))}</small></span>`; }); }catch(e){}
+  return h; }; nf95ReadyTable._nf98 = 1; window.nf95ReadyTable = nf95ReadyTable; } }catch(e){}
+
+/* ---------- Delivery orders: both column headers line up, so "+ New order" sits level on both sides ---------- */
+function nf98OrdHead(){ const hs = [...document.querySelectorAll('#nfOrd .nf20-ch')]; if(hs.length < 2) return;
+  const ct = hs.map(h => h.querySelector('.nf20-ct')); ct.forEach(c => { if(c && c.style.minHeight) c.style.minHeight = ''; });
+  if(Math.abs(hs[0].getBoundingClientRect().top - hs[1].getBoundingClientRect().top) > 4) return;
+  const row = hs.map((h, i) => Math.max(ct[i] ? ct[i].offsetHeight : 0, ...['.nf20-cm', '.nf20-ci'].map(q => { const e = h.querySelector(q); return e ? e.offsetHeight : 0; })));
+  const top = Math.max(...row); ct.forEach((c, i) => { if(c && row[i] < top){ const v = top + 'px'; if(c.style.minHeight !== v) c.style.minHeight = v; } }); }
+window.nf98OrdHead = nf98OrdHead;
+try{ if(typeof nf20OrdersPaint === 'function' && !nf20OrdersPaint._nf98){ const o = nf20OrdersPaint; nf20OrdersPaint = function(){ const r = o.apply(this, arguments); try{ requestAnimationFrame(nf98OrdHead); }catch(e){} return r; };
+  nf20OrdersPaint._nf98 = 1; window.nf20OrdersPaint = nf20OrdersPaint; nfoPaint = nf20OrdersPaint; window.nfoPaint = nf20OrdersPaint; } }catch(e){}
+window.addEventListener('resize', () => { clearTimeout(window._nf98oh); window._nf98oh = setTimeout(() => { try{ nf98OrdHead(); }catch(e){} }, 150); });
+
+/* ===== Round 98: files & storage — nothing is ever deleted; older files rest in Archived ===== */
+const NF98V = {mode: 'beta', files: null, vault: null, usage: null, busy: false, q: '', page: 1};
+const NF98_GB = 1073741824;
+function nf98Bytes(n){ n = Number(n) || 0; if(n >= NF98_GB){ let t = (n / NF98_GB).toFixed(n >= 10 * NF98_GB ? 0 : 2); if(t.includes('.')) t = t.replace(/\.?0+$/, ''); return t + ' GB'; } if(n >= 1048576) return Math.round(n / 1048576) + ' MB'; if(n >= 1024) return Math.round(n / 1024) + ' KB'; return n ? n + ' B' : '0 MB'; }
+function nf98Pop(id, title, body, foot, opts){ document.querySelectorAll('.share-modal-backdrop').forEach(m => { if(m.id !== id) m.remove(); }); const m = nf45Pop(id, title, body, foot, opts); const sh = m.querySelector('.sl-sheet'); if(sh) sh.classList.add('nf98-sheet'); return m; }
+function nf98Real(){ return typeof myBusiness !== 'undefined' && !!myBusiness && typeof sb !== 'undefined' && !!sb; }
+function nf98Date(d){ try{ return new Date(d).toLocaleDateString('en-PH', {month: 'short', day: 'numeric', year: 'numeric'}); }catch(e){ return ''; } }
+function nf98Ic(p, s){ return `<svg viewBox="0 0 24 24" width="${s || 18}" height="${s || 18}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`; }
+const NF98_I = {
+  file: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',
+  photo: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/>',
+  video: '<rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3z"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  up: '<path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/>',
+  back: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+  ok: '<path d="M20 6 9 17l-5-5"/>',
+  warn: '<path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/>',
+  viber: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/>'
+};
+const NF98_KIND = {chat: ['Chat photos & files', '#2563EB'], viber: ['Viber files', '#7C3AED'], import: ['Viber files', '#7C3AED'], receipt: ['Receipts', '#0E9F6E'], proof: ['Payment proofs', '#65A30D'], tax: ['Tax forms', '#D97706'], order: ['Order photos', '#0891B2'], store: ['Store photos', '#DB2777'], logo: ['Store photos', '#DB2777'], other: ['Other', '#475467']};
+function nf98TypeOf(name, mime){ const e = String(name || '').split('.').pop().toLowerCase(); if(/^image\//.test(mime || '') || /^(jpe?g|png|webp|heic|gif)$/.test(e)) return 'photo'; if(/^video\//.test(mime || '') || /^(mp4|mov|3gp|webm|mkv)$/.test(e)) return 'video'; return 'file'; }
+
+/* ---------- demo: 3 years of a pet supply shop's files (photos, videos, POs, receipts) ---------- */
+function nf98Demo(){
+  if(NF98V.files) return NF98V.files;
+  let seed = 11; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const who = ['Bayview Animal Hospital', 'Riverside Pet Shop', 'Cavite Vet Clinic', 'Corazon Pet Grooming', 'Metro Pet Foods Inc.', 'Cebu Pet Distributors'];
+  const K = [['import', 'IMG_', '.jpg', 2, 6], ['import', 'VID_', '.mp4', 14, 24], ['chat', 'PO ', '.pdf', .3, 2], ['receipt', 'Receipt ', '.jpg', .8, 3], ['import', 'IMG_', '.jpg', 2, 6], ['proof', 'GCash ', '.jpg', .3, 1], ['order', 'Delivery ', '.jpg', 1, 4], ['import', 'Price list ', '.pdf', .2, 1.5], ['tax', 'BIR 2307 ', '.pdf', .2, .6], ['import', 'VID_', '.mp4', 12, 22]];
+  const out = [];
+  for(let i = 0; i < 230; i++){ const k = K[i % K.length], d = addDaysIso(APP_TODAY, -Math.round(i * 4.8)), p = who[i % who.length], ds = d.replace(/-/g, '');
+    const name = k[1] === 'IMG_' || k[1] === 'VID_' ? `${k[1]}${ds}_${String(900 + i).slice(-3)}${k[2]}` : `${k[1]}${k[1] === 'PO ' ? '08' + String(40 + i % 60) : p.split(' ')[0]}${k[2]}`;
+    out.push({bucket: 'demo', path: 'demo/' + i, name, kind: k[0], bytes: Math.round((k[3] + rnd() * (k[4] - k[3])) * 1048576), party_name: p, file_date: d + 'T10:00:00', source: k[0] === 'import' ? 'viber' : null, restored_at: null}); }
+  NF98V.files = out; return out;
+}
+function nf98DemoCap(){ return NF98V.mode === 'free' ? NF98_GB : 10 * NF98_GB; }
+function nf98DemoRank(){ const fs = nf98Demo(), cap = nf98DemoCap(); let run = 0;
+  [...fs].sort((a, b) => String(b.restored_at || b.file_date).localeCompare(String(a.restored_at || a.file_date)) || a.path.localeCompare(b.path)).forEach(f => { run += f.bytes; f.archived = run > cap; }); return fs; }
+function nf98DemoUsage(){ const fs = nf98DemoRank(), open = fs.filter(f => !f.archived), arch = fs.filter(f => f.archived), kinds = {};
+  open.forEach(f => { kinds[f.kind] = (kinds[f.kind] || 0) + f.bytes; });
+  return {plan: NF98V.mode === 'free' ? 'free' : 'business', pilot: NF98V.mode !== 'free', cap: nf98DemoCap(), free_cap: NF98_GB, paid_cap: 10 * NF98_GB,
+    used: open.reduce((a, f) => a + f.bytes, 0), files: open.length, archived: arch.length, archived_bytes: arch.reduce((a, f) => a + f.bytes, 0), kinds, demo: true}; }
+
+async function nf98Usage(force){
+  if(!nf98Real()) return (NF98V.usage = nf98DemoUsage());
+  if(NF98V.usage && !force && Date.now() - (NF98V.usage._t || 0) < 60000) return NF98V.usage;
+  const { data, error } = await sb.rpc('nf_storage_usage'); if(error) throw error; NF98V.usage = Object.assign(data || {}, {_t: Date.now()}); return NF98V.usage; }
+
+/* ---------- Settings: Files & storage ---------- */
+function nf98PlanLabel(u){ return u.pilot ? 'Beta' : ({free: 'Free', pro: 'Pro', business: 'Business'})[u.plan] || 'Free'; }
+function nf98MeterHtml(u){
+  const pc = u.cap ? Math.min(100, u.used / u.cap * 100) : 0, near = pc >= 90, kinds = {};
+  Object.entries(u.kinds || {}).forEach(([k, b]) => { const [l, c] = NF98_KIND[k] || NF98_KIND.other; if(!kinds[l]) kinds[l] = {c, b: 0}; kinds[l].b += Number(b) || 0; });
+  const ks = Object.entries(kinds).sort((a, b) => b[1].b - a[1].b);
+  const segs = ks.map(([l, v]) => `<i style="width:${u.cap ? Math.max(.4, v.b / u.cap * 100) : 0}%;background:${v.c}" title="${nf98E(l)}"></i>`).join('');
+  return `<div class="nf98-mt">
+    <div class="top"><div class="n"><b>${nf98Bytes(u.used)}</b><span>of ${nf98Bytes(u.cap)} used</span></div><em class="pl">${nf98PlanLabel(u)} · ${nf98Bytes(u.cap)}</em></div>
+    <div class="bar${near ? ' near' : ''}" role="img" aria-label="${Math.round(pc)}% used">${segs}</div>
+    ${ks.length ? `<div class="ks">${ks.map(([l, v]) => `<span><i style="background:${v.c}"></i>${nf98E(l)} <b>${nf98Bytes(v.b)}</b></span>`).join('')}</div>` : ''}
+    ${near ? `<p class="nf98-warn">${nf98Ic(NF98_I.warn, 16)}<span>Almost full. New files still save; your oldest files move to Archived to make room.</span></p>` : ''}
+    <p class="note">Nothing is ever deleted. When your space fills up, your oldest files move to <b>Archived</b>. Bring any back in one tap.</p>
+    <div class="caps"><span class="${u.plan === 'free' && !u.pilot ? 'on' : ''}"><b>Free</b>${nf98Bytes(u.free_cap || NF98_GB)}</span><span class="${u.plan === 'pro' && !u.pilot ? 'on' : ''}"><b>Pro</b>${nf98Bytes(u.paid_cap || 10 * NF98_GB)}</span><span class="${u.plan === 'business' || u.pilot ? 'on' : ''}"><b>Business</b>${nf98Bytes(u.paid_cap || 10 * NF98_GB)}</span></div>
+    <div class="acts"><button type="button" class="btn btn-primary" onclick="nf98Imp()">${nf98Ic(NF98_I.viber, 17)}Bring in Viber files</button><button type="button" class="btn btn-outline" onclick="nf98Archived()">Archived files${u.archived ? ` · ${u.archived}` : ''}</button></div></div>`;
+}
+async function nf98StoreRender(){
+  const el = document.getElementById('nf98Storage'); if(!el) return;
+  let u; try{ u = await nf98Usage(); }catch(e){ el.innerHTML = `<p class="nf98-err">Couldn't load your storage just now. <button type="button" class="nf98-lk" onclick="nf98StoreRender()">Try again</button></p>`; return; }
+  const demo = !nf98Real() ? `<div class="nf98-demo"><span>Demo: see it on</span><button type="button" class="${NF98V.mode === 'beta' ? 'on' : ''}" onclick="NF98V.mode='beta'; nf98StoreRender()">Beta · 10 GB</button><button type="button" class="${NF98V.mode === 'free' ? 'on' : ''}" onclick="NF98V.mode='free'; nf98StoreRender()">Free · 1 GB</button></div>` : '';
+  const h = demo + nf98MeterHtml(u); if(el._h !== h){ el._h = h; el.innerHTML = h; }
+}
+window.nf98StoreRender = nf98StoreRender;
+try{ if(typeof SETTINGS_HINTS === 'object') SETTINGS_HINTS['Files & storage'] = 'Space used, older files, bring in from Viber'; }catch(e){}
+try{ if(typeof renderBillingSettings === 'function' && !renderBillingSettings._nf98){ const o = renderBillingSettings; const w = async function(){ const r = await o.apply(this, arguments); try{ nf98StoreRender(); }catch(e){} return r; }; Object.keys(o).forEach(k => { w[k] = o[k]; }); w._nf98 = 1; renderBillingSettings = w; window.renderBillingSettings = w; } }catch(e){}
+
+/* ---------- Archived files: search, Bring back (with Undo) ---------- */
+async function nf98ArchList(){
+  if(!nf98Real()){ const q = NF98V.q.toLowerCase(); return nf98DemoRank().filter(f => f.archived && (!q || f.name.toLowerCase().includes(q) || String(f.party_name || '').toLowerCase().includes(q))).sort((a, b) => String(b.file_date).localeCompare(String(a.file_date))); }
+  const { data, error } = await sb.rpc('nf_storage_archived', {p_q: NF98V.q || null, p_limit: 200, p_offset: 0}); if(error) throw error; return data || []; }
+function nf98ArchRow(f, i){ const t = nf98TypeOf(f.name, f.mime), [kl] = NF98_KIND[f.kind] || NF98_KIND.other;
+  return `<div class="nf98-ar"><span class="ic t-${t}">${nf98Ic(NF98_I[t], 18)}</span><div class="w"><b>${nf98E(f.name)}</b><small>${nf98E(kl)}${f.party_name ? ' · ' + nf98E(f.party_name) : ''} · ${nf98Date(f.file_date)}</small></div><span class="sz">${nf98Bytes(f.bytes)}</span><button type="button" class="btn btn-outline btn-sm" onclick="nf98Bring(${i})">${nf98Ic(NF98_I.back, 15)}Bring back</button></div>`; }
+async function nf98Archived(keep){
+  if(!keep){ NF98V.q = ''; NF98V.page = 1; }
+  let u, list; try{ u = await nf98Usage(true); list = await nf98ArchList(); }catch(e){ return showToast("Couldn't open your archive. Check your internet and try again.", 'warn'); }
+  NF98V.arch = list; const shown = list.slice(0, NF98V.page * 25);
+  const body = `<div class="nf98-arch"><p class="lead">These files are kept safe. They don't count toward your ${nf98Bytes(u.cap)} and can't be opened until you bring them back. Bringing one back moves your next-oldest file here.</p>
+    <input type="search" class="nf98-q" placeholder="Search a file or a name" value="${nf98E(NF98V.q)}" aria-label="Search archived files" oninput="clearTimeout(window._nf98aq); const v=this.value; window._nf98aq=setTimeout(()=>{ NF98V.q=v; NF98V.page=1; nf98Archived(true); }, 250)">
+    ${shown.length ? `<div class="nf98-al">${shown.map(nf98ArchRow).join('')}</div>${list.length > shown.length ? `<button type="button" class="nf98-more" onclick="NF98V.page++; nf98Archived(true)">Show ${Math.min(25, list.length - shown.length)} more of ${list.length - shown.length}</button>` : ''}`
+      : `<div class="nf98-empty">${nf98Ic(NF98_I.ok, 22)}<span>${NF98V.q ? 'No archived file matches that.' : `Nothing archived. Everything you saved is open.${u.plan === 'free' && !u.pilot ? '' : ' On Free, files past 1 GB land here.'}`}</span></div>`}
+    <div class="nf98-sum"><span>${u.archived || 0} archived · ${nf98Bytes(u.archived_bytes)}</span><span>${nf98Bytes(u.used)} of ${nf98Bytes(u.cap)} open</span></div></div>`;
+  const m = nf98Pop('nf98Arch', 'Archived files', body, '', {wide: true});
+  if(keep){ const s = m.querySelector('.nf98-q'); if(s){ s.focus(); s.setSelectionRange(s.value.length, s.value.length); } }
+}
+window.nf98Archived = nf98Archived;
+async function nf98Bring(i, quiet){
+  const f = (NF98V.arch || [])[i]; if(!f || NF98V.busy) return; NF98V.busy = true;
+  try{
+    let moved = [];
+    if(!nf98Real()){ const before = new Set(nf98DemoRank().filter(x => x.archived).map(x => x.path)); const t = nf98Demo().find(x => x.path === f.path); t.restored_at = new Date().toISOString();
+      moved = nf98DemoRank().filter(x => x.archived && !before.has(x.path)); }
+    else { const { data, error } = await sb.rpc('nf_storage_restore', {p_bucket: f.bucket, p_path: f.path}); if(error) throw error; moved = (data && data.moved) || []; }
+    NF98V.usage = null; NF98V.vault = null; if(!quiet || document.getElementById('nf98Arch')) await nf98Archived(true); nf98StoreRender();
+    const msg = moved.length ? `${f.name} is back. To make room, ${moved.length === 1 ? `${moved[0].name} moved` : `${moved.length} older files moved`} to Archived.` : `${f.name} is back.`;
+    nf84Undo(msg, () => nf98Unbring(f), 8);
+  }catch(e){ showToast("Couldn't bring it back: " + (e.message || 'try again'), 'warn'); }
+  NF98V.busy = false;
+}
+window.nf98Bring = nf98Bring;
+async function nf98Unbring(f){
+  try{ if(!nf98Real()){ const t = nf98Demo().find(x => x.path === f.path); if(t) t.restored_at = null; }
+    else { const { error } = await sb.rpc('nf_storage_unrestore', {p_bucket: f.bucket, p_path: f.path}); if(error) throw error; }
+    NF98V.usage = null; NF98V.vault = null; if(document.getElementById('nf98Arch')) await nf98Archived(true); nf98StoreRender(); showToast('Undone. Back the way it was.', 'success');
+  }catch(e){ showToast("Couldn't undo: " + (e.message || 'try again'), 'warn'); }
+}
+
+/* ---------- Bring in Viber files ---------- */
+const NF98I = {who: '', whoName: '', files: [], step: 'pick', check: null, done: 0, failed: [], bytesDone: 0, running: false};
+const NF98_MAX = 25 * 1048576;
+function nf98Parties(){ let cs = []; try{ cs = (getConversations() || []).filter(c => c && c.name && !c.isTeam && c.id !== 'team'); }catch(e){} const seen = new Set(); return cs.filter(c => { const k = c.name.toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }).map(c => ({id: String(c.id), name: c.name})); }
+function nf98Seen(){ try{ return new Set(JSON.parse(localStorage.getItem('nf98-imported:' + (nf98Real() ? myBusiness.id : 'demo')) || '[]')); }catch(e){ return new Set(); } }
+function nf98SeenAdd(sigs){ try{ const s = nf98Seen(); sigs.forEach(x => s.add(x)); localStorage.setItem('nf98-imported:' + (nf98Real() ? myBusiness.id : 'demo'), JSON.stringify([...s].slice(-5000))); }catch(e){} }
+function nf98Sig(f){ return `${f.name}|${f.size}|${f.lastModified || 0}`; }
+function nf98Imp(partyId, files){
+  if(NF98I.running) return nf98ImpPaint();
+  Object.assign(NF98I, {files: [], step: 'pick', check: null, done: 0, failed: [], bytesDone: 0});
+  const ps = nf98Parties(), p = partyId ? ps.find(x => x.id === String(partyId)) : null;
+  NF98I.who = p ? p.id : ''; NF98I.whoName = p ? p.name : '';
+  nf98Pop('nf98Imp', 'Bring your Viber files into Nifti', '<div class="nf98-imp"><div id="nf98ImpB"></div><div id="nf98ImpF" class="nf98-ft"></div></div>', '', {wide: true});
+  nf98ImpPaint(); if(files && files.length) nf98ImpAdd(files);
+}
+window.nf98Imp = nf98Imp;
+function nf98WhoBox(){ const ps = nf98Parties();
+  return `<label class="nf98-f"><span>Whose chat are these from?</span><select id="nf98Who" onchange="NF98I.who=this.value; NF98I.whoName=this.value ? this.options[this.selectedIndex].text : ''">
+    <option value="">Not sure yet · keep them in Viber files</option>${ps.map(p => `<option value="${nf98E(p.id)}"${p.id === NF98I.who ? ' selected' : ''}>${nf98E(p.name)}</option>`).join('')}</select></label>`; }
+function nf98ImpPaint(){
+  const b = document.getElementById('nf98ImpB'), ft = document.getElementById('nf98ImpF'); if(!b || !ft) return;
+  const I = NF98I, ok = I.files.filter(f => !f.skip), bytes = ok.reduce((a, f) => a + f.size, 0);
+  if(I.step === 'pick' || I.step === 'check'){
+    const big = I.files.filter(f => f.skip === 'big'), dup = I.files.filter(f => f.skip === 'dup');
+    const dates = ok.map(f => f.lastModified).filter(Boolean).sort((a, c) => a - c);
+    const c = I.check;
+    let room = '';
+    if(c && ok.length){
+      if(c.move_out || c.new_archived){
+        room = `<div class="nf98-room y">${nf98Ic(NF98_I.warn, 18)}<div><b>Your ${nf98Bytes(c.cap)} fills up with these.</b>
+          ${c.move_out ? `<p>Your ${c.move_out} oldest file${c.move_out === 1 ? '' : 's'} (${nf98Bytes(c.move_out_bytes)}${c.move_out_newest ? `, ${nf98Date(c.move_out_newest)} and older` : ''}) will move to Archived.</p>` : ''}
+          ${c.new_archived ? `<p>${c.new_archived} of these ${c.new_archived === 1 ? 'is' : 'are'} older than everything else, so ${c.new_archived === 1 ? 'it goes' : 'they go'} straight to Archived (${nf98Bytes(c.new_archived_bytes)}).</p>` : ''}
+          <p>Archived files stay saved. Bring any back anytime from Settings.</p></div></div>`;
+      } else room = `<div class="nf98-room g">${nf98Ic(NF98_I.ok, 18)}<div><b>All of it fits.</b><p>You'll be using ${nf98Bytes(c.used_after)} of ${nf98Bytes(c.cap)}.</p></div></div>`;
+    } else if(I.step === 'check' && ok.length) room = `<div class="nf98-room">Checking your space…</div>`;
+    b.innerHTML = `<p class="nf98-lead">Viber clears old photos and files from your phone. Save them here so you can find them for years.</p>
+      ${nf98WhoBox()}
+      <div class="nf98-drop" ondragover="event.preventDefault(); this.classList.add('on')" ondragleave="this.classList.remove('on')" ondrop="event.preventDefault(); this.classList.remove('on'); nf98ImpAdd(event.dataTransfer.files)">
+        <label class="btn btn-primary nf98-pick">${nf98Ic(NF98_I.up, 18)}${I.files.length ? 'Add more files' : 'Choose photos and files'}<input type="file" multiple accept="image/*,video/*,application/pdf,.doc,.docx,.xls,.xlsx,.csv,.txt,.zip" onchange="nf98ImpAdd(this.files); this.value=''" hidden></label>
+        <small>Photos, videos, PDFs and documents · up to 25 MB each · many at once</small></div>
+      <details class="nf98-help"><summary>Where are my Viber files?</summary>
+        <ol><li><b>Android:</b> open the <b>Files</b> app → Internal storage → Android → media → com.viber.voip → media. Open <b>Viber Images</b>, <b>Viber Videos</b> or <b>Viber Files</b>, then select all.</li>
+        <li><b>iPhone:</b> in Viber, open the chat → tap the name at the top → <b>Media, links and files</b> → Select → Share → <b>Save to Files</b>. Then pick them here.</li>
+        <li><b>One at a time:</b> in Viber, hold a photo → Share → <b>Nifti</b> (when Nifti is on your home screen).</li></ol></details>
+      ${I.files.length ? `<div class="nf98-sumr"><b>${ok.length} file${ok.length === 1 ? '' : 's'} ready · ${nf98Bytes(bytes)}</b>${dates.length ? `<span>${nf98Date(dates[0])}${dates.length > 1 ? ` to ${nf98Date(dates[dates.length - 1])}` : ''}</span>` : ''}<button type="button" class="nf98-lk" onclick="NF98I.files=[]; NF98I.check=null; NF98I.step='pick'; nf98ImpPaint()">Clear</button></div>
+        ${big.length ? `<div class="nf98-prob">${nf98Ic(NF98_I.warn, 16)}<span><b>${big.length} file${big.length === 1 ? ' is' : 's are'} over 25 MB</b> and can't come in: ${big.slice(0, 3).map(f => `${nf98E(f.name)} (${nf98Bytes(f.size)})`).join(', ')}${big.length > 3 ? ` and ${big.length - 3} more` : ''}. Send long videos as a link instead.</span></div>` : ''}
+        ${dup.length ? `<div class="nf98-prob soft">${nf98Ic(NF98_I.ok, 16)}<span><b>${dup.length} already in Nifti</b>, so ${dup.length === 1 ? "it's" : "they're"} skipped.</span></div>` : ''}
+        ${room}` : ''}`;
+    ft.innerHTML = I.files.length ? `<button type="button" class="btn btn-primary" ${ok.length && (I.check || !nf98Real()) ? '' : 'disabled'} onclick="nf98ImpGo()">Bring in ${ok.length} file${ok.length === 1 ? '' : 's'}</button>` : '';
+    return;
+  }
+  if(I.step === 'run'){
+    const pc = bytes ? Math.round(I.bytesDone / bytes * 100) : 0;
+    b.innerHTML = `<div class="nf98-run"><b>Saving ${I.done + I.failed.length} of ${ok.length}</b><span>${nf98Bytes(I.bytesDone)} of ${nf98Bytes(bytes)}</span>
+      <div class="bar"><i style="width:${pc}%"></i></div><p>Keep this page open until it finishes. You can keep using your phone.</p>
+      ${I.failed.length ? `<p class="bad">${I.failed.length} couldn't be saved so far. You can try them again at the end.</p>` : ''}</div>`;
+    ft.innerHTML = ''; return;
+  }
+  if(I.step === 'done'){
+    const fail = I.failed;
+    b.innerHTML = `<div class="nf98-done">${fail.length < ok.length ? `<span class="big">${nf98Ic(NF98_I.ok, 28)}</span><b>${I.done} file${I.done === 1 ? '' : 's'} saved</b><p>${I.whoName ? `Find them in Messages → ${nf98E(I.whoName)} → Files.` : 'Find them in Settings → Files & storage.'} They stay in Nifti even after Viber clears them.</p>` : ''}
+      ${fail.length ? `<div class="nf98-fails"><b>${fail.length} couldn't be saved</b>${fail.slice(0, 6).map(f => `<div><span>${nf98E(f.name)}</span><em>${nf98E(f.why)}</em></div>`).join('')}${fail.length > 6 ? `<div><span>and ${fail.length - 6} more</span></div>` : ''}</div>` : ''}
+      ${NF98I.after && (NF98I.after.archived || 0) > (NF98I.before || 0) ? `<p class="soft">To make room, ${(NF98I.after.archived || 0) - (NF98I.before || 0)} older file${(NF98I.after.archived || 0) - (NF98I.before || 0) === 1 ? '' : 's'} moved to Archived. Nothing was deleted.</p>` : ''}</div>`;
+    ft.innerHTML = `${fail.length ? `<button type="button" class="btn btn-outline" onclick="nf98ImpRetry()">Try the ${fail.length} again</button>` : ''}${I.whoName && I.done ? `<button type="button" class="btn btn-outline" onclick="slClose('nf98Imp'); nf98OpenChat('${nf98E(I.who)}')">Open the chat</button>` : ''}<button type="button" class="btn btn-primary" onclick="slClose('nf98Imp')">Done</button>`;
+  }
+}
+function nf98ImpAdd(list){
+  const seen = nf98Seen(), have = new Set(NF98I.files.map(nf98Sig));
+  [...(list || [])].forEach(f => { if(!f || have.has(nf98Sig(f))) return; have.add(nf98Sig(f));
+    NF98I.files.push({file: f, name: f.name || 'File', size: f.size || 0, type: f.type || '', lastModified: f.lastModified || 0, skip: f.size > NF98_MAX ? 'big' : seen.has(nf98Sig(f)) ? 'dup' : ''}); });
+  NF98I.step = 'check'; NF98I.check = null; nf98ImpPaint(); nf98ImpCheck();
+}
+async function nf98ImpCheck(){
+  const ok = NF98I.files.filter(f => !f.skip); if(!ok.length){ nf98ImpPaint(); return; }
+  const files = ok.map(f => ({bytes: f.size, date: f.lastModified ? new Date(f.lastModified).toISOString() : null}));
+  try{
+    if(!nf98Real()){ const cap = nf98DemoCap(), fs = nf98DemoRank().map(x => ({bytes: x.bytes, d: x.restored_at || x.file_date, isnew: false, arch: x.archived})).concat(files.map(x => ({bytes: x.bytes, d: x.date || new Date().toISOString(), isnew: true})));
+      fs.sort((a, c) => String(c.d).localeCompare(String(a.d))); let run = 0; const r = {cap, move_out: 0, move_out_bytes: 0, move_out_newest: null, new_archived: 0, new_archived_bytes: 0, used_after: 0};
+      fs.forEach(x => { run += x.bytes; const over = run > cap; if(!over) r.used_after += x.bytes; if(over && x.isnew){ r.new_archived++; r.new_archived_bytes += x.bytes; } if(over && !x.isnew && !x.arch){ r.move_out++; r.move_out_bytes += x.bytes; if(!r.move_out_newest || x.d > r.move_out_newest) r.move_out_newest = x.d; } });
+      NF98I.check = r; }
+    else { const { data, error } = await sb.rpc('nf_storage_check', {p_files: files}); if(error) throw error; NF98I.check = data; }
+  }catch(e){ NF98I.check = {cap: 0, used_after: 0, move_out: 0, new_archived: 0, err: true}; }
+  nf98ImpPaint();
+}
+function nf98Why(e){ const m = String((e && (e.message || e.error || e.statusCode)) || e || '');
+  if(/payload too large|413|exceeded the maximum/i.test(m)) return 'Over 25 MB';
+  if(/mime|not supported|invalid.*type/i.test(m)) return "This kind of file can't be saved";
+  if(/row-level|security|permission|403|unauthor/i.test(m)) return "You can't save files for this shop";
+  if(/fetch|network|failed to fetch|timeout|offline/i.test(m)) return 'No internet. Try again';
+  return m ? m.slice(0, 60) : 'Something went wrong'; }
+async function nf98ImpGo(){
+  const I = NF98I, todo = I.files.filter(f => !f.skip && !f.saved); if(!todo.length || I.running) return;
+  I.running = true; I.step = 'run'; I.done = I.files.filter(f => f.saved).length; I.failed = []; I.bytesDone = I.files.filter(f => f.saved).reduce((a, f) => a + f.size, 0);
+  try{ I.before = (await nf98Usage(true)).archived || 0; }catch(e){ I.before = 0; }
+  nf98ImpPaint();
+  const real = nf98Real(), biz = real ? myBusiness.id : 'demo', who = I.who || 'unsorted', sigs = [];
+  const one = async (f) => {
+    const safe = String(f.name).replace(/[^\w.\-]+/g, '_').slice(-80), path = `${biz}/${String(who).replace(/[^\w\-]+/g, '_').slice(0, 60)}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}-${safe}`;
+    for(let t = 0; t < 2; t++){
+      try{
+        if(!real){ await new Promise(r => setTimeout(r, 60 + Math.min(400, f.size / 400000)));
+          nf98Demo().unshift({bucket: 'demo', path: 'demo/i' + Date.now() + Math.random(), name: f.name, kind: 'import', bytes: f.size, party_name: I.whoName || null, party: I.who || null, file_date: f.lastModified ? new Date(f.lastModified).toISOString() : new Date().toISOString(), source: 'viber', restored_at: null, _url: URL.createObjectURL(f.file), mime: f.type}); }
+        else { const up = await sb.storage.from('vault').upload(path, f.file, {contentType: f.type || 'application/octet-stream', upsert: false}); if(up.error) throw up.error;
+          await sb.rpc('nf_vault_note', {p_bucket: 'vault', p_path: path, p_party: I.who || null, p_party_name: I.whoName || null, p_file_date: f.lastModified ? new Date(f.lastModified).toISOString() : null, p_source: 'viber'}); }
+        f.saved = true; I.done++; I.bytesDone += f.size; sigs.push(nf98Sig(f)); nf98ImpPaint(); return;
+      }catch(e){ if(t === 1 || /413|too large|mime|security|permission/i.test(String(e && e.message))){ I.failed.push({name: f.name, why: nf98Why(e), f}); nf98ImpPaint(); return; } }
+    }
+  };
+  const q = todo.slice(); await Promise.all([0, 1, 2].map(async () => { while(q.length){ await one(q.shift()); } }));
+  nf98SeenAdd(sigs);
+  try{ if(real){ const { data } = await sb.rpc('nf_vault_finish'); I.after = data; NF98V.usage = Object.assign(data || {}, {_t: Date.now()}); } else { NF98V.usage = null; I.after = nf98DemoUsage(); } }catch(e){}
+  NF98V.vault = null; I.running = false; I.step = 'done'; nf98ImpPaint(); nf98StoreRender();
+  try{ const c = getActiveConv && getActiveConv(); if(c && document.querySelector('.nf89-fv') && typeof renderFilesView === 'function') renderFilesView(c); }catch(e){}
+}
+window.nf98ImpGo = nf98ImpGo;
+function nf98ImpRetry(){ NF98I.files.forEach(f => { if(!f.saved && !f.skip) f.retry = true; }); NF98I.failed = []; nf98ImpGo(); }
+window.nf98ImpRetry = nf98ImpRetry;
+function nf98OpenChat(id){ try{ go('messages'); setTimeout(() => { try{ if(typeof selectConversation === 'function') selectConversation(id); }catch(e){} }, 300); }catch(e){} }
+
+/* ---------- Messages → Files: imported Viber files sit with that chat's files ---------- */
+async function nf98VaultLoad(){
+  if(!nf98Real()){ NF98V.vault = nf98DemoRank().filter(f => f.source); return NF98V.vault; }
+  if(NF98V.vault) return NF98V.vault;
+  try{ const { data } = await sb.rpc('nf_vault_files', {p_party: null, p_limit: 500}); NF98V.vault = data || []; }catch(e){ NF98V.vault = []; }
+  return NF98V.vault;
+}
+try{ if(typeof nf89Files === 'function' && !nf89Files._nf98){ const o = nf89Files; nf89Files = function(conv){ const out = o.apply(this, arguments);
+  try{ const vs = NF98V.vault || (nf98Real() ? null : (NF98V.vault = nf98DemoRank().filter(f => f.source))); if(vs && conv){ const nm = String(conv.name || '').toLowerCase();
+    vs.filter(f => (f.party && String(f.party) === String(conv.id)) || (f.party_name && f.party_name.toLowerCase() === nm)).filter((f, i) => nf98Real() || String(f.path).startsWith('demo/i') || i < 3).forEach(f => out.push({src: 'i', f, m: {}, name: f.name, date: String(f.file_date || '').slice(0, 10), time: '', type: nf89Type(f.name, nf98TypeOf(f.name, f.mime) === 'photo' ? 'photo' : ''), size: nf89Size(f.bytes), from: 'Viber', archived: !!f.archived})); }
+    else if(!vs && nf98Real()) nf98VaultLoad().then(() => { try{ const c = getActiveConv(); if(c && document.querySelector('.nf89-fv')) renderFilesView(c); }catch(e){} }); }catch(e){}
+  return out.sort((a, b) => String(b.date + b.time).localeCompare(String(a.date + a.time))); }; nf89Files._nf98 = 1; window.nf89Files = nf89Files; } }catch(e){}
+async function nf98OpenVault(i){
+  const x = (window._nf98fv || [])[i]; if(!x) return; const f = x.f;
+  if(f.archived){ return nf98Pop('nf98Ask', 'This file is archived', `<p class="nf98-lead">${nf98E(f.name)} is saved but resting in Archived. Bring it back to open it. Your next-oldest file moves to Archived to make room.</p>`,
+    `<button type="button" class="btn btn-primary" onclick="slClose('nf98Ask'); nf98BringFile('${nf98E(f.bucket)}', '${nf98E(f.path)}')">Bring it back</button>`); }
+  try{ if(f._url) return window.open(f._url, '_blank', 'noopener');
+    if(!nf98Real()) return showToast('In the demo, files you bring in open here. This sample has no real file.', 'info');
+    const { data, error } = await sb.storage.from(f.bucket).createSignedUrl(f.path, 3600); if(error) throw error; window.open(data.signedUrl, '_blank', 'noopener');
+  }catch(e){ showToast("Couldn't open it: " + (e.message || 'try again'), 'warn'); }
+}
+window.nf98OpenVault = nf98OpenVault;
+async function nf98BringFile(bucket, path){ NF98V.arch = [{bucket, path, name: ((NF98V.vault || []).find(f => f.path === path) || {}).name || 'File'}]; await nf98Bring(0, true); NF98V.vault = null; await nf98VaultLoad(); try{ const c = getActiveConv(); if(c && document.querySelector('.nf89-fv')) renderFilesView(c); }catch(e){} }
+window.nf98BringFile = nf98BringFile;
+// imported rows open through the vault (archived ones offer Bring back); a button brings in more from Viber
+try{ if(typeof nf89FilesHtml === 'function' && !nf89FilesHtml._nf98){ const o2 = nf89FilesHtml; nf89FilesHtml = function(conv){ let h = o2.apply(this, arguments);
+  try{ const fs = nf89Files(conv), q = (window._nf89Fq || '').toLowerCase(), list = q ? fs.filter(f => f.name.toLowerCase().includes(q)) : fs, imp = list.filter(x => x.src === 'i'); window._nf98fv = imp;
+    if(imp.length){ const box = document.createElement('div'); box.innerHTML = h;
+      [...box.querySelectorAll('tbody tr')].forEach((tr, i) => { const x = list[i]; if(!x || x.src !== 'i') return; const td = tr.querySelector('td');
+        if(td) td.innerHTML = `<button type="button" class="nm" onclick="nf98OpenVault(${imp.indexOf(x)})">${nf89Ico(x.type)}<span>${nf98E(x.name)}</span>${x.archived ? '<em class="nf98-archtag">Archived</em>' : ''}</button>`; });
+      h = box.innerHTML; }
+    h = h.replace('<b>All files &amp; attachments', `<button type="button" class="nf98-vb" onclick="nf98Imp('${nf98E(String(conv.id)).replace(/'/g, '')}')">${nf98Ic(NF98_I.viber, 15)}Bring in from Viber</button><b>All files &amp; attachments`);
+  }catch(e){}
+  return h; }; nf89FilesHtml._nf98 = 1; window.nf89FilesHtml = nf89FilesHtml; } }catch(e){}
+
+/* ---------- Shared from Viber (Android: Share → Nifti) lands in the import popup ---------- */
+async function nf98ShareIn(){
+  if(!/import-viber|share-target/.test(location.hash + location.search)) return;
+  let files = [];
+  try{ const c = await caches.open('nifti-share'); const keys = await c.keys();
+    for(const k of keys){ const r = await c.match(k); const b = await r.blob(); files.push(new File([b], decodeURIComponent(r.headers.get('x-name') || 'Shared file'), {type: b.type, lastModified: Number(r.headers.get('x-modified')) || Date.now()})); await c.delete(k); } }catch(e){}
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
+  const open = () => { try{ if(document.getElementById('view-app') && document.getElementById('view-app').offsetParent !== null){ nf98Imp('', files); return true; } }catch(e){} return false; };
+  let n = 0; const t = setInterval(() => { if(open() || ++n > 40) clearInterval(t); }, 500);
+}
+window.addEventListener('load', () => setTimeout(nf98ShareIn, 800));
+
+/* ===== Round 98: Do these 3 now · one inbox · one-tap confirm · close the day · faster selling · tucked pages ===== */
+const NF98Q = {sig: null, sigT: 0, step: 1, close: null};
+const NF98QI = {
+  peso: '<path d="M7 20V4h6a4 4 0 0 1 0 8H7M4 8h12M4 11h12"/>',
+  box: '<path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
+  hand: '<path d="M2 12h3l3-3h5a2 2 0 0 1 0 4h-3"/><path d="M5 18h9l6-6a2 2 0 0 0-3-3l-3 3"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/>',
+  truck: '<path d="M1 4h14v12H1zM15 9h4l3 3v4h-7"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
+  list: '<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+  cash: '<rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 10v4M18 10v4"/>',
+  bill: '<path d="M6 2h12v20l-3-2-3 2-3-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+  tag: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
+  check: '<path d="M20 6 9 17l-5-5"/>',
+  spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+  phone: '<rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/>'
+};
+function nf98qE(s){ return escapeHtml(String(s == null ? '' : s)); }
+function nf98qP(n){ return typeof bkPeso === 'function' ? bkPeso(n) : fmtPHP(n); }
+function nf98qOwner(){ try{ return typeof booksCanSeeTotals !== 'function' || booksCanSeeTotals(); }catch(e){ return true; } }
+function nf98qShort(n){ n = Number(n) || 0; return n >= 1e6 ? '₱' + (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M' : n >= 1e4 ? '₱' + Math.round(n / 1000) + 'K' : nf98qP(n); }
+function nf98qFirst(name){ const w = String(name || '').trim().split(/\s+/); return w.length > 2 && /^(tindahan|sari-sari|store|the)$/i.test(w[0]) ? w.slice(-1)[0] : w.slice(0, 2).join(' '); }
+
+/* ---------- money that came in: GCash / Maya / bank alerts read by the Android app ---------- */
+async function nf98SigLoad(force){
+  if(!nf98Real()){ if(!NF98Q.sig) NF98Q.sig = nf98SigDemo(); return NF98Q.sig; }
+  if(NF98Q.sig && !force && Date.now() - NF98Q.sigT < 60000) return NF98Q.sig;
+  try{ const { data, error } = await sb.from('payment_signals').select('*').eq('business_id', myBusiness.id).eq('status', 'new').order('received_at', {ascending: false}).limit(50); if(!error){ NF98Q.sig = data || []; NF98Q.sigT = Date.now(); } }catch(e){}
+  return NF98Q.sig || [];
+}
+function nf98SigDemo(){
+  let rows = []; try{ rows = nf83Rows().filter(g => g.total >= 1); }catch(e){}
+  const g = rows.find(x => x.src === 'ut') || rows[0]; if(!g) return [];
+  return [{id: 'demo-sig-1', app: 'gcash', amount: Math.round(g.total), payer: String(g.name).toUpperCase(), reference: '5012345678901', received_at: new Date(Date.now() - 25 * 60000).toISOString(), status: 'new', _demo: true}];
+}
+const NF98_STOP = ['the', 'and', 'shop', 'store', 'inc', 'corp', 'pet', 'pets', 'sari', 'tindahan', 'trading', 'enterprises', 'supply', 'supplies', 'mart', 'mini'];
+function nf98Toks(s){ return String(s || '').toLowerCase().replace(/[^a-zñ0-9 ]/g, ' ').split(/\s+/).filter(w => w.length >= 3 && !NF98_STOP.includes(w)); }
+function nf98SigMatch(s){
+  const amt = Number(s.amount) || 0, pt = nf98Toks(s.payer), hit = n => nf98Toks(n).some(t => pt.includes(t)), out = [];
+  try{ nf82Claims().forEach(c => { const near = Math.abs(Number(c.amount) - amt) < 1, nm = hit(c.customer_name) || hit(c.payer_name); if(near || nm) out.push({k: 'claim', id: c.id, name: c.customer_name, owed: nf82UtOwes(c.customer_name), why: near ? 'said they paid this amount' : 'said they paid', score: (near ? 60 : 0) + (nm ? 35 : 0) + 6}); }); }catch(e){}
+  try{ nf43Claims().forEach(c => { const near = Math.abs(Number(c.p.amount) - amt) < 1, n = c.po.buyerName || '', nm = hit(n); if(near || nm) out.push({k: 'po', po: c.po.id, kind: c.kind, key: c.key, name: n, owed: Number(c.p.amount) || 0, why: near ? 'said they paid this amount' : 'said they paid', score: (near ? 58 : 0) + (nm ? 35 : 0) + 5}); }); }catch(e){}
+  let rows = []; try{ rows = nf83Rows(); }catch(e){}
+  rows.forEach(g => { const nm = hit(g.name), exact = Math.abs(g.total - amt) < 1, fits = g.total >= amt - .5;
+    out.push({k: g.src === 'ut' ? 'ut' : 'cust', id: g.src === 'ut' ? g.name : (g.key || g.id), name: g.name, owed: g.total, why: exact ? 'owes exactly this' : nm ? 'same name' : 'owes you', score: (nm ? 45 : 0) + (exact ? 30 : 0) + (fits ? 4 : 0)}); });
+  const best = {}; out.forEach(o => { const n = String(o.name).toLowerCase(); if(!best[n] || best[n].score < o.score) best[n] = o; });
+  return Object.values(best).sort((a, b) => b.score - a.score || b.owed - a.owed);
+}
+const NF98_APP = {gcash: ['GCash', '#0A5BD8', '#EAF1FF'], maya: ['Maya', '#0E8A4A', '#E6F6EC'], bank: ['Bank', '#5B21B6', '#F3EEFF']};
+
+/* record a payment against shop utang (oldest first), with an undo that puts every sale back */
+async function nf98PayUt(name, amount, method, ref, via){
+  const k = nf82Norm(name);
+  const open = (BK.sales || []).filter(s => !s.voidedAt && !s.deletedAt && nf82Norm(s.customer) === k && bkSaleBalance(s) >= 0.01).sort((a, b) => String(nf82Due(a)).localeCompare(String(nf82Due(b))) || String(a.date).localeCompare(String(b.date)));
+  if(open.some(s => s.pending)) throw new Error('One of their sales is still waiting to upload. Try again when the internet is back.');
+  let left = Math.round((Number(amount) || 0) * 100) / 100; const before = [];
+  for(const s of open){ if(left < 0.01) break; const use = Math.min(left, bkSaleBalance(s)), old = s.payments || [];
+    const payments = old.concat([{method, amount: Math.round(use * 100) / 100, date: APP_TODAY, by: bkMe(), ref: ref || null, via: via || 'alert'}]);
+    if(myBusiness){ const { error } = await sb.from('downstream_sales').update({payments}).eq('id', s.id); if(error) throw error; }
+    before.push([s, old]); s.payments = payments; left = Math.round((left - use) * 100) / 100; }
+  try{ bkSaveDemo(); }catch(e){} try{ bkRefreshViews(); }catch(e){}
+  const undo = async () => { for(const [s, old] of before){ if(myBusiness){ const { error } = await sb.from('downstream_sales').update({payments: old}).eq('id', s.id); if(error){ showToast(error.message, 'error'); return false; } } s.payments = old; } try{ bkSaveDemo(); }catch(e){} try{ bkRefreshViews(); }catch(e){} return true; };
+  return {saved: Math.round(((Number(amount) || 0) - left) * 100) / 100, left, undo};
+}
+/* record a payment against a customer's delivery bills (oldest due first), with undo */
+function nf98PayPo(key, amount, method, ref){
+  let invs = []; try{ invs = unpaidInvoicesFor('supplier'); }catch(e){}
+  invs = String(key).startsWith('po:') ? invs.filter(r => r.po.id === String(key).slice(3)) : invs.filter(r => r.po.buyerId === key);
+  invs.sort((a, b) => String(a.due || '9999').localeCompare(String(b.due || '9999')));
+  let left = Math.round((Number(amount) || 0) * 100) / 100; const before = [];
+  invs.forEach(r => { if(left <= 0.004) return; const room = Math.max(0, roundPeso(r.balance - (r.pending || 0))), use = Math.min(left, room > 0 ? room : r.balance); if(use <= 0) return;
+    const po = r.po, L = paymentListFor(po, 'invoice'); before.push([po, JSON.parse(JSON.stringify(L))]);
+    const entry = {id: newRecordId(), method, amount: roundPeso(use), reference: ref || null, checkDate: null, date: APP_TODAY, proofUrl: null, proofName: null, submittedBy: 'supplier', recordedBy: typeof slMemberName === 'function' ? slMemberName() : null, confirmStatus: 'confirmed', confirmedAt: APP_TODAY};
+    L.push(entry); settleInvoiceStatus(po); poLogHistory(po, 'supplier', `Payment received — ${paymentSummaryText(entry)} (matched from a payment alert)`); afterPaymentChange(po); left = roundPeso(left - use); });
+  const undo = async () => { before.forEach(([po, old]) => { const L = paymentListFor(po, 'invoice'); L.splice(0, L.length, ...old); settleInvoiceStatus(po); poLogHistory(po, 'supplier', 'Payment taken back (undo)'); afterPaymentChange(po); }); return true; };
+  return {saved: Math.round(((Number(amount) || 0) - left) * 100) / 100, left, undo};
+}
+async function nf98ClaimOk(id){
+  const c = (NF82G.claims || []).find(x => x.id === id); if(!c || c.status !== 'pending') return;
+  if(typeof requirePermission === 'function' && !requirePermission('markInvoicePaid')) return;
+  const r = await nf98PayUt(c.customer_name, Number(c.amount) || 0, nf82SaleMethod(c.method), c.reference, 'link');
+  if(myBusiness){ const { error } = await sb.from('utang_claims').update({status: 'confirmed', decided_by: bkMe()}).eq('id', id); if(error){ await r.undo(); throw error; } }
+  c.status = 'confirmed'; c.decided_at = new Date().toISOString();
+  r.undo2 = async () => { if(!(await r.undo())) return false; if(myBusiness){ const { error } = await sb.from('utang_claims').update({status: 'pending', decided_by: null}).eq('id', id); if(error){ showToast(error.message, 'error'); return false; } } c.status = 'pending'; c.decided_at = null; return true; };
+  return r;
+}
+
+/* ---------- one popup to confirm money: alerts from your phone + people who say they paid ---------- */
+function nf98ConfItems(){
+  const out = [];
+  (NF98Q.sig || []).forEach(s => { out.push({t: 'sig', id: s.id, s, amt: Number(s.amount) || 0, who: s.payer || 'Someone', at: s.received_at}); });
+  try{ nf82Claims().forEach(c => out.push({t: 'claim', id: c.id, c, amt: Number(c.amount) || 0, who: c.customer_name, at: c.created_at})); }catch(e){}
+  try{ nf43Claims().forEach(c => out.push({t: 'po', id: c.po.id + ':' + c.key, c, amt: Number(c.p.amount) || 0, who: c.po.buyerName || c.po.customerName || 'Customer', at: c.p.date})); }catch(e){}
+  return out;
+}
+function nf98When(at){ try{ const d = new Date(at); if(isNaN(d)) return ''; const mins = Math.round((Date.now() - d) / 60000); if(mins < 1) return 'just now'; if(mins < 60) return mins + ' min ago'; if(mins < 600) return Math.round(mins / 60) + ' hr ago'; return d.toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}); }catch(e){ return ''; } }
+function nf98ConfRow(x, i, focus){
+  const hl = focus && (focus === x.id || focus === x.t || (x.t === 'po' && focus === 'po')) ? ' hl' : '';
+  if(x.t === 'sig'){ const s = x.s, a = NF98_APP[s.app] || NF98_APP.bank, m = s._m || (s._m = nf98SigMatch(s)), pick = s._pick != null ? s._pick : (m[0] && m[0].score >= 30 ? 0 : -1), c = m[pick];
+    return `<div class="nf98-cr sig${hl}" data-i="${i}"><span class="app" style="color:${a[1]};background:${a[2]}">${nf98qE(a[0])}</span>
+      <div class="w"><b>${nf98qP(s.amount)} came in${s.payer ? ' from ' + nf98qE(s.payer) : ''}</b><small>${nf98qE(a[0])} alert on your phone · ${nf98qE(nf98When(s.received_at))}${s.reference ? ' · ref ' + nf98qE(s.reference) : ''}</small>
+        <label class="mt"><span>${c ? 'Looks like' : 'Whose payment is it?'}</span><select onchange="nf98SigPick('${nf98qE(s.id)}', this.value)">${c ? '' : '<option value="-1">Pick who paid…</option>'}${m.map((o, j) => `<option value="${j}"${j === pick ? ' selected' : ''}>${nf98qE(o.name)} · owes ${nf98qP(o.owed)}${o.why && j === 0 && o.score >= 30 ? ' · ' + nf98qE(o.why) : ''}</option>`).join('')}</select></label></div>
+      <div class="bt"><button type="button" class="nf82-btn p" ${c ? '' : 'disabled'} onclick="nf98SigOk('${nf98qE(s.id)}')">${nf98Ic(NF98QI.check, 16)}${c ? `Confirm ${nf98qP(s.amount)} from ${nf98qE(nf98qFirst(c.name))}` : 'Confirm'}</button><button type="button" class="nf82-btn s" onclick="nf98SigSkip('${nf98qE(s.id)}')">Not for a bill</button></div></div>`; }
+  const how = x.t === 'claim' ? `${(typeof NF82_MI === 'object' && NF82_MI[x.c.method]) || x.c.method || 'Payment'}${x.c.reference ? ' · ref ' + x.c.reference : ''} · from their pay link` : `${(PAYMENT_METHOD_LABELS || {})[x.c.p.method] || String(x.c.p.method || 'Payment').replace(/^./, c => c.toUpperCase())}${x.c.p.reference ? ' · ref ' + x.c.p.reference : ''} · ${String(x.c.po.poNumber || '').replace(/^PO-\d{4}-/, 'Order ')}`;
+  const isChk = x.t === 'po' && String(x.c.p.method || '').toLowerCase() === 'check';
+  return `<div class="nf98-cr${hl}" data-i="${i}"><span class="app say">${nf98Ic(NF98QI.hand, 18)}</span><div class="w"><b>${nf98qE(x.who)} says they paid ${nf98qP(x.amt)}</b><small>${nf98qE(how)}${x.at ? ' · ' + nf98qE(nf98When(x.at)) : ''}</small>
+    ${x.t === 'claim' && x.c.proof_path ? `<button type="button" class="nf98-lk2" onclick="nf82ShowProof('${nf98qE(x.c.proof_path)}')">See their screenshot</button>` : ''}</div>
+    <div class="bt"><button type="button" class="nf82-btn p" onclick="nf98ConfOk(${i})">${nf98Ic(NF98QI.check, 16)}${isChk ? 'Check cleared' : `Confirm ${nf98qP(x.amt)} from ${nf98qE(nf98qFirst(x.who))}`}</button><button type="button" class="nf82-btn s" onclick="nf98ConfNo(${i})">${isChk ? 'Bounced' : 'Not in yet'}</button></div></div>`;
+}
+function nf98AndroidPay(){
+  const A = window.NiftiAndroid;
+  if(A && typeof A.payMatchOn === 'function'){ let on = true; try{ on = !!A.payMatchOn(); }catch(e){}
+    return `<label class="nf98-tip nf98-sw"><input type="checkbox" ${on ? 'checked' : ''} onchange="try{ NiftiAndroid.payMatch(this.checked); showToast(this.checked ? 'Nifti will read GCash, Maya and bank alerts on this phone.' : 'Stopped. Nifti no longer reads payment alerts on this phone.', 'success'); }catch(e){}"><span><b>Read GCash, Maya and bank alerts on this phone</b><br>Only money-in alerts are read. Sent, paid and other notifications stay on the phone.</span></label>`; }
+  return `<p class="nf98-tip">${nf98Ic(NF98QI.phone, 16)}<span>With the Nifti app on your Android phone, GCash, Maya and bank alerts show up here by themselves, already matched to who owes you.</span></p>`; }
+async function nf98Confirm(focus){
+  if(focus !== undefined) NF98Q.focus = focus || null;
+  await nf98SigLoad();
+  try{ if(typeof nf82GLoad === 'function') await nf82GLoad(); }catch(e){}
+  const items = nf98ConfItems(); NF98Q.conf = items;
+  const f = NF98Q.focus || '', fid = f.replace(/^(claim|link):/, ''), focusKey = f === 'signals' ? 'sig' : /^claim:/.test(f) ? fid : /^link:/.test(f) ? 'po' : '';
+  const order = items.map((x, i) => [x, i]).sort((a, b) => (Number(b[0].id === focusKey || b[0].t === focusKey) - Number(a[0].id === focusKey || a[0].t === focusKey)) || ({sig: 0, claim: 1, po: 2}[a[0].t] - {sig: 0, claim: 1, po: 2}[b[0].t]));
+  const tot = items.reduce((a, x) => a + x.amt, 0), sigN = items.filter(x => x.t === 'sig').length;
+  const body = items.length ? `<div class="nf98-conf"><p class="nf98-lead">Open your GCash, Maya or bank first. When you see the money, one tap records it and takes it off what they owe.</p>
+      <div class="sum"><span><b>${items.length}</b> to confirm</span><span><b>${nf98qP(tot)}</b> in all</span></div>
+      ${order.map(([x, i]) => nf98ConfRow(x, i, focusKey)).join('')}
+      ${nf98AndroidPay()}</div>`
+    : `<div class="nf98-empty2">${nf98Ic(NF98QI.check, 26)}<b>Nothing to confirm</b><span>When someone pays through their link, or a GCash, Maya or bank alert comes in on your phone, it shows up here.</span></div>`;
+  nf98Pop('nf98Conf', 'Confirm payments', body, '', {wide: true});
+}
+window.nf98Confirm = nf98Confirm;
+function nf98SigPick(id, v){ const s = (NF98Q.sig || []).find(x => x.id === id); if(!s) return; s._pick = Number(v); nf98Confirm(); }
+async function nf98SigSet(s, status, name){ if(s._demo || !nf98Real()) return true; const { error } = await sb.rpc('payment_signal_set', {p_id: s.id, p_status: status, p_matched: name || null}); if(error){ showToast(error.message, 'error'); return false; } return true; }
+async function nf98SigOk(id){
+  const s = (NF98Q.sig || []).find(x => x.id === id); if(!s || NF98Q.busy) return; const m = s._m || nf98SigMatch(s), pick = s._pick != null ? s._pick : 0, c = m[pick]; if(!c) return;
+  if(typeof requirePermission === 'function' && !requirePermission('markInvoicePaid')) return;
+  NF98Q.busy = true; const meth = s.app === 'maya' ? 'maya' : s.app === 'gcash' ? 'gcash' : 'bank';
+  try{
+    let r;
+    if(c.k === 'claim') r = await nf98ClaimOk(c.id);
+    else if(c.k === 'po'){ confirmPaymentReceived(c.po, c.kind, c.key); r = {saved: Number(s.amount), left: 0, undo: null}; }
+    else if(c.k === 'ut') r = await nf98PayUt(c.id, Number(s.amount), meth, s.reference, 'alert');
+    else r = nf98PayPo(c.id, Number(s.amount), meth === 'bank' ? 'bank_transfer' : meth, s.reference);
+    if(!r) throw new Error('Nothing to record');
+    if(!(await nf98SigSet(s, 'matched', c.name))){ if(r.undo2) await r.undo2(); else if(r.undo) await r.undo(); NF98Q.busy = false; return; }
+    NF98Q.sig = (NF98Q.sig || []).filter(x => x !== s);
+    const undo = r.undo2 || r.undo;
+    nf84Undo(`${nf98qP(r.saved)} from ${c.name} saved${r.left >= 0.01 ? `. ${nf98qP(r.left)} more than they owe was not recorded` : ''}.`, undo ? async () => { if(await undo()){ await nf98SigSet(s, 'new'); delete s._m; NF98Q.sig = [s].concat(NF98Q.sig || []); nf98Refresh(); showToast('Undone. The payment is back to confirm.', 'success'); } } : null, 8);
+  }catch(e){ showToast("Couldn't save it: " + (e.message || 'try again'), 'error'); }
+  NF98Q.busy = false; nf98Refresh();
+}
+async function nf98SigSkip(id){
+  const s = (NF98Q.sig || []).find(x => x.id === id); if(!s) return;
+  if(!(await nf98SigSet(s, 'dismissed'))) return;
+  NF98Q.sig = (NF98Q.sig || []).filter(x => x !== s); nf98Refresh();
+  nf84Undo(`Kept out of your bills: ${nf98qP(s.amount)}${s.payer ? ' from ' + s.payer : ''}.`, async () => { if(await nf98SigSet(s, 'new')){ NF98Q.sig = [s].concat(NF98Q.sig || []); nf98Refresh(); } }, 8);
+}
+async function nf98ConfOk(i){
+  const x = (NF98Q.conf || [])[i]; if(!x || NF98Q.busy) return; NF98Q.busy = true;
+  try{
+    if(x.t === 'claim'){ const r = await nf98ClaimOk(x.c.id); if(r){ nf84Undo(`${nf98qP(r.saved)} from ${x.who} saved.`, async () => { if(await r.undo2()){ nf98Refresh(); showToast('Undone. It is back to confirm.', 'success'); } }, 8); try{ nf82Receipt({name: x.c.customer_name, key: 'ut:' + nf82Norm(x.c.customer_name), amt: r.saved, method: nf82SaleMethod(x.c.method), left: nf82UtOwes(x.c.customer_name)}); }catch(e){} } }
+    else if(x.t === 'po') confirmPaymentReceived(x.c.po.id, x.c.kind, x.c.key);
+  }catch(e){ showToast("Couldn't save it: " + (e.message || 'try again'), 'error'); }
+  NF98Q.busy = false; setTimeout(nf98Refresh, 80);
+}
+function nf98ConfNo(i){
+  const x = (NF98Q.conf || [])[i]; if(!x) return;
+  if(x.t === 'claim'){ const body = `<p class="nf98-lead">${nf98qE(x.who)} says they paid ${nf98qP(x.amt)}. What's wrong?</p><div class="nf98-why">${["Not in my account yet", "Wrong amount", "Can't find this payment"].map(w => `<button type="button" class="nf82-btn s" onclick="slClose('nf98No'); nf82ClaimNo('${nf98qE(x.c.id)}', ${nf98qE(JSON.stringify(w))}).then(() => setTimeout(nf98Refresh, 120))">${nf98qE(w)}</button>`).join('')}</div>`;
+    return nf98Pop('nf98No', 'Not received', body, ''); }
+  slClose('nf98Conf'); navigate('orders'); setTimeout(() => { try{ nfoOpen(x.c.po.id); }catch(e){} }, 120);
+}
+function nf98Refresh(){ try{ if(document.getElementById('nf98Conf')) nf98Confirm(); }catch(e){} try{ if(document.getElementById('nf98Inbox')) nf98Inbox(); }catch(e){} try{ nf98NowPaint(true); }catch(e){} try{ renderCollectionsPage(); }catch(e){} }
+
+/* ---------- one ranked inbox: Home alerts + messages to answer + payments to confirm ---------- */
+function nf98Items(){
+  const it = []; let b = {}; try{ b = window._nf86B = nf85Brief(); }catch(e){}
+  const conf = nf98ConfItems(), ctot = conf.reduce((a, x) => a + x.amt, 0);
+  if(conf.length){ const one = conf[0], c1 = one.t === 'sig' ? (one.s._m || (one.s._m = nf98SigMatch(one.s)))[0] : null;
+    it.push({k: 'confirm', cat: 'pay', ic: NF98QI.peso, tone: 'g', score: 100 + Math.min(20, ctot / 2000), t: conf.length === 1 ? `Confirm ${nf98qP(one.amt)} from ${nf98qFirst(c1 && c1.score >= 30 ? c1.name : one.who)}` : `Confirm ${conf.length} payments · ${nf98qP(ctot)}`, s: conf.length === 1 ? (one.t === 'sig' ? `${(NF98_APP[one.s.app] || NF98_APP.bank)[0]} alert · check your account, then one tap` : 'They say they paid · check your account, then one tap') : 'Check your GCash, Maya or bank, then one tap each', b: 'Confirm', a: 'nf98Confirm()'}); }
+  if(b.yShort) it.push({k: 'cash', cat: 'cash', ic: NF98QI.cash, tone: 'r', score: 92, t: `Yesterday's cash was ${nf98qP(-b.yShort.difference)} short`, s: `Counted by ${b.yShort.by || 'staff'} · ask about it today`, b: 'Check', a: "nf86Task('cash')"});
+  if(b.late && b.late.length) it.push({k: 'late', cat: 'utang', ic: NF98QI.hand, tone: 'r', score: 86 + Math.min(10, (b.lateAmt || 0) / 5000), t: `Collect ${nf98qP(b.lateAmt)} late utang`, s: `${b.late.length} ${b.late.length === 1 ? 'person' : 'people'} · ${b.late[0].name} owes the most (${nf98qP(b.late[0].total)})`, b: 'Collect', a: "nf86Task('late')"});
+  if(b.need) it.push({k: 'orders', cat: 'orders', ic: NF98QI.list, tone: 'y', score: 82, t: `${b.need} order${b.need === 1 ? '' : 's'} need${b.need === 1 ? 's' : ''} you`, s: 'Bill, confirm or answer them', b: 'Do it', a: "nf86Task('orders')"});
+  if(b.dueToday && b.dueToday.length) it.push({k: 'due', cat: 'utang', ic: NF98QI.bell, tone: 'y', score: 78, t: `${b.dueToday.length} ${b.dueToday.length === 1 ? 'person is' : 'people are'} due to pay today`, s: b.dueToday.slice(0, 2).map(g => g.name).join(', '), b: 'Remind', a: "nf86Task('due')"});
+  if(b.low && b.low.length){ const f = b.low[0]; it.push({k: 'reorder', cat: 'stock', ic: NF98QI.box, tone: 'y', score: 72 + (b.low.length > 2 ? 4 : 0), t: b.low.length === 1 ? `${f.name} is running out` : `${b.low.length} items are running out`, s: b.low.length === 1 ? `${f.onHand} ${typeof nf98Unit === 'function' ? nf98Unit(f.unit || 'pc', f.onHand) : (f.unit || 'left')} left · order before it's gone` : b.low.slice(0, 3).map(i => i.name).join(', '), b: 'Reorder', a: "nf86Task('reorder')"}); }
+  if(b.bills && b.bills.length) it.push({k: 'bills', cat: 'bills', ic: NF98QI.bill, tone: 'y', score: 68, t: `${b.bills.length} supplier bill${b.bills.length === 1 ? '' : 's'} due within 3 days`, s: nf98qP(b.bills.reduce((a, r) => a + (Number(r.balance) || 0), 0)) + ' to pay', b: 'Pay', a: "nf86Task('bills')"});
+  if(b.stops) it.push({k: 'deliveries', cat: 'deliv', ic: NF98QI.truck, tone: 'b', score: 66, t: `${b.stops} deliver${b.stops === 1 ? 'y' : 'ies'} to send out today`, s: 'Check the rider has the list and the items', b: 'Check', a: "nf86Task('deliveries')"});
+  let convs = []; try{ convs = (getConversations() || []).filter(c => c && Number(c.unread) > 0 && !c.isTeam); }catch(e){}
+  convs.sort((a, b2) => Number(b2.unread) - Number(a.unread)).forEach(c => it.push({k: 'msg:' + c.id, cat: 'msg', ic: NF98QI.chat, tone: 'b', score: 60 + Math.min(6, Number(c.unread)), t: `Reply to ${c.name}`, s: `${c.unread} new message${Number(c.unread) === 1 ? '' : 's'}`, b: 'Reply', a: `nf98GoChat('${nf98qE(String(c.id)).replace(/'/g, '')}')`}));
+  if(b.incoming && b.incoming.length) it.push({k: 'prices', cat: 'prices', ic: NF98QI.tag, tone: 'b', score: 56, t: `${b.incoming.length} supplier price increase${b.incoming.length === 1 ? '' : 's'} coming`, s: `Order ${b.incoming[0].product} before ${nf85Day(b.incoming[0].effective_date)} to keep today's price`, b: 'Review', a: "nf86Task('prices')"});
+  const h = new Date().getHours(); if(h >= 16 && !nf98ClosedToday()) it.push({k: 'close', cat: 'close', ic: NF98QI.moon, tone: 'n', score: h >= 19 ? 84 : 58, t: 'Close the day in 3 taps', s: "Count the cash, check who didn't pay, see tomorrow", b: 'Close the day', a: 'nf98Close()'});
+  return it.sort((a, c) => c.score - a.score);
+}
+function nf98Top3(items){ const pref = ['pay', 'utang', 'stock'], out = [];
+  pref.forEach(c => { const x = items.find(i => i.cat === c && !out.includes(i)); if(x) out.push(x); });
+  items.forEach(i => { if(out.length < 3 && !out.includes(i)) out.push(i); });
+  return out.slice(0, 3).sort((a, c) => c.score - a.score); }
+function nf98Row(x, n){ return `<div class="nf98-ir t-${x.tone}">${n ? `<span class="no">${n}</span>` : ''}<span class="ic">${nf98Ic(x.ic, 19)}</span><div class="w"><b>${nf98qE(x.t)}</b><small>${nf98qE(x.s)}</small></div><button type="button" class="nf82-btn ${n === 1 || x.cat === 'pay' ? 'p' : 's'}" onclick="${x.a}">${nf98qE(x.b)}</button></div>`; }
+async function nf98Inbox(){
+  await nf98SigLoad(); const items = nf98Items();
+  const groups = [['Money', ['pay', 'cash', 'utang', 'bills']], ['Orders & stock', ['orders', 'stock', 'deliv', 'prices']], ['Messages', ['msg']], ['End of day', ['close']]];
+  const body = items.length ? `<div class="nf98-inbox"><p class="nf98-lead">Everything that needs you today, most important first. Payments to confirm, Home alerts and messages are all here.</p>
+      ${groups.map(([g, cats]) => { const l = items.filter(i => cats.includes(i.cat)); return l.length ? `<h4>${g}<span>${l.length}</span></h4>${l.map(x => nf98Row(x)).join('')}` : ''; }).join('')}</div>`
+    : `<div class="nf98-empty2">${nf98Ic(NF98QI.check, 26)}<b>All clear</b><span>Nothing needs you right now. New payments, orders and messages land here.</span></div>`;
+  nf98Pop('nf98Inbox', `Your inbox${items.length ? ' · ' + items.length : ''}`, body, '', {wide: true});
+}
+window.nf98Inbox = nf98Inbox;
+function nf98GoChat(id){ document.querySelectorAll('.share-modal-backdrop').forEach(m => m.remove()); try{ go('messages'); }catch(e){} setTimeout(() => { try{ selectConversation(id); }catch(e){} }, 300); }
+
+/* ---------- Home: "Do these 3 now" on top, everything else folded under "More on today" ---------- */
+const NF98_SECS = [['brief', 'Briefing', () => document.getElementById('nf85Brief')], ['todo', 'What to do', () => [...document.querySelectorAll('#mhHome > .rows > section')].find(s => /What to do/.test((s.querySelector('h2,h3,b') || {}).textContent || s.textContent.slice(0, 40)))],
+  ['owed', 'Who owes you', () => document.getElementById('nf82Home')], ['stock', 'What runs out', () => document.getElementById('srCard')], ['board', 'Where every order is', () => [...document.querySelectorAll('#mhHome > .rows > section')].find(s => /Where every order is/.test(s.textContent.slice(0, 80)))]];
+function nf98Open(){ try{ return new Set(JSON.parse(sessionStorage.getItem('nf98-open') || '[]')); }catch(e){ return new Set(); } }
+function nf98OpenSet(s){ try{ sessionStorage.setItem('nf98-open', JSON.stringify([...s])); }catch(e){} }
+function nf98Unfold(k){ const s = nf98Open(); if(k === 'all'){ const all = NF98_SECS.every(([x]) => s.has(x)); NF98_SECS.forEach(([x]) => all ? s.delete(x) : s.add(x)); } else if(s.has(k)) s.delete(k); else s.add(k);
+  nf98OpenSet(s); nf98NowPaint(true); if(k !== 'all' && s.has(k)){ const sec = NF98_SECS.find(x => x[0] === k), el = sec && sec[2](); if(el) setTimeout(() => el.scrollIntoView({behavior: 'smooth', block: 'start'}), 60); } }
+window.nf98Unfold = nf98Unfold;
+function nf98StartState(){ try{ const st = nf82Steps(), act = st.filter(s => !s.skipped), done = act.filter(s => s.done).length; return {done, n: act.length}; }catch(e){ return null; } }
+function nf98ChipMeta(k){ try{
+  if(k === 'owed'){ const t = nf83Rows().reduce((a, g) => a + g.total, 0); return t >= 1 ? nf98qShort(t) : ''; }
+  if(k === 'stock'){ const b = window._nf86B; return b && b.low && b.low.length ? String(b.low.length) : ''; }
+  if(k === 'todo'){ const el = NF98_SECS[1][2](); const m = el && el.textContent.match(/Act Today\s*(\d+)/); return m ? m[1] : ''; }
+  if(k === 'board'){ let n = 0; try{ n = nfoAll().filter(r => r.band !== 'done').length; }catch(e){} return n ? String(n) : ''; }
+  }catch(e){} return ''; }
+function nf98NowPaint(force){
+  const home = document.getElementById('mhHome'); if(!home || !document.querySelector('#page-dashboard.active')) return;
+  if(!nf98qOwner()){ home.classList.remove('nf98-fold'); const o = document.getElementById('nf98Now'); if(o) o.remove(); return; }
+  const items = nf98Items(), top = nf98Top3(items), open = nf98Open(), ss = nf98StartState(), showStart = window._nf98StartOpen;
+  const chips = NF98_SECS.filter(([, , f]) => f()).map(([k, l]) => { const m = nf98ChipMeta(k); return `<button type="button" class="${open.has(k) ? 'on' : ''}" aria-pressed="${open.has(k)}" onclick="nf98Unfold('${k}')">${nf98qE(l)}${m ? ` <em>${nf98qE(m)}</em>` : ''}</button>`; });
+  if(ss && ss.done >= 5 && ss.done < ss.n) chips.push(`<button type="button" class="${showStart ? 'on' : ''}" onclick="window._nf98StartOpen=!window._nf98StartOpen; nf82StartPaint(true); nf98NowPaint(true)">Finish setup <em>${ss.done}/${ss.n}</em></button>`);
+  const allOpen = NF98_SECS.filter(([, , f]) => f()).every(([k]) => open.has(k));
+  const html = `<section class="nf98-now panel-card" id="nf98Now" aria-labelledby="nf98NowH"><div class="h"><div><h2 id="nf98NowH">${top.length ? `Do ${top.length === 1 ? 'this' : 'these ' + top.length} now` : 'All clear for now'}</h2><p>${top.length ? 'Most money and most urgent first. Done ones drop off by themselves.' : 'Nothing needs you right now. New payments, orders and messages show up here.'}</p></div>
+      <button type="button" class="nf98-all" onclick="nf98Inbox()">${nf98Ic(NF98QI.list, 16)}See all${items.length ? ` <em>${items.length}</em>` : ''}</button></div>
+    ${top.length ? `<div class="l">${top.map((x, i) => nf98Row(x, i + 1)).join('')}</div>` : `<div class="nf98-clear">${nf98Ic(NF98QI.spark, 22)}<span>You're on top of everything.</span></div>`}
+    <div class="more"><b>More on today</b><div class="chips">${chips.join('')}${chips.length > 1 ? `<button type="button" class="all${allOpen ? ' on' : ''}" onclick="nf98Unfold('all')">${allOpen ? 'Fold all' : 'Show all'}</button>` : ''}</div></div></section>`;
+  let el = document.getElementById('nf98Now');
+  if(!el || force || el.dataset.k !== html){ if(el){ if(el.dataset.k !== html){ el.outerHTML = html; el = document.getElementById('nf98Now'); } } else { const a = home.querySelector('.hero, .page-head'); if(a) a.insertAdjacentHTML('afterend', html); else home.insertAdjacentHTML('afterbegin', html); el = document.getElementById('nf98Now'); } if(el) el.dataset.k = html; }
+  if(el){ const a = home.querySelector('.hero, .page-head'); if(a && a.nextElementSibling !== el) a.insertAdjacentElement('afterend', el); }
+  home.classList.add('nf98-fold');
+  NF98_SECS.forEach(([k, , f]) => { const s = f(); if(s){ s.classList.add('nf98-sec'); s.classList.toggle('nf98-open', open.has(k)); } });
+  const tip = document.getElementById('nf26Tip'); if(tip) tip.classList.add('nf98-sec');
+}
+NF45_AFTER.push(page => { try{ if(page && page.id === 'page-dashboard') nf98NowPaint(); }catch(e){ console.warn('nf98 now', e); } });
+setInterval(() => { try{ if(document.querySelector('#page-dashboard.active') && !document.querySelector('.share-modal-backdrop')) nf98NowPaint(); }catch(e){} }, 4000);
+window.addEventListener('load', () => setTimeout(() => { nf98SigLoad().then(() => { try{ nf98NowPaint(true); }catch(e){} }); }, 2500));
+
+/* Start here goes away at 5 of 7 steps (a "Finish setup" chip brings it back) */
+try{ if(typeof nf82StartPaint === 'function' && !nf82StartPaint._nf98){ const o = nf82StartPaint; nf82StartPaint = function(force){ const ss = nf98StartState();
+  if(ss && ss.done >= 5 && ss.done < ss.n && !window._nf98StartOpen){ const w = document.getElementById('nf82StartW'); if(w) w.remove(); return; }
+  return o.apply(this, arguments); }; nf82StartPaint._nf98 = 1; window.nf82StartPaint = nf82StartPaint; } }catch(e){}
+
+/* ---------- Close the day in 3 taps: cash (expected filled in) → unpaid today → tomorrow's deliveries ---------- */
+function nf98ClosedToday(){ try{ const t = bkCashSummary(String(APP_TODAY).slice(0, 7)).today; return !!t; }catch(e){ return false; } }
+function nf98Unpaid(){ try{ return bkLiveSales().filter(s => s.date === APP_TODAY && bkSaleBalance(s) >= 1).map(s => ({s, name: s.customer && s.customer !== 'Walk-in' ? s.customer : 'Walk-in', bal: bkSaleBalance(s)})); }catch(e){ return []; } }
+function nf98Tomorrow(){ const tom = addDaysIso(APP_TODAY, 1), out = [];
+  try{ const routes = (typeof routesCache !== 'undefined' && routesCache) || (typeof demoRoutes !== 'undefined' ? demoRoutes : []); routes.filter(r => r.route_date === tom).forEach(r => (r.stops || []).filter(s => s.status !== 'done' && s.status !== 'delivered').forEach(s => out.push({who: s.buyer_name || s.name || 'Stop', rider: r.driver_name || r.rider || '', what: s.items_text || s.note || '', amt: Number(s.amount) || 0}))); }catch(e){}
+  try{ getSupplierPOs().filter(o => String(o.neededBy || o.needed_by || o.deliveryDate || '').slice(0, 10) === tom && !['draft', 'cancelled', 'delivered', 'paid', 'closed'].includes(o.status)).forEach(o => { if(!out.some(x => x.who === o.buyerName)) out.push({who: o.buyerName || 'Customer', rider: '', what: String(o.poNumber || '').replace(/^PO-\d{4}-/, 'Order '), amt: typeof poTotal === 'function' ? poTotal(o) : 0}); }); }catch(e){}
+  return out; }
+function nf98CashWhy(exp){ const p = exp.parts || {}, out = [];
+  [['fund', 'Starting cash', '+'], ['sales', 'cash sales', '+'], ['collections', 'cash collected', '+'], ['ownerIn', 'owner put in', '+'], ['expenses', 'spent', '−'], ['suppliers', 'paid suppliers', '−'], ['owner', 'owner took', '−'], ['bank', 'deposited', '−']]
+    .forEach(([k, l, sg]) => { const v = Number(p[k]) || 0; if(v >= 1) out.push(`${out.length ? sg + ' ' : ''}${l} ${nf98qP(v)}`); });
+  return out.join(' ') + (Number(exp.gcash) >= 1 ? ` · GCash/Maya ${nf98qP(exp.gcash)} is not in the drawer` : ''); }
+function nf98Close(step){
+  const C = NF98Q.close || (NF98Q.close = {});
+  if(step) NF98Q.step = step; else if(!document.getElementById('nf98Close')){ NF98Q.step = nf98ClosedToday() ? 2 : 1; C.saved = null; }
+  const s = NF98Q.step, boss = nf98qOwner();
+  let exp = null; try{ exp = cashExpected(APP_TODAY, (typeof bkHereBranch === 'function' && bkHereBranch()) || 'Main'); }catch(e){}
+  const counted = (() => { try{ return bkCashSummary(String(APP_TODAY).slice(0, 7)).today; }catch(e){ return null; } })();
+  const steps = [['Cash', 1], ['Unpaid today', 2], ['Tomorrow', 3]];
+  const bar = `<ol class="nf98-steps">${steps.map(([l, n]) => `<li class="${n === s ? 'on' : (n === 1 ? counted : n < s) ? 'done' : ''}"><span>${n !== s && (n === 1 ? counted : n < s) ? nf98Ic(NF98QI.check, 14) : n}</span>${l}</li>`).join('')}</ol>`;
+  let body = '';
+  if(s === 1){
+    const e = exp ? Math.round(exp.cash) : 0;
+    body = counted && !C.recount ? `<div class="nf98-cd"><div class="ok">${nf98Ic(NF98QI.check, 20)}<div><b>Cash is already counted today</b><span>${boss && counted.counted ? `Counted ${nf98qP((counted.counted || {}).cash || 0)}` : 'Saved'}${boss && counted.difference ? ` · ${counted.difference < 0 ? nf98qP(-counted.difference) + ' short' : nf98qP(counted.difference) + ' over'}` : ''}</span></div></div>
+        <div class="acts"><button type="button" class="nf82-btn p" onclick="nf98Close(2)">Next: unpaid today</button><button type="button" class="nf82-btn s" onclick="NF98Q.close.recount=1; nf98Close(1)">Count again</button></div></div>`
+      : `<div class="nf98-cd"><p class="q">${boss ? `Nifti expects <b>${nf98qP(e)}</b> in the drawer.` : 'Count every peso in the drawer.'}</p>
+        ${boss && exp && exp.parts ? `<p class="sub">${nf98qE(nf98CashWhy(exp))}</p>` : ''}
+        <label class="amt"><span>Cash counted</span><div><i>₱</i><input id="nf98Cash" inputmode="decimal" value="${boss ? e : ''}" placeholder="0" onfocus="this.select()"></div></label>
+        <div class="acts">${boss ? `<button type="button" class="nf82-btn p" onclick="nf98CashSave(true)">${nf98Ic(NF98QI.check, 16)}It matches · save</button><button type="button" class="nf82-btn s" onclick="nf98CashSave(false)">Save what I typed</button>` : `<button type="button" class="nf82-btn p" onclick="nf98CashSave(false)">Save the count</button>`}</div>
+        <p class="err" id="nf98CashErr"></p></div>`;
+  } else if(s === 2){
+    const un = nf98Unpaid(), tot = un.reduce((a, x) => a + x.bal, 0);
+    body = `<div class="nf98-cd">${un.length ? `<p class="q"><b>${un.length}</b> sale${un.length === 1 ? '' : 's'} today ${un.length === 1 ? "wasn't" : "weren't"} paid in full · <b>${nf98qP(tot)}</b></p>
+        <div class="nf98-ul">${un.map((x, i) => `<div class="r"><div class="w"><b>${nf98qE(x.name)}</b><small>${nf98qE((x.s.lines || []).slice(0, 2).map(l => l.product).join(', '))}</small></div><b class="a">${nf98qP(x.bal)}</b>
+          <div class="b">${x.name !== 'Walk-in' ? `<button type="button" class="nf82-btn s" onclick="nf98PaidNow(${i})">Paid now</button><button type="button" class="nf82-btn s" onclick="nf98DueTom(${i})">Remind tomorrow</button>` : ''}</div></div>`).join('')}</div>
+        <p class="sub">Anything left here stays as utang and shows up in Who owes you.</p>`
+      : `<div class="ok">${nf98Ic(NF98QI.check, 20)}<div><b>Everyone paid today</b><span>No new utang from today's sales.</span></div></div>`}
+      <div class="acts"><button type="button" class="nf82-btn p" onclick="nf98Close(3)">${un.length ? 'All good · next' : 'Next: tomorrow'}</button><button type="button" class="nf82-btn s" onclick="nf98Close(1)">Back</button></div></div>`;
+  } else if(s === 3){
+    const tm = nf98Tomorrow();
+    body = `<div class="nf98-cd">${tm.length ? `<p class="q"><b>${tm.length}</b> deliver${tm.length === 1 ? 'y' : 'ies'} for tomorrow</p><div class="nf98-ul">${tm.map(x => `<div class="r"><div class="w"><b>${nf98qE(x.who)}</b><small>${nf98qE([x.what, x.rider ? 'rider ' + x.rider : 'no rider yet'].filter(Boolean).join(' · '))}</small></div>${x.amt ? `<b class="a">${nf98qP(x.amt)}</b>` : '<span></span>'}<div class="b"></div></div>`).join('')}</div>`
+      : `<div class="ok">${nf98Ic(NF98QI.check, 20)}<div><b>No deliveries tomorrow</b><span>Nothing to pack tonight.</span></div></div>`}
+      <div class="acts"><button type="button" class="nf82-btn p" onclick="nf98Close(4)">${nf98Ic(NF98QI.check, 16)}Looks right · close the day</button>${tm.length ? `<button type="button" class="nf82-btn s" onclick="slClose('nf98Close'); go('routes')">Open Deliveries</button>` : ''}<button type="button" class="nf82-btn s" onclick="nf98Close(2)">Back</button></div></div>`;
+  } else {
+    const un = nf98Unpaid(), tm = nf98Tomorrow(); try{ localStorage.setItem('nf98-closed:' + ((myBusiness && myBusiness.id) || 'demo'), APP_TODAY); }catch(e){}
+    body = `<div class="nf98-done2"><span class="big">${nf98Ic(NF98QI.moon, 28)}</span><b>Day closed</b><p>${counted ? 'Cash counted' : 'Cash not counted'} · ${un.length ? `${un.length} unpaid (${nf98qP(un.reduce((a, x) => a + x.bal, 0))}) kept as utang` : 'everyone paid'} · ${tm.length} deliver${tm.length === 1 ? 'y' : 'ies'} tomorrow.</p><p class="sub">Rest well. Tomorrow at 7 AM Nifti sends your 3 things for the day.</p>
+      <div class="acts"><button type="button" class="nf82-btn p" onclick="slClose('nf98Close'); nf98NowPaint(true)">Done</button></div></div>`;
+  }
+  nf98Pop('nf98Close', 'Close the day', (s <= 3 ? bar : '') + body, '', {wide: true});
+  if(s === 1){ const i = document.getElementById('nf98Cash'); if(i && !boss) setTimeout(() => i.focus(), 60); }
+}
+window.nf98Close = nf98Close;
+async function nf98CashSave(asIs){
+  const i = document.getElementById('nf98Cash'), err = document.getElementById('nf98CashErr'); const v = String((i || {}).value || '').replace(/[,₱\s]/g, '');
+  if(v === '' || !(Number(v) >= 0)){ if(err) err.textContent = 'Type how much cash is in the drawer (₱0 is fine).'; if(i) i.focus(); return; }
+  try{ ccStart(APP_TODAY); CC.typed = true; CC.total = v; CC.note = asIs ? 'Matched what Nifti expected (Close the day)' : 'Counted in Close the day'; await ccSave(); }catch(e){ if(err) err.textContent = e.message || "Couldn't save. Try again."; return; }
+  if(CC.err){ if(err) err.textContent = CC.err; return; }
+  NF98Q.close.recount = 0; nf98Close(2);
+}
+async function nf98PaidNow(i){ const x = nf98Unpaid()[i]; if(!x) return; try{ const r = await nf98PayUt(x.name, x.bal, 'cash', null, 'close'); nf84Undo(`${nf98qP(r.saved)} cash from ${x.name} saved.`, async () => { if(await r.undo()) nf98Close(2); }, 8); }catch(e){ showToast(e.message || "Couldn't save it.", 'error'); } nf98Close(2); }
+async function nf98DueTom(i){ const x = nf98Unpaid()[i]; if(!x) return; const tom = addDaysIso(APP_TODAY, 1), was = x.s.dueDate || null;
+  try{ if(typeof nf82SetDue === 'function') await nf82SetDue(x.s.id, tom); else x.s.dueDate = tom; nf84Undo(`${x.name} gets a reminder tomorrow.`, async () => { try{ if(was) await nf82SetDue(x.s.id, was); else { if(myBusiness){ const { error } = await sb.from('downstream_sales').update({due_date: null}).eq('id', x.s.id); if(error) throw error; } x.s.dueDate = null; try{ bkSaveDemo(); }catch(e){} } }catch(e){ showToast(e.message || "Couldn't undo.", 'error'); } }, 8); }catch(e){ showToast(e.message || "Couldn't save it.", 'error'); } }
+
+/* ---------- links from pushes: #confirm=…, #close, #inbox ---------- */
+function nf98Hash(h){
+  h = String(h || location.hash || '').replace(/^#/, ''); if(!h) return false;
+  const go2 = fn => { let n = 0; const t = setInterval(() => { const app = document.getElementById('view-app'); if((app && app.offsetParent !== null) || ++n > 40){ clearInterval(t); if(app && app.offsetParent !== null) fn(); } }, 400); };
+  if(/^confirm(=|$)/.test(h)){ const f = decodeURIComponent(h.split('=')[1] || ''); go2(() => { NF98Q.sig = null; nf98SigLoad(true).then(() => nf98Confirm(f)); }); }
+  else if(h === 'close') go2(() => nf98Close());
+  else if(h === 'inbox') go2(() => nf98Inbox());
+  else return false;
+  try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){}
+  return true;
+}
+window.addEventListener('load', () => setTimeout(() => nf98Hash(), 900));
+window.addEventListener('hashchange', () => nf98Hash());
+try{ navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', e => { if(e.data && e.data.type === 'nifti-open'){ try{ nf98Hash(new URL(e.data.url).hash); }catch(x){} } }); }catch(e){}
+
+/* ---------- New order: last 5 customers as one-tap chips; "Same as last time" for walk-in regulars too ---------- */
+function nf98Recent(walk){ const seen = new Set(), out = [];
+  const add = n => { n = String(n || '').trim(); const k = n.toLowerCase(); if(!n || k === 'walk-in' || seen.has(k)) return; seen.add(k); out.push(n); };
+  const ev = [];
+  try{ (BK.sales || []).filter(s => !s.voidedAt && !s.deletedAt && s.customer && s.customer !== 'Walk-in').forEach(s => ev.push([s.at || s.date, s.customer])); }catch(e){}
+  if(!walk){ try{ purchaseOrders.filter(p => p.supplierId === ME_SUPPLIER && !['draft', 'cancelled'].includes(p.status)).forEach(p => ev.push([p.createdDate, p.buyerName])); }catch(e){} }
+  ev.sort((a, b) => String(b[0]).localeCompare(String(a[0]))).forEach(([, n]) => { if(out.length < 5) add(n); });
+  if(!walk){ const ppl = (typeof nf95People === 'function' ? nf95People() : buyersData || []).map(b => b.name.toLowerCase()); return out.filter(n => ppl.includes(n.toLowerCase())).slice(0, 5); }
+  return out.slice(0, 5); }
+function nf98LastSale(name){ const k = String(name || '').toLowerCase(); try{ return (BK.sales || []).filter(s => !s.voidedAt && !s.deletedAt && String(s.customer || '').toLowerCase() === k && (s.lines || []).length).sort((a, b) => String(b.at || b.date).localeCompare(String(a.at || a.date)))[0] || null; }catch(e){ return null; } }
+function nf98SameSale(){ const s = NF88O; if(!s) return; const last = nf98LastSale(s.name); if(!last) return;
+  const before = JSON.parse(JSON.stringify(s.lines || {}));
+  (last.lines || []).forEach(l => { if(!l.product || !(Number(l.qty) > 0)) return; s.lines[l.product] = {qty: Number(l.qty), price: Number(l.unitPrice) || (nf88Price(l.product) || {}).price, unit: l.unit || (nf88Price(l.product) || {}).unit}; });
+  nf88Paint(); nf84Undo('Filled in what they bought last time. Change anything you need.', () => { if(NF88O){ NF88O.lines = before; nf88Paint(); } }, 6); }
+window.nf98SameSale = nf98SameSale;
+function nf98OrdExtras(){
+  const s = NF88O, el = document.getElementById('nf88OB'); if(!s || !el || s.done || s.inline) return;
+  const who = el.querySelector('.nf95-who'); if(!who) return;
+  let chips = el.querySelector('.nf98-rc');
+  if(!s.name && !s.who){ const r = nf98Recent(!!s.walkin); const html = r.length ? `<span>Recent</span>${r.map(n => `<button type="button" onclick='nf95WhoSet(${nf98qE(JSON.stringify(n))})'>${nf98qE(n)}</button>`).join('')}` : '';
+    if(html){ if(!chips){ chips = document.createElement('div'); chips.className = 'nf98-rc'; who.appendChild(chips); } if(chips.innerHTML !== html) chips.innerHTML = html; } else if(chips) chips.remove(); }
+  else if(chips) chips.remove();
+  const tools = el.querySelector('.nf95-tools'); if(!tools) return;
+  // a richer "Same as last time" label (date · items · amount), and the same button for walk-in regulars
+  const ex = tools.querySelector('.q[onclick="nf88Usual()"]');
+  if(ex && !ex.dataset.nf98){ ex.dataset.nf98 = '1'; let last = null; try{ last = purchaseOrders.filter(p => p.supplierId === ME_SUPPLIER && p.buyerId === s.who && !['draft', 'cancelled'].includes(p.status)).sort((a, b) => String(b.createdDate).localeCompare(String(a.createdDate)))[0]; }catch(e){}
+    if(last){ const n = (last.lineItems || last.items || last.lines || []).length; ex.innerHTML = `↻ Same as last time <small>${nf98qE(typeof nffShort === 'function' ? nffShort(last.createdDate) : last.createdDate)}${n ? ` · ${n} item${n === 1 ? '' : 's'}` : ''}${typeof poTotal === 'function' ? ' · ' + nf98qShort(poTotal(last)) : ''}</small>`; } }
+  if(s.walkin && s.name && !tools.querySelector('.nf98-same')){ const last = nf98LastSale(s.name); if(last){ const b = document.createElement('button'); b.type = 'button'; b.className = 'q nf98-same'; b.onclick = nf98SameSale; const n = (last.lines || []).length;
+    b.innerHTML = `↻ Same as last time <small>${nf98qE(typeof nffShort === 'function' ? nffShort(last.date) : last.date)} · ${n} item${n === 1 ? '' : 's'} · ${nf98qShort(last.total)}</small>`; tools.appendChild(b); } }
+}
+(function(){ if(typeof nf88Paint !== 'function' || nf88Paint._nf98) return; const base = nf88Paint; nf88Paint = function(){ const r = base.apply(this, arguments); try{ nf98OrdExtras(); }catch(e){ console.warn('nf98 ord', e); } return r; }; nf88Paint._nf98 = 1; window.nf88Paint = nf88Paint; })();
+
+/* ---------- Pages you haven't opened in 14 days tuck themselves away (open one and it comes back) ---------- */
+const NF98_KEEP = ['dashboard', 'orders', 'messages', 'settings', 'collections', 'inventory', 'sales'];
+function nf98VisKey(){ return 'nf98-visits:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'); }
+function nf98Vis(){ try{ const v = JSON.parse(localStorage.getItem(nf98VisKey()) || 'null'); if(v && v.start) return v; }catch(e){}
+  const v = {start: Date.now(), p: {}}; if(!nf98Real()){ v.start = Date.now() - 30 * 864e5; ['returns', 'cheques', 'books'].forEach(k => { v.p[k] = Date.now() - 20 * 864e5; }); }
+  try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} return v; }
+function nf98VisMark(page){ if(!page) return; const v = nf98Vis(); v.p[page] = Date.now(); try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} }
+function nf98Tuck(){
+  const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const v = nf98Vis(), now = Date.now(), DAY = 864e5;
+  if(now - v.start < 14 * DAY){ sb2.querySelectorAll('.nf98-tuck').forEach(x => x.classList.remove('nf98-tuck')); const g = sb2.querySelector('.nf98-tg'); if(g) g.remove(); return; }
+  const items = [...sb2.querySelectorAll('.nav-item[data-page]')].filter(x => !x.classList.contains('nf47-hid') && !x.classList.contains('nf18-off') && !x.classList.contains('owner-only'));
+  const tucked = [];
+  items.forEach(x => { const p = x.dataset.page, badge = x.querySelector('.nav-badge, .badge, [class*="badge"]'), hasBadge = badge && badge.offsetParent !== null && /\d/.test(badge.textContent || ''), active = x.classList.contains('active');
+    const last = v.p[p] || (nf98Real() ? v.start : now), t = !NF98_KEEP.includes(p) && !hasBadge && !active && now - last >= 14 * DAY;
+    x.classList.toggle('nf98-tuck', t); if(t) tucked.push({p, l: (x.querySelector('.nav-label, span') || x).textContent.replace(/\d+$/, '').trim() || p}); });
+  sb2.querySelectorAll('.nf20-g').forEach(gr => { const its = [...gr.querySelectorAll('.nav-item[data-page]')]; gr.classList.toggle('nf98-gtuck', its.length > 0 && its.every(x => x.classList.contains('nf98-tuck') || x.classList.contains('nf47-hid') || x.classList.contains('nf18-off'))); });
+  let g = sb2.querySelector('.nf98-tg');
+  if(!tucked.length){ if(g) g.remove(); return; }
+  const key = tucked.map(t => t.p).join(','); if(g && g.dataset.k === key) return;
+  const open = g && g.classList.contains('open'); if(g) g.remove();
+  g = document.createElement('div'); g.className = 'nf98-tg' + (open ? ' open' : ''); g.dataset.k = key;
+  g.innerHTML = `<button type="button" class="hd" aria-expanded="${!!open}" onclick="this.parentElement.classList.toggle('open'); this.setAttribute('aria-expanded', this.parentElement.classList.contains('open'))"><span>Tucked away</span><em>${tucked.length}</em></button>
+    <div class="ls"><p>Not opened in 14 days. Open one and it comes back.</p>${tucked.map(t => `<button type="button" onclick="go('${t.p}')">${nf98qE(t.l)}</button>`).join('')}</div>`;
+  const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop(); if(lastG) lastG.insertAdjacentElement('afterend', g); else nav.appendChild(g);
+}
+NF45_AFTER.push(page => { try{ if(page && page.id) nf98VisMark(page.id.replace(/^page-/, '')); nf98Tuck(); }catch(e){} });
+setInterval(() => { try{ nf98Tuck(); }catch(e){} }, 5000);
+
+/* ===== Round 98 growth: free beta · invite a shop · "Sent with Nifti" on every page customers see · their shops in one list · order link in chat · QR poster kit · Monday money recap + report card · first win after sign-up · items shops like yours carry ===== */
+const NF98G = {claimed: false, rcHide: false, first: null, kitText: null};
+const NF98GI = {
+  gift: '<rect x="3" y="8" width="18" height="13" rx="2"/><path d="M12 8v13M3 12h18M12 8S10.5 3 7.5 3 4.5 6.5 7 8M12 8s1.5-5 4.5-5 3 3.5.5 5"/>',
+  share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+  copy: '<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+  qr: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/>',
+  print: '<path d="M6 9V2h12v7"/><rect x="2" y="9" width="20" height="8" rx="2"/><path d="M6 14h12v8H6z"/>',
+  chat: '<path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z"/>',
+  store: '<path d="M3 9 5 3h14l2 6"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v9h14v-9"/>',
+  img: '<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',
+  ok: '<path d="M20 6 9 17l-5-5"/>',
+  bell: '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',
+  users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+  link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>'
+};
+function nf98gE(s){ return nf98qE(s); }
+function nf98gP(n){ return nf98qP(n); }
+function nf98gIso(d){ const p = n => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+function nf98gAdd(iso, n){ const d = new Date(String(iso).slice(0, 10) + 'T12:00:00'); d.setDate(d.getDate() + n); return nf98gIso(d); }
+function nf98gShopName(){ try{ return myBusiness ? myBusiness.name : nf22Shop().name; }catch(e){ return 'Dela Cruz Pet Supplies'; } }
+function nf98gHome(src){ return appBaseUrl() + (src ? '?src=' + encodeURIComponent(src) : ''); }
+async function nf98gCopy(text, ok){
+  try{ if(typeof nf33RCopy === 'function') await nf33RCopy(text); else await navigator.clipboard.writeText(text); showToast(ok || 'Copied.', 'success'); }
+  catch(e){ showToast("Couldn't copy. Press and hold the text to copy it.", 'warn'); }
+}
+function nf98gViber(text){ location.href = 'viber://forward?text=' + encodeURIComponent(text); }
+
+/* ---------- 1. Beta is free for everyone: no pay step, no "I've paid", no plan popup after sign-up ---------- */
+try{ localStorage.removeItem('nifti-want-plan'); }catch(e){}
+try{ nf74Beta = function(){ return true; }; }catch(e){}
+try{ nf74PlanDemo = function(){ try{ nf26ClosePlans(); }catch(e){} navigate('login'); try{ nf20ToSignup(); }catch(e){} }; }catch(e){}
+try{ nf26Choose = function(){ if(!nf98Real()){ nf74PlanDemo(); return; } showToast('Everything is free during beta. Nothing to pay.', 'success'); }; }catch(e){}
+try{ const o = nf26OpenPlans; nf26OpenPlans = function(pick, note){ return o.call(this, null, note); }; }catch(e){}
+try{ nf26PlanLine = function(){ let s = {}; try{ s = nf26PlanNow(); }catch(e){} return s.pilot ? 'Business access · Beta — Free' : 'Beta: every feature is free for everyone'; }; }catch(e){}
+try{ const o = nf26PaintPlans; nf26PaintPlans = function(){ if(NF26P.step === 'pay') NF26P.step = 'plans'; const r = o.apply(this, arguments); try{ nf98gPlans(); }catch(e){} return r; }; }catch(e){}
+function nf98gPlans(){
+  const ov = document.getElementById('nf26Plans'); if(!ov) return;
+  ov.querySelectorAll('button[onclick^="nf26Choose"]').forEach(b => { b.textContent = nf98Real() ? 'Free during beta' : 'Start free'; b.classList.add('nf98-betab'); });
+  if(!ov.querySelector('.nf98-betaban')){ const sh = ov.querySelector('.nf20-sh'); if(sh) sh.insertAdjacentHTML('afterend', `<div class="nf98-betaban">${nf98Ic(NF98GI.gift, 22)}<div><b>Beta: every feature is free for everyone.</b><span>No payment and no card. The prices below only start after beta, and we will tell you well before then.</span></div></div>`); }
+}
+try{ if(typeof renderBillingSettings === 'function' && !renderBillingSettings._nf98g){ const o = renderBillingSettings; const w = async function(){ const r = await o.apply(this, arguments); try{ const sp = document.querySelector('#billingPlanContent .nf26-set span'); if(sp) sp.textContent = `Nothing to pay during beta. After beta: Pro ${nf98gPlanPeso('pro')} a month · Business ${nf98gPlanPeso('business')} a month. You choose then.`; const b = document.querySelector('#billingPlanContent .nf26-set .btn'); if(b) b.textContent = 'See what each plan has'; }catch(e){} return r; }; Object.keys(o).forEach(k => { w[k] = o[k]; }); w._nf98g = 1; renderBillingSettings = w; window.renderBillingSettings = w; } }catch(e){}
+
+function nf98gPlanPeso(k){ try{ const p = NF26_PLANS.find(x => x.k === k); return '₱' + Number(p.m).toLocaleString('en-PH'); }catch(e){ return k === 'pro' ? '₱990' : '₱2,490'; } }
+try{ const o = nf74PlanOffer; nf74PlanOffer = function(){ return String(o.apply(this, arguments) || '').replace(/₱2,990/g, nf98gPlanPeso('business')); }; }catch(e){}
+
+/* ---------- 2. Where they came from: ?ref= (invite), ?src= / ?shop= (which page sent them) ---------- */
+(function(){
+  try{
+    const q = new URLSearchParams(location.search), ref = (q.get('ref') || '').trim().toUpperCase(), src = (q.get('src') || '').trim(), shop = (q.get('shop') || '').trim();
+    if(/^[A-Z0-9]{4,12}$/.test(ref)) localStorage.setItem('nifti-ref', ref);
+    if(src && /^[a-z0-9_-]{2,24}$/i.test(src) && !localStorage.getItem('nifti-src')) localStorage.setItem('nifti-src', JSON.stringify({src, shop: shop.slice(0, 60), at: new Date().toISOString()}));
+  }catch(e){}
+})();
+async function nf98gClaim(){
+  if(NF98G.claimed || !nf98Real() || Date.now() - (NF98G.claimT || 0) < 60000) return; NF98G.claimT = Date.now(); let code = null; try{ code = localStorage.getItem('nifti-ref'); }catch(e){} if(!code){ NF98G.claimed = true; return; }
+  NF98G.claimed = true;
+  try{
+    const { data, error } = await sb.rpc('claim_referral', {p_code: code}); if(error) throw error;
+    try{ localStorage.removeItem('nifti-ref'); }catch(e){}
+    if(data && data.ok) showToast(`Welcome! You and ${data.by || 'the shop that invited you'} each get 2 free months of Pro after beta.`, 'success');
+  }catch(e){ NF98G.claimed = false; }
+}
+
+/* ---------- 3. Invite a shop: both get 2 months of Pro free after beta (never cash) ---------- */
+async function nf98Invite(){
+  try{ if(typeof closeUserMenu === 'function') closeUserMenu(); }catch(e){}
+  let r = {code: 'DEMO24', joined: 2, months: 4, invited_by: null};
+  NF98G.invMsg = null; NF98G.invLink = null;
+  const foot = `<button type="button" class="btn btn-primary" onclick="if(NF98G.invMsg) nf98gViber(NF98G.invMsg)">${nf98Ic(NF98GI.chat, 16)}Send on Viber</button>${navigator.share ? `<button type="button" class="btn btn-outline" onclick="if(NF98G.invMsg) navigator.share({text: NF98G.invMsg}).catch(() => {})">${nf98Ic(NF98GI.share, 16)}Share another way</button>` : `<button type="button" class="btn btn-outline" onclick="if(NF98G.invMsg) nf98gCopy(NF98G.invMsg, 'Message copied. Paste it in any chat.')">${nf98Ic(NF98GI.copy, 16)}Copy message</button>`}`;
+  const m = nf98Pop('nf98Inv', 'Invite a shop you know', `<div class="nf98-inv"><div class="nf98-empty2">Getting your invite link…</div></div>`, foot);
+  if(nf98Real()){ try{ const { data, error } = await sb.rpc('my_referral'); if(error) throw error; r = data || r; }catch(e){ const b = m.querySelector('.nf98-inv'); if(b) b.innerHTML = `<div class="nf98-empty2">Couldn't get your invite link. Check your internet and try again.</div>`; return; } }
+  const link = nf98gHome() + '?ref=' + encodeURIComponent(r.code || ''), shop = nf98gShopName();
+  const msg = `Hi! I use Nifti to track utang, orders and stock for ${shop}. Free during beta. Sign up with my link and we both get 2 months of Pro free after beta: ${link}`;
+  NF98G.invMsg = msg; NF98G.invLink = link;
+  const b = m.querySelector('.nf98-inv'); if(!b) return;
+  const j = Number(r.joined) || 0, mo = Number(r.months) || 0;
+  b.innerHTML = `<div class="nf98-invh"><span class="ic">${nf98Ic(NF98GI.gift, 26)}</span><div><b>You both get 2 months of Pro free</b><span>When a shop signs up with your link, you each get 2 free months of Pro after beta. It's plan time, not cash. Up to 12 months for you.</span></div></div>
+    <div class="nf98-invs"><div><b>${j}</b><span>shop${j === 1 ? '' : 's'} joined with your link</span></div><div><b>${mo}</b><span>free month${mo === 1 ? '' : 's'} of Pro waiting</span></div></div>
+    <label class="nf98-fl" for="nf98InvLink">Your invite link</label>
+    <div class="nf98-linkbox"><input id="nf98InvLink" readonly value="${nf98gE(link)}" onfocus="this.select()"><button type="button" class="btn btn-outline" onclick="nf98gCopy(NF98G.invLink, 'Invite link copied.')">${nf98Ic(NF98GI.copy, 16)}Copy</button></div>
+    <label class="nf98-fl" for="nf98InvMsg">Message they get</label>
+    <textarea id="nf98InvMsg" rows="4" oninput="NF98G.invMsg=this.value">${nf98gE(msg)}</textarea>
+    ${r.invited_by ? `<p class="nf98-note">You joined with ${nf98gE(r.invited_by)}'s link, so your 2 months are already counted.</p>` : ''}
+    ${!nf98Real() ? '<p class="nf98-note">Demo: this is an example link.</p>' : ''}`;
+}
+
+/* ---------- 4. Footer on every page a customer sees: "Run a shop too?" + "Sent with Nifti · Get yours free" ---------- */
+function nf98gMyShops(){ try{ const a = JSON.parse(localStorage.getItem('nifti-my-shops') || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
+function nf98gSaveShop(name, bal){
+  name = String(name || '').trim(); if(!name || /^#st\/demo|#ut\/demo/.test(location.hash)) return;
+  try{ const a = nf98gMyShops().filter(x => x.n !== name); a.unshift({n: name.slice(0, 80), u: location.href.slice(0, 300), b: Number(bal) || 0, at: new Date().niftiDay()}); localStorage.setItem('nifti-my-shops', JSON.stringify(a.slice(0, 20))); }catch(e){}
+}
+function nf98gFootHtml(kind, cta){
+  const shops = nf98gMyShops(), home = nf98gHome(kind);
+  return `<div class="nf98-pf" data-k="${nf98gE(kind)}">
+    ${cta ? `<div class="cta"><span class="ic">${nf98Ic(NF98GI.store, 22)}</span><div><b>Run a shop too?</b><span>Track your own utang free. Reminders go out for you.</span></div><a class="btn btn-primary" href="${nf98gE(home)}#signup">Start free</a></div>` : ''}
+    ${shops.length >= 2 ? `<button type="button" class="nf98-pf-shops" onclick="nf98Shops()">${nf98Ic(NF98GI.users, 16)}Your shops on Nifti (${shops.length})</button>` : ''}
+    <a class="by" href="${nf98gE(home)}">Sent with <b>Nifti</b> · Get yours free</a></div>`;
+}
+function nf98gFoot(host, kind, cta){
+  if(!host) return;
+  host.querySelectorAll('.nf98-pf').forEach(x => x.remove());
+  const wrap = host.querySelector('.po-public') || host;
+  [...wrap.querySelectorAll(':scope > div')].forEach(d => { if(/^\s*Sent with Nifti/.test(d.textContent || '') && !d.className) d.remove(); });
+  wrap.insertAdjacentHTML('beforeend', nf98gFootHtml(kind, cta));
+}
+function nf98gPublicStmt(){ return !!((typeof currentStatement !== 'undefined' && currentStatement && currentStatement.isPublic) || /^#(st|ut)\//.test(location.hash)); }
+try{ const o = showStatementOverlay; showStatementOverlay = function(d, opts){ const r = o.apply(this, arguments);
+  try{ if(opts && opts.isPublic){ const host = document.getElementById('statementView'), sup = d && (d.supplier || {}), tot = d && (d.totals || {});
+    nf98gSaveShop(sup.name || sup.business_name, tot.balance); nf98gFoot(host, /^#ut\//.test(location.hash) ? 'utang' : 'statement', true); } }catch(e){ console.warn('nf98 foot', e); }
+  return r; }; window.showStatementOverlay = showStatementOverlay; }catch(e){}
+try{ const o = renderPublicOrderView; renderPublicOrderView = function(d, opts){ const r = o.apply(this, arguments); try{ if(d && !(opts && opts.preview)) nf98gFoot(document.getElementById('publicOrderView'), 'order', !d.claim_code); }catch(e){} return r; }; }catch(e){}
+try{ const o = renderBuyerTrackView; renderBuyerTrackView = function(d){ const r = o.apply(this, arguments); try{ if(d){ nf98gSaveShop(d.supplier_name, 0); nf98gFoot(document.getElementById('publicOrderView'), 'track', !d.buyer_claim_code); } }catch(e){} return r; }; }catch(e){}
+try{ const o = renderDeliveryLinkView; renderDeliveryLinkView = function(d){ const r = o.apply(this, arguments); try{ if(d) nf98gFoot(document.getElementById('publicOrderView'), 'delivery', true); }catch(e){} return r; }; }catch(e){}
+
+/* ---------- 5. Their shops in one list (for people who pay you): #shops ---------- */
+function nf98Shops(){
+  const a = nf98gMyShops(), inApp = document.body.classList.contains('public-order-open') || document.body.classList.contains('statement-open') || !document.getElementById('view-app') || document.getElementById('view-app').offsetParent === null;
+  const rows = a.length ? a.map((x, i) => `<a class="nf98-shr" href="${nf98gE(x.u)}" onclick="setTimeout(() => location.reload(), 60)"><span class="ic">${nf98Ic(NF98GI.store, 18)}</span><span class="w"><b>${nf98gE(x.n)}</b><small>Seen ${nf98gE(typeof nf82Day === 'function' ? nf82Day(x.at) : x.at)}</small></span><span class="am">${x.b >= 1 ? `<b>${nf98gP(x.b)}</b><small>you owe</small>` : '<small>Paid up</small>'}</span></a>`).join('')
+    : `<div class="nf98-empty2">Shops that send you a Nifti bill or statement show up here, on this phone.</div>`;
+  const body = `<div class="nf98-shops"><p class="nf98-lead">Every shop that sent you a bill or statement through Nifti, on this phone. Tap one to see its latest balance.</p><div class="l">${rows}</div>
+    <div class="nf98-shcta"><b>Run a shop too?</b><span>Track your own utang free.</span></div></div>`;
+  const m = nf98Pop('nf98ShopsPop', 'Your shops on Nifti', body, `<a class="btn btn-primary" href="${nf98gE(nf98gHome('shops'))}#signup">Start free</a>`);
+  if(m && inApp) m.classList.add('nf98-pubpop');
+}
+try{ const o = handleIncomingLink; handleIncomingLink = async function(){ if(location.hash === '#shops'){ nf98ShopsPage(); return true; } return o.apply(this, arguments); }; }catch(e){}
+function nf98ShopsPage(){
+  let host = document.getElementById('publicOrderView'); if(!host){ host = document.createElement('div'); host.id = 'publicOrderView'; document.body.appendChild(host); }
+  document.body.classList.add('public-order-open');
+  const a = nf98gMyShops();
+  host.innerHTML = `<div class="po-public"><div class="po-public-card"><h1 style="font-size:24px;margin:0 0 6px;">Your shops on Nifti</h1><p style="margin:0 0 12px;">Every shop that sent you a bill or statement through Nifti, on this phone.</p>
+    <div class="nf98-shops"><div class="l">${a.length ? a.map(x => `<a class="nf98-shr" href="${nf98gE(x.u)}" onclick="setTimeout(() => location.reload(), 60)"><span class="ic">${nf98Ic(NF98GI.store, 18)}</span><span class="w"><b>${nf98gE(x.n)}</b><small>Seen ${nf98gE(x.at)}</small></span><span class="am">${x.b >= 1 ? `<b>${nf98gP(x.b)}</b><small>you owe</small>` : '<small>Paid up</small>'}</span></a>`).join('') : '<div class="nf98-empty2">No shops yet. Open a bill or statement link a shop sent you, and it shows up here.</div>'}</div></div></div></div>`;
+  nf98gFoot(host, 'shops', true);
+}
+
+/* ---------- 6. Receipts carry one short line ---------- */
+try{ const o = nf82ReceiptText; nf82ReceiptText = function(){ return o.apply(this, arguments) + `\n\nSent with Nifti (free for shops): ${nf98gHome('receipt')}`; }; }catch(e){}
+
+/* ---------- 7. Chat: "Send order link" puts your store link + their balance link in the box ---------- */
+try{ const o = nf88Head; nf88Head = function(){ o.apply(this, arguments); try{ nf98gHeadBtn(); }catch(e){} }; }catch(e){}
+function nf98gHeadBtn(){
+  const bar = document.querySelector('#page-messages .nf88-ha'); if(!bar || bar.querySelector('.nf98-olink')) return;
+  const id = typeof activeConvId !== 'undefined' ? activeConvId : null; if(!id || nf88Kind(id) !== 'customer') return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'nf88-hb nf98-olink'; b.innerHTML = `${nf98Ic(NF98GI.store, 17)}Send order link`; b.onclick = () => nf98OrderLink(id);
+  bar.appendChild(b);
+}
+async function nf98OrderLink(id){
+  const conv = nf88Conv(); if(!conv) return; const name = String(conv.name || '').replace(/<[^>]+>/g, ''), first = name.trim().split(/\s+/)[0] || 'po';
+  const s = nf22Shop(); if(myBusiness && !s.open){ showToast('Turn on your online store first. It takes a minute.', 'warn'); go('store'); return; }
+  let link = null;
+  try{ if(myBusiness){ const { data } = await sb.rpc('create_statement_link', {p_buyer: id}); if(data) link = appBaseUrl() + '#st/' + data; } else link = appBaseUrl() + '#st/demo'; }catch(e){}
+  const msg = `Hi ${first}! You can order from us anytime here: ${s.url('viber')}${link ? `\nSee your balance anytime: ${link}` : ''}\nSalamat po!`;
+  const inp = document.getElementById('msgInput'); if(!inp) return;
+  inp.value = msg; inp.dispatchEvent(new Event('input', {bubbles: true})); try{ inp.focus(); }catch(e){}
+  showToast('Order link is in the box. Tap Send.', 'success');
+}
+
+/* ---------- 8. Distributor kit: QR poster + Viber message for all your customers ---------- */
+function nf98gSlug(){ try{ return myBusiness ? myBusiness.store_slug : nf22Shop().slug; }catch(e){ return null; } }
+async function nf98Kit(){
+  try{ if(typeof closeUserMenu === 'function') closeUserMenu(); }catch(e){}
+  const slug = nf98gSlug(); if(!slug){ showToast('Save your online store first. Then your poster and message are ready.', 'warn'); go('store'); return; }
+  const url = storeUrl(slug, 'poster'), vurl = storeUrl(slug, 'viber'), shop = nf98gShopName();
+  NF98G.kitText = NF98G.kitText || `Hi po! You can now order from ${shop} anytime here: ${vurl}\nSee prices, order in a minute and track your delivery. Want to see your balance anytime? Just reply "balance" and we'll send your own link. Salamat po!`;
+  const m = nf98Pop('nf98KitPop', 'Get customers ordering from your link', `<div class="nf98-kit"><div class="qr"><div class="qrbox" id="nf98KitQr"><span class="nf98-empty2">Making your QR…</span></div><b>Your QR poster</b><span>Tape it by the counter or send it to your agents. Phones open your store with one scan.</span></div>
+    <div class="msg"><label class="nf98-fl" for="nf98KitMsg">Message for all your customers</label><textarea id="nf98KitMsg" rows="6" oninput="NF98G.kitText=this.value">${nf98gE(NF98G.kitText)}</textarea>
+      <p class="nf98-note">Send it once to your Viber groups and regular buyers. Orders from the link land in Delivery orders.</p></div></div>`,
+    `<button type="button" class="btn btn-primary" onclick="nf98gViber(NF98G.kitText)">${nf98Ic(NF98GI.chat, 16)}Send on Viber</button><button type="button" class="btn btn-outline" onclick="nf98gCopy(NF98G.kitText, 'Message copied. Paste it in any chat.')">${nf98Ic(NF98GI.copy, 16)}Copy message</button><button type="button" class="btn btn-outline" onclick="nf98Poster()">${nf98Ic(NF98GI.print, 16)}Print poster</button>`, {wide: true});
+  try{ const src = await qrDataUrl(url, 7); const q = document.getElementById('nf98KitQr'); if(q) q.innerHTML = `<img src="${src}" alt="QR code that opens your online store" width="180" height="180">`; }catch(e){ const q = document.getElementById('nf98KitQr'); if(q) q.innerHTML = '<span class="nf98-empty2">QR needs internet. Try again in a moment.</span>'; }
+  return m;
+}
+async function nf98Poster(){
+  const slug = nf98gSlug(); if(!slug){ showToast('Save your online store first.'); return; }
+  const name = nf98gShopName(); let qr = '';
+  try{ qr = await qrDataUrl(storeUrl(slug, 'poster'), 12); }catch(e){ showToast('The QR needs internet. Try again in a moment.', 'warn'); return; }
+  try{ slClose('nf98KitPop'); }catch(e){}
+  let host = document.getElementById('statementView'); if(!host){ host = document.createElement('div'); host.id = 'statementView'; document.body.appendChild(host); }
+  document.body.classList.add('statement-open'); try{ currentStatement = null; }catch(e){}
+  host.innerHTML = `<div class="stmt-toolbar"><button class="btn btn-outline" onclick="closeStatementOverlay()">✕ Close</button><button class="btn btn-primary" onclick="window.print()">🖨 Print</button></div>
+    <div class="stmt-paper nf98-poster"><div class="nm">${nf98gE(name)}</div><div class="hl">Order from us here</div>
+      <div class="sub">Scan with your phone camera. See prices, order anytime, track your delivery.</div>
+      <img src="${qr}" alt="QR code to order from ${nf98gE(name)}">
+      <div class="bal">Want to see your balance? Ask us for your own link.</div>
+      <div class="url">${nf98gE(storeUrl(slug))}</div><div class="by">Made with Nifti · free for shops</div></div>`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- 9. Monday money recap on Home + month report card to share ---------- */
+function nf98gWeek(){
+  const dow = new Date(APP_TODAY + 'T12:00:00').getDay(), mon = nf98gAdd(APP_TODAY, -((dow + 6) % 7)), from = nf98gAdd(mon, -7), to = nf98gAdd(mon, -1);
+  return {mon, from, to, isMon: dow === 1};
+}
+function nf98gIn(from, to){
+  const by = {}; let total = 0;
+  const add = (name, amt) => { amt = Number(amt) || 0; if(amt <= 0) return; total += amt; if(name && !/^walk-?in$/i.test(name)) by[name] = (by[name] || 0) + amt; };
+  try{ bkCustomerPaymentsOn(from, to).forEach(p => add(p.po && (p.po.buyerName || p.po.buyer_name), p.amount)); }catch(e){}
+  try{ bkLiveSales().forEach(s => (s.payments || []).forEach(p => { const d = bkPayDate(p) || s.date; if(d >= from && d <= to) add(s.customer, p.amount); })); }catch(e){}
+  const best = Object.entries(by).sort((a, b) => b[1] - a[1])[0] || null;
+  return {total: Math.round(total), best};
+}
+function nf98gOwed(){ try{ return nf83Rows().reduce((a, g) => a + (Number(g.total) || 0), 0); }catch(e){ return 0; } }
+function nf98gWkKey(){ return 'nifti-wk-' + nf98gWeek().mon; }
+function nf98WeekPaint(){
+  const home = document.getElementById('mhHome'); if(!home || !document.querySelector('#page-dashboard.active')) return;
+  let el = document.getElementById('nf98Week');
+  const w = nf98gWeek(), show = nf98qOwner() && (typeof BK === 'undefined' || BK.loaded !== false) && (!nf98Real() || w.isMon) && !nf45Store(nf98gWkKey());
+  if(!show){ if(el) el.remove(); return; }
+  const got = nf98gIn(w.from, w.to), prev = nf98gIn(nf98gAdd(w.from, -7), nf98gAdd(w.to, -7)), owed = nf98gOwed();
+  const diff = prev.total ? Math.round((got.total - prev.total) / prev.total * 100) : null;
+  const day = d => typeof nf82Day === 'function' ? nf82Day(d) : d;
+  const html = `<div class="h"><span class="ic">${nf98Ic(NF98QI.cash || NF98GI.ok, 20)}</span><div><h2>Last week's money</h2><p>${nf98gE(day(w.from))} – ${nf98gE(day(w.to))}</p></div><button type="button" class="x" aria-label="Hide until next Monday" onclick="nf98WeekHide()">${nf98Ic('<path d="M18 6 6 18M6 6l12 12"/>', 18)}</button></div>
+    <div class="t"><div class="g"><span>Collected</span><b>${nf98gP(got.total)}</b>${diff != null ? `<small class="${diff >= 0 ? 'up' : 'dn'}">${diff >= 0 ? '▲' : '▼'} ${Math.abs(diff)}% vs week before</small>` : '<small>&nbsp;</small>'}</div>
+      <div class="r"><span>Still owed to you</span><b>${nf98gP(owed)}</b><small>${owed >= 1 ? 'Reminders can go out today' : 'Nobody owes you'}</small></div>
+      <div class="b"><span>Best customer</span><b>${got.best ? nf98gE(got.best[0]) : '—'}</b><small>${got.best ? 'Paid ' + nf98gP(got.best[1]) : 'No named payments'}</small></div></div>
+    <div class="a"><button type="button" class="btn btn-primary" onclick="nf98Report()">${nf98Ic(NF98GI.img, 16)}Share my month's report card</button>${owed >= 1 ? `<button type="button" class="btn btn-outline" onclick="go('collections')">${nf98Ic(NF98GI.bell, 16)}Remind who owes</button>` : ''}</div>`;
+  if(!el){ el = document.createElement('section'); el.id = 'nf98Week'; el.className = 'nf98-week panel-card'; el.setAttribute('aria-label', "Last week's money"); el.innerHTML = html; el.dataset.k = html;
+    const now = document.getElementById('nf98Now'), a = now || home.querySelector('.hero, .page-head'); if(a) a.insertAdjacentElement('afterend', el); else home.prepend(el); }
+  else if(el.dataset.k !== html){ el.innerHTML = html; el.dataset.k = html; }
+  // keep it right under "Do these now" (Start here then anchors under this card, so nothing fights for the spot)
+  const now = document.getElementById('nf98Now'); if(now && el.previousElementSibling !== now) now.insertAdjacentElement('afterend', el);
+}
+function nf98WeekHide(){ nf45Store(nf98gWkKey(), 1); const el = document.getElementById('nf98Week'); if(el) el.remove(); nf84Undo('Hidden until next Monday.', () => { try{ localStorage.removeItem(nf98gWkKey()); }catch(e){} nf98WeekPaint(); }, 6); }
+NF45_AFTER.push(() => { try{ nf98WeekPaint(); }catch(e){} try{ nf98gClaim(); }catch(e){} });
+
+function nf98gMonthData(){
+  const day = Number(String(APP_TODAY).slice(8, 10)), m = day <= 5 ? nf98gAdd(String(APP_TODAY).slice(0, 8) + '01', -1).slice(0, 7) : String(APP_TODAY).slice(0, 7);
+  const last = nf98gAdd(nf98gAdd(m + '-01', 32).slice(0, 8) + '01', -1);
+  let ms = {total: 0, counter: [], orders: []}; try{ ms = bkMonthSales(m); }catch(e){}
+  const got = nf98gIn(m + '-01', last), owed = nf98gOwed();
+  const qty = {}; (ms.counter || []).forEach(s => (s.lines || []).forEach(l => { const k = l.product || l.name; if(k) qty[k] = (qty[k] || 0) + (Number(l.qty) || 0); }));
+  (ms.orders || []).forEach(o => (o.lineItems || []).forEach(l => { if(l.product) qty[l.product] = (qty[l.product] || 0) + (Number(l.qty) || 0); }));
+  const top = Object.entries(qty).sort((a, b) => b[1] - a[1])[0] || null;
+  const rate = got.total + owed > 0 ? Math.round(got.total / (got.total + owed) * 100) : 0;
+  const grade = rate >= 85 ? 'A' : rate >= 70 ? 'B' : rate >= 50 ? 'C' : 'D';
+  const label = new Date(m + '-15T12:00:00').toLocaleDateString('en-PH', {month: 'long', year: 'numeric'});
+  return {m, label, sales: Math.round(ms.total || 0), orders: (ms.counter || []).length + (ms.orders || []).length, got: got.total, owed: Math.round(owed), top, rate, grade, soFar: m === String(APP_TODAY).slice(0, 7)};
+}
+function nf98gRound(c, x, y, w, h, r){ c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); }
+function nf98gFit(c, t, max){ t = String(t); if(c.measureText(t).width <= max) return t; while(t.length > 1 && c.measureText(t + '…').width > max) t = t.slice(0, -1); return t + '…'; }
+function nf98gCard(d, hide){
+  const cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1350; const c = cv.getContext('2d');
+  const F = (w, s) => `${w} ${s}px "Plus Jakarta Sans", Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`;
+  const peso = n => hide ? '₱ •••' : '₱' + Math.round(n).toLocaleString('en-PH');
+  c.fillStyle = '#EAF4EE'; c.fillRect(0, 0, 1080, 1350);
+  c.fillStyle = '#FFFFFF'; nf98gRound(c, 60, 60, 960, 1230, 44); c.fill();
+  c.fillStyle = '#1B6B40'; nf98gRound(c, 60, 60, 960, 250, 44); c.fill(); c.fillRect(60, 250, 960, 60);
+  c.fillStyle = '#FFFFFF'; c.textBaseline = 'alphabetic'; let fs = 62; c.font = F(800, fs); while(fs > 40 && c.measureText(nf98gShopName()).width > 640){ fs -= 2; c.font = F(800, fs); } c.fillText(nf98gFit(c, nf98gShopName(), 640), 110, 170);
+  c.font = F(600, 34); c.fillText(`${d.label}${d.soFar ? ' so far' : ''} · Shop report card`, 110, 230);
+  c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(900, 185, 92, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#1B6B40'; c.font = F(800, 110); c.textAlign = 'center'; c.fillText(d.grade, 900, 222); c.textAlign = 'left';
+  c.fillStyle = '#0B0F14'; c.font = F(700, 34); c.fillText(`Collected ${d.rate}% of the money due`, 110, 390);
+  c.fillStyle = '#DCE7E0'; nf98gRound(c, 110, 420, 860, 30, 15); c.fill(); c.fillStyle = '#1B6B40'; nf98gRound(c, 110, 420, Math.max(30, 860 * d.rate / 100), 30, 15); c.fill();
+  const tiles = [['Sales', peso(d.sales)], ['Collected', peso(d.got)], ['Still owed', peso(d.owed)], ['Orders and sales', String(d.orders)]];
+  tiles.forEach((t, i) => { const x = 110 + (i % 2) * 440, y = 500 + Math.floor(i / 2) * 230;
+    c.fillStyle = '#F5FAF6'; nf98gRound(c, x, y, 420, 200, 28); c.fill(); c.strokeStyle = '#DCE7E0'; c.lineWidth = 3; c.stroke();
+    c.fillStyle = '#0B0F14'; c.font = F(600, 32); c.fillText(t[0], x + 34, y + 66); c.font = F(800, 58); c.fillText(nf98gFit(c, t[1], 360), x + 34, y + 150); });
+  c.fillStyle = '#0B0F14'; c.font = F(700, 34); c.fillText('Best seller', 110, 1030);
+  c.font = F(800, 44); c.fillText(nf98gFit(c, d.top ? d.top[0] : '—', 860), 110, 1090);
+  c.fillStyle = '#1B6B40'; nf98gRound(c, 110, 1150, 860, 96, 48); c.fill();
+  c.fillStyle = '#FFFFFF'; c.font = F(800, 36); c.textAlign = 'center'; c.fillText('Made with Nifti · Get yours free', 540, 1194); c.font = F(600, 26); c.fillText(appBaseUrl().replace(/^https?:\/\//, '').replace(/index\.html$/, ''), 540, 1230); c.textAlign = 'left';
+  return cv;
+}
+function nf98Report(){
+  const d = nf98gMonthData(); NF98G.rc = d;
+  const cv = nf98gCard(d, NF98G.rcHide);
+  nf98Pop('nf98RcPop', 'Your shop report card', `<div class="nf98-rc"><img id="nf98RcImg" src="${cv.toDataURL('image/png')}" alt="Report card for ${nf98gE(d.label)}: grade ${d.grade}, collected ${d.rate}% of the money due">
+    <label class="nf98-tip nf98-sw"><input type="checkbox" ${NF98G.rcHide ? 'checked' : ''} onchange="NF98G.rcHide=this.checked; nf98gRcRedraw()"><span><b>Hide peso amounts</b><small>Share your grade without showing your sales.</small></span></label></div>`,
+    `<button type="button" class="btn btn-primary" onclick="nf98gRcShare()">${nf98Ic(NF98GI.share, 16)}Share</button><button type="button" class="btn btn-outline" onclick="nf98gRcSave()">${nf98Ic(NF98GI.img, 16)}Save image</button>`);
+}
+function nf98gRcRedraw(){ const i = document.getElementById('nf98RcImg'); if(i && NF98G.rc) i.src = nf98gCard(NF98G.rc, NF98G.rcHide).toDataURL('image/png'); }
+function nf98gRcBlob(){ return new Promise(res => nf98gCard(NF98G.rc || nf98gMonthData(), NF98G.rcHide).toBlob(b => res(b), 'image/png')); }
+async function nf98gRcShare(){
+  const b = await nf98gRcBlob(); if(!b) return; const f = new File([b], `nifti-report-${(NF98G.rc || {}).m || 'month'}.png`, {type: 'image/png'});
+  const text = `My shop this month, tracked with Nifti. Get yours free: ${nf98gHome('report')}`;
+  try{ if(navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], text}); return; } }catch(e){ if(e && e.name === 'AbortError') return; }
+  nf98gRcSave(); showToast('Saved the image. Post it anywhere you like.', 'success');
+}
+async function nf98gRcSave(){ const b = await nf98gRcBlob(); if(!b) return; const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `nifti-report-${(NF98G.rc || {}).m || 'month'}.png`; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+
+/* ---------- 10. First win right after sign-up: 3 people who owe you, then the first reminder ---------- */
+try{ const o = nf82OnbFinish; nf82OnbFinish = async function(){ let firstTime = false; try{ firstTime = !nf82Onb().done_at; }catch(e){} const r = await o.apply(this, arguments); try{ if(firstTime && NF82O.step === 3){ setTimeout(() => { try{ nf82OnbClose(); }catch(e){} nf98First(); }, 80); } }catch(e){} return r; }; }catch(e){}
+function nf98First(step){
+  NF98G.first = NF98G.first || {rows: [{n: '', a: ''}, {n: '', a: ''}, {n: '', a: ''}]};
+  if(step === 2) return nf98FirstSend();
+  const f = NF98G.first;
+  const body = `<div class="nf98-first"><div class="nf98-steps2"><span class="on">1 · Who owes you</span><span>2 · First reminder</span></div>
+    <p class="nf98-lead">Type up to 3 people who owe you right now. Nifti keeps track and sends the reminders for you.</p>
+    <div class="rows">${f.rows.map((r, i) => `<div class="r"><span class="no">${i + 1}</span><input type="text" maxlength="120" placeholder="${['e.g. Aling Nena', 'e.g. JM Pet Shop', 'e.g. Kuya Ben'][i]}" aria-label="Name ${i + 1}" value="${nf98gE(r.n)}" oninput="NF98G.first.rows[${i}].n=this.value"><span class="pe"><i>₱</i><input type="text" inputmode="decimal" placeholder="0" aria-label="Amount owed ${i + 1}" value="${nf98gE(r.a)}" oninput="NF98G.first.rows[${i}].a=this.value"></span></div>`).join('')}</div>
+    <div class="nf98-err" id="nf98FirstErr" role="alert"></div></div>`;
+  nf98Pop('nf98FirstPop', 'Your first win: get paid faster', body, `<button type="button" class="btn btn-outline" onclick="slClose('nf98FirstPop')">Skip for now</button><button type="button" class="btn btn-primary" id="nf98FirstGo" onclick="nf98FirstSave()">Save and send a reminder</button>`);
+}
+async function nf98FirstSave(){
+  const err = document.getElementById('nf98FirstErr'), btn = document.getElementById('nf98FirstGo');
+  const rows = NF98G.first.rows.map(r => ({n: String(r.n || '').trim(), a: Number(String(r.a || '').replace(/[,₱\s]/g, '')) || 0})).filter(r => r.n || r.a);
+  if(!rows.length){ if(err) err.textContent = 'Add at least one person and how much they owe.'; return; }
+  const bad = rows.find(r => r.n.length < 2 || !(r.a >= 1)); if(bad){ if(err) err.textContent = bad.n.length < 2 ? 'Each line needs a name.' : `How much does ${bad.n} owe?`; return; }
+  if(btn){ btn.disabled = true; btn.textContent = 'Saving…'; }
+  NF98G.first.names = rows.map(r => r.n);
+  NF83B.owed = rows.map(r => ({n: r.n, a: String(r.a), d: 'd15'}));
+  try{ slClose('nf98FirstPop'); }catch(e){}
+  try{ await nf83SaveOwed(); }catch(e){}
+  // saved: skip the "done" box and go straight to the first reminder. Not saved: the form stays open with the reason.
+  if(typeof OB !== 'undefined' && OB && OB.step === 'done'){ try{ slClose('obModal'); }catch(e){} setTimeout(() => nf98FirstSend(), 250); }
+}
+function nf98FirstSend(){
+  let gs = []; try{ const want = (NF98G.first && NF98G.first.names || []).map(n => n.toLowerCase()); gs = nf83Rows().filter(g => !want.length || want.includes(String(g.name).toLowerCase())).slice(0, 3); }catch(e){}
+  const body = `<div class="nf98-first"><div class="nf98-steps2"><span class="done">✓ Who owes you</span><span class="on">2 · First reminder</span></div>
+    <p class="nf98-lead">Saved. Now send your first reminder. It goes with their own balance link, so they can pay by GCash or bank and tap "I've paid".</p>
+    <div class="list">${gs.length ? gs.map(g => `<div class="nf98-ir"><span class="ic t-r">${nf98Ic(NF98GI.bell, 18)}</span><span class="w"><b>${nf98gE(g.name)}</b><small>Owes ${nf98gP(g.total)}</small></span><button type="button" class="btn btn-primary" onclick="slClose('nf98FirstPop'); nf82Remind('${nf98gE(g.id)}')">Remind</button></div>`).join('') : '<div class="nf98-empty2">They are saved. Find them under Who owes you on Home.</div>'}</div></div>`;
+  const m = nf98Pop('nf98FirstPop', 'Your first win: get paid faster', body, `<button type="button" class="btn btn-outline" onclick="slClose('nf98FirstPop')">Later</button>`);
+  if(m) m.querySelectorAll('.nf89-back').forEach(b => b.remove()); // already saved: no way back into the save step
+}
+
+/* ---------- 11. Items shops like yours carry (needs public_profile.kind) ---------- */
+const NF98G_KIND = {sari: 'sarisari', hardware: 'hardware', construction: 'hardware', food: 'food'};
+async function nf98gSyncKind(type){
+  if(!nf98Real() || !type) return;
+  const pp = Object.assign({}, myBusiness.public_profile || {}); if(pp.kind === type) return; pp.kind = type;
+  try{ const { error } = await sb.from('businesses').update({public_profile: pp}).eq('id', myBusiness.id); if(!error) myBusiness.public_profile = pp; }catch(e){}
+}
+try{ const o = nf82OnbSave; nf82OnbSave = async function(patch){ const r = await o.apply(this, arguments); try{ if(r && patch && patch.type) nf98gSyncKind(patch.type); }catch(e){} return r; }; }catch(e){}
+setTimeout(function nf98gKindOnce(){ try{ if(nf98Real()){ const t = nf82Onb().type; if(t) nf98gSyncKind(t); } else setTimeout(nf98gKindOnce, 4000); }catch(e){} }, 5000);
+try{ const o = nf26PickKind; nf26PickKind = function(k){ const r = o.apply(this, arguments); try{ nf98gTrade(k); }catch(e){} return r; }; }catch(e){}
+async function nf98gTrade(k){
+  const kind = (nf98Real() && nf82Onb().type) || NF98G_KIND[k] || k; let rows = [];
+  if(nf98Real()){ try{ const { data } = await sb.rpc('trade_items', {p_kind: kind}); rows = Array.isArray(data) ? data : []; }catch(e){} }
+  else rows = k === 'hardware' || k === 'construction' ? [{name: 'Tie Wire #16', unit: 'kg', shops: 9}, {name: 'Concrete Nail 3"', unit: 'kg', shops: 7}, {name: 'Sand (per sack)', unit: 'sack', shops: 4}] : [];
+  if(!rows.length || NF26S.kind !== k) return;
+  const have = new Set(NF26S.rows.map(r => String(r.name).toLowerCase()));
+  let inv = new Set(); try{ inv = new Set((inventoryData || []).map(i => String(i.name).toLowerCase())); }catch(e){}
+  rows.filter(x => x && x.name && !have.has(String(x.name).toLowerCase())).slice(0, 15).forEach(x => NF26S.rows.push({name: x.name, unit: x.unit || 'pc', price: 0, on: false, had: inv.has(String(x.name).toLowerCase()), net: Number(x.shops) || 2}));
+  if(NF26S.view === 'items') nf26PaintStart();
+}
+try{ const o = nf26PaintStart; nf26PaintStart = function(){ const r = o.apply(this, arguments); try{ nf98gTradeDeco(); }catch(e){} return r; }; }catch(e){}
+function nf98gTradeDeco(){
+  if(NF26S.view !== 'items') return; const labs = document.querySelectorAll('#nf26StartOv .nf26-items label.nf26-item'); let first = true;
+  labs.forEach((lab, i) => { const r = NF26S.rows[i]; if(!r || !r.net) return; lab.classList.add('nf98-net');
+    const sm = lab.querySelector('.nm small'); if(sm && !r.had) sm.textContent = `Carried by ${r.net} shops like yours · per ${r.unit}`;
+    if(first){ first = false; lab.insertAdjacentHTML('beforebegin', `<div class="nf98-nethd">${nf98Ic(NF98GI.users, 16)}<b>Also carried by shops like yours</b><span>Tick what you sell and type your price.</span></div>`); } });
+}
+
+/* ---------- entry points: user menu, #invite / #kit links ---------- */
+(function(){
+  const add = () => { const um = document.getElementById('userMenuDropdown'); if(!um || um.querySelector('.nf98-um')) return;
+    const mk = (t, fn) => { const d = document.createElement('div'); d.className = 'notif-item nf26-um nf98-um'; d.style.cursor = 'pointer'; d.innerHTML = `<div><div class="notif-text">${t}</div></div>`; d.onclick = fn; return d; };
+    const first = um.querySelector('.nf26-um'); um.insertBefore(mk('Invite a shop · 2 months Pro free', () => nf98Invite()), first || um.firstChild); };
+  const start = () => { try{ add(); }catch(e){} };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 900)); else setTimeout(start, 900);
+  setTimeout(start, 3000);
+})();
+function nf98gHash(){
+  const h = String(location.hash || '').replace(/^#/, ''); if(h !== 'invite' && h !== 'kit') return;
+  let n = 0; const t = setInterval(() => { const app = document.getElementById('view-app'); if((app && app.offsetParent !== null) || ++n > 40){ clearInterval(t); if(app && app.offsetParent !== null){ try{ history.replaceState(null, '', location.pathname + location.search); }catch(e){} if(h === 'invite') nf98Invite(); else nf98Kit(); } } }, 400);
+}
+window.addEventListener('load', () => setTimeout(nf98gHash, 900));
+window.addEventListener('hashchange', nf98gHash);
+
+/* ---------- landing: what chaos costs you ---------- */
+function nf98Calc(){
+  const v = id => Number((document.getElementById(id) || {}).value) || 0, set = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
+  const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
+  const u = v('nf98cU'), h = v('nf98cH'), o = v('nf98cO');
+  const a = u * 0.02, b = h * 4.3 * 80, c = o * 4.3 * 0.02 * 150;
+  set('nf98cUv', peso(u)); set('nf98cHv', h + (h === 1 ? ' hour' : ' hours')); set('nf98cOv', o + (o === 1 ? ' order' : ' orders'));
+  set('nf98cA', peso(a)); set('nf98cB', peso(b)); set('nf98cC', peso(c)); set('nf98cT', peso(a + b + c));
+}
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try{ nf98Calc(); }catch(e){} }); else { try{ nf98Calc(); }catch(e){} }
+try{ nf90PayOpen = function(){ nf26Choose(); }; }catch(e){}
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());

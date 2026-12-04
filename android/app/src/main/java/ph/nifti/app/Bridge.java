@@ -107,6 +107,14 @@ final class Bridge {
         });
     }
 
+    /** Round 98: payment matching from GCash / Maya / bank notifications, on or off (on by default). */
+    @JavascriptInterface public void payMatch(boolean on) {
+        if (!allowed()) return;
+        Relay.get(a).store.putBool("pay_off", !on);
+        if (on) PayRelay.flush(a);
+    }
+    @JavascriptInterface public boolean payMatchOn() { return allowed() && !Relay.get(a).store.getBool("pay_off"); }
+
     @JavascriptInterface public void markDone(String what) {
         if (!allowed()) return;
         Relay.get(a).store.putBool(what + "Done", true);

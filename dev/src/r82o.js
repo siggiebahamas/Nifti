@@ -128,7 +128,7 @@ function nf82SettingsCard(){
   if(!c){ c = document.createElement('div'); c.id = 'nf82SetCard'; c.className = 'settings-card no-acc nf82-setcard'; }
   const anchor = document.getElementById('nf47Pages') || pg.querySelector(':scope > .nf18-ss') || pg.querySelector(':scope > .page-head');
   if(anchor && anchor.parentElement === pg){ if(anchor.id === 'nf47Pages'){ if(anchor.previousElementSibling !== c) anchor.insertAdjacentElement('beforebegin', c); } else if(anchor.nextElementSibling !== c) anchor.insertAdjacentElement('afterend', c); } else if(!c.isConnected) pg.prepend(c);
-  c.classList.remove('nf27-more'); c.hidden = false;
+  if(c.classList.contains('nf27-more')) c.classList.remove('nf27-more'); if(c.hidden) c.hidden = false;
   if(c.dataset.k !== html){ c.dataset.k = html; c.innerHTML = html; }
 }
 
@@ -206,7 +206,8 @@ function nf82StartPaint(force){
   if(!w){ w = document.createElement('div'); w.id = 'nf82StartW'; }
   if(w.dataset.k !== html){ const keep = document.activeElement && w.contains(document.activeElement) && document.activeElement.id; w.dataset.k = html; w.innerHTML = html; if(keep){ const e = document.getElementById(keep); if(e) e.focus(); } }
   const old26 = document.getElementById('nf26Start'); if(old26) old26.classList.add('nf82-merged');
-  const head = home.querySelector('.hero, .page-head'); if(head){ if(head.nextElementSibling !== w) head.insertAdjacentElement('afterend', w); } else if(!w.isConnected) home.prepend(w);
+  let head = home.querySelector('.hero, .page-head'); const now98 = head && head.nextElementSibling && head.nextElementSibling.id === 'nf98Now' ? head.nextElementSibling : null; if(now98) head = now98; const wk98 = head && head.nextElementSibling && head.nextElementSibling.id === 'nf98Week' ? head.nextElementSibling : null; if(wk98) head = wk98;
+  if(head){ if(head.nextElementSibling !== w) head.insertAdjacentElement('afterend', w); } else if(!w.isConnected) home.prepend(w);
 }
 NF45_AFTER.push(page => { try{ if(page && page.id === 'page-dashboard' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#nf82StartW .pf'))) nf82StartPaint(); }catch(e){} });
 

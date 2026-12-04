@@ -26,6 +26,7 @@ public class SyncJob extends JobService {
         r.h.post(() -> {
             try {
                 r.tick(true);
+                PayRelay.flush(this);
                 if (r.store.connected() && !Status.listenerOn(this)) Notify.listenerOff(this);
                 if (r.store.connected() && Brand.strict()) {
                     Boolean auto = Brand.autostartOn(this);

@@ -34,7 +34,7 @@ nf90StoreHtml = function(){
   const copyBtn = t => `<button type="button" class="cp" onclick='nf33RCopy(${nf90E(JSON.stringify(t))}).then(ok => showToast(ok ? "Copied. Paste it in Facebook or Viber." : "Copy the text above.", ok ? "success" : "warn"))'>Copy</button>`;
   const row = i => { const kq = nf90E(JSON.stringify(i.name)), out = i.onHand != null && i.onHand <= 0, man = sold.includes(i.name), so = out || man;
     return `<tr class="${i.hidden ? 'off' : ''}${so ? ' so' : ''}" data-n="${nf90E((i.name + ' ' + (cats[i.name] || '')).toLowerCase())}"><td class="nm"><b>${nf90E(i.name)}${so ? ' <span class="nf94-so">Sold out</span>' : ''}</b><small>${nf90E(i.unit || 'pc')}</small></td>
-      <td><input class="nf94-cat" list="nf94Cats" value="${nf90E(cats[i.name] || '')}" placeholder="Add a category" onchange='nf94StoreCat(${kq}, this.value)' aria-label="Category for ${nf90E(i.name)}"></td>
+      <td><input class="nf94-cat" list="nf94Cats" value="${nf90E(cats[i.name] || '')}" placeholder="Add entry" onchange='nf94StoreCat(${kq}, this.value)' aria-label="Category for ${nf90E(i.name)}"></td>
       <td class="r">${i.promo ? `<s>${nf90P(i.price)}</s> <b class="sale">${nf90P(i.promo.price)}</b>` : nf90P(i.price)}</td>
       <td>${i.promo ? `<span class="sl">Until ${nf90E(bkDayLabel(i.promo.until))}</span> <button type="button" class="lk" onclick='nf89StoreSale(${kq})'>End</button>` : `<button type="button" class="lk" onclick='nf89StoreSale(${kq})'>Put on sale</button>`}</td>
       <td class="r">${i.onHand != null ? (i.onHand > 0 ? i.onHand : '0') : '—'}</td>

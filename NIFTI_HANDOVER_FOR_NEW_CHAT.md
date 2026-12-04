@@ -943,3 +943,24 @@ Files: `dev/src/r97.js` + `r97.css`, loaded by `u97_app.py` (no core patches). s
 - **Online store:** category column 150px (input max 140px), Sale column min 150px, "Put on sale" 16px. Category boxes use our own list (`#nf97CatDl`, fixed position): it opens on tap and filters while typing. Emptying the box closes it (no stuck datalist). `list=` is stripped from `nf90StoreHtml`.
 - **Colour:** "12 days left" amber → #B54708. Note: the gray converter turns any low-saturation colour into black, so a gray icon colour can't be set.
 - **Storage facts (for answers):** no auto-delete jobs. Per-file caps: chat-files and viber-media 25 MB, receipts 15 MB. DB is 34 MB. Supabase Pro: 100 GB files, then $0.021/GB-month; 8 GB DB, then $0.125/GB; 250 GB egress.
+
+## 35. Round 98 (Dec 2026)
+
+Files: `dev/src/r98.js` (units, delivery orders), `r98s.js` (files & storage, Viber import), `r98q.js` (quick wins + structural), `r98g.js` (growth + free beta), stylesheets `r98.css`, `r98s.css`, `r98q.css`, `r98g.css`; `u98_app.py` loads them and adds the Settings invite card, the Store kit bar and the landing changes. sw.js cache: `nifti-app-v98`. DB migration file: `supabase_migrations/2026-12-04-r98-storage-growth.sql` (sections A–E, already applied).
+
+- **Units:** `nf98Unit(u, q)` plurals (1 bag, 30 bags, 2 boxes; kg/pcs/ml stay). Used in Deliveries ready table and order lists.
+- **Storage (A):** nothing is ever deleted. `storage_caps` (free 1 GB, pro/business 10 GB; beta users get 10 GB). `file_vault` tracks every file; newest files stay open up to the cap, older ones are archived (don't count, can't open) until "Bring back" (with Undo), which archives the next oldest. Private bucket `vault` (25 MB/file) for Viber imports. Settings → Files & storage shows usage; Messages → Files shows imported files with that chat.
+- **Viber import:** pick files (or Android Share → Nifti) → match to a customer/supplier → saved to `vault`.
+- **Quick wins / structural (r98q):** money-in alerts from GCash/Maya/bank notifications (Android, table section E) feed one "Confirm money" popup; one ranked inbox (`#inbox`); Home "Do these 3 now" on top, rest under "More on today"; Close the day in 3 taps (`#close`); last-5-customer chips + "Same as last time" on New order; pages unopened for 14 days tuck away.
+- **Free beta (r98g):** no pay screens anywhere. `nifti_pilot_free()` = true, `nf74Beta` = true, `nf26Choose`/`nf90PayOpen` only toast "Everything is free during beta". Plans page shows a beta banner and real after-beta prices from `NF26_PLANS` (Business ₱2,490). The founding-member paid pilot is gone.
+- **Invite a shop (C):** `my_referral()`, `claim_referral(code)`. `?ref=CODE` is saved at sign-up and claimed once after login (throttled 60 s). Both shops get 2 months of Pro after beta (`plan_credits`), referrer capped at 12 months, new shop must be under 30 days old. Entry points: user menu, Settings card, `#invite`.
+- **"Sent with Nifti" everywhere customers look:** statements, public order page, buyer tracking, delivery links, store (store.js `NS.foot`), receipts. Each has "Run a shop too? Start free" (hidden on claim pages) and `?src=` tracking. Customers who view 2+ shops get "Your shops on Nifti" (`#shops`, localStorage `nifti-my-shops`).
+- **Chat:** "Send order link" button on customer chats fills the message box with store + balance links.
+- **Kit (`#kit`, Store page bar):** QR, editable Viber message, printable poster.
+- **Monday recap:** Home card under "Do these 3 now" on Mondays (demo: always): collected vs last week, still owed, best customer; "Share my month's report card" makes a 1080×1350 image (grade A–D, hide-pesos toggle).
+- **First win:** after the first onboarding only, a 3-row "who owes you" popup saves utang and offers Remind on each.
+- **Trade lists (D):** `trade_items(kind)` from `businesses.public_profile.kind` (needs ≥2 shops of that trade); start setup adds "Also carried by shops like yours".
+- **Landing:** h1 "Stop chasing utang on Viber.", cost calculator (`#mkCost`).
+- **Bug fix:** Settings had an endless DOM loop (r90 `nf90SetPages` rewrote innerHTML every pass; r82o removed a class every pass). Both now write only on change. Rule: every NF45_AFTER hook must compare before writing.
+- **Android (not yet shipped):** `PayParse.java`, `PayRelay.java` (+ test) read GCash/Maya/bank notifications. The founder must rebuild the APK and bump versionCode 3 → 4 for this to reach phones.
+- **Storage math:** Supabase Pro $25/mo fixed; a Pro user using the full 10 GB + 10 GB egress costs about ₱66/mo. Break-even ≈ 2 Pro users.

@@ -7,7 +7,7 @@
 //    keeps its own copy and queues sales, utang payments, expenses and cash counts until the
 //    internet is back (see bkQueue in the app).
 
-const CACHE = 'nifti-app-v97';
+const CACHE = 'nifti-app-v98';
 const SHELL = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './favicon-32.png', './favicon-48.png', './apple-touch-icon.png', './beta-pauses.js'];
 const CDN = /^https:\/\/(cdn\.jsdelivr\.net|cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com)\//;
 const CDN_SHELL = ['https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2', 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap'];
@@ -60,8 +60,34 @@ async function staleWhileRevalidate(request) {
   return hit || (await net) || new Response('', { status: 504, statusText: 'Offline' });
 }
 
+// Round 98: files shared into Nifti from Viber (Android share sheet) are kept for a moment, then the
+// app opens its "Bring in from Viber" popup with them. Nothing leaves the phone until the owner taps Bring in.
+async function takeShare(event) {
+  try {
+    const form = await event.request.formData();
+    const files = form.getAll('files').filter((f) => f && typeof f === 'object' && 'size' in f);
+    const c = await caches.open('nifti-share');
+    let i = 0;
+    for (const f of files) {
+      await c.put(new Request('./__share/' + Date.now() + '-' + (i++)), new Response(f, { headers: {
+        'content-type': f.type || 'application/octet-stream',
+        'x-name': encodeURIComponent(f.name || 'Shared file'),
+        'x-modified': String(f.lastModified || Date.now()),
+      } }));
+    }
+  } catch (e) {}
+  return Response.redirect('./?share-target=1#import-viber', 303);
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
+  if (req.method === 'POST') {
+    try {
+      const u = new URL(req.url);
+      if (u.origin === location.origin && /\/share-target\/?$/.test(u.pathname)) { event.respondWith(takeShare(event)); }
+    } catch (e) {}
+    return;
+  }
   if (req.method !== 'GET') return;
   let url;
   try { url = new URL(req.url); } catch (e) { return; }

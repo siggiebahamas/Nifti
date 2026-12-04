@@ -41,6 +41,8 @@ public class ViberListener extends NotificationListenerService {
     }
 
     @Override public void onNotificationPosted(StatusBarNotification sbn) {
+        // GCash, Maya and bank "money received" notices go to the shop's payment matching, not to chats
+        try { if (PayRelay.handle(this, sbn)) return; } catch (Exception ignore) {}
         try { handle(sbn); } catch (Exception ignore) {}
     }
 

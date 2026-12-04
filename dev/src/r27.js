@@ -13,7 +13,7 @@ function nf27Settings(page){
   if(!page || page.id !== 'page-settings') return;
   const cards = [...page.querySelectorAll('.settings-card')].filter(c => !c.classList.contains('owner-only'));
   let more = 0;
-  cards.forEach(c => { const t = ((c.querySelector('h2, summary, h3') || {}).textContent || '').trim(); const keep = NF27_KEEP.test(t) || c.id === 'nf26WhoCard';
+  cards.forEach(c => { const t = ((c.querySelector('h2, summary, h3') || {}).textContent || '').trim(); const keep = NF27_KEEP.test(t) || c.id === 'nf26WhoCard' || c.id === 'nf98StoreCard' || c.id === 'nf98InvCard';
     if(c.classList.contains('nf27-more') === keep) c.classList.toggle('nf27-more', !keep); if(!keep && c.offsetParent !== null || (!keep && page.classList.contains('nf27-closed'))) more++; });
   page.querySelectorAll('.settings-section-title').forEach(h => h.classList.add('nf27-more'));
   let b = document.getElementById('nf27MoreBtn');

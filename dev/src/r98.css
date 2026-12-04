@@ -1,0 +1,39 @@
+/* ===== Round 98 ===== */
+
+/* ---------- Delivery orders: "+ New order" sits on the right, the same space above and below ---------- */
+html body #view-app #page-orders .nf20-ch{row-gap:14px !important;padding:4px 4px 14px !important;align-content:start;}
+html body #view-app #page-orders .nf20-ch .nf20-ct{display:flex;flex-direction:column;justify-content:center;}
+html body #view-app #page-orders .nf20-ch .nf20-cm{align-self:center;}
+html body #view-app #page-orders .nf20-col .nf20-new{grid-area:b;justify-self:end !important;align-self:center;margin:0 !important;}
+html.nf-phone body #view-app #page-orders .nf20-col .nf20-new{justify-self:end !important;min-width:150px;}
+
+/* ---------- Delivery orders: bigger text inside each order, the amount most of all ---------- */
+html body #page-orders .nf84-row{column-gap:16px !important;}
+html body #page-orders .nf84-row > .m{gap:5px !important;}
+html body #page-orders .nf84-row > .m .nm b{font-size:19px !important;}
+html body #page-orders .nf84-row > .m .o, html body #page-orders .nf84-row > .m .o .n, html body #page-orders .nf84-row > .m .o .it{font-size:17px !important;}
+html body #page-orders .nf84-row > .m .s{font-size:15px !important;}
+html body #page-orders .nf84-row > .m .s .nfo-step, html body #page-orders .nf84-row > .m .s .when, html body #page-orders .nf84-row > .m .s .td{font-size:15px !important;}
+html body #page-orders .nf84-row > .a{gap:3px !important;padding-top:1px;}
+html body #page-orders .nf84-row > .a b{font-size:23px !important;line-height:1.1;letter-spacing:-.2px;font-variant-numeric:tabular-nums;}
+html body #page-orders .nf84-row > .a span{font-size:15px !important;font-weight:700;}
+html body #page-orders .nf84-hd .nm b{font-size:19px !important;}
+html body #page-orders .nf84-row > .x .nf84-b{font-size:15px !important;}
+html body #page-orders .nf84-prev{font-size:15px !important;}
+html.nf-phone body #page-orders .nf84-row > .a b{font-size:21px !important;}
+
+/* ---------- Deliveries: ready table — even spacing, text left, numbers right ---------- */
+html body .nf97-rt .th, html body .nf97-rt .tr{grid-template-columns:34px minmax(0,1.2fr) 96px minmax(0,1.8fr) 112px minmax(0,1.5fr) !important;gap:22px !important;padding:14px 20px !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(n){text-align:left !important;justify-self:stretch !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span:nth-child(1){text-align:center !important;}
+html body .nf97-rt.nf95-rt-tbl .th > span.a:nth-child(n){text-align:right !important;}
+html body .nf97-rt .tr .n{justify-self:center;}
+html body .nf97-rt .tr .od{justify-items:start !important;text-align:left !important;}
+html body .nf97-rt .it .ln{grid-template-columns:minmax(0,1fr) 92px !important;gap:16px !important;padding:4px 0 !important;}
+html body .nf97-rt .it .ln .qq{text-align:right !important;white-space:nowrap;}
+html body .nf97-rt .th .it .ln .qq{text-align:right !important;}
+html body .nf97-rt .tr .a{justify-self:end !important;text-align:right !important;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* ---------- Deliveries: Money collected — the part not yet collected is white ---------- */
+html body .nf95-prog .bar{background:#FFFFFF !important;box-shadow:inset 0 0 0 1px #A6DDBD;}
+html body .nf97-rt .tr .wh, html body .nf97-rt.nf95-rt-tbl .th > span.wh:nth-child(n){padding-left:10px !important;}

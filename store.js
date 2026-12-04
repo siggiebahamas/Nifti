@@ -104,7 +104,7 @@
       + (d.price_mode === 'signup' && !d.show_prices ? '<div class="ns-card ns-green"><b>Wholesale prices are for registered buyers</b><div class="ns-about">Sign up free in 1 minute to see prices. You can also order now and they\'ll send you the price.</div><button class="ns-btn" onclick="NS.signup()">See prices, sign up free →</button></div>' : '')
       + (d.price_mode === 'hidden' ? '<div class="ns-card ns-about">Pick what you need and send your order. ' + esc(d.name) + ' replies with the price before confirming.</div>' : '')
       + '<div class="ns-card"><input class="ns-search" type="search" placeholder="🔍 Search ' + d.items.length + ' products" value="' + esc(S.q) + '" oninput="NS.search(this.value)">' + NS.catsHtml() + '<div id="ns-items">' + itemsHtml() + '</div></div>'
-      + '<div class="ns-foot">Online store by <b>Nifti</b> · Free for businesses · <a href="' + BASE + '?src=store">Make your own</a></div>'
+      + NS.foot()
       + '<div id="ns-cart"></div></div>';
     cartBar();
   }
@@ -262,12 +262,18 @@
           + NS.afterPay(r, pay, fee, payRef)
           + '<a class="ns-btn ns-big" href="' + BASE + '#o/' + encodeURIComponent(r.token) + '">Track your order →</a><div class="ns-small">Save this link or screenshot this page. It shows every update.</div></div>'
           + (r.claim_code ? '<div class="ns-card ns-green"><b>Reorder in one tap next time</b><div class="ns-about">Create a free Nifti account. This order and your details will already be there.</div><a class="ns-btn2 ns-big" href="' + BASE + '#join/' + encodeURIComponent(r.claim_code) + '/b">Create free account →</a></div>' : '')
+          + NS.foot(!!r.claim_code)
           + '</div>';
         window.scrollTo(0, 0);
       }).catch(function(e){ btn.disabled = false; btn.textContent = 'Send order →'; err.textContent = e.message; });
     }
   };
 
+  NS.foot = function(noCta){
+    var home = BASE + '?src=store&shop=' + encodeURIComponent(SLUG);
+    return '<div class="ns-pf">' + (noCta ? '' : '<div class="ns-pfc"><div><b>Run a shop too?</b><span>Track your own utang free. Reminders go out for you.</span></div><a class="ns-btn" href="' + home + '#signup">Start free</a></div>')
+      + '<a class="ns-pfby" href="' + home + '">Sent with <b>Nifti</b> · Get yours free</a></div>';
+  };
   var css = document.createElement('style');
   css.textContent = 'body{margin:0;background:#F4F7F5;color:#1B1D21;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px}'
     + '.ns-wrap{max-width:640px;margin:0 auto;padding:12px 12px 110px}.ns-top{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}.ns-brand{color:#1B6B40;font-size:20px}'
@@ -278,7 +284,7 @@
     + '.ns-btn,.ns-btn2{display:inline-block;border-radius:10px;padding:10px 16px;font-size:15px;font-weight:700;text-decoration:none;cursor:pointer;border:1.5px solid #1B6B40;font-family:inherit}.ns-btn{background:#1B6B40;color:#fff}.ns-btn2{background:#fff;color:#1B1D21;border-color:#D5DDD8}.ns-big{display:block;width:100%;box-sizing:border-box;text-align:center;margin:12px 0 6px;padding:13px}'
     + '.ns-search{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #D5DDD8;border-radius:10px;font-size:16px;margin-bottom:6px}.ns-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #EEF2EF}.ns-ph{width:64px;height:64px;flex:none;border-radius:10px;object-fit:cover;background:#F4F7F5;border:1px solid #E3EAE6}.ns-grow{flex:1;min-width:0}.ns-name{font-weight:700}.ns-price{font-size:14px}.ns-sale{color:#C0392B}.ns-price s{opacity:.55}.ns-tag{font-size:11.5px;font-weight:800;color:#C0392B;background:#FBE6E3;border-radius:6px;padding:1px 6px}'
     + '.ns-qty{display:flex;align-items:center;gap:4px}.ns-qty button{min-width:38px;height:38px;border-radius:10px;border:1px solid #D5DDD8;background:#fff;font-size:19px;font-weight:800;cursor:pointer}.ns-qty input{width:58px;height:38px;text-align:center;border:1px solid #D5DDD8;border-radius:10px;font-size:16px;box-sizing:border-box}.ns-qty .ns-add{padding:0 16px;background:#1B6B40;color:#fff;border-color:#1B6B40;font-size:15px}'
-    + '.ns-empty{padding:16px;text-align:center;opacity:.7}.ns-foot{text-align:center;font-size:13px;opacity:.65;margin:14px 0}.ns-foot a{color:#1B6B40}'
+    + '.ns-empty{padding:16px;text-align:center;opacity:.7}.ns-pf{display:grid;gap:12px;justify-items:center;margin:16px 0 90px}.ns-pfc{width:100%;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:14px;background:#EAF6EE;border:1px solid #CBE6D4}.ns-pfc b{display:block;font-size:16px;color:#0B0F14}.ns-pfc span{display:block;font-size:14px;color:#0B0F14;margin-top:2px}.ns-pfby{font-size:14px;color:#0B0F14;text-decoration:none}.ns-pfby b{color:#1B6B40}'
     + '.ns-cart{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #E1E7E3;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;align-items:center;gap:10px}.ns-hide{display:none}'
     + '.ns-modal{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}.ns-sheet{background:#fff;border-radius:16px 16px 0 0;padding:18px 16px 24px;width:100%;max-width:560px;max-height:92vh;overflow-y:auto;box-sizing:border-box}'
     + '.ns-sheet label{display:block;font-size:13.5px;font-weight:700;margin:10px 0 4px}.ns-sheet input{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #D5DDD8;border-radius:10px;font-size:16px;font-family:inherit}'
