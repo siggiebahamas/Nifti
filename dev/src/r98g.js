@@ -356,14 +356,4 @@ function nf98gHash(){
 window.addEventListener('load', () => setTimeout(nf98gHash, 900));
 window.addEventListener('hashchange', nf98gHash);
 
-/* ---------- landing: what chaos costs you ---------- */
-function nf98Calc(){
-  const v = id => Number((document.getElementById(id) || {}).value) || 0, set = (id, t) => { const e = document.getElementById(id); if(e) e.textContent = t; };
-  const peso = n => '₱' + Math.round(n).toLocaleString('en-PH');
-  const u = v('nf98cU'), h = v('nf98cH'), o = v('nf98cO');
-  const a = u * 0.02, b = h * 4.3 * 80, c = o * 4.3 * 0.02 * 150;
-  set('nf98cUv', peso(u)); set('nf98cHv', h + (h === 1 ? ' hour' : ' hours')); set('nf98cOv', o + (o === 1 ? ' order' : ' orders'));
-  set('nf98cA', peso(a)); set('nf98cB', peso(b)); set('nf98cC', peso(c)); set('nf98cT', peso(a + b + c));
-}
-if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { try{ nf98Calc(); }catch(e){} }); else { try{ nf98Calc(); }catch(e){} }
 try{ nf90PayOpen = function(){ nf26Choose(); }; }catch(e){}

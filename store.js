@@ -37,6 +37,8 @@
     if(/instagram/i.test(document.referrer || '')) return 'ig';
     return '';
   }
+  // a shop's "Order link" carries the customer's first name so the form is already filled in
+  function nameHint(){ try{ return (new URLSearchParams(location.search).get('n') || '').replace(/[<>"]/g, '').slice(0, 40); }catch(e){ return ''; } }
   function price(it){ return it.promo_price != null ? Number(it.promo_price) : (it.price != null ? Number(it.price) : null); }
   function totals(){
     var c = 0, t = 0, priced = true;
@@ -172,7 +174,7 @@
       m.innerHTML = '<div class="ns-sheet"><h2>Your order with ' + esc(d.name) + '</h2>' + lines
         + '<div id="ns-sums">' + NS.sumsHtml() + '</div>'
         + (signed ? '<div class="ns-note">Ordering as your Nifti account. You\'ll see it in your Orders.</div>'
-          : '<label>Your name</label><input id="ns-name" maxlength="80" autocomplete="name" value="' + esc(saved.name || '') + '">'
+          : '<label>Your name</label><input id="ns-name" maxlength="80" autocomplete="name" value="' + esc(saved.name || nameHint()) + '">'
           + '<label>Business name (optional)</label><input id="ns-biz" maxlength="120" autocomplete="organization" value="' + esc(saved.biz || '') + '">'
           + '<label>Mobile number</label><input id="ns-phone" type="tel" inputmode="tel" maxlength="20" placeholder="0917 123 4567" autocomplete="tel" value="' + esc(saved.phone || '') + '">')
         + NS.howHtml()
