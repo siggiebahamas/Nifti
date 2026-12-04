@@ -160,8 +160,8 @@ async function nf82UtLink(name){
 function nf82UtMsg(g, link){
   const shop = myBusiness ? myBusiness.name : 'Dela Cruz Hardware', worst = g.maxLate == null ? -1 : g.maxLate;
   const lines = g.items.slice().sort((a, b) => String(a.due).localeCompare(String(b.due))).map(x => `• ${nf82Day(x.date)}${x.sale && x.sale.lines && x.sale.lines[0] ? ' · ' + x.sale.lines.slice(0, 2).map(l => l.qty + ' × ' + l.product).join(', ') : ''}: ${nf82P(x.bal)}${x.late > 0 ? ` (${x.late} days late)` : x.late === 0 ? ' (due today)' : ` (due ${nf82Day(x.due)})`}`).join('\n');
-  const head = worst < 0 ? 'Friendly reminder po, may babayaran kayo soon:' : worst === 0 ? 'Friendly reminder po, due na po ito today:' : worst < 14 ? 'Just following up po, lampas na po sa due date:' : worst < 30 ? 'Paalala po, matagal na pong due ito. Sana ma-settle this week:' : 'Paalala po, matagal na pong hindi nababayaran ito. Pakisabi po kung kailan namin maaasahan ang bayad:';
-  return `Hi ${g.name}! ${head}\n${lines}\n\nBalance: ${nf82P(g.total)}${link ? `\nSee your balance and pay by GCash or bank (tap "I've paid" after): ${link}` : ''}\nSalamat po! – ${shop}`;
+  const head = worst < 0 ? 'Paalala po, may due kayo soon:' : worst === 0 ? 'Due na po today:' : worst < 14 ? 'Lampas na po sa due date:' : worst < 30 ? 'Matagal na pong due ito. Sana ma-settle this week:' : 'Matagal na pong hindi nababayaran. Kailan po namin maaasahan?';
+  return `Hi ${g.name}! ${head}\n${lines}\n\nBalance: ${nf82P(g.total)}${link ? `\nPay by GCash or bank: ${link}` : ''}\nSalamat po! – ${shop}`;
 }
 async function nf82Remind(id){
   const g = NF82G.reg[id]; if(!g) return;

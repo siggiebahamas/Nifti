@@ -81,7 +81,6 @@ async function nf100Poster(d, o){
   c.fillStyle = '#F6FBF7'; c.fillRect(0, 0, W, H);
   const g = c.createLinearGradient(0, 0, W, 470); g.addColorStop(0, '#0F6B35'); g.addColorStop(1, '#1E9A4E'); c.fillStyle = g; c.fillRect(0, 0, W, 470);
   c.globalAlpha = .12; c.fillStyle = '#FFFFFF'; c.beginPath(); c.arc(960, 80, 210, 0, 7); c.fill(); c.beginPath(); c.arc(110, 470, 150, 0, 7); c.fill(); c.globalAlpha = 1;
-  c.strokeStyle = '#FACC15'; c.lineWidth = 12; c.lineCap = 'round'; [[880, 120, 930, 70], [905, 160, 975, 145], [860, 95, 870, 40]].forEach(([a, b2, e, f]) => { c.beginPath(); c.moveTo(a, b2); c.lineTo(e, f); c.stroke(); });
   const pill = `${d.month.toUpperCase()} HIGHLIGHTS`; c.font = '800 28px Inter, system-ui, sans-serif'; const pw = c.measureText(pill).width + 56;
   c.fillStyle = '#FACC15'; nf100Round(c, 80, 78, pw, 58, 29); c.fill(); c.fillStyle = '#0B0F14'; c.fillText(pill, 108, 117);
   c.fillStyle = '#FFFFFF'; const sn = nf100Fit(c, d.shop, 900, 70, 800); c.fillText(sn, 80, 226);
@@ -111,7 +110,7 @@ async function nf100Poster(d, o){
 }
 function nf100Caption(d){
   const top = d.top.map((t, i) => `${i + 1}. ${t[0]}`).join('\n');
-  return `Salamat sa lahat ng suki namin! 🙏\n${d.month} at ${d.shop}: ${Number(d.orders).toLocaleString('en-PH')} orders served for ${Number(d.customers).toLocaleString('en-PH')} customers.${top ? `\n\nBest sellers:\n${top}` : ''}${d.link ? `\n\nOrder anytime here: ${d.link}` : ''}`;
+  return `Salamat, mga suki! ${Number(d.orders).toLocaleString('en-PH')} orders for ${Number(d.customers).toLocaleString('en-PH')} customers this ${d.month}.${top ? `\n\nTop picks:\n${top}` : ''}${d.link ? `\n\nOrder anytime: ${d.link}` : ''}`;
 }
 async function nf100HiRender(){ const d = NF100.hiD || (NF100.hiD = nf100Month()); const cv = await nf100Poster(d, NF100.hiOpts); NF100.hiCanvas = cv; const img = document.getElementById('nf100HiImg'); if(img) img.src = cv.toDataURL('image/png'); return cv; }
 function nf100Blob(){ return new Promise(res => { const cv = NF100.hiCanvas; if(!cv){ res(null); return; } cv.toBlob(b => res(b), 'image/png'); }); }
@@ -147,16 +146,20 @@ try{ nf99MoneyPaint = function(){
   const home = document.getElementById('mhHome'); if(!home || !nf99Owner()) return; const row = home.querySelector(':scope > .nf43-pills'); if(!row) return;
   const old = document.getElementById('nf99Money'); if(old) old.remove();
   let d; try{ d = nf100Month(); }catch(e){ return; }
-  const top = d.top[0] ? d.top[0][0] : '';
-  const html = `<span class="art" aria-hidden="true"><span class="cup">${nf100Ic('star', 26)}</span><i class="s1"></i><i class="s2"></i><i class="s3"></i></span>
-    <div class="t"><span class="kk">${nf100E(d.month)} highlights${d.soFar ? ' so far' : ''}</span><b>${Number(d.orders).toLocaleString('en-PH')} orders · ${Number(d.customers).toLocaleString('en-PH')} customers${top ? ` · Top seller: ${nf100E(top)}` : ''}</b><small>A picture your customers will love. Post it on Facebook in one tap.</small></div>
-    <button type="button" class="nf100-hib" onclick="nf100Share()">${nf100Ic('fb', 18)}Share my highlights</button>`;
+  let hid = false; try{ hid = localStorage.getItem(nf101HiKey()) === String(APP_TODAY).slice(0, 7); }catch(e){}
+  const num = v => Number(v || 0).toLocaleString('en-PH'), top = d.top && d.top[0] ? d.top[0][0] : '';
+  const html = `<span class="cup" aria-hidden="true">${nf100Ic('star', 24)}</span>
+    <div class="t"><span class="kk">${nf100E(d.month)} highlights${d.soFar ? ' so far' : ''}</span>
+      <div class="st"><span><b>${num(d.orders)}</b> orders</span><span><b>${num(d.customers)}</b> customers</span><span><b>${num(d.items)}</b> items sold</span>${d.growth != null && isFinite(d.growth) ? `<span class="${d.growth >= 0 ? 'up' : 'dn'}">${d.growth >= 0 ? '▲' : '▼'} ${Math.abs(Math.round(d.growth))}% vs ${nf100E(d.prev)}</span>` : ''}</div>
+      <small>${top ? `Top seller: <b>${nf100E(top)}</b> · ` : ''}Turn it into a picture your customers will love.</small></div>
+    <div class="bt"><button type="button" class="nf100-hib" onclick="nf100Share()">${nf100Ic('fb', 17)}Share my highlights</button><button type="button" class="nf101-hix" aria-label="Hide until next month" title="Hide until next month" onclick="nf101HiHide()">✕</button></div>`;
   let el = document.getElementById('nf100Hi');
   if(!el){ el = document.createElement('div'); el.id = 'nf100Hi'; el.className = 'nf100-hicard'; }
+  if(hid){ if(el.isConnected) el.remove(); } else {
   if(el.dataset.k !== html){ el.innerHTML = html; el.dataset.k = html; }
   let box = row.previousElementSibling && row.previousElementSibling.classList.contains('mosaic') ? row.previousElementSibling : row;
   while(box.previousElementSibling && box.previousElementSibling !== el && /^(nf26Start|getStartedCard)$/.test(box.previousElementSibling.id)) box = box.previousElementSibling;
-  if(el.nextElementSibling !== box) box.insertAdjacentElement('beforebegin', el);
+  if(el.nextElementSibling !== box) box.insertAdjacentElement('beforebegin', el); }
   // one short line under each pill stays (it reads the same numbers as the pills)
   try{ const mdd = nf99MoneyData(); const subs = {
     'Sales this month': mdd.sd != null ? [`${mdd.sd >= 0 ? '▲' : '▼'} ${nf99Pct(mdd.sd)} vs ${nf99RangeTxt(mdd.R)}`, mdd.sd >= 0 ? 'up' : 'dn'] : ['This month so far', ''],
@@ -179,7 +182,7 @@ function nf100SaveQr(link){ try{ const a = document.createElement('a'); a.href =
 window.nf100SaveQr = nf100SaveQr;
 function nf100Customers(){ let cs = []; try{ cs = (getConversations() || []).filter(c => c && !c.isTeam && !c._vb && nf88Kind(c.id) === 'customer'); }catch(e){} return cs.slice(0, 6); }
 function nf100StoreShare(){
-  const link = nf100StoreLink('share'), shop = nf98gShopName(), msg = `Order from ${shop} anytime here: ${link}`;
+  const link = nf100StoreLink('share'), shop = nf98gShopName(), msg = `Order from ${shop} anytime, even at night: ${link}`;
   const cs = nf100Customers();
   const body = `<div class="nf100-ss">${link ? `<div class="hero3"><span class="bi">${nf100Ic('bag', 28)}</span><div><b>Your order link</b><span>Customers see your items and prices and order in a minute. It lands in Delivery orders.</span></div></div>
       <div class="lb"><input readonly value="${nf100E(link)}" onfocus="this.select()" aria-label="Your order link"><button type="button" class="btn btn-primary" onclick="nf98gCopy('${nf100E(link)}', 'Link copied. Paste it anywhere.')">${nf100Ic('copy', 16)}Copy</button></div>
@@ -212,7 +215,7 @@ try{ nf98Invite = async function(){
   const m = nf98Pop('nf98Inv', 'Invite a shop', `<div class="nf100-inv"><div class="nf98-empty2">Getting your invite link…</div></div>`, '', {wide: true});
   if(nf98Real()){ try{ const { data, error } = await sb.rpc('my_referral'); if(error) throw error; r = data || r; }catch(e){ const b = m.querySelector('.nf100-inv'); if(b) b.innerHTML = `<div class="nf98-empty2">Couldn't get your invite link. Check your internet and try again.</div>`; return; } }
   const link = nf98gHome() + '?ref=' + encodeURIComponent(r.code || ''), shop = nf98gShopName();
-  const msg = `Hi! I use Nifti for utang, orders and stock at ${shop}. Free during beta. Sign up with my link and we both get 2 months of Pro free: ${link}`;
+  const msg = `Hi! Nifti keeps my utang, orders and stock in one app. Free during beta. Join with my link and we both get 2 months of Pro: ${link}`;
   NF98G.invMsg = msg; NF98G.invLink = link;
   const shops = Array.isArray(r.shops) ? r.shops : [], mo = Number(r.months) || 0;
   const pct = u => { u = u || {}; return Math.round((Math.min(4, +u.days || 0) / 4 + Math.min(10, +u.records || 0) / 10 + Math.min(3, +u.customers || 0) / 3) / 3 * 100); };
@@ -226,28 +229,6 @@ try{ nf98Invite = async function(){
     <p class="fine">${nf100Ic('shield', 16)}Real shops only. A second account, the same phone or a throwaway email doesn't count.${!nf98Real() ? ' (Demo: example link.)' : ''}</p>`;
 }; window.nf98Invite = nf98Invite; }catch(e){}
 
-/* ================= 5. What your customers see: a live-looking preview ================= */
-function nf100Preview(){
-  const shop = nf98gShopName(), first = shop.split(' ')[0];
-  const body = `<div class="nf100-pv">
-    <div class="ph"><div class="scr">
-      <div class="top"><span class="lg">${nf100E(first.charAt(0))}</span><div><b>${nf100E(shop)}</b><small>Your account with us</small></div></div>
-      <div class="bal"><small>You owe</small><b>₱12,240</b><span class="due">Due Dec 6 · 2 bills</span></div>
-      <div class="pay"><span class="gc">Pay with GCash</span><span class="bk">Bank transfer</span></div>
-      <div class="paid">I've paid · send screenshot</div>
-      <div class="ln"><span>Order 0855 · 20 bags</span><b>₱8,400</b></div><div class="ln"><span>Order 0861 · 2 items</span><b>₱3,840</b></div>
-      <div class="ft"><b>Run a shop too?</b><span>Track your own utang free.</span><em>Start free</em><small>Sent with <b>Nifti</b> · Get yours free</small></div>
-    </div></div>
-    <div class="pts">
-      <div class="pt"><span class="no">1</span><div><b>Your name on top</b><span>It looks like your own app. Customers trust it.</span></div></div>
-      <div class="pt"><span class="no">2</span><div><b>Always the right balance</b><span>No more "magkano na ba?" messages.</span></div></div>
-      <div class="pt"><span class="no">3</span><div><b>Pay in one tap</b><span>GCash or bank, then "I've paid" with a screenshot. You confirm.</span></div></div>
-      <div class="pt g"><span class="no">4</span><div><b>Free advertising</b><span>Every bill you send invites more shops to Nifti. That's how it stays free.</span></div></div>
-      <a class="nf100-try" href="${nf100E(appBaseUrl() + '#st/demo')}" target="_blank" rel="noopener">${nf100Ic('eye', 18)}Open a live example</a>
-    </div></div>`;
-  nf98Pop('nf100PvPop', 'What your customers see', body, '', {wide: true});
-}
-window.nf100Preview = nf100Preview; try{ nf99SeeFooter = nf100Preview; window.nf99SeeFooter = nf100Preview; }catch(e){}
 
 /* ================= 6. Grow your shop: short, punchy, bigger ================= */
 try{ nf99Grow = function(){
@@ -256,8 +237,7 @@ try{ nf99Grow = function(){
     ${card('bag', 'Your order link', 'Customers order anytime. No calls, no typos.', 'nf100StoreShare()', 'Most used')}
     ${card('qr', 'QR poster', 'Tape it up. Customers scan and order.', 'nf98Kit()')}
     ${card('gift', 'Invite a shop', 'You both get 2 months of Pro free.', 'nf98Invite()', '2 months free')}
-    ${card('star', 'Month highlights', 'Your best sellers, ready to post.', 'nf100Share()', 'New')}
-    ${card('eye', 'What customers see', 'Bills that look pro get paid faster.', 'nf100Preview()')}</div>`;
+    ${card('star', 'Month highlights', 'Your best sellers, ready to post.', 'nf100Share()', 'New')}</div>`;
   nf98Pop('nf99GrowPop', 'Grow your shop', body, '', {wide: true});
 }; window.nf99Grow = nf99Grow; }catch(e){}
 

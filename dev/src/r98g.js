@@ -150,7 +150,7 @@ async function nf98OrderLink(id){
   const s = nf22Shop(); if(myBusiness && !s.open){ showToast('Turn on your online store first. It takes a minute.', 'warn'); go('store'); return; }
   let link = null;
   try{ if(myBusiness){ const { data } = await sb.rpc('create_statement_link', {p_buyer: id}); if(data) link = appBaseUrl() + '#st/' + data; } else link = appBaseUrl() + '#st/demo'; }catch(e){}
-  const msg = `Hi ${first}! You can order from us anytime here: ${s.url('viber')}${link ? `\nSee your balance anytime: ${link}` : ''}\nSalamat po!`;
+  const msg = `Hi ${first}! Order from us anytime: ${s.url('viber')}${link ? `\nYour balance: ${link}` : ''}\nSalamat po!`;
   const inp = document.getElementById('msgInput'); if(!inp) return;
   inp.value = msg; inp.dispatchEvent(new Event('input', {bubbles: true})); try{ inp.focus(); }catch(e){}
   showToast('Order link is in the box. Tap Send.', 'success');
@@ -162,7 +162,7 @@ async function nf98Kit(){
   try{ if(typeof closeUserMenu === 'function') closeUserMenu(); }catch(e){}
   const slug = nf98gSlug(); if(!slug){ showToast('Save your online store first. Then your poster and message are ready.', 'warn'); go('store'); return; }
   const url = storeUrl(slug, 'poster'), vurl = storeUrl(slug, 'viber'), shop = nf98gShopName();
-  NF98G.kitText = NF98G.kitText || `Hi po! You can now order from ${shop} anytime here: ${vurl}\nSee prices, order in a minute and track your delivery. Want to see your balance anytime? Just reply "balance" and we'll send your own link. Salamat po!`;
+  NF98G.kitText = NF98G.kitText || `Hi po! Order from ${shop} anytime, even at night:\n${vurl}\nPrices, ordering and delivery updates in one link. Salamat po!`;
   const m = nf98Pop('nf98KitPop', 'Get customers ordering from your link', `<div class="nf98-kit"><div class="qr"><div class="qrbox" id="nf98KitQr"><span class="nf98-empty2">Making your QR…</span></div><b>Your QR poster</b><span>Tape it by the counter or send it to your agents. Phones open your store with one scan.</span></div>
     <div class="msg"><label class="nf98-fl" for="nf98KitMsg">Message for all your customers</label><textarea id="nf98KitMsg" rows="6" oninput="NF98G.kitText=this.value">${nf98gE(NF98G.kitText)}</textarea>
       <p class="nf98-note">Send it once to your Viber groups and regular buyers. Orders from the link land in Delivery orders.</p></div></div>`,

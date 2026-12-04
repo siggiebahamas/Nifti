@@ -1,7 +1,11 @@
 /* ===== Round 100 ===== */
 /* "Days left" for order-soon items = the exact yellow of the bar beside it (#FACC15).
    This is the ONLY rule for it: older rounds' colour rules were deleted. Do not add another. */
-html body #view-app :is(#mhHome, .nf18-mh, #page-inventory) .sr-row.is-y .sr-v b{color:#FACC15 !important;text-shadow:0 1px 1px rgba(11,15,20,.22);}
+/* DAYS LEFT: the ONLY place this is styled. A solid chip in the bar's own colour, dark/white text so it reads. Do not add rules elsewhere. */
+html body #view-app :is(#mhHome, .nf18-mh, #page-inventory) .sr-row :is(.sr-v b), html body #view-app #page-inventory .nf91-dl{display:inline-block;padding:3px 11px;border-radius:999px;font-weight:800 !important;line-height:1.35;text-shadow:none !important;white-space:nowrap;}
+html body #view-app :is(#mhHome, .nf18-mh, #page-inventory) .sr-row.is-y .sr-v b, html body #view-app #page-inventory .nf91-dl.y{background:#FACC15 !important;color:#0B0F14 !important;}
+html body #view-app :is(#mhHome, .nf18-mh, #page-inventory) .sr-row.is-r .sr-v b, html body #view-app #page-inventory .nf91-dl.r{background:#DC2626 !important;color:#FFFFFF !important;}
+html body #view-app :is(#mhHome, .nf18-mh, #page-inventory) .sr-row.is-g .sr-v b, html body #view-app #page-inventory .nf91-dl.g{background:#16A34A !important;color:#FFFFFF !important;}
 /* Stock page table: same look as before Round 99. Only the extra "Adjust Stock" column (it pushed the
    table off the right edge) is hidden; changing amounts is done with "Count a few items". */
 html body #inventoryMainView #inventoryTable td:has(> .row-action[onclick*="'edit'"]){display:none;}

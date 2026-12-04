@@ -291,8 +291,8 @@ async function nf99OlLinks(id){
   return L;
 }
 function nf99OlMsg(L){ const S = nf99OlState(), parts = [`Hi ${L.first || 'po'}!`];
-  if(S.store && L.store) parts.push(`You can order from ${nf98gShopName()} anytime here, even at night: ${L.store}`);
-  if(S.bal && L.bal) parts.push(L.owes >= 1 ? `Your balance is ${nf99P(L.owes)}. See it and pay by GCash or bank here: ${L.bal}` : `See your account with us anytime: ${L.bal}`);
+  if(S.store && L.store) parts.push(`Order from ${nf98gShopName()} anytime, even at night: ${L.store}`);
+  if(S.bal && L.bal) parts.push(L.owes >= 1 ? `Balance: ${nf99P(L.owes)}. Pay by GCash or bank: ${L.bal}` : `Your account with us: ${L.bal}`);
   parts.push('Salamat po!'); return parts.join('\n'); }
 try{ nf98OrderLink = async function(id){
   const m = nf98Pop('nf99Ol', 'Send order link', `<div class="nf99-ol"><div class="nf98-empty2">Making their links…</div></div>`, '', {wide: false});

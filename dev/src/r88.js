@@ -37,7 +37,7 @@ async function nf88PayLinkSend(id){
   if(!link){ showToast("Couldn't make the pay link. Check your internet and try again.", 'warn'); return; }
   const o = nf88Owed(id, name);
   const lines = o.bills.slice(0, 3).map(b => `• ${b.no}: ${nf88P(b.due)}`).join('\n');
-  const msg = o.total > 0 ? `Hi ${first}! Your balance is ${nf88P(o.total)}.\n${lines}\nYou can pay by GCash or bank here: ${link}\nSalamat po!` : `Hi ${first}! Here's your statement and pay link: ${link}\nSalamat po!`;
+  const msg = o.total > 0 ? `Hi ${first}! Balance: ${nf88P(o.total)}\n${lines}\nPay by GCash or bank: ${link}\nSalamat po!` : `Hi ${first}! Your statement: ${link}\nSalamat po!`;
   const inp = document.getElementById('msgInput'); if(!inp) return; inp.value = msg; try{ sendMessage(); }catch(e){ showToast("Couldn't send. Try again.", 'warn'); return; }
   showToast('Pay link sent in the chat.', 'success');
 }
