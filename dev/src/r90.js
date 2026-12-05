@@ -41,8 +41,8 @@ setInterval(() => { try{ nf90Cap3(); }catch(e){} }, 700); NF45_AFTER.push(() => 
 /* ================= Walk-in: each person has their own colour in the cash calendar ================= */
 const NF90_COL = ['#DBEAFE', '#FCE7F3', '#DCFCE7', '#FEF3C7', '#EDE9FE', '#FFEDD5', '#CFFAFE'];
 function nf90Who(n){ const s = String(n || '').trim(); let h = 0; for(const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return NF90_COL[h % NF90_COL.length]; }
-function nf90CalColour(){ document.querySelectorAll('#mhDrawer .day').forEach(d => { const nm = d.querySelector('.nm'); if(!nm || nm.dataset.nf90) return; const name = nm.textContent.replace(/^[A-Z]{2}\s*/, '').trim(); const av = nm.querySelector('span'); if(!av) return; nm.dataset.nf90 = 1; const c = nf90Who(name); av.style.setProperty('background', c, 'important'); av.style.setProperty('border-color', 'transparent', 'important'); d.style.setProperty('box-shadow', `inset 0 4px 0 ${c}`); }); }
-setInterval(() => { try{ nf90CalColour(); }catch(e){} }, 900);
+// R103: person colours now come from r103.js (one strong colour per person). This old pastel painter is retired.
+function nf90CalColour(){}
 
 /* ================= Money overview: "Dec 1" not "Dec 1–1" ================= */
 function nf90OneDay(root){ if(!root) return; const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let t; const rx = /\b([A-Z][a-z]{2}) (\d{1,2})–\2\b/g; while((t = w.nextNode())){ if(rx.test(t.nodeValue)){ rx.lastIndex = 0; t.nodeValue = t.nodeValue.replace(rx, '$1 $2'); } } }

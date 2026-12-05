@@ -1020,3 +1020,14 @@ Files: `dev/src/r102.js` + `r102.css` (loaded by `u102_app.py`, after u101_app).
 - **Stock:** Days left is its own column; restock shows "N% of total" and updates as you type; fixed table layout (no sideways scroll).
 - **Deliveries:** table # · Customer · Item (numbered) · Qty · Order No. · Amount · Where, left aligned. The two tiles + driver strip are one run card (stops x of y top right, segments, money collected, Count cash / Map / Every stop).
 - **Grow:** every share row starts with "Send QR + message" (`nf102ShareBoth`: phone share sheet with QR file + text; computer copies QR image + text together). Order link popup shows the editable message + QR. QR poster: same button. Back button in popups is a full-size pill.
+
+## 40. Round 103 (Dec 2026)
+
+Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app). Edits: `r100_land.html` (hero restored to the R101 version; only the bolt changed), `r100_land.css`, `r102_icons.py` (new icon style), `r90.js` (old pastel calendar painter retired).
+
+- **Hero = R101 hero, do not restyle its icons.** Only change: the lightning bolt is drawn flat in the sparkles' yellow (#FACC15, rounded corners, no shadow). Benefit icons and the 6 tiles are the original ones.
+- **Landing icons (What changes, Quick answers, Start today, phone):** thin duotone line icons on a 24px grid in a soft round badge (green for Nifti, rose for "before"). Edit in `r102_icons.py`.
+- **Start today phone:** sized by its content (status bar, header, 2 cards, Today list, bottom tabs), never cut; chips sit outside the phone.
+- **Today's list colours = urgency:** red = urgent, yellow = waiting on you, green only when done (`nf99Row` wrapper in r103).
+- **Count the cash:** every way into a day opens the small `nf102Day` popup (calendar, "See every item sold", Walk-in sales day panel). The day panel ends with green buttons "Resolve this day" / "See every item sold". The old full sheet (`#mhSheet`) is capped to a centred 860px popup. Calendar: one strong colour per person (top edge + solid initials), white days, solid result chips, "Who counts" legend.
+- **Stock:** column-hide minus drawn centred. **Team activity:** 4-column grid, What/Who left, Kind/Time centred. **Deliveries:** even columns, Order No./Where centred, "still to collect" pill white with black text, empty money bar white.

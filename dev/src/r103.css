@@ -1,0 +1,42 @@
+/* ===== Round 103 ===== */
+/* Count the cash: clear buttons under the day, the old big sheet never fills the screen */
+.nf103-dayb{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
+.nf103-dayb .btn{min-height:46px;padding:0 20px;font-weight:800;font-size:15.5px;}
+html body .nf103-dayb .btn-outline.nf103-g{border:2px solid #15803D !important;color:#14532D !important;background:#FFFFFF !important;}
+html body #mhSheet{display:grid !important;place-items:center !important;padding:24px !important;}
+html body #mhSheet > .sheet{position:relative !important;inset:auto !important;width:min(860px, calc(100vw - 32px)) !important;max-width:860px !important;max-height:86vh !important;height:auto !important;margin:0 auto !important;border-radius:20px !important;overflow:auto !important;transform:none !important;}
+html body .nf102-day .sold{border-top:0;padding-top:0;}
+html body .nf102-day .sold summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#15803D;color:#FFFFFF;list-style:none;}
+html body .nf102-day .sold summary::-webkit-details-marker{display:none;}
+html body .nf102-day .sold summary span{color:#FFFFFF;} html body .nf102-day .sold summary em{color:#FFFFFF;opacity:.95;}
+html body .nf102-day .sold summary::after{content:'▾';font-size:13px;color:#FFFFFF;} html body .nf102-day .sold[open] summary::after{content:'▴';}
+html body .nf102-day .sold[open] summary{margin-bottom:6px;}
+/* Cash calendar: person colour on top edge + solid initials; result as a solid chip */
+html body #mhDrawer .cal .day.nf103-pc{background:#FFFFFF !important;border:1.5px solid #E1E8E3 !important;border-top:5px solid var(--pc) !important;box-shadow:none !important;}
+html body #mhDrawer .cal .day.nf103-pc .ini{background:var(--pc) !important;color:#FFFFFF !important;border:0 !important;}
+html body #mhDrawer .cal .day.nf103-pc .nm{color:#0B0F14 !important;}
+html body #mhDrawer .cal .day.nf103-pc .st{display:inline-block;width:fit-content;padding:2px 9px;border-radius:999px;font-size:12.5px !important;font-weight:800 !important;background:#F1F5F2;color:#0B0F14 !important;}
+html body #mhDrawer .cal .day.nf103-pc .st.tg{background:#16A34A !important;color:#FFFFFF !important;}
+html body #mhDrawer .cal .day.nf103-pc .st.tr{background:#DC2626 !important;color:#FFFFFF !important;}
+html body #mhDrawer .cal .day.nf103-pc .st.ty, html body #mhDrawer .cal .day.nf103-pc .st.tb{background:#FACC15 !important;color:#0B0F14 !important;}
+.nf103-leg{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:8px 0 12px;font-size:14.5px;font-weight:700;color:#0B0F14;}
+.nf103-leg b{font-weight:800;} .nf103-leg span{display:inline-flex;align-items:center;gap:7px;} .nf103-leg i{width:14px;height:14px;border-radius:4px;}
+/* Stock: the column-hide minus sits dead centre */
+html body #inventoryTable thead th span[onclick*="hideInvColumn"]{color:transparent !important;position:relative !important;overflow:hidden;}
+html body #inventoryTable thead th span[onclick*="hideInvColumn"]::before{content:'';position:absolute;left:50%;top:50%;width:8px;height:2px;border-radius:1px;background:#0B0F14;transform:translate(-50%,-50%);}
+/* Team activity: headers line up with the rows; tighter, even spacing */
+html body #view-app .nf42-at .nf42-ah, html body #view-app .nf42-at .nf42-ar{display:grid !important;grid-template-columns:minmax(0,2.1fr) minmax(0,1.4fr) 140px 110px !important;column-gap:20px !important;padding-left:18px !important;padding-right:18px !important;align-items:center;}
+html body #view-app .nf42-at .nf42-ah > span:nth-child(-n+2), html body #view-app .nf42-at .nf42-ar > span:nth-child(-n+2){text-align:left !important;justify-self:start !important;}
+html body #view-app .nf42-at .nf42-ah > span:nth-child(n+3), html body #view-app .nf42-at .nf42-ar > span:nth-child(n+3){text-align:center !important;justify-self:center !important;}
+html body #view-app .nf42-at .nf42-day{padding-left:18px !important;}
+@media (max-width:760px){ html body #view-app .nf42-at .nf42-ah{display:none !important;} html body #view-app .nf42-at .nf42-ar{grid-template-columns:minmax(0,1fr) auto !important;row-gap:6px;} }
+/* Deliveries: even spacing, centred Order No. and Where headers, readable money pills */
+html body .nf95-rt-tbl.nf102-rt .th, html body .nf95-rt-tbl.nf102-rt .tr{grid-template-columns:40px minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.7fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr) !important;column-gap:18px !important;}
+html body .nf95-rt-tbl.nf102-rt .th > span:nth-child(5), html body .nf95-rt-tbl.nf102-rt .th > span:nth-child(7), html body .nf95-rt-tbl.nf102-rt .tr > span:nth-child(5), html body .nf95-rt-tbl.nf102-rt .tr > span:nth-child(7){text-align:center !important;justify-self:center !important;}
+html body .nf102-run .left{background:#FFFFFF !important;color:#0B0F14 !important;border:1.5px solid #CFE0D5;}
+html body .nf102-run .bar{background:#FFFFFF !important;border:1px solid #CFE0D5;}
+html body #view-app #mhDrawer .cal .day.nf103-pc.nf103-pc{background:#FFFFFF !important;opacity:1 !important;filter:none !important;}
+html body #view-app #mhDrawer .cal .day.nf103-pc .ini.ini{background:var(--pc) !important;color:#FFFFFF !important;opacity:1 !important;filter:none !important;}
+html body #view-app #mhDrawer .cal .day.nf103-pc *{opacity:1 !important;}
+html body .nf103-dayb .btn-primary, html body .nf102-day .btn-primary{background:#15803D !important;border-color:#15803D !important;color:#FFFFFF !important;}
+html body #view-app #mhDrawer .cal .day.nf103-pc.nf103-pc{border:1.5px solid #E1E8E3 !important;border-top:5px solid var(--pc) !important;box-shadow:none !important;}
