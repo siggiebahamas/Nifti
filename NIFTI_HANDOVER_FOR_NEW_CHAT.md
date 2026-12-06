@@ -1031,3 +1031,13 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - **Today's list colours = urgency:** red = urgent, yellow = waiting on you, green only when done (`nf99Row` wrapper in r103).
 - **Count the cash:** every way into a day opens the small `nf102Day` popup (calendar, "See every item sold", Walk-in sales day panel). The day panel ends with green buttons "Resolve this day" / "See every item sold". The old full sheet (`#mhSheet`) is capped to a centred 860px popup. Calendar: one strong colour per person (top edge + solid initials), white days, solid result chips, "Who counts" legend.
 - **Stock:** column-hide minus drawn centred. **Team activity:** 4-column grid, What/Who left, Kind/Time centred. **Deliveries:** even columns, Order No./Where centred, "still to collect" pill white with black text, empty money bar white.
+
+## 41. Round 104
+- New: dev/src/r104.js + r104.css (loaded by u104_app.py, after u103_app). sw.js cache nifti-app-v104.
+- Today list: nf101List wrapper puts red rows first; legend (Urgent / Waiting on you / Done) injected into nf99TodayHtml; bigger counter; done rows #E3F8EA.
+- Count the cash calendar: nf104Cal rewrites #mhDrawer day cells into status cards (weekday, big date, PIC name, divider, icon + OK/Short/Over/Not counted) and adds .nf104-sum (4 cards: All good/Short/Over/Not counted, "on N days", % of month). nf103CalPaint now calls nf104Cal. Old .nf75-cs pill row hidden. .nf104-sum/.nf104-run added to NF86_CAP_SKIP.
+- Order journey: root cause was nf91TlPaint bailing while the modal was hidden (r91.js). openOrderDetailModal wrapper paints it at once.
+- Every popup close (.sl-x, .nff-x, .nf20-x, .sr-x, #mhSheet .x …) = white circle, red X.
+- Stock: "Restock level" header; arriving pill on two lines (r44.js adds .nf104-eta); restock small text always "N% of total" (r94.js).
+- Deliveries: nf95RunCard redesigned (stops list left, money box right with white-empty bar). Table Qty/Order No./Amount equal and left-aligned.
+- Landing: hero tiles use kit glyphs (nkg-*) in mint tiles; new route glyph; What changes rows rewritten in parallel (icon, title, line, pill .r/.g, no dot), centred larger headers; See it in action restyled (single row of tabs, one clean card).

@@ -18900,6 +18900,59 @@ html body #view-index .r72-sr-row strong{padding:3px 9px;font-size:14px !importa
 .nfL-cta2 .vis{padding:74px 0 !important;}
 .nfL-cta2 .f1{top:12px !important;right:-6px !important;} .nfL-cta2 .f2{bottom:12px !important;left:-4px !important;}
 @media (max-width:900px){ .nfL-cta2 .vis{padding:70px 0 !important;} }
+/* ===== R104 What changes: parallel rows, centred headers, matching pills ===== */
+.nfL-ba{gap:16px !important;}
+.nfL-ba .hd span{justify-content:center !important;padding-left:0 !important;font:800 18px/1 'Plus Jakarta Sans',Inter,sans-serif !important;letter-spacing:.06em !important;}
+.nfL-ba .hd i{width:28px !important;height:28px !important;font-size:14px !important;}
+.nfL-ba .hd .b{color:#C81E1E !important;} .nfL-ba .hd .a{color:#12733A !important;}
+.nfL-ba .bef, .nfL-ba .aft{grid-template-columns:80px minmax(0,1fr) !important;gap:18px !important;padding:22px 24px !important;align-items:center !important;}
+.nfL-ba .bef{background:linear-gradient(110deg,#FFEDEB,#FFF8F7) !important;border:1px solid #F2C7C1 !important;border-right:0 !important;}
+.nfL-ba .aft{background:linear-gradient(110deg,#F4FBF6,#E6F6EC) !important;border:1px solid #C3E6CF !important;border-left:0 !important;}
+.nfL-ba .ar{background:linear-gradient(90deg,#FFF8F7,#F4FBF6) !important;}
+.nfL-ba .bef .ic, .nfL-ba .aft .ic{width:80px !important;height:80px !important;}
+.nfL-ba .bef b, .nfL-ba .aft b{display:block;font:800 18px/1.25 'Plus Jakarta Sans',Inter,sans-serif !important;color:#0B0F14 !important;letter-spacing:-.01em;}
+html body #view-index .nfL-ba .bef p, html body #view-index .nfL-ba .aft p{margin:6px 0 0 !important;font:400 15.5px/1.5 Inter,sans-serif !important;color:#0B0F14 !important;}
+.nfL-ba .pill{display:inline-flex !important;align-items:center;margin:12px 0 0 !important;padding:5px 11px !important;border-radius:8px !important;font:800 14px/1.2 Inter,sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;}
+.nfL-ba .pill::before{content:none !important;display:none !important;}
+.nfL-ba .pill.r{background:#FDD8D4 !important;color:#B42318 !important;} .nfL-ba .pill.g{background:#CDEFD9 !important;color:#12733A !important;}
+.nfL-ba .pain{display:none !important;}
+@media (max-width:760px){
+  .nfL-ba .bef, .nfL-ba .aft{grid-template-columns:60px minmax(0,1fr) !important;padding:16px !important;gap:12px !important;}
+  .nfL-ba .bef{border:1px solid #F2C7C1 !important;border-bottom:0 !important;} .nfL-ba .aft{border:1px solid #C3E6CF !important;border-top:1px dashed #C3E6CF !important;}
+  .nfL-ba .bef .ic, .nfL-ba .aft .ic{width:60px !important;height:60px !important;}
+  .nfL-ba .bef b, .nfL-ba .aft b{font-size:18px !important;}
+}
+/* hero tiles: kit badges */
+.nfL-tiles .ti{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(180deg,#F3FBF6,#E2F4E9);border:1px solid #CFE8D8;}
+.nfL-tiles .ti svg{width:32px !important;height:32px !important;}
+/* ===== R104 See it in action: calmer, cleaner ===== */
+html body #view-index #mkShow .nf20-stabs, html body #view-index .nf20-show .nf20-stabs{display:flex !important;flex-direction:row !important;width:100% !important;flex-wrap:wrap !important;justify-content:center !important;gap:10px !important;max-width:980px !important;margin:26px auto 30px !important;grid-template-columns:none !important;}
+html body #view-index #mkShow .nf20-stabs button, html body #view-index .nf20-show .nf20-stabs button{flex:0 0 auto !important;width:auto !important;min-height:46px !important;height:46px !important;padding:0 20px !important;border-radius:999px !important;border:1px solid #DCE7E0 !important;background:#FFFFFF !important;color:#0B0F14 !important;font:700 15px/1 Inter,sans-serif !important;box-shadow:0 1px 2px rgba(16,24,40,.05) !important;gap:8px !important;}
+html body #view-index #mkShow .nf20-stabs button:not(.on):hover{border-color:#9FD3B2 !important;background:#F3FBF6 !important;}
+html body #view-index #mkShow .nf20-stabs button.on, html body #view-index .nf20-show .nf20-stabs button.on{background:#1C6B45 !important;border-color:#1C6B45 !important;color:#FFFFFF !important;box-shadow:0 10px 22px -12px rgba(28,107,69,.7) !important;}
+html body #view-index #mkShow .nf20-stabs button.on svg, html body #view-index .nf20-show .nf20-stabs button.on svg{stroke:#FFFFFF !important;color:#FFFFFF !important;}
+html body #view-index .nf20-show .nf20-stabs button > i{display:none !important;}
+html body #view-index .nf20-show .nf20-stage{border:0 !important;background:transparent !important;box-shadow:none !important;padding:0 !important;max-width:1100px !important;margin:0 auto !important;}
+html body #view-index .nf20-show .f4-spot.on{display:grid !important;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) !important;gap:44px !important;align-items:center !important;padding:44px 48px !important;border-radius:28px !important;background:#FFFFFF !important;border:1px solid #E4EDE7 !important;box-shadow:0 30px 60px -40px rgba(12,64,32,.35) !important;}
+html body #view-index .nf20-show .f4-spot-t h3{font:900 34px/1.15 Inter,sans-serif !important;letter-spacing:-.02em !important;color:#0B0F14 !important;margin:0 0 12px !important;}
+html body #view-index .nf20-show .f4-spot-t > p{font:400 17.5px/1.55 Inter,sans-serif !important;color:#0B0F14 !important;margin:0 0 20px !important;max-width:460px;}
+html body #view-index .nf20-show .m2-ticks{display:grid !important;gap:12px !important;margin:0 0 24px !important;padding:0 !important;}
+html body #view-index .nf20-show .m2-ticks li{font:600 16px/1.4 Inter,sans-serif !important;color:#0B0F14 !important;}
+html body #view-index .nf20-show .f4-out{border-radius:18px !important;background:#F1FAF4 !important;border:1px solid #CFEAD9 !important;box-shadow:none !important;padding:16px 20px !important;max-width:420px;}
+html body #view-index .nf20-show .f4-art{border-radius:24px !important;padding:30px !important;background:linear-gradient(160deg,#F1FAF4 0%,#E5F4EB 100%) !important;min-height:0 !important;display:grid !important;gap:14px !important;align-content:center !important;}
+html body #view-index .nf20-show .f4-art.blue{background:linear-gradient(160deg,#F1F6FD 0%,#E4EEFB 100%) !important;}
+html body #view-index .nf20-show .f4-art::before, html body #view-index .nf20-show .f4-art::after{display:none !important;}
+html body #view-index .nf20-show .f4-main{border-radius:18px !important;box-shadow:0 18px 40px -26px rgba(12,64,32,.45) !important;border:1px solid #E4EDE7 !important;}
+html body #view-index .nf20-show .f4-pop{position:static !important;transform:none !important;width:auto !important;max-width:none !important;margin:0 !important;inset:auto !important;}
+html body #view-index .nf20-show .f4-pop > *{border-radius:16px !important;box-shadow:0 12px 30px -22px rgba(12,64,32,.45) !important;border:1px solid #E4EDE7 !important;}
+@media (max-width:900px){
+  html body #view-index .nf20-show .f4-spot.on{grid-template-columns:1fr !important;gap:24px !important;padding:22px 16px !important;border-radius:22px !important;}
+  html body #view-index .nf20-show .f4-spot-t h3{font-size:26px !important;}
+  html body #view-index .nf20-show .f4-art{padding:16px !important;}
+  html body #view-index .nf20-show .nf20-stabs button{height:40px !important;min-height:40px !important;padding:0 14px !important;font-size:14px !important;}
+}
+html body #view-index .nf20-show .f4-pop b, html body #view-index .nf20-show .f4-pop strong{font-size:16px !important;line-height:1.3 !important;}
+html body #view-index .nf20-show .f4-pop small, html body #view-index .nf20-show .f4-pop span{color:#0B0F14 !important;}
 
 
 /* ===== Round 101 ===== */
@@ -19187,6 +19240,117 @@ html body .nf103-dayb .btn-primary, html body .nf102-day .btn-primary{background
 html body #view-app #mhDrawer .cal .day.nf103-pc.nf103-pc{border:1.5px solid #E1E8E3 !important;border-top:5px solid var(--pc) !important;box-shadow:none !important;}
 
 
+/* ================= Round 104 ================= */
+/* Today: legend, bigger counter, greener done rows */
+html body .nf104-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 2px;font-size:14px;font-weight:700;color:#0B0F14;}
+html body .nf104-leg span{display:inline-flex;align-items:center;gap:6px;}
+html body .nf104-leg i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+html body .nf104-leg i.r{background:#DC2626;} html body .nf104-leg i.y{background:#F5B800;} html body .nf104-leg i.g{background:#16A34A;}
+html body #view-app #mhHome .nf99-today .pg b, html body #nf99Today .pg b{font-size:24px !important;font-weight:900 !important;letter-spacing:-.01em;color:#0B0F14 !important;}
+html body #view-app #mhHome .nf99-today .nf99-r.ok, html body #nf99Today .nf99-r.ok{background:#E3F8EA !important;border-color:#BFE8CD !important;}
+
+/* Every popup close: white circle, red X */
+html body .sl-x, html body #mhSheet .x, html body #mhDrawer .x, html body .nff-x, html body .nf20-x, html body .sr-x, html body .modal-close, html body .close-btn, html body [aria-label="Close"].x{
+  width:40px !important;height:40px !important;min-width:40px !important;border-radius:50% !important;background:#FFFFFF !important;border:0 !important;color:#DC2626 !important;
+  font-size:18px !important;font-weight:800 !important;line-height:1 !important;display:inline-grid !important;place-items:center !important;padding:0 !important;
+  box-shadow:0 4px 14px rgba(16,24,40,.14),0 1px 3px rgba(16,24,40,.08) !important;cursor:pointer;}
+html body .sl-x svg, html body #mhSheet .x svg, html body .nff-x svg, html body .nf20-x svg, html body .sr-x svg{stroke:#DC2626 !important;color:#DC2626 !important;}
+
+/* Cash breakdown: labels and values closer, bolder values */
+html body .nf30-lines{max-width:560px;margin-left:auto;margin-right:auto;}
+html body .nf30-lines > div{justify-content:space-between;}
+html body .nf30-lines > div > b, html body .nf30-lines > div > span:last-child{font-weight:800 !important;font-size:16px !important;color:#0B0F14;}
+html body .nf30-lines .pos b, html body .nf30-lines .pos span:last-child{color:#15803D !important;} html body .nf30-lines .neg b, html body .nf30-lines .neg span:last-child{color:#C81E1E !important;}
+
+/* Count-the-cash calendar */
+html body #mhDrawer .cal.nf104-cal{gap:10px !important;}
+html body #mhDrawer .cal.nf104-cal .dow{display:none !important;}
+html body #mhDrawer .cal .day.nf104-d{position:relative;display:flex !important;flex-direction:column;align-items:flex-start;gap:3px;min-height:132px;padding:12px 12px 10px !important;border-radius:14px !important;border:1.5px solid #E3E8EF !important;border-top-width:1.5px !important;background:#FFFFFF !important;box-shadow:none !important;text-align:left;overflow:hidden;opacity:1 !important;filter:none !important;}
+html body #mhDrawer .cal .day.nf104-d .wd{font-size:14px;font-weight:700;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .dd{font-size:28px;line-height:1.05;font-weight:900;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .pp{font-size:14px;font-weight:600;color:#0B0F14;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;min-height:2.5em;}
+html body #mhDrawer .cal .day.nf104-d .ln{display:block;width:100%;height:1px;background:#E3E8EF;margin:4px 0 2px;}
+html body #mhDrawer .cal .day.nf104-d .ss{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .ss svg{width:18px;height:18px;flex:none;}
+html body #mhDrawer .cal .day.nf104-d.s-ok{background:#EEF9F1 !important;border-color:#CDEFD9 !important;} html body #mhDrawer .cal .day.nf104-d.s-ok .ss{color:#15803D;}
+html body #mhDrawer .cal .day.nf104-d.s-short{background:#FDECEC !important;border-color:#F6CACA !important;} html body #mhDrawer .cal .day.nf104-d.s-short .ss{color:#B91C1C;}
+html body #mhDrawer .cal .day.nf104-d.s-over{background:#FFF4E0 !important;border-color:#F8DDA8 !important;} html body #mhDrawer .cal .day.nf104-d.s-over .ss{color:#B45309;}
+html body #mhDrawer .cal .day.nf104-d.s-none .ss{color:#0B0F14;font-weight:700;}
+html body #mhDrawer .cal .day.nf104-d.nf104-today{border-color:#2563EB !important;box-shadow:0 0 0 2px rgba(37,99,235,.15) !important;}
+html body #mhDrawer .cal .day.nf104-d .tb{position:absolute;top:10px;right:10px;font-style:normal;font-size:14px;font-weight:800;padding:2px 8px;border-radius:999px;background:#2563EB;color:#FFFFFF;}
+html body .nf104-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 14px;}
+html body .nf104-sum .sc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:8px;align-items:center;padding:14px;border-radius:14px;border:1.5px solid #E3E8EF;background:#FFFFFF;}
+html body .nf104-sum .sc .ic svg{width:30px;height:30px;display:block;}
+html body .nf104-sum .sc .tx{display:grid;}
+html body .nf104-sum .sc .tx b{font-size:16px;font-weight:900;color:#0B0F14;} html body .nf104-sum .sc .tx small{font-size:14px;font-weight:600;color:#0B0F14;}
+html body .nf104-sum .sc .pc{grid-column:1 / -1;display:flex;align-items:baseline;gap:6px;padding-top:8px;border-top:1px solid rgba(15,23,42,.08);}
+html body .nf104-sum .sc .pc b{font-size:24px;font-weight:900;} html body .nf104-sum .sc .pc small{font-size:14px;font-weight:600;color:#0B0F14;}
+html body .nf104-sum .s-ok{background:#EEF9F1;border-color:#CDEFD9;} html body .nf104-sum .s-ok .pc b{color:#15803D;}
+html body .nf104-sum .s-short{background:#FDECEC;border-color:#F6CACA;} html body .nf104-sum .s-short .pc b{color:#B91C1C;}
+html body .nf104-sum .s-over{background:#FFF4E0;border-color:#F8DDA8;} html body .nf104-sum .s-over .pc b{color:#B45309;}
+html body .nf104-sum .s-none{background:#F6F8FA;} html body .nf104-sum .s-none .pc b{color:#334155;}
+@media (max-width:900px){ html body .nf104-sum{grid-template-columns:repeat(2,minmax(0,1fr));} html body #mhDrawer .cal .day.nf104-d{min-height:112px;padding:9px 8px 8px !important;} html body #mhDrawer .cal .day.nf104-d .dd{font-size:24px;} }
+@media (max-width:560px){ html body #mhDrawer .cal.nf104-cal{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} html body #mhDrawer .cal.nf104-cal .day.blank{display:none !important;} }
+
+/* Stock */
+html body #inventoryTable th.nf94-rh em, html body #inventoryTable th.nf94-rh small{display:none !important;}
+html body #inventoryTable .nf-inb:has(.nf104-eta){display:inline-grid !important;grid-template-columns:auto auto;column-gap:7px;row-gap:1px;align-items:center;justify-items:start;white-space:nowrap !important;border-radius:12px !important;padding:6px 12px !important;height:auto !important;line-height:1.2 !important;text-align:left;}
+html body #inventoryTable .nf-inb:has(.nf104-eta) svg{grid-row:1 / 3;align-self:center;}
+html body .nf104-eta{grid-column:2;display:block;font-size:14px;font-weight:800;line-height:1.2;white-space:nowrap;}
+html body #inventoryTable td label:has(input[aria-label^="Restock level"]){white-space:nowrap !important;display:inline-flex !important;align-items:center;gap:6px;}
+html body #inventoryTable th.nf94-rh{white-space:normal !important;line-height:1.2;}
+
+/* New order: recent customers as equal pills */
+html body .nf98-rc{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;}
+html body .nf98-rc > span{grid-column:1 / -1;font-size:14px;font-weight:800;}
+html body .nf98-rc button{width:100%;min-height:40px;padding:6px 10px;justify-content:center;text-align:center;font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body .nf98-rc button:nth-of-type(n+4){display:none !important;}
+
+/* Delivery orders: + centred */
+html body #view-app .nf20-ch > .nf20-new .pl{display:grid !important;place-items:center !important;padding:0 !important;line-height:0 !important;}
+html body #view-app .nf20-ch > .nf20-new .pl svg{display:block;width:16px;height:16px;margin:0;}
+
+/* Team activity: Who / Kind / Time equally spaced */
+html body #view-app .nf42-at .nf42-ah, html body #view-app .nf42-at .nf42-ar{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;column-gap:24px !important;}
+
+/* Deliveries table: Amount same size; Qty / Order No. / Amount equal */
+html body .nf95-rt-tbl.nf102-rt .th, html body .nf95-rt-tbl.nf102-rt .tr{grid-template-columns:40px minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr) !important;}
+html body .nf102-rt .tr .a, html body .nf102-rt .tr .od b{font-size:16px !important;font-weight:700 !important;}
+
+/* Run card */
+html body .nf104-run .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:18px;margin:14px 0;}
+html body .nf104-run .stops{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+html body .nf104-run .stops li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#F6F8FA;}
+html body .nf104-run .stops li i{width:14px;height:14px;border-radius:50%;flex:none;}
+html body .nf104-run .stops li.g{background:#EEF9F1;} html body .nf104-run .stops li.g i{background:#16A34A;}
+html body .nf104-run .stops li.y{background:#FFF8E1;} html body .nf104-run .stops li.y i{background:#F5B800;}
+html body .nf104-run .stops li.r{background:#FDECEC;} html body .nf104-run .stops li.r i{background:#DC2626;}
+html body .nf104-run .stops li b{font-family:inherit !important;font-size:28px;font-weight:900;color:#0B0F14;min-width:22px;}
+html body .nf104-run .stops li span{font-size:16px;font-weight:700;color:#0B0F14;}
+html body .nf104-run .money{padding:16px;border-radius:14px;border:1.5px solid #E3E8EF;background:#FFFFFF;display:grid;gap:12px;align-content:start;}
+html body .nf104-run .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+html body .nf104-run .mh b{font-size:16px;font-weight:900;color:#0B0F14;} html body .nf104-run .mh span{font-size:14px;font-weight:800;color:#15803D;}
+html body .nf104-run .mb{height:12px;border-radius:999px;background:#FFFFFF;border:1.5px solid #CFE0D5;overflow:hidden;}
+html body .nf104-run .mb u{display:block;height:100%;background:#16A34A;border-radius:999px;text-decoration:none;}
+html body .nf104-run .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+html body .nf104-run .ms > div{display:grid;gap:2px;}
+html body .nf104-run .ms i{width:10px;height:10px;border-radius:50%;} html body .nf104-run .ms i.g{background:#16A34A;} html body .nf104-run .ms i.y{background:#F5B800;} html body .nf104-run .ms i.n{background:#334155;}
+html body .nf104-run .ms b{font-size:18px;font-weight:900;color:#0B0F14;} html body .nf104-run .ms small{font-size:14px;font-weight:600;color:#0B0F14;}
+html body .nf104-run .top{display:flex;align-items:center;gap:12px;} html body .nf104-run .top .w{flex:1;min-width:0;}
+html body .nf104-run .cnt{text-align:right;display:grid;} html body .nf104-run .cnt b{font-size:24px;font-weight:900;} html body .nf104-run .cnt b span{font-size:16px;font-weight:700;} html body .nf104-run .cnt small{font-size:14px;font-weight:600;}
+html body .nf104-run .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+@media (max-width:760px){ html body .nf104-run .body{grid-template-columns:1fr;} html body .nf104-run .ms b{font-size:16px;} }
+html body #mhDrawer .cal .day.nf104-d .dn{display:none !important;}
+html body #mhDrawer .nf75-cs{display:none !important;}
+html body .nf104-sum .sc{display:grid !important;}
+html body .nf104-run .cnt b, html body .nf104-run .ms b{font-family:inherit !important;}
+html body .nf104-run .ms > div{grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;}
+html body .nf104-run .ms small{grid-column:2;}
+html body .nf95-rt-tbl.nf102-rt .th > span:nth-child(5), html body .nf95-rt-tbl.nf102-rt .tr > span:nth-child(5){text-align:left !important;justify-self:start !important;justify-content:flex-start !important;}
+html body .nf104-run b, html body .nf104-sum b, html body #mhDrawer .cal .day.nf104-d .dd{font-variant-numeric:normal !important;font-feature-settings:normal !important;}
+@media (max-width:600px){ html body .nf98-rc{gap:6px;} html body .nf98-rc button{white-space:normal !important;overflow:visible;text-overflow:clip;font-size:14px !important;line-height:1.2;min-height:46px;padding:5px 6px !important;border-radius:14px !important;} }
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -19236,12 +19400,12 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
         <li><span class="bi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="m5 16 5-5 4 3 6-7"/><path d="M16 7h4v4"/></svg></span><span class="bt"><b>Know your numbers</b><small>See sales, costs, collections and profit.</small></span><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></li>
       </ul>
       <div class="nfL-tiles">
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 9h6.5l4.6 20.5h20.5l4.2-14.5H13.2" fill="none" stroke="#16A34A" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="38" r="3.6" fill="#16A34A"/><circle cx="34" cy="38" r="3.6" fill="#16A34A"/></svg><b>Orders</b></div>
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 42 13v21L24 44 6 34V13z" fill="#F59E0B"/><path d="M24 4 42 13 24 22 6 13z" fill="#FCD34D"/><path d="M24 22v22L6 34V13z" fill="#FBBF24"/><path d="M14.5 8.6 33 17.8v7.6l-4.4-2.2v-5.2L10.6 10.6z" fill="#FFF7E0"/></svg><b>Stock</b></div>
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="nfLpu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><circle cx="24" cy="24" r="20" fill="url(#nfLpu)"/><path d="M19 34V14h7a5.5 5.5 0 0 1 0 11h-7M15 18.5h18M15 22.5h18" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Utang</b></div>
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="26" width="9" height="16" rx="3" fill="#60A5FA"/><rect x="19.5" y="16" width="9" height="26" rx="3" fill="#3B82F6"/><rect x="32" y="6" width="9" height="36" rx="3" fill="#1D4ED8"/></svg><b>Sales</b></div>
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h17l9 9v29a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#EAF7EF" stroke="#16A34A" stroke-width="3.4" stroke-linejoin="round"/><path d="M29 4v9h9M16 24h16M16 31h16M16 38h10" fill="none" stroke="#16A34A" stroke-width="3.4" stroke-linecap="round"/></svg><b>Reports</b></div>
-        <div class="tl"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M30 4a11 11 0 0 1 11 11c0 8-11 19-11 19S19 23 19 15A11 11 0 0 1 30 4z" fill="#8B5CF6"/><circle cx="30" cy="15" r="4.5" fill="#fff"/><path d="M8 44c4-6 10-3 13-8" fill="none" stroke="#C4B5FD" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="1 6"/><circle cx="9" cy="42" r="4" fill="#A78BFA"/></svg><b>Routes</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-orders"/></svg></span><b>Orders</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-cube"/></svg></span><b>Stock</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-owed"/></svg></span><b>Utang</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-chart"/></svg></span><b>Sales</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-report"/></svg></span><b>Reports</b></div>
+        <div class="tl"><span class="ti"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#nkg-route"/></svg></span><b>Routes</b></div>
       </div>
       <div class="nfL-cta"><a class="nfL-btn p" onclick="navigate('login'); try{ nf20ToSignup(); }catch(e){}">Get Started<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="nfL-btn o" onclick="startDemoOrder()">Try Demo</a></div>
       <p class="nfL-free"><span>✓ Free during beta</span><span>✓ Works on any phone</span><span>✓ Customers don't need an app</span></p>
@@ -19467,8 +19631,8 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
 <symbol id="nk-chart" viewBox="0 0 96 96"><g filter="url(#nkSh)"><circle cx="48" cy="47" r="38" fill="url(#nkBg)"/></g><circle cx="48" cy="47" r="37.3" fill="none" stroke="#CFE6D7" stroke-width="1.4"/><g transform="translate(24 23) scale(2)"><g fill="#D7F2E1" stroke="none"><path d="M4 20h16V9l-5 4-4-3-7 5z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v16h16"/><path d="m7 15 4-4 3 2.5L19.5 8"/><path d="M16 8h3.5v3.5"/></g></g></symbol>
 <symbol id="nkg-report" viewBox="0 0 24 24"><g fill="#D7F2E1" stroke="none"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M8 17v-3M11 17v-5M14 17v-2"/></g></symbol>
 <symbol id="nk-report" viewBox="0 0 96 96"><g filter="url(#nkSh)"><circle cx="48" cy="47" r="38" fill="url(#nkBg)"/></g><circle cx="48" cy="47" r="37.3" fill="none" stroke="#CFE6D7" stroke-width="1.4"/><g transform="translate(24 23) scale(2)"><g fill="#D7F2E1" stroke="none"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v4h4M8 17v-3M11 17v-5M14 17v-2"/></g></g></symbol>
-<symbol id="nkg-route" viewBox="0 0 24 24"><g fill="#D7F2E1" stroke="none"><path d="M12 21s6-5.4 6-10.5A6 6 0 0 0 6 10.5C6 15.6 12 21 12 21z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.4 6-10.5A6 6 0 0 0 6 10.5C6 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></g></symbol>
-<symbol id="nk-route" viewBox="0 0 96 96"><g filter="url(#nkSh)"><circle cx="48" cy="47" r="38" fill="url(#nkBg)"/></g><circle cx="48" cy="47" r="37.3" fill="none" stroke="#CFE6D7" stroke-width="1.4"/><g transform="translate(24 23) scale(2)"><g fill="#D7F2E1" stroke="none"><path d="M12 21s6-5.4 6-10.5A6 6 0 0 0 6 10.5C6 15.6 12 21 12 21z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s6-5.4 6-10.5A6 6 0 0 0 6 10.5C6 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/></g></g></symbol>
+<symbol id="nkg-route" viewBox="0 0 24 24"><g fill="#D7F2E1" stroke="none"><path d="M17 13s4-3.6 4-7a4 4 0 0 0-8 0c0 3.4 4 7 4 7z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13s4-3.6 4-7a4 4 0 0 0-8 0c0 3.4 4 7 4 7z"/><circle cx="17" cy="6" r="1.4"/><circle cx="5.5" cy="18.5" r="2.5"/><path d="M8 18.5h5.5a3 3 0 0 0 0-6H11" stroke-dasharray="2 2.4"/></g></symbol>
+<symbol id="nk-route" viewBox="0 0 96 96"><g filter="url(#nkSh)"><circle cx="48" cy="47" r="38" fill="url(#nkBg)"/></g><circle cx="48" cy="47" r="37.3" fill="none" stroke="#CFE6D7" stroke-width="1.4"/><g transform="translate(24 23) scale(2)"><g fill="#D7F2E1" stroke="none"><path d="M17 13s4-3.6 4-7a4 4 0 0 0-8 0c0 3.4 4 7 4 7z"/></g><g fill="none" stroke="#14532D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M17 13s4-3.6 4-7a4 4 0 0 0-8 0c0 3.4 4 7 4 7z"/><circle cx="17" cy="6" r="1.4"/><circle cx="5.5" cy="18.5" r="2.5"/><path d="M8 18.5h5.5a3 3 0 0 0 0-6H11" stroke-dasharray="2 2.4"/></g></g></symbol>
 <symbol id="nkg-chats" viewBox="0 0 24 24"><g fill="#FDE1DE" stroke="none"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g><g fill="none" stroke="#9F1D1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L17 18h-4"/><path d="M6 9.5h7"/></g></symbol>
 <symbol id="nk-chats" viewBox="0 0 96 96"><g filter="url(#nkSh)"><circle cx="48" cy="47" r="38" fill="url(#nkBgR)"/></g><circle cx="48" cy="47" r="37.3" fill="none" stroke="#F4D3CF" stroke-width="1.4"/><g transform="translate(24 23) scale(2)"><g fill="#FDE1DE" stroke="none"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g><g fill="none" stroke="#9F1D1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H9l-4 3v-3H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M19 9h1a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2v2.5L17 18h-4"/><path d="M6 9.5h7"/></g></g></symbol>
 <symbol id="nkg-notebook" viewBox="0 0 24 24"><g fill="#FDE1DE" stroke="none"><rect x="5" y="3" width="13" height="18" rx="2"/></g><g fill="none" stroke="#9F1D1D" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="13" height="18" rx="2"/><path d="M3.5 7h3M3.5 12h3M3.5 17h3"/><path d="M10 9.3a1.9 1.9 0 1 1 2.6 1.8c-.5.2-.8.6-.8 1.1v.4M11.8 15.4h.01"/></g></symbol>
@@ -19483,10 +19647,10 @@ html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}
     <div class="nfL-head"><span class="nfL-tag">WHAT CHANGES FOR YOU</span><h2 id="nfLch"><svg class="sp lf" aria-hidden="true"><use href="#nfiSpk"/></svg>One clear view. <span>Fewer loose ends.</span></h2></div>
     <div class="nfL-ba">
       <div class="hd"><span class="b"><i>✕</i>Today</span><span></span><span class="a"><i>✓</i>With Nifti</span></div>
-      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-chats"/></svg><div><b>Orders scattered across Viber, texts and a notebook</b><span class="pain">Missed orders</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-orders"/></svg><div><b>Every order in one list</b><p>Each one with its status, so nothing slips.</p><span class="pill">Keep orders moving</span></div></div></div>
-      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-notebook"/></svg><div><b>"Magkano na nga utang ko?" every single week</b><span class="pain">Awkward follow-ups</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-owed"/></svg><div><b>Every peso owed, on one screen</b><p>Days late beside each name. Remind in one tap.</p><span class="pill">Stay on top of cash</span></div></div></div>
-      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-shelf"/></svg><div><b>Out of stock the moment a customer asks</b><span class="pain">Lost sales</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-stock"/></svg><div><b>A warning days before</b><p>Based on how fast each item really sells.</p><span class="pill">Protect the flow</span></div></div></div>
-      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-tag"/></svg><div><b>No idea who changed a price or a count</b><span class="pain">No accountability</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-log"/></svg><div><b>Every change has a name</b><p>Staff see only the pages you allow.</p><span class="pill">Run with confidence</span></div></div></div>
+      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-chats"/></svg><div><b>Orders lost in chats</b><p>Viber, texts, a notebook. Something slips.</p><span class="pill r">Missed orders</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-orders"/></svg><div><b>Every order in one list</b><p>Each one with its status, so nothing slips.</p><span class="pill g">Orders on track</span></div></div></div>
+      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-notebook"/></svg><div><b>&ldquo;Magkano na ba?&rdquo; every week</b><p>You chase. They forget. No real number.</p><span class="pill r">Awkward follow-ups</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-owed"/></svg><div><b>Every peso owed, on one screen</b><p>Days late beside each name. Remind in one tap.</p><span class="pill g">Cash comes in</span></div></div></div>
+      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-shelf"/></svg><div><b>Empty shelf, angry buyer</b><p>You find out when a customer asks.</p><span class="pill r">Lost sales</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-stock"/></svg><div><b>A warning days before</b><p>Based on how fast each item really sells.</p><span class="pill g">Shelves stay full</span></div></div></div>
+      <div class="row"><div class="bef"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-tag"/></svg><div><b>Who changed this?</b><p>Prices and counts move with no name attached.</p><span class="pill r">No accountability</span></div></div><div class="ar"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></div><div class="aft"><svg class="ic" viewBox="5 3 86 86" aria-hidden="true"><use href="#nk-log"/></svg><div><b>Every change has a name</b><p>Staff see only the pages you allow.</p><span class="pill g">Clear ownership</span></div></div></div>
     </div>
   </div>
 </section>
@@ -49075,8 +49239,10 @@ function nf44Stock(page){
   page.querySelectorAll('#inventoryTable .nf-inb').forEach(pill => {
     const small = pill.parentElement.querySelector('.nf-inb-d'); if(!small) return;
     const q = (pill.textContent.match(/([\d,]+)\s+on the way/i) || [])[1], d = (small.textContent.match(/(?:due|arriv\w*)\s+(.+)$/i) || [])[1];
-    if(!q) return; const t = d ? `${q} arriving ${d.trim()}` : `${q} on the way`;
+    if(!q) return; const t = d ? `${q} arriving` : `${q} on the way`;
     const n = [...pill.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if(n && n.textContent !== t) n.textContent = t;
+    // R104: the date sits on its own line under the quantity
+    let eta = pill.querySelector('.nf104-eta'); const dd = d ? d.trim() : ''; if(dd){ if(!eta){ eta = document.createElement('small'); eta.className = 'nf104-eta'; pill.appendChild(eta); } if(eta.textContent !== dd) eta.textContent = dd; } else if(eta) eta.remove();
     small.classList.add('nf44-hid');
   });
 }
@@ -58917,7 +59083,7 @@ function nf86PrLive(i){ const l = PRF.lines[i]; const e = document.getElementByI
 function nf86PrPay(){ const op = window.prompt; window.prompt = () => PRF.payFrom || 'cash'; try{ return prSave(true); } finally { setTimeout(() => { window.prompt = op; }, 0); } }
 
 /* ---------- Demo: never more than 3 examples in a list, picked to show different kinds; the rest behind "See all" ---------- */
-const NF86_CAP_SKIP = 'nav, header, #nf99Today, .sidebar, #bottomNav, [role=tablist], select, form, .nf82-where, .tls, .tls3, .sl-tiles, .nf74-ots, .nf86-who .cols, .stk, .nf75-board > *, .nf85-sum, .nf43-pills, .chip-filter, .pl-grp, .nf78-col, .nf81-ct, .nft-side, .nf45-months, .nf49-cards, .nfo-card, #page-settings, .lane-row, .hdr, .ob, .board, .sr-list, .nf77-ng, .msg-composer, .msg-thread-head, .nf86-route, .nf85-qa, .nf86-route, .nf33-tabs, .sr-k4, .nfo-key, .nums, .qk, .seg, .nf85-chips, .nf86-when, .nf85-tl, .msg-thread-body, #threadBody, .nf39-fold, .nf45-futiles, svg, .pl, .pl-list, .lg-pl, .nf72-pl, .nf86-prf, .nf85-pcx .nf75-pcl, .nf26-side, .nf75-days, .nf75-aud, .nf76-aud, .rt-seg, .nf25-tw thead, .sl-modal, .share-modal-backdrop, #mhSheet, .nff, .nf84-fxw, .nf86-tp, .cal, [class*="calendar"], .nf75-cs, .nf30-cal, .ow-grid, .board-cols, .hm-tiles';
+const NF86_CAP_SKIP = 'nav, header, #nf99Today, .nf104-sum, .nf104-run, .sidebar, #bottomNav, [role=tablist], select, form, .nf82-where, .tls, .tls3, .sl-tiles, .nf74-ots, .nf86-who .cols, .stk, .nf75-board > *, .nf85-sum, .nf43-pills, .chip-filter, .pl-grp, .nf78-col, .nf81-ct, .nft-side, .nf45-months, .nf49-cards, .nfo-card, #page-settings, .lane-row, .hdr, .ob, .board, .sr-list, .nf77-ng, .msg-composer, .msg-thread-head, .nf86-route, .nf85-qa, .nf86-route, .nf33-tabs, .sr-k4, .nfo-key, .nums, .qk, .seg, .nf85-chips, .nf86-when, .nf85-tl, .msg-thread-body, #threadBody, .nf39-fold, .nf45-futiles, svg, .pl, .pl-list, .lg-pl, .nf72-pl, .nf86-prf, .nf85-pcx .nf75-pcl, .nf26-side, .nf75-days, .nf75-aud, .nf76-aud, .rt-seg, .nf25-tw thead, .sl-modal, .share-modal-backdrop, #mhSheet, .nff, .nf84-fxw, .nf86-tp, .cal, [class*="calendar"], .nf75-cs, .nf30-cal, .ow-grid, .board-cols, .hm-tiles';
 function nf86Sig(e){ return e.tagName + '.' + (String(e.className || '').trim().split(/\s+/)[0] || ''); }
 function nf86Variant(e, sig){ const base = sig.split('.')[1]; return String(e.className || '').split(/\s+/).filter(c => c && c !== base && !/^(open|active|on|nf86|nf26-rowoff)/.test(c)).sort().join(' '); }
 function nf86CapOne(c){
@@ -60455,7 +60621,7 @@ function nf91TlHtml(o, sell){
     ${o._undoSnapshot ? `<button type="button" class="nf91-tlb" onclick="nf89PoUndo()">↩ Undo the last step${o._undoLabel ? ': ' + nf90E(o._undoLabel) : ''}</button>` : ''}
     <p class="nf91-tln">Tap a step to see what happened, when, and who did it.</p>`; }
 function nf91TlToggle(id, k){ const key = id + ':' + k, o = getPO(id); if(!o) return; const cur = NF91T.open[key] != null ? NF91T.open[key] : (nffStepOf(o, NFF.sell) === k); NF91T.open[key] = !cur; nf91TlPaint(true); }
-function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal'); if(!m || m.classList.contains('hidden')) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
+function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal'); if(!m) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
   let split = sh.querySelector('.nf91-split'); const body = sh.querySelector('#nffBody');
   if(!split && body){ split = document.createElement('div'); split.className = 'nf91-split'; body.before(split); split.appendChild(body); const a = document.createElement('aside'); a.className = 'nf91-tlp'; a.setAttribute('aria-label', 'Order journey'); split.appendChild(a); sh.classList.add('nf91-on'); force = true; }
   const a = split && split.querySelector('.nf91-tlp'); if(!a) return; const k = nffKey(o) + '|' + JSON.stringify(NF91T.open) + '|' + (o._undoSnapshot ? 1 : 0) + '|' + (o.history || []).length;
@@ -61139,7 +61305,7 @@ function nf94StockTable(){ const pg = document.getElementById('page-inventory'),
     if(tr.querySelector('.nf94-rc')) return; const it = inventoryData.find(i => tr.textContent.includes(i.name)); if(!it) return;
     const fill = tr.querySelector('.bar-wrap'); if(fill && !fill.querySelector('.nf94-ln')){ fill.style.position = 'relative'; const u = document.createElement('u'); u.className = 'nf94-ln'; u.style.left = nf94Line(it).toFixed(1) + '%'; fill.appendChild(u); }
     const cells = [...tr.children], st = cells.find(td => td.querySelector('.status-pill-icon, [class*="pill"]')) || cells[2]; const td = document.createElement('td'); td.className = 'nf94-rc';
-    const own = cust[it.code] != null; td.innerHTML = `<label><input type="number" min="0" inputmode="numeric" value="${nf94Rop(it)}" aria-label="Restock level for ${nf94E(it.name)}" onchange="nf94SetRestock('${it.code}', this.value)"> ${nf94E(it.unit || 'pcs')}</label><small>${own ? `your number · <button type="button" onclick="nf94SetRestock('${it.code}', '')">use ${P.red}%</button>` : `${P.red}% of ${nf94Full(it)}`}</small>`;
+    const own = cust[it.code] != null; td.innerHTML = `<label><input type="number" min="0" inputmode="numeric" value="${nf94Rop(it)}" aria-label="Restock level for ${nf94E(it.name)}" onchange="nf94SetRestock('${it.code}', this.value)"> ${nf94E(it.unit || 'pcs')}</label><small>${P.red}% of ${nf94Full(it)}</small>`;
     tr.insertBefore(td, st ? st.nextSibling : null); }); }
 (function(){ const b = renderInventoryTable; renderInventoryTable = function(){ const x = b.apply(this, arguments); try{ nf94StockTable(); }catch(e){ console.warn('nf94 stock', e); } return x; }; window.renderInventoryTable = renderInventoryTable; })();
 /* demo: three items with shelves up to 80–90 — one red, one yellow, one green */
@@ -64079,7 +64245,7 @@ try{ NF45_AFTER.push(() => { try{ nf101StockTidy(); }catch(e){} }); }catch(e){}
 function nf101NewBtns(){
   document.querySelectorAll('#view-app .app-page.active .nf20-ch > .nf20-new').forEach(b => { const cust = /nfoNew\(true/.test(b.getAttribute('onclick') || '');
     const want = cust ? 'New customer order' : 'New supplier order'; if(b.dataset.nf101 === want) return;
-    b.innerHTML = `<span class="pl" aria-hidden="true">+</span>${want}`; b.dataset.nf101 = want; b.setAttribute('aria-label', want); });
+    b.innerHTML = `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>${want}`; b.dataset.nf101 = want; b.setAttribute('aria-label', want); });
 }
 try{ NF45_AFTER.push(() => { try{ nf101NewBtns(); }catch(e){} }); }catch(e){}
 
@@ -64430,6 +64596,69 @@ function nf103CalPaint(){
 }
 try{ NF45_AFTER.push(() => { try{ nf103CalPaint(); }catch(e){} }); }catch(e){}
 try{ const _cm = mhCalMove; mhCalMove = function(){ const r = _cm.apply(this, arguments); try{ nf103CalPaint(); }catch(e){} return r; }; window.mhCalMove = mhCalMove; }catch(e){}
+
+/* ================= Round 104 ================= */
+/* ---------- 1. Today's list: red rows together, then yellow; legend; bigger "x of y done" ---------- */
+try{ const _l = nf101List; nf101List = function(){ const rows = _l.apply(this, arguments);
+  const g = r => r.x.tone === 'r' ? 0 : 1; return rows.map((r, i) => [r, i]).sort((a, b) => g(a[0]) - g(b[0]) || a[1] - b[1]).map(z => z[0]); }; }catch(e){}
+try{ const _h = nf99TodayHtml; nf99TodayHtml = function(){ const h = _h.apply(this, arguments);
+  const leg = '<div class="nf104-leg"><span><i class="r"></i>Urgent</span><span><i class="y"></i>Waiting on you</span><span><i class="g"></i>Done</span></div>';
+  return h.replace('</p></div>', '</p>' + leg + '</div>'); }; }catch(e){}
+
+/* ---------- 2. Count the cash calendar: status cards like the founder's sample ---------- */
+const NF104_WD = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const NF104_IC = {
+  ok: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#16A34A"/><path d="m7.5 12.3 3 3 6-6.6" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  short: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#DC2626"/><path d="M12 7v6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17" r="1.5" fill="#fff"/></svg>',
+  over: '<svg viewBox="0 0 24 24"><path d="M12 3 22 20H2z" fill="#F59E0B" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17" r="1.4" fill="#fff"/></svg>',
+  none: '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="#475569"/><path d="M3.5 9.5h17" stroke="#fff" stroke-width="1.6"/><path d="M8 3v4M16 3v4" stroke="#475569" stroke-width="2.2" stroke-linecap="round"/><g fill="#fff"><circle cx="8" cy="13" r="1.1"/><circle cx="12" cy="13" r="1.1"/><circle cx="16" cy="13" r="1.1"/><circle cx="8" cy="16.5" r="1.1"/><circle cx="12" cy="16.5" r="1.1"/></g></svg>'};
+function nf104Cal(){
+  document.querySelectorAll('#mhDrawer').forEach(dr => { const cal = dr.querySelector('.cal'); if(!cal || typeof MH === 'undefined') return;
+    const y = MH.cal.y, m = MH.cal.m; let by = {}; try{ by = mhCounts(); }catch(e){}
+    cal.classList.add('nf104-cal');
+    cal.querySelectorAll('.day:not(.blank)').forEach(d => { if(d.dataset.nf104) return;
+      const dnEl = d.querySelector('.dn'); const dn = Number(((dnEl || {}).textContent || '').trim().split(/\s/)[0]) || 0; if(!dn) return;
+      const k = y + '-' + String(m).padStart(2, '0') + '-' + String(dn).padStart(2, '0'), wd = NF104_WD[new Date(k + 'T00:00:00').getDay()];
+      const nm = d.querySelector('.nm'), ini = nm && nm.querySelector('.ini'); const name = nm ? (nm.textContent || '').replace(ini ? ini.textContent : '', '').trim() : '';
+      const c = by[k]; let st = 'none', lab = k === APP_TODAY ? 'To count' : k > APP_TODAY ? 'Not yet' : 'Not counted';
+      if(c){ st = Math.abs(c.diff) < 0.5 ? 'ok' : c.diff < 0 ? 'short' : 'over'; lab = st === 'ok' ? 'OK' : st === 'short' ? 'Short' : 'Over'; }
+      d.classList.add('nf104-d', 's-' + st); if(k === APP_TODAY) d.classList.add('nf104-today');
+      d.innerHTML = `${k === APP_TODAY ? '<em class="tb">Today</em>' : ''}<span class="dn" hidden>${dn}</span><span class="wd">${wd}</span><b class="dd">${dn}</b><span class="pp" title="${nf102E(name)}">${nf102E(name || '—')}</span><i class="ln"></i><span class="ss">${NF104_IC[st]}${lab}</span>`;
+      d.dataset.nf104 = '1'; });
+    // summary cards above the calendar
+    const mo = y + '-' + String(m).padStart(2, '0'), dim = new Date(y, m, 0).getDate();
+    const days = []; for(let i = 1; i <= dim; i++){ const k = mo + '-' + String(i).padStart(2, '0'); if(k <= APP_TODAY) days.push(k); }
+    const ok = days.filter(k => by[k] && Math.abs(by[k].diff) < 0.5).length, sh = days.filter(k => by[k] && by[k].diff <= -0.5).length, ov = days.filter(k => by[k] && by[k].diff >= 0.5).length, nc = days.filter(k => !by[k] && k < APP_TODAY).length;
+    const n = Math.max(1, days.length), pc = v => Math.round(v / n * 100) + '%', dl = v => `on ${v} day${v === 1 ? '' : 's'}`;
+    const html = [['ok', 'All good', ok], ['short', 'Short', sh], ['over', 'Over', ov], ['none', 'Not counted', nc]].map(([c, t, v]) => `<div class="sc s-${c}"><span class="ic">${NF104_IC[c]}</span><span class="tx"><b>${t}</b><small>${dl(v)}</small></span><span class="pc"><b>${pc(v)}</b><small>of the month so far</small></span></div>`).join('');
+    let sum = dr.querySelector('.nf104-sum'); if(!sum){ sum = document.createElement('div'); sum.className = 'nf104-sum'; const head = dr.querySelector('.calhead'); if(head) head.after(sum); else cal.before(sum); }
+    if(sum.dataset.k !== html){ sum.dataset.k = html; sum.innerHTML = html; }
+    const leg = dr.querySelector('.nf103-leg'); if(leg) leg.remove(); });
+}
+try{ nf103CalPaint = function(){ try{ nf104Cal(); }catch(e){} }; }catch(e){}
+try{ NF45_AFTER.push(() => { try{ nf104Cal(); }catch(e){} }); }catch(e){}
+setInterval(() => { try{ if(document.querySelector('#mhDrawer .cal .day:not(.blank):not([data-nf104])')) nf104Cal(); }catch(e){} }, 700);
+
+/* ---------- 3. Order popup: the journey paints the moment the popup opens ---------- */
+try{ const _o = openOrderDetailModal; openOrderDetailModal = function(){ const r = _o.apply(this, arguments); try{ nf91TlPaint(true); }catch(e){} requestAnimationFrame(() => { try{ nf91TlPaint(true); }catch(e){} }); return r; }; window.openOrderDetailModal = openOrderDetailModal; }catch(e){}
+
+/* ---------- 4. Stock: "Restock level" header ---------- */
+function nf104Stock(){ const th = document.querySelector('#page-inventory.active #inventoryTable th.nf94-rh'); if(th && th.textContent.trim() !== 'Restock level') th.textContent = 'Restock level'; }
+try{ NF45_AFTER.push(() => { try{ nf104Stock(); }catch(e){} }); }catch(e){}
+
+/* ---------- 5. Deliveries run card: stops as a big list on the left, money on the right ---------- */
+try{ nf95RunCard = function(r){
+  const t = routeTotals(r), ss = (r.stops || []).map(s => nfStopState(r, s)), d = ss.filter(x => x === 'done').length, f = ss.filter(x => x === 'fail').length, p = ss.length - d - f;
+  const out = Math.max(0, t.due - t.got), pc = t.due ? Math.min(100, Math.round(t.got / t.due * 100)) : 0;
+  const chip = r.status === 'done' ? ['g', 'Finished'] : r.status === 'on_road' ? ['b', 'On the road'] : ['n', 'Planned'];
+  const canRemit = t.n && t.done === t.n && (t.cash > 0 || t.cheque > 0) && !r.remit, hasMap = (r.stops || []).some(s => s.address), first = String(r.driver_name || 'rider').split(' ')[0];
+  return `<div class="nf102-run nf104-run"><div class="top"><span class="av">${nf95DE(nf75Ini(r.driver_name))}</span><div class="w"><b>${nf95DE(r.driver_name || 'No rider yet')}${r.vehicle ? `<small> · ${nf95DE(r.vehicle)}</small>` : ''}</b><em class="nf45-chipk t-${chip[0]}">${chip[1]}</em></div>
+      <div class="cnt"><b>${d}<span> of ${ss.length}</span></b><small>stops done</small></div></div>
+    <div class="body"><ul class="stops"><li class="g"><i></i><b>${d}</b><span>done</span></li><li class="y"><i></i><b>${p}</b><span>to go</span></li><li class="r"><i></i><b>${f}</b><span>couldn't do</span></li></ul>
+      <div class="money">${t.due > 0 ? `<div class="mh"><b>Money to collect</b><span>${pc}% collected</span></div>
+        <div class="mb"><u class="g" style="width:${pc}%"></u></div>
+        <div class="ms"><div><i class="g"></i><b>${nfP(t.got)}</b><small>Collected</small></div><div><i class="y"></i><b>${nfP(out)}</b><small>Outstanding</small></div><div><i class="n"></i><b>${nfP(t.due)}</b><small>Total due</small></div></div>` : `<div class="mh"><b>Nothing to collect on this run</b></div>`}</div></div>
+    <div class="acts">${canRemit ? `<button type="button" class="btn btn-primary" onclick="nf45RemitOpen('${r.id}')">Count the cash ${nf95DE(first)} hands over</button>` : ''}${hasMap ? `<button type="button" class="btn btn-outline" onclick="nf96RunMap('${r.id}')">Map of stops</button>` : ''}<button type="button" class="btn btn-outline" onclick="nf95RunOpen('${r.id}')">Every stop ›</button></div></div>`; }; window.nf95RunCard = nf95RunCard; }catch(e){}
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());

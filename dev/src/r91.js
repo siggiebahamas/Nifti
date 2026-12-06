@@ -225,7 +225,7 @@ function nf91TlHtml(o, sell){
     ${o._undoSnapshot ? `<button type="button" class="nf91-tlb" onclick="nf89PoUndo()">↩ Undo the last step${o._undoLabel ? ': ' + nf90E(o._undoLabel) : ''}</button>` : ''}
     <p class="nf91-tln">Tap a step to see what happened, when, and who did it.</p>`; }
 function nf91TlToggle(id, k){ const key = id + ':' + k, o = getPO(id); if(!o) return; const cur = NF91T.open[key] != null ? NF91T.open[key] : (nffStepOf(o, NFF.sell) === k); NF91T.open[key] = !cur; nf91TlPaint(true); }
-function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal'); if(!m || m.classList.contains('hidden')) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
+function nf91TlPaint(force){ const m = document.getElementById('orderDetailModal'); if(!m) return; const sh = m.querySelector('.nff'); if(!sh) return; const o = getPO(NFF.id); if(!o) return;
   let split = sh.querySelector('.nf91-split'); const body = sh.querySelector('#nffBody');
   if(!split && body){ split = document.createElement('div'); split.className = 'nf91-split'; body.before(split); split.appendChild(body); const a = document.createElement('aside'); a.className = 'nf91-tlp'; a.setAttribute('aria-label', 'Order journey'); split.appendChild(a); sh.classList.add('nf91-on'); force = true; }
   const a = split && split.querySelector('.nf91-tlp'); if(!a) return; const k = nffKey(o) + '|' + JSON.stringify(NF91T.open) + '|' + (o._undoSnapshot ? 1 : 0) + '|' + (o.history || []).length;

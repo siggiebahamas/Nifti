@@ -248,3 +248,56 @@ html body #view-index .r72-sr-row strong{padding:3px 9px;font-size:14px !importa
 .nfL-cta2 .vis{padding:74px 0 !important;}
 .nfL-cta2 .f1{top:12px !important;right:-6px !important;} .nfL-cta2 .f2{bottom:12px !important;left:-4px !important;}
 @media (max-width:900px){ .nfL-cta2 .vis{padding:70px 0 !important;} }
+/* ===== R104 What changes: parallel rows, centred headers, matching pills ===== */
+.nfL-ba{gap:16px !important;}
+.nfL-ba .hd span{justify-content:center !important;padding-left:0 !important;font:800 20px/1 'Plus Jakarta Sans',Inter,sans-serif !important;letter-spacing:.06em !important;}
+.nfL-ba .hd i{width:28px !important;height:28px !important;font-size:14px !important;}
+.nfL-ba .hd .b{color:#C81E1E !important;} .nfL-ba .hd .a{color:#12733A !important;}
+.nfL-ba .bef, .nfL-ba .aft{grid-template-columns:80px minmax(0,1fr) !important;gap:18px !important;padding:22px 24px !important;align-items:center !important;}
+.nfL-ba .bef{background:linear-gradient(110deg,#FFEDEB,#FFF8F7) !important;border:1px solid #F2C7C1 !important;border-right:0 !important;}
+.nfL-ba .aft{background:linear-gradient(110deg,#F4FBF6,#E6F6EC) !important;border:1px solid #C3E6CF !important;border-left:0 !important;}
+.nfL-ba .ar{background:linear-gradient(90deg,#FFF8F7,#F4FBF6) !important;}
+.nfL-ba .bef .ic, .nfL-ba .aft .ic{width:80px !important;height:80px !important;}
+.nfL-ba .bef b, .nfL-ba .aft b{display:block;font:800 20px/1.25 'Plus Jakarta Sans',Inter,sans-serif !important;color:#0B0F14 !important;letter-spacing:-.01em;}
+html body #view-index .nfL-ba .bef p, html body #view-index .nfL-ba .aft p{margin:6px 0 0 !important;font:400 15.5px/1.5 Inter,sans-serif !important;color:#0B0F14 !important;}
+.nfL-ba .pill{display:inline-flex !important;align-items:center;margin:12px 0 0 !important;padding:5px 11px !important;border-radius:8px !important;font:800 11.5px/1.2 Inter,sans-serif !important;letter-spacing:.06em !important;text-transform:uppercase;}
+.nfL-ba .pill::before{content:none !important;display:none !important;}
+.nfL-ba .pill.r{background:#FDD8D4 !important;color:#B42318 !important;} .nfL-ba .pill.g{background:#CDEFD9 !important;color:#12733A !important;}
+.nfL-ba .pain{display:none !important;}
+@media (max-width:760px){
+  .nfL-ba .bef, .nfL-ba .aft{grid-template-columns:60px minmax(0,1fr) !important;padding:16px !important;gap:12px !important;}
+  .nfL-ba .bef{border:1px solid #F2C7C1 !important;border-bottom:0 !important;} .nfL-ba .aft{border:1px solid #C3E6CF !important;border-top:1px dashed #C3E6CF !important;}
+  .nfL-ba .bef .ic, .nfL-ba .aft .ic{width:60px !important;height:60px !important;}
+  .nfL-ba .bef b, .nfL-ba .aft b{font-size:17px !important;}
+}
+/* hero tiles: kit badges */
+.nfL-tiles .ti{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:linear-gradient(180deg,#F3FBF6,#E2F4E9);border:1px solid #CFE8D8;}
+.nfL-tiles .ti svg{width:32px !important;height:32px !important;}
+/* ===== R104 See it in action: calmer, cleaner ===== */
+html body #view-index #mkShow .nf20-stabs, html body #view-index .nf20-show .nf20-stabs{display:flex !important;flex-direction:row !important;width:100% !important;flex-wrap:wrap !important;justify-content:center !important;gap:10px !important;max-width:980px !important;margin:26px auto 30px !important;grid-template-columns:none !important;}
+html body #view-index #mkShow .nf20-stabs button, html body #view-index .nf20-show .nf20-stabs button{flex:0 0 auto !important;width:auto !important;min-height:46px !important;height:46px !important;padding:0 20px !important;border-radius:999px !important;border:1px solid #DCE7E0 !important;background:#FFFFFF !important;color:#0B0F14 !important;font:700 15px/1 Inter,sans-serif !important;box-shadow:0 1px 2px rgba(16,24,40,.05) !important;gap:8px !important;}
+html body #view-index #mkShow .nf20-stabs button:not(.on):hover{border-color:#9FD3B2 !important;background:#F3FBF6 !important;}
+html body #view-index #mkShow .nf20-stabs button.on, html body #view-index .nf20-show .nf20-stabs button.on{background:#1C6B45 !important;border-color:#1C6B45 !important;color:#FFFFFF !important;box-shadow:0 10px 22px -12px rgba(28,107,69,.7) !important;}
+html body #view-index #mkShow .nf20-stabs button.on svg, html body #view-index .nf20-show .nf20-stabs button.on svg{stroke:#FFFFFF !important;color:#FFFFFF !important;}
+html body #view-index .nf20-show .nf20-stabs button > i{display:none !important;}
+html body #view-index .nf20-show .nf20-stage{border:0 !important;background:transparent !important;box-shadow:none !important;padding:0 !important;max-width:1100px !important;margin:0 auto !important;}
+html body #view-index .nf20-show .f4-spot.on{display:grid !important;grid-template-columns:minmax(0,.9fr) minmax(0,1.15fr) !important;gap:44px !important;align-items:center !important;padding:44px 48px !important;border-radius:28px !important;background:#FFFFFF !important;border:1px solid #E4EDE7 !important;box-shadow:0 30px 60px -40px rgba(12,64,32,.35) !important;}
+html body #view-index .nf20-show .f4-spot-t h3{font:900 34px/1.15 Inter,sans-serif !important;letter-spacing:-.02em !important;color:#0B0F14 !important;margin:0 0 12px !important;}
+html body #view-index .nf20-show .f4-spot-t > p{font:400 17.5px/1.55 Inter,sans-serif !important;color:#0B0F14 !important;margin:0 0 20px !important;max-width:460px;}
+html body #view-index .nf20-show .m2-ticks{display:grid !important;gap:12px !important;margin:0 0 24px !important;padding:0 !important;}
+html body #view-index .nf20-show .m2-ticks li{font:600 16px/1.4 Inter,sans-serif !important;color:#0B0F14 !important;}
+html body #view-index .nf20-show .f4-out{border-radius:18px !important;background:#F1FAF4 !important;border:1px solid #CFEAD9 !important;box-shadow:none !important;padding:16px 20px !important;max-width:420px;}
+html body #view-index .nf20-show .f4-art{border-radius:24px !important;padding:30px !important;background:linear-gradient(160deg,#F1FAF4 0%,#E5F4EB 100%) !important;min-height:0 !important;display:grid !important;gap:14px !important;align-content:center !important;}
+html body #view-index .nf20-show .f4-art.blue{background:linear-gradient(160deg,#F1F6FD 0%,#E4EEFB 100%) !important;}
+html body #view-index .nf20-show .f4-art::before, html body #view-index .nf20-show .f4-art::after{display:none !important;}
+html body #view-index .nf20-show .f4-main{border-radius:18px !important;box-shadow:0 18px 40px -26px rgba(12,64,32,.45) !important;border:1px solid #E4EDE7 !important;}
+html body #view-index .nf20-show .f4-pop{position:static !important;transform:none !important;width:auto !important;max-width:none !important;margin:0 !important;inset:auto !important;}
+html body #view-index .nf20-show .f4-pop > *{border-radius:16px !important;box-shadow:0 12px 30px -22px rgba(12,64,32,.45) !important;border:1px solid #E4EDE7 !important;}
+@media (max-width:900px){
+  html body #view-index .nf20-show .f4-spot.on{grid-template-columns:1fr !important;gap:24px !important;padding:22px 16px !important;border-radius:22px !important;}
+  html body #view-index .nf20-show .f4-spot-t h3{font-size:26px !important;}
+  html body #view-index .nf20-show .f4-art{padding:16px !important;}
+  html body #view-index .nf20-show .nf20-stabs button{height:40px !important;min-height:40px !important;padding:0 14px !important;font-size:14px !important;}
+}
+html body #view-index .nf20-show .f4-pop b, html body #view-index .nf20-show .f4-pop strong{font-size:16px !important;line-height:1.3 !important;}
+html body #view-index .nf20-show .f4-pop small, html body #view-index .nf20-show .f4-pop span{color:#0B0F14 !important;}

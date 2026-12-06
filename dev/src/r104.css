@@ -1,0 +1,109 @@
+/* ================= Round 104 ================= */
+/* Today: legend, bigger counter, greener done rows */
+html body .nf104-leg{display:flex;flex-wrap:wrap;gap:8px 16px;margin:8px 0 2px;font-size:13.5px;font-weight:700;color:#0B0F14;}
+html body .nf104-leg span{display:inline-flex;align-items:center;gap:6px;}
+html body .nf104-leg i{width:11px;height:11px;border-radius:50%;display:inline-block;}
+html body .nf104-leg i.r{background:#DC2626;} html body .nf104-leg i.y{background:#F5B800;} html body .nf104-leg i.g{background:#16A34A;}
+html body #view-app #mhHome .nf99-today .pg b, html body #nf99Today .pg b{font-size:24px !important;font-weight:900 !important;letter-spacing:-.01em;color:#0B0F14 !important;}
+html body #view-app #mhHome .nf99-today .nf99-r.ok, html body #nf99Today .nf99-r.ok{background:#E3F8EA !important;border-color:#BFE8CD !important;}
+
+/* Every popup close: white circle, red X */
+html body .sl-x, html body #mhSheet .x, html body #mhDrawer .x, html body .nff-x, html body .nf20-x, html body .sr-x, html body .modal-close, html body .close-btn, html body [aria-label="Close"].x{
+  width:40px !important;height:40px !important;min-width:40px !important;border-radius:50% !important;background:#FFFFFF !important;border:0 !important;color:#DC2626 !important;
+  font-size:18px !important;font-weight:800 !important;line-height:1 !important;display:inline-grid !important;place-items:center !important;padding:0 !important;
+  box-shadow:0 4px 14px rgba(16,24,40,.14),0 1px 3px rgba(16,24,40,.08) !important;cursor:pointer;}
+html body .sl-x svg, html body #mhSheet .x svg, html body .nff-x svg, html body .nf20-x svg, html body .sr-x svg{stroke:#DC2626 !important;color:#DC2626 !important;}
+
+/* Cash breakdown: labels and values closer, bolder values */
+html body .nf30-lines{max-width:560px;margin-left:auto;margin-right:auto;}
+html body .nf30-lines > div{justify-content:space-between;}
+html body .nf30-lines > div > b, html body .nf30-lines > div > span:last-child{font-weight:800 !important;font-size:16.5px !important;color:#0B0F14;}
+html body .nf30-lines .pos b, html body .nf30-lines .pos span:last-child{color:#15803D !important;} html body .nf30-lines .neg b, html body .nf30-lines .neg span:last-child{color:#C81E1E !important;}
+
+/* Count-the-cash calendar */
+html body #mhDrawer .cal.nf104-cal{gap:10px !important;}
+html body #mhDrawer .cal.nf104-cal .dow{display:none !important;}
+html body #mhDrawer .cal .day.nf104-d{position:relative;display:flex !important;flex-direction:column;align-items:flex-start;gap:3px;min-height:132px;padding:12px 12px 10px !important;border-radius:14px !important;border:1.5px solid #E3E8EF !important;border-top-width:1.5px !important;background:#FFFFFF !important;box-shadow:none !important;text-align:left;overflow:hidden;opacity:1 !important;filter:none !important;}
+html body #mhDrawer .cal .day.nf104-d .wd{font-size:13px;font-weight:700;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .dd{font-size:28px;line-height:1.05;font-weight:900;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .pp{font-size:13px;font-weight:600;color:#0B0F14;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;min-height:2.5em;}
+html body #mhDrawer .cal .day.nf104-d .ln{display:block;width:100%;height:1px;background:#E3E8EF;margin:4px 0 2px;}
+html body #mhDrawer .cal .day.nf104-d .ss{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:800;color:#0B0F14;}
+html body #mhDrawer .cal .day.nf104-d .ss svg{width:18px;height:18px;flex:none;}
+html body #mhDrawer .cal .day.nf104-d.s-ok{background:#EEF9F1 !important;border-color:#CDEFD9 !important;} html body #mhDrawer .cal .day.nf104-d.s-ok .ss{color:#15803D;}
+html body #mhDrawer .cal .day.nf104-d.s-short{background:#FDECEC !important;border-color:#F6CACA !important;} html body #mhDrawer .cal .day.nf104-d.s-short .ss{color:#B91C1C;}
+html body #mhDrawer .cal .day.nf104-d.s-over{background:#FFF4E0 !important;border-color:#F8DDA8 !important;} html body #mhDrawer .cal .day.nf104-d.s-over .ss{color:#B45309;}
+html body #mhDrawer .cal .day.nf104-d.s-none .ss{color:#64748B;font-weight:700;}
+html body #mhDrawer .cal .day.nf104-d.nf104-today{border-color:#2563EB !important;box-shadow:0 0 0 2px rgba(37,99,235,.15) !important;}
+html body #mhDrawer .cal .day.nf104-d .tb{position:absolute;top:10px;right:10px;font-style:normal;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:#2563EB;color:#FFFFFF;}
+html body .nf104-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 14px;}
+html body .nf104-sum .sc{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;column-gap:10px;row-gap:8px;align-items:center;padding:14px;border-radius:14px;border:1.5px solid #E3E8EF;background:#FFFFFF;}
+html body .nf104-sum .sc .ic svg{width:30px;height:30px;display:block;}
+html body .nf104-sum .sc .tx{display:grid;}
+html body .nf104-sum .sc .tx b{font-size:16px;font-weight:900;color:#0B0F14;} html body .nf104-sum .sc .tx small{font-size:13px;font-weight:600;color:#0B0F14;}
+html body .nf104-sum .sc .pc{grid-column:1 / -1;display:flex;align-items:baseline;gap:6px;padding-top:8px;border-top:1px solid rgba(15,23,42,.08);}
+html body .nf104-sum .sc .pc b{font-size:22px;font-weight:900;} html body .nf104-sum .sc .pc small{font-size:12.5px;font-weight:600;color:#0B0F14;}
+html body .nf104-sum .s-ok{background:#EEF9F1;border-color:#CDEFD9;} html body .nf104-sum .s-ok .pc b{color:#15803D;}
+html body .nf104-sum .s-short{background:#FDECEC;border-color:#F6CACA;} html body .nf104-sum .s-short .pc b{color:#B91C1C;}
+html body .nf104-sum .s-over{background:#FFF4E0;border-color:#F8DDA8;} html body .nf104-sum .s-over .pc b{color:#B45309;}
+html body .nf104-sum .s-none{background:#F6F8FA;} html body .nf104-sum .s-none .pc b{color:#334155;}
+@media (max-width:900px){ html body .nf104-sum{grid-template-columns:repeat(2,minmax(0,1fr));} html body #mhDrawer .cal .day.nf104-d{min-height:112px;padding:9px 8px 8px !important;} html body #mhDrawer .cal .day.nf104-d .dd{font-size:22px;} }
+@media (max-width:560px){ html body #mhDrawer .cal.nf104-cal{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} html body #mhDrawer .cal.nf104-cal .day.blank{display:none !important;} }
+
+/* Stock */
+html body #inventoryTable th.nf94-rh em, html body #inventoryTable th.nf94-rh small{display:none !important;}
+html body #inventoryTable .nf-inb:has(.nf104-eta){display:inline-grid !important;grid-template-columns:auto auto;column-gap:7px;row-gap:1px;align-items:center;justify-items:start;white-space:nowrap !important;border-radius:12px !important;padding:6px 12px !important;height:auto !important;line-height:1.2 !important;text-align:left;}
+html body #inventoryTable .nf-inb:has(.nf104-eta) svg{grid-row:1 / 3;align-self:center;}
+html body .nf104-eta{grid-column:2;display:block;font-size:12.5px;font-weight:800;line-height:1.2;white-space:nowrap;}
+html body #inventoryTable td label:has(input[aria-label^="Restock level"]){white-space:nowrap !important;display:inline-flex !important;align-items:center;gap:6px;}
+html body #inventoryTable th.nf94-rh{white-space:normal !important;line-height:1.2;}
+
+/* New order: recent customers as equal pills */
+html body .nf98-rc{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 4px;}
+html body .nf98-rc > span{grid-column:1 / -1;font-size:13.5px;font-weight:800;}
+html body .nf98-rc button{width:100%;min-height:40px;padding:6px 10px;justify-content:center;text-align:center;font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body .nf98-rc button:nth-of-type(n+4){display:none !important;}
+
+/* Delivery orders: + centred */
+html body #view-app .nf20-ch > .nf20-new .pl{display:grid !important;place-items:center !important;padding:0 !important;line-height:0 !important;}
+html body #view-app .nf20-ch > .nf20-new .pl svg{display:block;width:16px;height:16px;margin:0;}
+
+/* Team activity: Who / Kind / Time equally spaced */
+html body #view-app .nf42-at .nf42-ah, html body #view-app .nf42-at .nf42-ar{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) !important;column-gap:24px !important;}
+
+/* Deliveries table: Amount same size; Qty / Order No. / Amount equal */
+html body .nf95-rt-tbl.nf102-rt .th, html body .nf95-rt-tbl.nf102-rt .tr{grid-template-columns:40px minmax(0,1.15fr) minmax(0,1.5fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.3fr) !important;}
+html body .nf102-rt .tr .a, html body .nf102-rt .tr .od b{font-size:15px !important;font-weight:700 !important;}
+
+/* Run card */
+html body .nf104-run .body{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:18px;margin:14px 0;}
+html body .nf104-run .stops{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+html body .nf104-run .stops li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:#F6F8FA;}
+html body .nf104-run .stops li i{width:14px;height:14px;border-radius:50%;flex:none;}
+html body .nf104-run .stops li.g{background:#EEF9F1;} html body .nf104-run .stops li.g i{background:#16A34A;}
+html body .nf104-run .stops li.y{background:#FFF8E1;} html body .nf104-run .stops li.y i{background:#F5B800;}
+html body .nf104-run .stops li.r{background:#FDECEC;} html body .nf104-run .stops li.r i{background:#DC2626;}
+html body .nf104-run .stops li b{font-family:inherit !important;font-size:26px;font-weight:900;color:#0B0F14;min-width:22px;}
+html body .nf104-run .stops li span{font-size:15px;font-weight:700;color:#0B0F14;}
+html body .nf104-run .money{padding:16px;border-radius:14px;border:1.5px solid #E3E8EF;background:#FFFFFF;display:grid;gap:12px;align-content:start;}
+html body .nf104-run .mh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;}
+html body .nf104-run .mh b{font-size:16px;font-weight:900;color:#0B0F14;} html body .nf104-run .mh span{font-size:14px;font-weight:800;color:#15803D;}
+html body .nf104-run .mb{height:12px;border-radius:999px;background:#FFFFFF;border:1.5px solid #CFE0D5;overflow:hidden;}
+html body .nf104-run .mb u{display:block;height:100%;background:#16A34A;border-radius:999px;text-decoration:none;}
+html body .nf104-run .ms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+html body .nf104-run .ms > div{display:grid;gap:2px;}
+html body .nf104-run .ms i{width:10px;height:10px;border-radius:50%;} html body .nf104-run .ms i.g{background:#16A34A;} html body .nf104-run .ms i.y{background:#F5B800;} html body .nf104-run .ms i.n{background:#334155;}
+html body .nf104-run .ms b{font-size:18px;font-weight:900;color:#0B0F14;} html body .nf104-run .ms small{font-size:13px;font-weight:600;color:#0B0F14;}
+html body .nf104-run .top{display:flex;align-items:center;gap:12px;} html body .nf104-run .top .w{flex:1;min-width:0;}
+html body .nf104-run .cnt{text-align:right;display:grid;} html body .nf104-run .cnt b{font-size:24px;font-weight:900;} html body .nf104-run .cnt b span{font-size:15px;font-weight:700;} html body .nf104-run .cnt small{font-size:13px;font-weight:600;}
+html body .nf104-run .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;}
+@media (max-width:760px){ html body .nf104-run .body{grid-template-columns:1fr;} html body .nf104-run .ms b{font-size:16px;} }
+html body #mhDrawer .cal .day.nf104-d .dn{display:none !important;}
+html body #mhDrawer .nf75-cs{display:none !important;}
+html body .nf104-sum .sc{display:grid !important;}
+html body .nf104-run .cnt b, html body .nf104-run .ms b{font-family:inherit !important;}
+html body .nf104-run .ms > div{grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;}
+html body .nf104-run .ms small{grid-column:2;}
+html body .nf95-rt-tbl.nf102-rt .th > span:nth-child(5), html body .nf95-rt-tbl.nf102-rt .tr > span:nth-child(5){text-align:left !important;justify-self:start !important;justify-content:flex-start !important;}
+html body .nf104-run b, html body .nf104-sum b, html body #mhDrawer .cal .day.nf104-d .dd{font-variant-numeric:normal !important;font-feature-settings:normal !important;}
+@media (max-width:600px){ html body .nf98-rc{gap:6px;} html body .nf98-rc button{white-space:normal !important;overflow:visible;text-overflow:clip;font-size:13.5px !important;line-height:1.2;min-height:46px;padding:5px 6px !important;border-radius:14px !important;} }

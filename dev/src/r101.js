@@ -95,7 +95,7 @@ try{ NF45_AFTER.push(() => { try{ nf101StockTidy(); }catch(e){} }); }catch(e){}
 function nf101NewBtns(){
   document.querySelectorAll('#view-app .app-page.active .nf20-ch > .nf20-new').forEach(b => { const cust = /nfoNew\(true/.test(b.getAttribute('onclick') || '');
     const want = cust ? 'New customer order' : 'New supplier order'; if(b.dataset.nf101 === want) return;
-    b.innerHTML = `<span class="pl" aria-hidden="true">+</span>${want}`; b.dataset.nf101 = want; b.setAttribute('aria-label', want); });
+    b.innerHTML = `<span class="pl" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>${want}`; b.dataset.nf101 = want; b.setAttribute('aria-label', want); });
 }
 try{ NF45_AFTER.push(() => { try{ nf101NewBtns(); }catch(e){} }); }catch(e){}
 

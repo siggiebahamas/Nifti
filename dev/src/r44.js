@@ -14,8 +14,10 @@ function nf44Stock(page){
   page.querySelectorAll('#inventoryTable .nf-inb').forEach(pill => {
     const small = pill.parentElement.querySelector('.nf-inb-d'); if(!small) return;
     const q = (pill.textContent.match(/([\d,]+)\s+on the way/i) || [])[1], d = (small.textContent.match(/(?:due|arriv\w*)\s+(.+)$/i) || [])[1];
-    if(!q) return; const t = d ? `${q} arriving ${d.trim()}` : `${q} on the way`;
+    if(!q) return; const t = d ? `${q} arriving` : `${q} on the way`;
     const n = [...pill.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if(n && n.textContent !== t) n.textContent = t;
+    // R104: the date sits on its own line under the quantity
+    let eta = pill.querySelector('.nf104-eta'); const dd = d ? d.trim() : ''; if(dd){ if(!eta){ eta = document.createElement('small'); eta.className = 'nf104-eta'; pill.appendChild(eta); } if(eta.textContent !== dd) eta.textContent = dd; } else if(eta) eta.remove();
     small.classList.add('nf44-hid');
   });
 }
