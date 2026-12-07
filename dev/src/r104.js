@@ -31,7 +31,7 @@ function nf104Cal(){
     const days = []; for(let i = 1; i <= dim; i++){ const k = mo + '-' + String(i).padStart(2, '0'); if(k <= APP_TODAY) days.push(k); }
     const ok = days.filter(k => by[k] && Math.abs(by[k].diff) < 0.5).length, sh = days.filter(k => by[k] && by[k].diff <= -0.5).length, ov = days.filter(k => by[k] && by[k].diff >= 0.5).length, nc = days.filter(k => !by[k] && k < APP_TODAY).length;
     const n = Math.max(1, days.length), pc = v => Math.round(v / n * 100) + '%', dl = v => `on ${v} day${v === 1 ? '' : 's'}`;
-    const html = [['ok', 'All good', ok], ['short', 'Short', sh], ['over', 'Over', ov], ['none', 'Not counted', nc]].map(([c, t, v]) => `<div class="sc s-${c}"><span class="ic">${NF104_IC[c]}</span><span class="tx"><b>${t}</b><small>${dl(v)}</small></span><span class="pc"><b>${pc(v)}</b><small>of the month so far</small></span></div>`).join('');
+    const html = [['ok', 'All good', ok], ['short', 'Short', sh], ['over', 'Over', ov], ['none', 'Not counted', nc]].map(([c, t, v]) => `<div class="sc s-${c}"><span class="ic">${NF104_IC[c]}</span><span class="tx"><b>${t}</b><small>${dl(v)}</small></span><span class="pc"><b>${pc(v)}</b><small>of the month</small></span></div>`).join('');
     let sum = dr.querySelector('.nf104-sum'); if(!sum){ sum = document.createElement('div'); sum.className = 'nf104-sum'; const head = dr.querySelector('.calhead'); if(head) head.after(sum); else cal.before(sum); }
     if(sum.dataset.k !== html){ sum.dataset.k = html; sum.innerHTML = html; }
     const leg = dr.querySelector('.nf103-leg'); if(leg) leg.remove(); });

@@ -1,0 +1,139 @@
+/* ================= Round 105 ================= */
+/* Pay QR popup */
+html body .nf105-pay{display:grid;gap:16px;}
+html body .nf105-pay .lead{margin:0;font-size:16px;line-height:1.5;color:#0B0F14;}
+html body .nf105-tabs{display:flex;gap:8px;flex-wrap:wrap;}
+html body .nf105-tabs button{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid #CFE0D5;background:#FFFFFF;font-weight:700;font-size:15px;color:#0B0F14;cursor:pointer;}
+html body .nf105-tabs button.on{background:#1F6B45;border-color:#1F6B45;color:#FFFFFF;}
+html body .nf105-pay .pv{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:22px;align-items:center;}
+html body .nf105-pay .img{border-radius:18px;overflow:hidden;border:1px solid #E3ECE6;background:#F6FAF7;min-height:200px;display:grid;place-items:center;}
+html body .nf105-pay .img img{display:block;width:100%;height:auto;}
+html body .nf105-pay .side{display:grid;gap:14px;align-content:start;}
+html body .nf105-pay .kv{display:grid;gap:2px;} html body .nf105-pay .kv small{font-size:13px;font-weight:700;color:#0B0F14;text-transform:uppercase;letter-spacing:.05em;}
+html body .nf105-pay .kv b{font-size:20px;font-weight:800;color:#0B0F14;} html body .nf105-pay .kv span{font-size:15.5px;font-weight:600;color:#0B0F14;}
+html body .nf105-pay .kv b.amt{font-size:30px;font-weight:900;color:#14532D;}
+html body .nf105-pay .acts{display:grid;gap:10px;} html body .nf105-pay .acts .btn{width:100%;justify-content:center;min-height:46px;font-size:15.5px;}
+html body .nf105-pay .chg{justify-self:start;font-size:14.5px;font-weight:700;color:#1F6B45;cursor:pointer;text-decoration:underline;}
+html body .nf105-pay .sm{margin:0;font-size:14px;color:#B42318;font-weight:600;}
+html body .nf105-pay .bl{border-top:1px solid #E3ECE6;padding-top:12px;} html body .nf105-pay .bl summary{cursor:pointer;font-weight:700;font-size:15px;color:#0B0F14;}
+html body .nf105-pay .bl p{margin:8px 0;font-size:14.5px;color:#0B0F14;}
+html body .nf105-add{display:grid;gap:10px;text-align:center;justify-items:center;padding:8px 0;}
+html body .nf105-add b{font-size:19px;color:#0B0F14;} html body .nf105-add p{margin:0;max-width:480px;font-size:15.5px;line-height:1.5;color:#0B0F14;}
+html body .nf105-add .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;} html body .nf105-add select{min-height:44px;border-radius:10px;border:1px solid #CFE0D5;padding:0 12px;font-size:15px;}
+@media (max-width:640px){ html body .nf105-pay .pv{grid-template-columns:1fr;} html body .nf105-pay .img{max-width:300px;justify-self:center;} }
+
+/* Cash calendar: bigger text on the day cards */
+html body #mhDrawer .cal .day.nf104-d .wd{font-size:14.5px !important;}
+html body #mhDrawer .cal .day.nf104-d .dd{font-size:30px !important;}
+html body #mhDrawer .cal .day.nf104-d .pp{font-size:14.5px !important;font-weight:700 !important;}
+html body #mhDrawer .cal .day.nf104-d .ss{font-size:15px !important;font-weight:900 !important;white-space:nowrap;letter-spacing:-.01em;}
+html body #mhDrawer .cal .day.nf104-d .ss svg{width:19px !important;height:19px !important;}
+html body #mhDrawer .cal .day.nf104-d.s-over .ss{color:#A16207 !important;}
+html body #mhDrawer .cal .day.nf104-d.s-over{background:#FFF9E0 !important;border-color:#F8E08A !important;}
+@media (max-width:900px){ html body #mhDrawer .cal .day.nf104-d .ss{font-size:13px !important;white-space:normal;} html body #mhDrawer .cal .day.nf104-d .dd{font-size:24px !important;} }
+
+/* Summary cards like the founder's sample */
+html body .nf104-sum .sc{grid-template-columns:auto minmax(0,1fr) auto auto !important;grid-template-rows:auto !important;align-items:center !important;column-gap:14px !important;padding:16px 18px !important;border-radius:16px !important;}
+html body .nf104-sum .sc .ic svg{width:46px !important;height:46px !important;}
+html body .nf104-sum .sc .tx b{font-size:18px !important;} html body .nf104-sum .sc .tx small{font-size:15px !important;}
+html body .nf104-sum .sc .pc{grid-column:auto !important;display:grid !important;gap:2px !important;padding:0 0 0 14px !important;border-top:0 !important;border-left:1.5px solid rgba(15,23,42,.12) !important;align-self:stretch;align-content:center;}
+html body .nf104-sum .sc .pc b{font-size:26px !important;line-height:1 !important;} html body .nf104-sum .sc .pc small{font-size:13.5px !important;}
+html body .nf104-sum .s-ok{background:#EEF9F1 !important;border-color:#CDEFD9 !important;} html body .nf104-sum .s-ok .pc b{color:#16A34A !important;}
+html body .nf104-sum .s-short{background:#FDEDED !important;border-color:#F6CACA !important;} html body .nf104-sum .s-short .pc b{color:#DC2626 !important;}
+html body .nf104-sum .s-over{background:#FFF9E0 !important;border-color:#F8E08A !important;} html body .nf104-sum .s-over .pc b{color:#FACC15 !important;-webkit-text-stroke:.6px #CA8A04;}
+html body .nf104-sum .s-over .ic svg path:first-child{fill:#FACC15 !important;stroke:#FACC15 !important;}
+html body .nf104-sum .s-none{background:#F1F4F9 !important;border-color:#DCE3EE !important;} html body .nf104-sum .s-none .pc b{color:#334155 !important;}
+html body #mhDrawer .cal .day.nf104-d.s-over .ss svg path:first-child{fill:#FACC15 !important;stroke:#FACC15 !important;}
+
+/* Day view under the calendar */
+html body .nf105-day{display:grid;gap:16px;margin-top:6px;}
+html body .nf105-day .hd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+html body .nf105-day .hd b{font-size:22px;font-weight:900;color:#0B0F14;}
+html body .nf105-day .hd .chip{padding:5px 12px;border-radius:999px;font-size:14.5px;font-weight:800;}
+html body .nf105-day .chip.g{background:#DCF5E4;color:#14632F;} html body .nf105-day .chip.r{background:#FDE2E0;color:#B42318;} html body .nf105-day .chip.y{background:#FEF3C7;color:#854D0E;}
+html body .nf105-day .hd .by{margin-left:auto;font-size:15px;font-weight:700;color:#0B0F14;}
+html body .nf105-day .pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}
+html body .nf105-day .p{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:16px;border:1.5px solid #E3E8EF;background:#FFFFFF;}
+html body .nf105-day .p i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;}
+html body .nf105-day .p i svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;}
+html body .nf105-day .p span{display:grid;gap:1px;min-width:0;} html body .nf105-day .p small{font-size:14px;font-weight:800;color:#0B0F14;}
+html body .nf105-day .p b{font-size:26px;font-weight:900;color:#0B0F14;line-height:1.15;} html body .nf105-day .p em{font-style:normal;font-size:13.5px;font-weight:600;color:#0B0F14;}
+html body .nf105-day .p.s{background:#F2F7FD;border-color:#D5E3F5;} html body .nf105-day .p.s i{background:#DCE9FA;color:#1D4ED8;}
+html body .nf105-day .p.c{background:#F3FAF5;border-color:#D3EBDC;} html body .nf105-day .p.c i{background:#DCF2E4;color:#15803D;}
+html body .nf105-day .p.g{background:#EEF9F1;border-color:#CDEFD9;} html body .nf105-day .p.g i{background:#16A34A;color:#FFFFFF;} html body .nf105-day .p.g b{color:#15803D;}
+html body .nf105-day .p.r{background:#FDEDED;border-color:#F6CACA;} html body .nf105-day .p.r i{background:#DC2626;color:#FFFFFF;} html body .nf105-day .p.r b{color:#C81E1E;}
+html body .nf105-day .p.y{background:#FFF9E0;border-color:#F8E08A;} html body .nf105-day .p.y i{background:#FACC15;color:#0B0F14;} html body .nf105-day .p.y b{color:#A16207;}
+html body .nf105-day .bd{border:1.5px solid #E3E8EF;border-radius:16px;background:#FFFFFF;overflow:hidden;}
+html body .nf105-day .bh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 18px;background:#F7F9FB;border-bottom:1px solid #E3E8EF;flex-wrap:wrap;}
+html body .nf105-day .bh b{font-size:17px;font-weight:900;color:#0B0F14;} html body .nf105-day .bh span{font-size:17px;font-weight:900;color:#0B0F14;} html body .nf105-day .bh small{font-size:14px;font-weight:600;}
+html body .nf105-day .nf30-lines{max-width:none !important;margin:0 !important;background:#FFFFFF !important;border-radius:0 !important;padding:6px 18px 10px !important;}
+html body .nf105-day .nf30-lines > div{padding:9px 0 !important;border-bottom:1px solid #F0F2F5;font-size:16px !important;}
+html body .nf105-day .nf30-lines > div:last-child{border-bottom:0;}
+html body .nf105-day .nf30-lines > div > b{font-weight:700 !important;}
+html body .nf105-day .nf30-lines > div > span:last-child{font-weight:800 !important;font-size:16.5px !important;}
+html body .nf105-day .nf30-lines .nf105-tot{border-top:1.5px solid #D0D5DD !important;border-bottom:0 !important;margin-top:4px;}
+html body .nf105-day .nf30-lines .nf105-tot b, html body .nf105-day .nf30-lines .nf105-tot span{font-weight:900 !important;font-size:17px !important;}
+html body .nf105-btns{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;padding:2px 0 4px;}
+html body .nf105-btns .btn{min-width:210px;min-height:46px;justify-content:center;font-size:15.5px;border-radius:12px;position:static !important;float:none !important;margin:0 !important;}
+html body .nf105-day ~ .nf103-dayb, html body .nf105-day .nf103-dayb{display:none !important;}
+@media (max-width:760px){ html body .nf105-day .pills{grid-template-columns:1fr;} html body .nf105-day .hd .by{margin-left:0;width:100%;} html body .nf105-btns .btn{width:100%;} }
+
+/* Expenses: Edit / Remove as pills the same size as Approve / Send back */
+html body #page-expenses .bk-row-a .sl-link{display:inline-flex !important;align-items:center;justify-content:center;min-width:104px;min-height:38px;padding:7px 14px !important;border-radius:10px !important;font-size:16px !important;font-weight:700 !important;box-sizing:border-box;text-decoration:none !important;}
+html body #page-expenses .bk-row-a .sl-link:not(.bk-dim):not(.nf26-sec){background:#1F6B45 !important;color:#FFFFFF !important;border:0 !important;font-weight:800 !important;}
+html body #page-expenses .bk-row-a .sl-link.bk-dim:not(.nf26-sec){background:#FFFFFF !important;color:#0B0F14 !important;border:1px solid #D0D5DD !important;}
+html body #page-expenses .bk-row-a .sl-link.nf26-sec:not(.bk-dim){background:#F1FAF4 !important;color:#1F6B45 !important;border:1px solid #B7DCC5 !important;}
+html body #page-expenses .bk-row-a .sl-link.nf26-sec.bk-dim{background:#FEF3F2 !important;color:#B42318 !important;border:1px solid #F3C5C0 !important;}
+html body #page-expenses .bk-row-a{display:flex !important;gap:8px !important;align-items:center;justify-content:flex-end;flex-wrap:wrap;}
+
+/* Payments: bars all start on the same line */
+html body .nf93-big > div{grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) 96px !important;}
+html body .nf93-big s{justify-self:start !important;min-width:6px;}
+
+/* Prices: package size to the right of each price, bigger figures */
+html body #page-profit .ov .bx{display:grid !important;gap:4px;padding:12px 14px !important;align-content:center;}
+html body #page-profit .ov .bx > small:first-child{font-size:13.5px !important;font-weight:800 !important;letter-spacing:.05em;text-transform:uppercase;}
+html body #page-profit .nf105-pr{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+html body #page-profit .nf105-pr b{font-size:26px !important;font-weight:900 !important;line-height:1.1;}
+html body #page-profit .nf105-pr .u{font-size:15px !important;font-weight:700 !important;color:#0B0F14 !important;white-space:nowrap;margin:0 !important;}
+html body #page-profit .ov > i{font-size:20px;align-self:center;text-align:center;}
+
+/* Deliveries run card: bigger money box */
+html body .nf104-run .mh b{font-size:20px !important;} html body .nf104-run .mh span{font-size:17px !important;font-weight:900 !important;}
+html body .nf104-run .mb{height:14px !important;}
+html body .nf104-run .ms{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important;}
+html body .nf104-run .ms > div{display:grid !important;grid-template-columns:auto auto !important;justify-content:start;column-gap:9px !important;}
+html body .nf104-run .ms > div:nth-child(2){justify-content:center;} html body .nf104-run .ms > div:nth-child(3){justify-content:end;}
+html body .nf104-run .ms i{width:13px !important;height:13px !important;}
+html body .nf104-run .ms b{font-size:24px !important;} html body .nf104-run .ms small{font-size:15.5px !important;font-weight:700 !important;}
+html body .nf104-run .money{gap:16px !important;padding:20px !important;}
+
+/* Delivery orders: New customer / supplier order in the site's own green, a little stronger */
+html body #view-app .nf20-ch > .nf20-new{background:#1F6B45 !important;background-image:none !important;border:2px solid #14532D !important;color:#FFFFFF !important;box-shadow:0 6px 14px -8px rgba(20,83,45,.55) !important;min-height:56px !important;border-radius:14px !important;font-size:17.5px !important;font-weight:800 !important;text-shadow:none !important;filter:none !important;}
+html body #view-app .nf20-ch > .nf20-new:hover{background:#185A3A !important;}
+html body #view-app .nf20-ch > .nf20-new::before, html body #view-app .nf20-ch > .nf20-new::after{display:none !important;}
+html body #view-app .nf20-ch > .nf20-new .pl{background:#FFFFFF !important;color:#1F6B45 !important;width:30px !important;height:30px !important;}
+html body #view-app .nf20-ch > .nf20-new .pl svg{stroke:#1F6B45 !important;color:#1F6B45 !important;}
+
+/* Stock: no truck icon on arriving; date in the same blue, same size as the quantity */
+html body #inventoryTable .nf-inb.nf105-arr{display:inline-grid !important;grid-template-columns:auto !important;justify-items:center !important;text-align:center !important;padding:6px 14px !important;}
+html body #inventoryTable .nf-inb.nf105-arr svg{display:none !important;}
+html body #inventoryTable .nf-inb.nf105-arr .nf104-eta{grid-column:1 !important;font-size:14px !important;font-weight:700 !important;color:inherit !important;line-height:1.25 !important;}
+html body #mhDrawer{container-type:inline-size;}
+@container (max-width:1240px){ html body .nf104-sum{grid-template-columns:repeat(2,minmax(0,1fr)) !important;} }
+@container (max-width:620px){ html body .nf104-sum{grid-template-columns:1fr !important;} }
+html body .nf105-day .hd .chip.g{background:#DCF5E4 !important;color:#14632F !important;border:0 !important;} html body .nf105-day .hd .chip.r{background:#FDE2E0 !important;color:#B42318 !important;border:0 !important;} html body .nf105-day .hd .chip.y{background:#FEF3C7 !important;color:#854D0E !important;border:0 !important;}
+html body #view-app .nf105-btns .btn.btn-primary{background:#1F6B45 !important;border:1.5px solid #1F6B45 !important;color:#FFFFFF !important;}
+html body #view-app .nf105-btns .btn.btn-outline{background:#FFFFFF !important;border:1.5px solid #1F6B45 !important;color:#1F6B45 !important;}
+html body #page-profit .nf105-pr{flex-wrap:nowrap !important;}
+html body #page-profit .nf105-pr b{display:inline-block !important;width:auto !important;margin:0 !important;}
+html body #page-profit .nf105-pr .u{display:inline-block !important;margin-left:auto !important;}
+html body #view-app .nf20-cols .nf20-col .nf20-ch > button.nf20-new.btn{background:#1F6B45 !important;background-image:none !important;border:2px solid #14532D !important;color:#FFFFFF !important;box-shadow:0 6px 14px -8px rgba(20,83,45,.55) !important;}
+html body #view-app .nf20-cols .nf20-col .nf20-ch > button.nf20-new.btn:hover{background:#185A3A !important;}
+html body #view-app .nf20-ch > .nf20-new .pl svg path{stroke:#1F6B45 !important;}
+html body #inventoryTable .status-pill-icon{font-size:16px !important;padding:6px 12px !important;}
+html body #inventoryTable .status-pill-icon svg{width:16px !important;height:16px !important;}
+html body #inventoryTable .nf-inb.nf105-arr, html body #inventoryTable .nf-inb.nf105-arr .nf104-eta{font-size:15px !important;}
+html body #view-app#view-app .app-page .nf20-cols .nf20-ch > button.nf20-new.nf20-new.btn{background:#1F6B45 !important;background-image:none !important;border:2px solid #14532D !important;color:#FFFFFF !important;box-shadow:0 6px 14px -8px rgba(20,83,45,.55) !important;}
+html body #view-app#view-app .app-page .nf20-cols .nf20-ch > button.nf20-new.nf20-new.btn:hover{background:#185A3A !important;}
+html body #view-app #page-inventory #inventoryTable td .status-pill-icon{font-size:16px !important;}

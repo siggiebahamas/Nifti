@@ -62,10 +62,12 @@ function bkSeedDemo(){
   inventoryData.forEach(i => { const c = BK_DEMO_COST[i.name]; if(c){ if(i.unitCost == null) i.unitCost = c[0]; if(i.sellPrice == null) i.sellPrice = c[1]; } });
   try{ const saved = JSON.parse(localStorage.getItem(BK_DEMO_KEY) || 'null'); if(saved && saved.expenses){ Object.assign(BK, saved); BK.loaded = true; return; } }catch(e){}
   const d = n => addDaysIso(APP_TODAY, -n), m = bkMonth(APP_TODAY);
+  // rent and salaries land early in the current month, so this month's picture is complete on any demo date
+  const dom = Number(String(APP_TODAY).slice(8, 10)) || 1, rD = Math.max(0, dom - 1);
   const ex = (n, category, amount, paidFrom, vendor, by, extra) => Object.assign({id: bkUid(), date: d(n), category, amount, paidFrom, vendor: vendor || '', note: '', staff: '', repeat: false, by, at: d(n) + 'T17:00:00'}, extra || {});
   BK.expenses = [
     ex(1, 'Electricity', 8940, 'bank', 'Meralco', 'Dela Cruz', {repeat: true}), ex(4, 'Water', 820, 'gcash', 'Maynilad', 'Dela Cruz', {repeat: true}),
-    ex(6, 'Internet & phone', 1299, 'bank', 'PLDT', 'Dela Cruz', {repeat: true}), ex(20, 'Rent', 18000, 'bank', 'Bldg. owner', 'Dela Cruz', {repeat: true}),
+    ex(6, 'Internet & phone', 1299, 'bank', 'PLDT', 'Dela Cruz', {repeat: true}), ex(rD, 'Rent', 18000, 'bank', 'Bldg. owner', 'Dela Cruz', {repeat: true}),
     ex(1, 'Repairs', 3200, 'cash', 'Mang Ben welding', 'Rico', {status: 'submitted', note: 'gate hinge'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Rico Reyes'}), ex(10, 'Salaries', 7000, 'cash', '', 'Dela Cruz', {staff: 'Liza Santos'}), ex(3, 'Staff advance (vale)', 1500, 'cash', '', 'Liza', {staff: 'Rico Reyes'}),
     ex(0, 'Fuel & transport', 1200, 'cash', 'Petron', 'Rico'), ex(2, 'Delivery & shipping', 850, 'cash', 'Lalamove', 'Liza'), ex(5, 'Supplies', 640, 'cash', 'National Book Store', 'Liza'),
     ex(8, 'Repairs', 2300, 'cash', 'Mang Tonyo', 'Dela Cruz'), ex(1, 'Food & meals', 480, 'cash', '', 'Rico'), ex(12, 'Bank & GCash fees', 150, 'gcash', 'GCash', 'Dela Cruz'),
@@ -74,7 +76,7 @@ function bkSeedDemo(){
   // last 3 months of the regular bills, so "unusual" has something to compare with
   [[1, 5900, 790, 1299, 18000], [2, 6150, 840, 1299, 18000], [3, 5720, 760, 1299, 18000]].forEach(([k, el, wa, net, rent]) => {
     BK.expenses.push(ex(30 * k + 1, 'Electricity', el, 'bank', 'Meralco', 'Dela Cruz', {repeat: true}), ex(30 * k + 4, 'Water', wa, 'gcash', 'Maynilad', 'Dela Cruz', {repeat: true}),
-      ex(30 * k + 6, 'Internet & phone', net, 'bank', 'PLDT', 'Dela Cruz', {repeat: true}), ex(30 * k + 20, 'Rent', rent, 'bank', 'Bldg. owner', 'Dela Cruz', {repeat: true}),
+      ex(30 * k + 6, 'Internet & phone', net, 'bank', 'PLDT', 'Dela Cruz', {repeat: true}), ex(30 * k + rD, 'Rent', rent, 'bank', 'Bldg. owner', 'Dela Cruz', {repeat: true}),
       ex(30 * k + 10, 'Salaries', 14000, 'cash', '', 'Dela Cruz', {staff: 'Rico & Liza'}));
   });
   // counter sales: walk-ins and a few on utang

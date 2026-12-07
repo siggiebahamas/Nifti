@@ -104,7 +104,7 @@ function nf85Where(cats, m){
   const dT = Math.round(total - prevT), pct = prevT ? Math.round(Math.abs(dT) / prevT * 100) : null;
   const say = R && prevT ? (Math.abs(dT) < 1 ? `You spent the same as ${nf85E(R.label)}.` : `You spent <b class="${dT > 0 ? 'more' : 'less'}">${nf85P(Math.abs(dT))} ${dT > 0 ? 'more' : 'less'}</b> than ${nf85E(R.label)}${pct != null ? ` (${pct}% ${dT > 0 ? 'more' : 'less'})` : ''}.`) : '';
   const shown = rows.filter(r => r[1] >= 1);
-  const seg = shown.map(([k, v], i) => { const pc = v / (total || 1) * 100; return `<i style="width:${pc.toFixed(2)}%;background:${NF82_COL[i % NF82_COL.length]}" title="${nf85E(k)}: ${nf85P(v)}">${pc >= 14 ? `<span>${nf85E(k)} ${Math.round(pc)}%</span>` : ''}</i>`; }).join('');
+  const seg = shown.map(([k, v], i) => { const pc = v / (total || 1) * 100; return `<i style="width:${pc.toFixed(2)}%;background:${NF82_COL[i % NF82_COL.length]}" title="${nf85E(k)}: ${nf85P(v)}">${pc >= 14 ? `<span>${nf85E(k)} ${Math.round(pc)}%</span>` : pc >= 5 ? `<span>${Math.round(pc)}%</span>` : ''}</i>`; }).join('');
   let ci = 0; const col = {}; shown.forEach(([k]) => { col[k] = NF82_COL[ci++ % NF82_COL.length]; });
   const trs = rows.map(([k, v, pv, off]) => { const pc = total ? Math.round(v / total * 100) : 0;
     return `<button type="button" class="wr" ${off || !(v >= 1) ? 'disabled' : `onclick="bkExpFilter='${esc(k)}'; renderExpensesPage()"`}><span class="k"><i style="background:${col[k] || '#D0D5DD'}"></i>${nf85E(k)}</span><b>${nf85P(v)}</b><em>${pc}%</em>${R ? `<span class="v">${nf85P(pv)}</span>${chg(v, pv)}` : ''}</button>`; }).join('');
