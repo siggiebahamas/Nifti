@@ -9,7 +9,7 @@ try{ const _g = go; go = function(){ const r = _g.apply(this, arguments); try{ r
 /* ---------- 2. Menu: Deliveries is now Shipping routes (not confused with Delivery orders) ---------- */
 try{ NF20_GROUPS.forEach(g => g.items.forEach(it => { if(it[0] === 'routes') it[1] = 'Shipping routes'; })); }catch(e){}
 function nf108Names(){
-  document.querySelectorAll('#view-app .nav-item[data-page="routes"] span:not(.nav-badge)').forEach(s => { if(s.textContent !== 'Shipping routes') s.textContent = 'Shipping routes'; });
+  document.querySelectorAll('#view-app .nav-item[data-page="routes"] span:not(.nav-badge)').forEach(s => { if(s.textContent !== 'Shipping Routes') s.textContent = 'Shipping Routes'; });
   const h = document.querySelector('#page-routes .page-head h1'); if(h){ const n = [...h.childNodes].find(x => x.nodeType === 3); if(n && n.textContent.trim() !== 'Shipping routes') n.textContent = 'Shipping routes '; }
 }
 

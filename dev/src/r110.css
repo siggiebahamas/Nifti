@@ -1,0 +1,168 @@
+/* ================= Round 110 ================= */
+/* Monthly Summary · What you own and owe, in plain words */
+.nf110-bs{padding:22px!important;display:flex;flex-direction:column;gap:20px}
+.nf110-bs .eq{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;gap:12px}
+.nf110-bs .eq > i{align-self:center;font-style:normal;font-weight:900;font-size:28px;color:#000;text-align:center}
+.nf110-bs .eq .b{border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;border:1.5px solid #E4E7EC;background:#fff}
+.nf110-bs .eq .b.have{border-color:#86EFAC;background:#F0FDF4}
+.nf110-bs .eq .b.owe{border-color:#FCA5A5;background:#FEF2F2}
+.nf110-bs .eq .b.mine{border-color:#1F6B45;background:#1F6B45}
+.nf110-bs .eq .b.mine.neg{border-color:#B42318;background:#B42318}
+html[data-ty] #view-app .nf110-bs .eq .b small{font-size:16px!important;font-weight:800;color:#000}
+.nf110-bs .eq .b b{font-size:28px;font-weight:900;color:#000;line-height:1.1}
+.nf110-bs .eq .b span{font-size:14px;color:#000;line-height:1.35}
+html[data-ty] #view-app .nf110-bs .eq .b.mine small, .nf110-bs .eq .b.mine b, .nf110-bs .eq .b.mine span{color:#fff!important}
+.nf110-bs .say{margin:0;padding:14px 16px;border-radius:12px;background:#F8FAFC;color:#000;font-size:16px;line-height:1.5}
+.nf110-bs .cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nf110-bs .col{display:flex;flex-direction:column;gap:8px}
+.nf110-bs h3{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:18px;color:#000}
+.nf110-bs h3 em{margin-left:auto;font-style:normal;font-weight:900}
+.nf110-bs .dot{width:12px;height:12px;border-radius:50%;flex:none}.nf110-bs .dot.g{background:#16A34A}.nf110-bs .dot.r{background:#DC2626}
+.nf110-bs .grp{border:1.5px solid #E4E7EC;border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.nf110-bs .gh{display:flex;justify-content:space-between;gap:10px;color:#000}.nf110-bs .gh b, .nf110-bs .gh em{font-size:16px;font-weight:800;font-style:normal}
+.nf110-bs .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.nf110-bs .chips button{border:0;background:#F0FDF4;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px;font-family:inherit}
+html[data-ty] #view-app .nf110-bs .chips small{font-size:14px!important;color:#000}
+.nf110-bs .chips b{font-size:16px;color:#000}
+.nf110-bs .ln{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px solid #E4E7EC;border-radius:14px;padding:12px 14px;background:#fff;text-align:left;cursor:pointer;font-family:inherit;width:100%}
+.nf110-bs .ln:hover{border-color:#1F6B45}
+.nf110-bs .ln span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nf110-bs .ln b{font-size:16px;color:#000}
+html[data-ty] #view-app .nf110-bs .ln small{font-size:14px!important;color:#000;line-height:1.35}
+.nf110-bs .ln em{font-style:normal;font-weight:800;font-size:16px;color:#000;white-space:nowrap}
+.nf110-bs .ln.o em{color:#B42318}
+.nf110-bs .none{margin:0;padding:12px 14px;border-radius:12px;background:#F0FDF4;color:#000;font-weight:700}
+.nf110-bs .how{border-top:1.5px solid #E4E7EC;padding-top:18px}
+.nf110-bs .flow{display:flex;flex-direction:column;gap:8px;max-width:760px}
+.nf110-bs .flow .st{display:grid;grid-template-columns:36px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F8FAFC}
+.nf110-bs .flow .op{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#DCFCE7;color:#14532D;font-weight:900;font-size:18px}
+.nf110-bs .flow .st.neg .op{background:#FEE2E2;color:#B42318}
+.nf110-bs .flow .st div{display:flex;flex-direction:column;gap:2px}
+.nf110-bs .flow .st b{font-size:16px;color:#000}
+html[data-ty] #view-app .nf110-bs .flow .st small{font-size:14px!important;color:#000}
+.nf110-bs .flow .st em{font-style:normal;font-weight:800;font-size:18px;color:#000;white-space:nowrap}
+.nf110-bs .flow .st.neg em{color:#B42318}
+.nf110-bs .flow .st.tot{background:#1F6B45}.nf110-bs .flow .st.tot b, .nf110-bs .flow .st.tot em{color:#fff}
+html[data-ty] #view-app .nf110-bs .flow .st.tot small{color:#fff!important}
+.nf110-bs .flow .st.tot .op{background:#fff;color:#1F6B45}
+.nf110-bs details.acct{border-top:1.5px solid #E4E7EC;padding-top:14px}
+.nf110-bs details.acct summary{cursor:pointer;font-weight:800;color:#14532D;font-size:16px}
+.nf110-bs details.acct > section{margin-top:12px;box-shadow:none}
+.nf110-none p{color:#000;font-size:16px;margin:6px 0 0}
+@media (max-width:820px){.nf110-bs .eq{grid-template-columns:1fr}.nf110-bs .eq > i{display:none}.nf110-bs .cols{grid-template-columns:1fr}}
+html[data-ty] #view-app .nf110-bs small{font-weight:500!important}
+.nf110-bs .flow{max-width:none}
+/* Expenses: approval setting in two rows (label, then the rule with its amount on one line) */
+html body #page-expenses .nf75-rule{display:inline-flex!important;align-items:center!important;gap:12px!important;padding:10px 14px 10px 16px!important;width:auto!important;max-width:none!important;flex:0 0 auto}
+html body #page-expenses .nf75-rule .tx{display:flex!important;flex-direction:column!important;gap:2px;white-space:nowrap!important;line-height:1.3!important}
+html body #page-expenses .nf75-rule .tx b{display:inline!important;margin-left:4px}
+html[data-ty] #view-app #page-expenses .nf75-rule .tx small{display:block!important;font-size:14px!important;letter-spacing:.04em}
+html body #page-expenses .nf75-rule .nf75-rbtn{border:1.5px solid #1F6B45!important;border-radius:10px!important;padding:6px 14px!important;text-decoration:none!important;font-weight:800!important;background:#fff!important;color:#14532D!important;margin-left:4px}
+@media (max-width:640px){html body #page-expenses .nf75-rule .tx{white-space:normal!important}}
+/* Payments: supplier bill cards mirror the customer cards */
+#page-collections .nf108-bills.nf110-on .nf25-tw{display:none!important}
+#page-collections .nf108-bills .nf110-bills{display:flex;flex-direction:column;gap:12px;padding:14px 16px 16px}
+#page-collections .nf110-bc[hidden]{display:none!important}
+#page-collections .nf110-bc .nm .st + .st{margin-top:6px}
+html[data-ty] #view-app #page-collections .nf110-bc .s.nf110-wait{background:#FEF3C7!important;border:1.5px solid #F5B800!important;color:#000!important;font-weight:800}
+#page-collections .nf110-bc .am{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+html[data-ty] #view-app #page-collections .nf110-bc .am .k{font-size:14px;color:#000;font-weight:600}
+#page-collections .nf110-ac{display:flex!important;gap:8px!important;flex-wrap:nowrap!important}
+#page-collections .nf110-ac > button{flex:1 1 0!important;min-width:0;min-height:44px;justify-content:center;text-align:center;white-space:nowrap;font-size:16px!important;padding:10px 14px!important}
+#page-collections .nf110-ac .nf110-tc{border:1.5px solid #1F6B45!important;color:#14532D!important;background:#fff!important;font-weight:800!important}
+#page-collections .nf110-apl{display:block;width:calc(100% - 32px);margin:4px 16px 16px;padding:12px 14px;border-radius:12px;border:1.5px dashed #98A2B3;background:#fff;color:#14532D;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;text-align:center}
+#page-collections .nf110-apl:hover{border-color:#1F6B45;background:#F0FDF4}
+.nf110-ap{display:flex;flex-direction:column;gap:8px}
+.nf110-ap .sm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.nf110-ap .sm div{padding:12px 14px;border-radius:12px;background:#F0FDF4;display:flex;flex-direction:column;gap:2px}
+html[data-ty] #view-app .nf110-ap .sm small, .nf110-ap .sm small{font-size:14px;color:#000}
+.nf110-ap .sm b{font-size:24px;color:#000}
+.nf110-ap .r{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #E4E7EC;border-radius:12px;background:#fff;cursor:pointer;text-align:left;font-family:inherit;width:100%}
+.nf110-ap .r:hover{border-color:#1F6B45}
+.nf110-ap .w{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nf110-ap .w b{font-size:16px;color:#000}
+html[data-ty] #view-app .nf110-ap .w small, .nf110-ap .w small{font-size:14px;color:#000}
+.nf110-ap .e{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.nf110-ap .e b{font-size:18px;color:#000;white-space:nowrap}
+.nf110-ap .p{font-style:normal;font-weight:800;font-size:14px;padding:2px 10px;border-radius:999px;color:#000}
+.nf110-ap .p.g{background:#DCFCE7;color:#14532D}.nf110-ap .p.y{background:#FEF3C7}.nf110-ap .p.r{background:#FEE2E2;color:#B42318}
+.nf110-ap .nt{margin:4px 0 0;color:#000;font-size:14px;text-align:center}
+html body #view-app #page-collections .nf85-pc .nf110-ac .nf110-tc{background:#fff!important;border:1.5px solid #1F6B45!important;color:#14532D!important;box-shadow:none!important}
+html body #view-app #page-collections .nf85-pc .nf110-ac .nf110-tc:hover{background:#F0FDF4!important}
+/* Cash register: one simple path */
+#page-sales .nf109-regbar .ic svg{display:block;margin:auto}
+#page-sales .nf109-regbar .ic{line-height:0}
+.nf110-regpop{max-width:560px!important}
+.nf110-reg{display:flex;flex-direction:column;gap:14px}
+.nf110-reg .lead{margin:0;font-size:16px;line-height:1.5;color:#000}
+.nf110-reg .q{font-size:18px;color:#000}
+.nf110-dots{display:flex;gap:6px;justify-content:center}
+.nf110-dots i{width:28px;height:6px;border-radius:999px;background:#E4E7EC}
+.nf110-dots i.on{background:#1F6B45}.nf110-dots i.done{background:#86EFAC}
+.nf110-brands{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.nf110-brands button{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1.5px solid #E4E7EC;border-radius:16px;background:#fff;cursor:pointer;font-family:inherit}
+.nf110-brands button:hover{border-color:#1F6B45;background:#F0FDF4}
+.nf110-brands .lg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:#1F6B45;color:#fff;font-weight:900;font-size:20px}
+.nf110-brands b{font-size:16px;color:#000;text-align:center}
+@media (max-width:520px){.nf110-brands{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nf110-reg .lk{align-self:center;background:none;border:0;color:#14532D;font-weight:800;font-size:16px;cursor:pointer;text-decoration:underline;font-family:inherit;padding:4px}
+.nf110-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nf110-steps li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#F8FAFC;color:#000;font-size:16px;line-height:1.4}
+.nf110-steps .n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1F6B45;color:#fff;font-weight:900}
+.nf110-ext{align-self:flex-start;color:#14532D;font-weight:800;font-size:16px}
+.nf110-big{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:22px 16px;border-radius:16px;background:#1F6B45;color:#fff;cursor:pointer;text-align:center}
+.nf110-big:hover{background:#14532D}
+.nf110-big .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.nf110-big .ic svg{display:block}
+.nf110-big b{font-size:20px;color:#fff}
+html[data-ty] #view-app .nf110-big small, .nf110-big small{color:#fff!important;font-size:14px!important}
+.nf110-tip{display:flex;gap:10px;align-items:flex-start;margin:0;padding:12px 14px;border-radius:12px;background:#EFF6FF;color:#000;font-size:14px;line-height:1.45}
+.nf110-tip svg{flex:none;margin-top:1px}
+.nf110-help{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;border:1.5px solid #E4E7EC}
+.nf110-help b{color:#000;font-size:16px}.nf110-help span{color:#000;font-size:14px}
+.nf110-help > div{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.nf110-help > div .nf82-btn{flex:1 1 0;justify-content:center}
+.nf110-more{border-radius:12px;border:1.5px solid #E4E7EC;padding:12px 14px}
+.nf110-more summary{cursor:pointer;font-weight:800;color:#000;font-size:16px}
+.nf110-more .gs{display:flex;flex-direction:column;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #E4E7EC}
+.nf110-more .gs b{color:#000;font-size:16px}.nf110-more .gs span{color:#000;font-size:14px}
+.nf110-more ol{margin:0;padding-left:20px;color:#000;font-size:14px;line-height:1.6}
+.nf110-more .r{display:flex;gap:8px}
+.nf110-more input, .nf110-more textarea{flex:1;min-width:0;border:1.5px solid #D0D5DD;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:#000}
+.nf110-more p{margin:8px 0;color:#000;font-size:14px}
+.nf110-two{display:flex;gap:8px;justify-content:center}
+.nf110-two .nf82-btn{flex:1 1 0;max-width:360px;justify-content:center;min-height:48px;font-size:16px!important}
+.nf110-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nf110-sum .m{padding:12px;border-radius:12px;background:#F0FDF4;display:flex;flex-direction:column;gap:2px;text-align:center}
+.nf110-sum .m b{font-size:18px;color:#000}
+html[data-ty] #view-app .nf110-sum .m small, .nf110-sum .m small{font-size:14px;color:#000}
+@media (max-width:520px){.nf110-sum{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nf110-pv{display:flex;flex-direction:column;gap:8px}
+.nf110-pv .rc{border:1.5px solid #E4E7EC;border-radius:12px;padding:10px 12px}
+.nf110-pv .h{display:flex;justify-content:space-between;gap:8px;margin-bottom:4px}
+.nf110-pv .h b{color:#000}.nf110-pv .h span{color:#000;font-size:14px}
+.nf110-pv .l{display:flex;justify-content:space-between;gap:8px;color:#000;font-size:14px}
+.nf110-note{margin:0;padding:10px 12px;border-radius:10px;background:#FEF3C7;color:#000;font-size:14px}
+.nf110-cols{border:1.5px solid #E4E7EC;border-radius:12px;padding:12px 14px}
+.nf110-cols summary{cursor:pointer;font-weight:800;color:#14532D}
+.nf110-cols .mp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.nf110-cols label{display:flex;flex-direction:column;gap:4px;color:#000;font-size:14px;font-weight:700}
+.nf110-cols select{border:1.5px solid #D0D5DD;border-radius:10px;padding:8px;font:inherit;color:#000}
+.nf110-ok{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:18px;border-radius:14px;background:#F0FDF4;color:#14532D}
+.nf110-ok b{color:#000;font-size:18px}.nf110-ok span{color:#000;font-size:14px}
+.nf110-ok.big b{font-size:20px}
+.nf110-next{padding:14px;border-radius:12px;background:#F8FAFC;color:#000}
+.nf110-next b{font-size:16px}.nf110-next ol{margin:8px 0 0;padding-left:20px;line-height:1.6;font-size:16px}
+.nf110-pv .rc, .nf110-pv .rc *{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important}
+.nf110-pv .rc{width:100%!important;max-width:none!important;box-sizing:border-box;margin:0!important;background:#fff!important;box-shadow:none!important}
+.nf110-pv .l b{font-weight:800}
+/* Home: cash register strip under Today's list */
+.nf110-hreg{display:flex;align-items:center;gap:12px;margin:12px 0 16px;padding:12px 16px;border-radius:14px;border:1.5px solid #CFE8D8;background:#F3FBF6}
+.nf110-hreg.w{border-color:#F5B800;background:#FFFBEB}
+.nf110-hreg .ic{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#1F6B45;color:#fff}
+.nf110-hreg .ic svg{display:block}
+.nf110-hreg .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.nf110-hreg .tx b{color:#000;font-size:16px}
+html[data-ty] #view-app .nf110-hreg .tx small{color:#000;font-size:14px}
+.nf110-hreg .nf82-btn{flex:none;min-width:110px;justify-content:center}
+@media (max-width:520px){.nf110-hreg{flex-wrap:wrap}.nf110-hreg .nf82-btn{width:100%}}

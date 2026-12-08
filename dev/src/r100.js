@@ -250,7 +250,7 @@ try{ nf99GrowNav = function(){
   const ref = sb2.querySelector('.nav-item[data-page="store"]') || sb2.querySelector('.nav-item[data-page="routes"]'); if(!ref) return;
   const it = ref.cloneNode(true); it.classList.remove('active', 'nf98-tuck'); it.classList.add('nf100-gnav'); ['data-page', 'id', 'href', 'onclick', 'aria-current', 'title'].forEach(a => it.removeAttribute(a));
   it.setAttribute('role', 'button'); it.setAttribute('tabindex', '0'); it.onclick = e => { e.preventDefault(); e.stopPropagation(); nf99Grow(); };
-  it.innerHTML = `${nf100Ic('grow', 18)}<span class="nav-label">Grow your shop</span>`;
+  it.innerHTML = `${nf100Ic('grow', 18)}<span class="nav-label">Grow Your Shop</span>`;
   ref.insertAdjacentElement('afterend', it);
 }; window.nf99GrowNav = nf99GrowNav; }catch(e){}
 function nf100TuckLast(){ const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const g = sb2.querySelector('.nf98-tg'); if(!g) return;
