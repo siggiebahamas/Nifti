@@ -26,9 +26,9 @@ function nf107Pay(){
   const pg = document.querySelector('#page-collections.active'); if(!pg) return;
   pg.querySelectorAll('.nf93-t3 .t').forEach((t, i) => { if(t.dataset.nf107) return; t.dataset.nf107 = '1'; t.setAttribute('role', 'button'); t.tabIndex = 0;
     t.insertAdjacentHTML('beforeend', '<em class="nf107-see">See who ›</em>');
-    t.addEventListener('click', () => { const sup = !!t.closest('.nf-half-supplier'); pg.querySelectorAll(`.nf-half-${sup ? 'supplier' : 'buyer'} .nf93-t3 .t`).forEach(x => x.classList.toggle('nf107-on', x === t));
+    t.addEventListener('click', () => { const sup = !!t.closest('.nf-half-buyer'); pg.querySelectorAll(`.nf-half-${sup ? 'buyer' : 'supplier'} .nf93-t3 .t`).forEach(x => x.classList.toggle('nf107-on', x === t));
       if(!sup){ const who = pg.querySelector('.nf85-who'); const tl = who && who.querySelectorAll('.tls .tl')[i]; if(tl) tl.click(); setTimeout(() => { const w = pg.querySelector('.nf85-who'); if(w) w.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60); }
-      else { const b = [...pg.querySelectorAll('.nf-half-supplier section.panel-card')].find(s => /Bills, oldest first/.test(s.textContent)); if(b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } }); });
+      else { const b = [...pg.querySelectorAll('.nf-half-buyer section.panel-card')].find(s => /Bills, oldest first/.test(s.textContent)); if(b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } }); });
 }
 
 /* ---------- 4. Money overview: the three book cards open cleanly, Worth a look has content ---------- */
