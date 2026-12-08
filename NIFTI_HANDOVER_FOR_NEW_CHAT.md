@@ -1059,3 +1059,13 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - Payments: duplicate bar removed (the 3 boxes carry it), bold box labels, equal 3-column supplier stats, bigger Biggest first. Money overview side cards + lists bigger.
 - Find customers: demo leads are pet businesses; cards equal height with a match ring ("Buys 2 of your items"), Hot tag for big buyers.
 - Prices: unit beside the price on both sides at 17px. Plans: shorter outcome-first lists (NF26_PLANS), "Without Pro/Business …" loss line, duplicate beta banner hidden, Pro card lifted.
+
+## 44. Round 107
+- New: dev/src/r107.js + r107.css (u107_app.py). sw.js nifti-app-v107. Options artifact (5 each: See it in action, Payments, Expenses, Money overview): https://claude.ai/artifact/LaL6pb3zx3jC4GBxcQp84x — waiting for the owner's picks.
+- Menu (NF20_GROUPS): top Home/Messages/Team; Selling (Delivery orders, Walk-in sales, Deliveries, Online store, Returns, Find customers); Stock & prices (Stock, Prices & profit); Money (Money overview, Payments, Expenses, Payroll); Checks & forms.
+- Track this order: renderBuyerTrackView adds a green status hero with a 5-step tracker + ETA; demo tokens (#o/demo…) render a sample order; order popup shows "Send <name> a tracking link" on customer orders (shareTrackingLink).
+- Supplier price lists: Find suppliers (demo) = pet suppliers with price-vs-yours, Follow prices / Ask for a quote; Prices & profit buying side "Price lists you follow"; selling side "Share your price list". Follows kept in localStorage nf107-follow (demo-level; real follow needs a backend table).
+- Payments: top 3 boxes are clickable ("See who ›") and filter/scroll to the list; the repeated tiles in Who owes you and the duplicate supplier total block are hidden; Cash/bank steps show the note on the right.
+- Money overview: book cards tinted with icons; popups wait for the ledger, ledger popup wide; Worth a look lists real cost increases. Side cards: label left, number right.
+- Expenses: cleaner table (heavier header, last-month column shaded with a divider, thin bar, no labels on the bar), 2-row setting with bigger Edit, Waiting for your OK at 18px with a green count pill.
+- Walk-in: Over % plain black; "Not counted" → "Missed". Deliveries demo run collected ₱4,500; plural units. Prices unit 20px. Landing How it works: deep green hero-style band, yellow accents, bolt.
