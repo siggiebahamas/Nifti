@@ -19492,6 +19492,145 @@ html body #view-app#view-app .app-page .nf20-cols .nf20-ch > button.nf20-new.nf2
 html body #view-app #page-inventory #inventoryTable td .status-pill-icon{font-size:16px !important;}
 
 
+/* ================= Round 106 ================= */
+/* QR: send in chat */
+html body .nf106-pick{display:grid;gap:8px;}
+html body .nf106-pick button{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 14px;border-radius:12px;border:1px solid #DCE7E0;background:#FFFFFF;cursor:pointer;font-size:16px;font-weight:700;color:#0B0F14;text-align:left;}
+html body .nf106-pick button:hover{background:#F1FAF4;border-color:#9FD3B2;}
+html body .nf106-pick .av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1F6B45;color:#FFFFFF;font-weight:800;flex:none;}
+
+/* Walk-in: summary Over % with a black outline */
+html body .nf104-sum .s-over .pc b{color:#FACC15 !important;-webkit-text-stroke:1.2px #0B0F14 !important;paint-order:stroke fill;}
+/* Calendar cards: centred, bigger status */
+html body #mhDrawer .cal .day.nf104-d{align-items:center !important;text-align:center !important;}
+html body #mhDrawer .cal .day.nf104-d .wd{font-size:16px !important;font-weight:700 !important;}
+html body #mhDrawer .cal .day.nf104-d .dd{font-size:36px !important;}
+html body #mhDrawer .cal .day.nf104-d .pp{font-size:16px !important;min-height:0 !important;}
+html body #mhDrawer .cal .day.nf104-d .ln{width:84% !important;margin:6px auto 4px !important;}
+html body #mhDrawer .cal .day.nf104-d .ss{justify-content:center !important;width:100%;font-size:16px !important;font-weight:900 !important;}
+html body #mhDrawer .cal .day.nf104-d .ss svg{width:21px !important;height:21px !important;}
+html body #mhDrawer .cal .day.nf104-d.s-over .ss{color:#FACC15 !important;-webkit-text-stroke:.7px #0B0F14;paint-order:stroke fill;}
+html body #mhDrawer .cal .day.nf104-d .tb{right:8px !important;top:8px !important;}
+@media (max-width:900px){ html body #mhDrawer .cal .day.nf104-d .ss{font-size:14px !important;} html body #mhDrawer .cal .day.nf104-d .dd{font-size:28px !important;} }
+/* Day view pills: bigger words, subtext on the right, matching icon style */
+html body .nf105-day .p{display:grid !important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:14px;}
+html body .nf105-day .p span{display:contents !important;}
+html body .nf105-day .p small{grid-column:2;grid-row:1;font-size:18px !important;font-weight:800 !important;}
+html body .nf105-day .p b{grid-column:2;grid-row:2;font-size:28px !important;}
+html body .nf105-day .p em{grid-column:3;grid-row:1 / 3;align-self:center;text-align:right;font-size:14px !important;font-weight:700 !important;max-width:110px;line-height:1.3;}
+html body .nf105-day .p i{grid-column:1;grid-row:1 / 3;}
+html body .nf105-day .p.g i{background:#DCF2E4 !important;color:#15803D !important;}
+html body .nf105-day .p.r i{background:#FBDADA !important;color:#C81E1E !important;}
+html body .nf105-day .p.y i{background:#FEF0B5 !important;color:#A16207 !important;}
+/* Resolve popup + every item sold */
+html body #nf102Day .nf102-day .nums small, html body .nf106-items .nums small{font-size:16px !important;font-weight:800 !important;color:#0B0F14 !important;}
+html body #nf102Day .nf102-day .nums b, html body .nf106-items .nums b{font-size:28px !important;}
+html body .nf106-allbtn{width:100%;justify-content:center;min-height:46px;font-size:16px;margin-top:4px;border:1.5px solid #1F6B45 !important;color:#1F6B45 !important;background:#FFFFFF !important;}
+html body .nf106-items{display:grid;gap:16px;}
+html body .nf106-items .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+html body .nf106-items .nums > div{display:grid;gap:4px;padding:14px 16px;border-radius:14px;background:#F4F7F5;border:1px solid #E3ECE6;}
+html body .nf106-items .nums .r{background:#FDEDED;border-color:#F6CACA;} html body .nf106-items .nums .r b{color:#C81E1E;}
+html body .nf106-items .nums .y{background:#FFF9E0;border-color:#F8E08A;} html body .nf106-items .nums .y b{color:#A16207;}
+html body .nf106-items .nums .g{background:#EEF9F1;border-color:#CDEFD9;} html body .nf106-items .nums .g b{color:#15803D;}
+html body .nf106-items .tbl{border:1px solid #E3E8EF;border-radius:14px;overflow:hidden;}
+html body .nf106-items .th, html body .nf106-items .tr, html body .nf106-items .tt{display:grid;grid-template-columns:minmax(0,2fr) 70px minmax(0,1fr) 110px;gap:10px;padding:11px 16px;align-items:center;}
+html body .nf106-items .th{background:#F7F9FB;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#0B0F14;}
+html body .nf106-items .tr{border-top:1px solid #F0F2F5;font-size:16px;color:#0B0F14;} html body .nf106-items .tr span:last-child, html body .nf106-items .th span:last-child, html body .nf106-items .tt span:last-child{text-align:right;font-weight:800;}
+html body .nf106-items .tt{border-top:1.5px solid #D0D5DD;font-size:18px;font-weight:900;}
+html body .nf106-items .none{margin:0;padding:14px 16px;font-size:16px;}
+@media (max-width:640px){ html body .nf106-items .nums{grid-template-columns:1fr;} html body .nf106-items .th, html body .nf106-items .tr, html body .nf106-items .tt{grid-template-columns:minmax(0,1.6fr) 44px 90px;} html body .nf106-items .th span:nth-child(3), html body .nf106-items .tr span:nth-child(3), html body .nf106-items .tt span:nth-child(3){display:none;} }
+
+/* Expenses: Where the money went */
+html body .nf82-where .top .tt > span{display:none !important;}
+html body .nf82-where .th, html body .nf82-where .wr, html body .nf82-where .tr{grid-template-columns:minmax(0,1.2fr) minmax(90px,.8fr) minmax(60px,.5fr) minmax(90px,.8fr) minmax(110px,.9fr) !important;gap:16px !important;}
+html body .nf82-where .th{font-size:14px !important;}
+html body .nf82-where .wr .k, html body .nf82-where .wr b, html body .nf82-where .wr em, html body .nf82-where .v, html body .nf82-where .c, html body .nf82-where .tr .k, html body .nf82-where .tr b, html body .nf82-where .tr em{font-size:18px !important;}
+html body .nf82-where .wr{padding:13px 10px !important;}
+html body .nf82-where .stk{height:36px !important;} html body .nf82-where .stk i span{font-size:14px !important;}
+html body .nf82-where .say{display:flex !important;align-items:center;gap:14px;padding:14px 18px !important;border-radius:16px !important;font-size:16px !important;font-weight:600;line-height:1.4;max-width:520px;}
+html body .nf82-where .say.nf106-up{background:#FDEDED !important;border:1px solid #F6CACA !important;} html body .nf82-where .say.nf106-dn{background:#EEF9F1 !important;border:1px solid #CDEFD9 !important;}
+html body .nf82-where .say .ar{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:24px;font-weight:900;color:#FFFFFF;}
+html body .nf82-where .say.nf106-up .ar{background:#DC2626;} html body .nf82-where .say.nf106-dn .ar{background:#16A34A;}
+html body .nf82-where .say b{font-size:18px;font-weight:900;}
+/* Approval rule = a setting, not a task */
+html body #page-expenses .nf75-rule{display:inline-flex !important;align-items:center;gap:10px;padding:8px 10px 8px 12px !important;border-radius:12px !important;background:#F7F9FB !important;border:1px dashed #CBD5E1 !important;color:#0B0F14 !important;font-size:16px !important;box-shadow:none !important;}
+html body #page-expenses .nf75-rule .gi svg{width:20px;height:20px;fill:none;stroke:#334155;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block;}
+html body #page-expenses .nf75-rule .tx{display:grid;line-height:1.25;} html body #page-expenses .nf75-rule .tx small{font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;}
+html body #page-expenses .nf75-rule .nf75-rbtn{background:none !important;border:0 !important;color:#1F6B45 !important;font-weight:800 !important;text-decoration:underline;padding:4px 6px !important;min-height:0 !important;box-shadow:none !important;}
+/* Waiting for your OK: bigger text */
+html body #page-expenses .bk-approve table th{font-size:14px !important;}
+html body #page-expenses .bk-approve table td{font-size:18px !important;padding-top:16px !important;padding-bottom:16px !important;}
+html body #page-expenses .bk-approve table td small, html body #page-expenses .bk-approve table td .bk-tag{font-size:14px !important;}
+
+/* Payments: no duplicate bar; equal boxes; bigger Biggest first */
+html body .nf93-th .nf93-bar{display:none !important;}
+html body .nf93-th .top b{font-size:18px !important;} html body .nf93-th .top span{font-size:28px !important;}
+html body .nf93-t3{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important;}
+html body .nf93-t3 .t small{font-weight:800 !important;font-size:16px !important;}
+html body .nf93-big h4{font-size:18px !important;}
+html body .nf93-big > div:not(.nf96-sx){font-size:16px !important;padding:3px 0;}
+html body .nf93-big > div:not(.nf96-sx) b{font-size:18px !important;}
+html body .nf93-big s{height:18px !important;border-radius:6px !important;}
+html body .nf93-big > div:not(.nf96-sx){grid-template-columns:minmax(0,1.15fr) minmax(0,1.1fr) 108px !important;}
+html body .nf93-big > .nf96-sx{display:grid !important;grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important;}
+html body .nf93-big > .nf96-sx > div{min-width:0;padding:12px 14px !important;}
+html body .nf93-big > .nf96-sx > div > small{font-weight:800 !important;font-size:14px !important;white-space:normal !important;}
+html body .nf93-big > .nf96-sx > div > b{font-size:18px !important;} html body .nf93-big > .nf96-sx > div > i{font-size:14px !important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+html body .nf93-tip{font-size:16px !important;}
+
+/* Money overview: bigger numbers and lists */
+html body .nft-side .nft-k{padding:16px 18px !important;}
+html body .nft-side .nft-k small{font-size:16px !important;font-weight:800 !important;}
+html body .nft-side .nft-k b{font-size:28px !important;}
+html body .nft-side .nft-k em, html body .nft-side .nft-k i{font-size:16px !important;}
+html body .nft-lists h5{font-size:18px !important;} html body .nft-lists h5 small{font-size:16px !important;}
+html body .nft-lists .nf-bar{font-size:16px !important;}
+html body .nft-lists .nf-bar-k, html body .nft-lists .nf-bar b{font-size:16px !important;}
+html body .nft-lists .nf-bar-t{height:10px !important;}
+
+/* Find customers: equal cards with a match meter */
+html body .nf36f-grid{align-items:stretch !important;}
+html body .nf36f-card{display:flex !important;flex-direction:column;gap:12px;position:relative;overflow:hidden;transition:transform .18s ease, box-shadow .18s ease;}
+html body .nf36f-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -22px rgba(12,64,32,.45);}
+html body .nf36f-card .nf36f-hd b{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:18px !important;}
+html body .nf36f-card .nf36f-hd small{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;font-size:16px !important;}
+html body .nf36f-card .nf36f-buys{min-height:3em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:16px !important;}
+html body .nf36f-card .nf36f-why{min-height:3.2em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px !important;}
+html body .nf36f-card .nf36f-acts{margin-top:auto !important;}
+html body .nf36f-card .nf36f-acts .btn-primary{width:100%;justify-content:center;}
+html body .nf106-band{display:flex;align-items:center;gap:12px;margin:-18px -18px 0;padding:12px 18px;background:linear-gradient(100deg,#EAF7EF,#F7FCF9);border-bottom:1px solid #DCEFE3;}
+html body .nf106-band.hot{background:linear-gradient(100deg,#FFF3E0,#FFFBF2);border-bottom-color:#F8E2BF;}
+html body .nf106-band .mt{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#16A34A var(--p), #E2E8F0 0);position:relative;}
+html body .nf106-band .mt::before{content:'';position:absolute;inset:5px;border-radius:50%;background:#FFFFFF;}
+html body .nf106-band .mt b{position:relative;font-size:14px;font-weight:900;color:#14532D;}
+html body .nf106-band .mtx{display:grid;line-height:1.25;min-width:0;} html body .nf106-band .mtx b{font-size:16px;font-weight:900;color:#0B0F14;} html body .nf106-band .mtx small{font-size:14px;font-weight:700;color:#0B0F14;}
+html body .nf106-band em{margin-left:auto;font-style:normal;font-size:14px;font-weight:900;padding:4px 10px;border-radius:999px;background:#FFFFFF;color:#C2410C;border:1px solid #FDBA74;}
+html body .nf36f-card .nf43-star{top:76px !important;}
+
+/* Prices: unit beside the price on both sides, bigger */
+html body #page-profit .nf105-pr{display:flex !important;flex-direction:row !important;flex-wrap:nowrap !important;align-items:baseline !important;justify-content:space-between !important;width:100%;}
+html body #page-profit .nf105-pr .u{font-size:18px !important;font-weight:800 !important;margin-left:auto !important;}
+html body #page-profit .nf76-inc .ov .bx, html body #page-profit .nf85-srow .ov .bx{display:grid !important;grid-template-columns:1fr !important;align-content:center;}
+html body #page-profit .ov .bx > small:first-child{font-size:16px !important;}
+
+/* Plans: calmer, one message per card */
+html body .nf26-psheet .nf98-betaban{display:none !important;}
+html body .nf26-pc .nf75-fl li, html body .nf26-pl ul li{font-size:16px !important;line-height:1.4 !important;}
+html body .nf26-pc .nf26-who, html body .nf26-pl .nf26-pl-who{font-size:18px !important;font-weight:800 !important;color:#0B0F14 !important;line-height:1.35 !important;}
+html body .nf106-miss{margin:8px 0 4px;padding:10px 12px;border-radius:12px;background:#FFF4F2;border:1px solid #F9D2CC;font-size:14px;line-height:1.45;color:#0B0F14;}
+html body .nf106-miss b{color:#B42318;}
+html body .nf26-pc.pro{box-shadow:0 22px 44px -26px rgba(20,83,45,.55) !important;transform:translateY(-6px);}
+html body #mhDrawer .cal .day.nf104-d.nf104-today{overflow:visible !important;}
+html body #mhDrawer .cal .day.nf104-d .tb{top:-11px !important;right:auto !important;left:50% !important;transform:translateX(-50%);font-size:14px !important;padding:2px 10px !important;box-shadow:0 2px 6px rgba(37,99,235,.35);}
+html body .nf82-where .say .tx{display:block;}
+html body #view-app #page-expenses .bk-approve table.nf25-t th{font-size:14px !important;}
+html body #view-app #page-expenses .bk-approve table.nf25-t td, html body #view-app #page-expenses .bk-approve table.nf25-t td *:not(.sl-link):not(small){font-size:18px !important;}
+html body #view-app #page-expenses .bk-approve table.nf25-t td small{font-size:16px !important;}
+html body #page-expenses .nf75-rule .tx{white-space:nowrap;}
+html body .nf106-band .mt{width:52px !important;height:52px !important;} html body .nf106-band .mt b{font-size:14px !important;}
+html body .nf106-img{display:block;margin-top:8px;padding:0;border:0;background:none;cursor:zoom-in;} html body .nf106-img img{display:block;max-width:240px;border-radius:12px;}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -46604,8 +46743,8 @@ function nf36FindHtml(){
         <div class="nf36f-acts"><button type="button" class="btn btn-primary" onclick="nf36Msg(${x.i})">Message</button>
           ${x.live ? (x.connected ? '<span class="nf-pill good">Connected</span>' : x.req === 'pending' ? '<span class="nf-pill warn">Request sent</span>' : `<button type="button" class="btn btn-outline" onclick="nfFindConnect('${x.id}')">Connect on Nifti</button>`) : `<button type="button" class="btn btn-outline" onclick="nfFindIntro(${x.i})">Send price list</button>`}
           <button type="button" class="btn btn-outline" onclick="nfFindLead(${x.i})">Save</button></div></article>`).join('') || '<div class="nf-empty">No businesses match yet. Try All Philippines, or search Google Maps below.</div>'}</div>
-    <div class="nf36f-google"><div><b>Find more on Google Maps</b><small>Any shop, builder or fabricator in any area, with their phone number. Found one you like? Add it as a lead.</small></div>
-      <input id="nf36Gq" placeholder="e.g. hardware store, contractor" value="${escapeHtml(NF36F.gq)}" oninput="NF36F.gq=this.value"><button type="button" class="btn btn-primary" onclick="nf36GoogleSearch()">Search Google Maps</button>
+    <div class="nf36f-google"><div><b>Find more on Google Maps</b><small>Any shop or business in any area, with their phone number. Found one you like? Add it as a lead.</small></div>
+      <input id="nf36Gq" placeholder="e.g. pet shop, vet clinic, groomer" value="${escapeHtml(NF36F.gq)}" oninput="NF36F.gq=this.value"><button type="button" class="btn btn-primary" onclick="nf36GoogleSearch()">Search Google Maps</button>
       <button type="button" class="btn btn-outline" onclick="try{ navigate('followups'); setTimeout(fuAddLead, 150); }catch(e){}">Add a lead</button></div>
     <p class="nfx-note">${myBusiness ? 'On Nifti: businesses that chose to be found. They never see your prices or customers until you connect.' : 'Sample businesses for the demo. In your account, this lists real buyers on Nifti who chose to be found.'}</p>`;
 }
@@ -64960,6 +65099,135 @@ try{ NF45_AFTER.push(() => { try{ nf105Units(); }catch(e){} }); }catch(e){}
 function nf105Stock(){ document.querySelectorAll('#page-inventory.active #inventoryTable .nf-inb').forEach(p => { if(p.querySelector('.nf104-eta')) p.classList.add('nf105-arr'); }); }
 try{ NF45_AFTER.push(() => { try{ nf105Stock(); }catch(e){} }); }catch(e){}
 setInterval(() => { try{ if(document.querySelector('#page-profit.active .ov:not([data-nf105])')) nf105Units(); if(document.querySelector('#page-inventory.active .nf-inb:not(.nf105-arr) .nf104-eta')) nf105Stock(); }catch(e){} }, 800);
+
+/* ================= Round 106 ================= */
+const nf106E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nf106P = n => '₱' + Math.round(Math.abs(Number(n) || 0)).toLocaleString('en-PH');
+
+/* ---------- 1. Pay QR: send the picture inside a Nifti chat ---------- */
+function nf106Chats(){ let cs = []; try{ cs = (getConversations() || []).filter(c => c && !c.isTeam && !c._vb); }catch(e){} return cs; }
+function nf106ChatFor(name){ const n = String(name || '').trim().toLowerCase(); if(!n) return null; return nf106Chats().find(c => String(c.name || c.title || '').trim().toLowerCase() === n) || null; }
+async function nf106QrToChat(convId){
+  if(!NF105.card) return showToast('The QR picture is still being made. Try again in a second.', 'warn');
+  let blob; try{ blob = await nf105Blob(NF105.card); }catch(e){ return showToast("Couldn't prepare the picture.", 'warn'); }
+  const shop = nf105Shop(), amt = NF106.amt > 0 ? ' (' + nf106P(NF106.amt) + ')' : '';
+  document.querySelectorAll('.share-modal-backdrop').forEach(m => { if(m.parentNode) m.parentNode.removeChild(m); });
+  try{ go('messages'); }catch(e){}
+  setTimeout(() => { try{ selectConversation(convId); }catch(e){}
+    setTimeout(() => { try{
+      pendingAttachment = {name: 'qr-to-pay.png', size: (typeof nf29Size === 'function' ? nf29Size(blob.size) : Math.round(blob.size / 1024) + ' KB'), type: 'image/png', w: 720, h: 1040, image: true, _file: blob, _url: URL.createObjectURL(blob)};
+      const i = document.getElementById('msgInput'); if(i) i.value = '';
+      const st = window.showToast; window.showToast = function(m){ if(/went to their Nifti inbox/.test(String(m))) return; return st.apply(this, arguments); }; try{ showToast = window.showToast; }catch(e){}
+      try{ sendMessage(); }finally{ window.showToast = st; try{ showToast = st; }catch(e){} }
+      setTimeout(() => { if(i) i.value = `Here's our QR to pay${amt}. Scan it with GCash, Maya or your bank app. It goes straight to ${shop}. Salamat po!`; sendMessage(); showToast('QR sent in the chat.', 'success'); }, 250);
+    }catch(e){ showToast("Couldn't send it in the chat. Use Copy QR picture instead.", 'warn'); } }, 500); }, 350);
+}
+function nf106QrChatPick(){
+  const cs = nf106Chats().slice(0, 8);
+  const body = cs.length ? `<div class="nf106-pick">${cs.map(c => `<button type="button" onclick="nf106QrToChat('${nf106E(String(c.id)).replace(/'/g, '')}')"><span class="av">${nf106E(String(c.name || '?').trim().charAt(0).toUpperCase())}</span><span class="nm">${nf106E(c.name || 'Chat')}</span></button>`).join('')}</div>` : '<p>No chats yet. Use Copy QR picture and paste it anywhere.</p>';
+  nf98Pop('nf106Pick', 'Send the QR in which chat?', body, '', {});
+}
+const NF106 = {amt: 0, name: ''};
+try{ const _q = nf105PayQr; const w = async function(id){ const g = (NF82G.reg || {})[id] || {}; NF106.name = g.name || ''; NF106.amt = Number(g.total || 0) || 0;
+  await _q.apply(this, arguments);
+  const acts = document.querySelector('#nf105Qr .nf105-pay .acts'); if(!acts || acts.querySelector('.nf106-chat')) return;
+  const c = nf106ChatFor(NF106.name), b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-primary nf106-chat';
+  b.textContent = c ? `Send in Nifti chat to ${String(NF106.name).split(' ')[0]}` : 'Send in a Nifti chat';
+  b.onclick = () => c ? nf106QrToChat(c.id) : nf106QrChatPick();
+  acts.insertBefore(b, acts.firstChild); const cp = acts.querySelector('.btn-primary:not(.nf106-chat)'); if(cp){ cp.classList.remove('btn-primary'); cp.classList.add('btn-outline'); } };
+  nf83Qr = w; window.nf83Qr = w; }catch(e){}
+window.nf106QrToChat = nf106QrToChat; window.nf106QrChatPick = nf106QrChatPick;
+
+/* ---------- 2. Walk-in: every item sold that day, in one clear popup ---------- */
+function nf106DayItems(k){
+  let rows = []; try{ rows = mhSalesOn(k, true).map(r => Object.assign({pay: 'Cash'}, r)).concat(mhSalesOn(k, false).map(r => Object.assign({pay: 'GCash / Maya'}, r))); }catch(e){}
+  if(!rows.length && !myBusiness){ // demo days that only kept totals: show a sample of what made up the cash sales
+    let tgt = 0; try{ tgt = (cashExpected(k).parts || {}).sales || 0; }catch(e){}
+    if(!tgt){ try{ const c = mhCounts()[k]; tgt = c ? c.recs.reduce((a, r) => a + (Number(r.expected && r.expected.cash) || 0), 0) - 1000 : 0; }catch(e){} }
+    const inv = (inventoryData || []).filter(i => Number(i.sellPrice) > 0 && Number(i.sellPrice) < tgt).slice(0, 4); let sum = 0;
+    inv.forEach(it => { const p = Number(it.sellPrice), q = Math.max(1, Math.floor(tgt / inv.length / p)); if(sum + q * p <= tgt){ rows.push({item: it.name, qty: q, price: p, pay: 'Cash'}); sum += q * p; } });
+    if(tgt - sum >= 1) rows.push({item: 'Other small items', qty: 1, price: tgt - sum, pay: 'Cash'});
+  }
+  return rows;
+}
+function nf106Items(k){
+  let c = null; try{ c = mhCounts()[k]; }catch(e){}
+  const should = c ? c.recs.reduce((a, r) => a + (Number(r.expected && r.expected.cash) || 0), 0) : 0, got = c ? c.recs.reduce((a, r) => a + (Number(r.counted && r.counted.cash) || 0), 0) : 0, df = Math.round(got - should);
+  const rows = nf106DayItems(k), outs = (BK.expenses || []).filter(e => !e.deletedAt && e.date === k && e.paidFrom === 'cash');
+  const tot = rows.reduce((a, r) => a + r.qty * r.price, 0), lab = typeof mhLabel === 'function' ? mhLabel(k) : k;
+  const st = Math.abs(df) < 1 ? 'g' : df < 0 ? 'r' : 'y';
+  const body = `<div class="nf106-items">
+    ${c ? `<div class="nums"><div><small>Should be in drawer</small><b>${nf106P(should)}</b></div><div><small>Counted by ${nf106E(String(c.by || 'staff').split(' ')[0])}</small><b>${nf106P(got)}</b></div><div class="${st}"><small>${st === 'g' ? 'Result' : st === 'r' ? 'Short' : 'Over'}</small><b>${st === 'g' ? 'Matched' : (st === 'r' ? '−' : '+') + nf106P(df)}</b></div></div>` : ''}
+    <div class="tbl"><div class="th"><span>Item sold</span><span>Qty</span><span>Paid with</span><span>Amount</span></div>
+      ${rows.length ? rows.map(r => `<div class="tr"><span>${nf106E(r.item)}</span><span>${r.qty}</span><span>${nf106E(r.pay)}</span><span>${nf106P(r.qty * r.price)}</span></div>`).join('') : '<p class="none">No sales were recorded this day.</p>'}
+      ${rows.length ? `<div class="tt"><span>Total sold</span><span></span><span></span><span>${nf106P(tot)}</span></div>` : ''}</div>
+    ${outs.length ? `<div class="tbl"><div class="th"><span>Paid from the drawer</span><span></span><span></span><span>Amount</span></div>${outs.map(e => `<div class="tr"><span>${nf106E([e.category, e.note || e.vendor].filter(Boolean).join(' · '))}</span><span></span><span>Cash</span><span>${nf106P(e.amount)}</span></div>`).join('')}</div>` : ''}</div>`;
+  nf98Pop('nf106Items', `Everything sold · ${nf106E(lab)}`, body, '', {wide: true});
+}
+window.nf106Items = nf106Items;
+// day view buttons: "See every item sold" opens the real list
+try{ const _d = nf30DayHtml; nf30DayHtml = function(k){ return String(_d.apply(this, arguments)).replace(/(<button type="button" class="btn [^"]*" onclick=")nf102Day\('([^']+)'\)(">See every item sold<\/button>)/, `$1nf106Items('$2')$3`); }; window.nf30DayHtml = nf30DayHtml; }catch(e){}
+// the resolve popup: no empty "Sales that day" box; a clear link to the item list instead
+try{ const _p = nf102Day; nf102Day = function(k){ const r = _p.apply(this, arguments);
+  const m = document.getElementById('nf102Day'); if(m){ const s = m.querySelector('details.sold'); if(s){ const a = document.createElement('button'); a.type = 'button'; a.className = 'btn btn-outline nf106-allbtn'; a.textContent = 'See every item sold'; a.onclick = () => nf106Items(k); s.parentNode.replaceChild(a, s); } }
+  return r; }; window.nf102Day = nf102Day; try{ mhOpenDay = nf102Day; window.mhOpenDay = nf102Day; }catch(e){} }catch(e){}
+// calendar cards: centred, "All OK"
+function nf106Cal(){ document.querySelectorAll('#mhDrawer .nf104-d.s-ok .ss').forEach(ss => { const t = [...ss.childNodes].find(n => n.nodeType === 3); if(t && t.textContent !== 'All OK') t.textContent = 'All OK'; }); }
+try{ const _c = nf104Cal; nf104Cal = function(){ _c.apply(this, arguments); try{ nf106Cal(); }catch(e){} }; }catch(e){}
+try{ NF45_AFTER.push(() => { try{ nf106Cal(); nf106Exp(); nf106Find(); }catch(e){} }); }catch(e){}
+
+/* ---------- 3. Expenses: approval rule reads as a setting; honest entry count; no filler subtext ---------- */
+function nf106Exp(){
+  const pg = document.querySelector('#page-expenses.active'); if(!pg) return;
+  const r = pg.querySelector('.nf75-rule'); if(r && r.dataset.nf106 !== r.dataset.k){
+    let amt = 2000; try{ amt = bkApproveOver(); }catch(e){}
+    r.innerHTML = `<span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="tx"><small>Your setting</small>Ask me first when staff spend <b>${nf106P(amt)}+</b></span><button type="button" class="nf75-rbtn" onclick="nf75RuleEdit()">Edit</button>`;
+    r.dataset.nf106 = r.dataset.k; }
+  pg.querySelectorAll('.panel-head > .bk-dim').forEach(s => { if(!/entr/.test(s.textContent)) return; const sec = s.closest('section'); const n = sec ? [...sec.querySelectorAll('tbody tr')].filter(tr => tr.offsetParent !== null).length : 0; if(n){ const t = n + (n === 1 ? ' entry' : ' entries') + ' shown'; if(s.textContent !== t) s.textContent = t; } });
+  const say = pg.querySelector('.nf85-where .say'); if(say && !say.dataset.nf106){ const up = !!say.querySelector('.more'); say.classList.add(up ? 'nf106-up' : 'nf106-dn'); say.innerHTML = `<span class="ar">${up ? '↑' : '↓'}</span><span class="tx">${say.innerHTML}</span>`; say.dataset.nf106 = '1'; }
+}
+
+/* ---------- 4. Find customers: pet-shop demo leads, uniform cards with a match meter ---------- */
+try{ if(typeof NF_FIND_BUYERS !== 'undefined' && !myBusiness){
+  const L = [
+    {n: 'Happy Paws Vet Clinic', type: 'Vet clinics', area: 'Bulacan', buys: ['Adult Dog Food 1kg', 'Cat Food Pouch 85g', 'Cat Litter 10L'], monthly: 120000, note: 'Opening a second branch next month'},
+    {n: 'Sta. Rosa Pet Center', type: 'Pet shops', area: 'Laguna', buys: ['Dog Treats 100g', 'Dental Chews 7pc', 'Cat Litter 10L'], monthly: 85000, note: 'Looking for a second pet food supplier'},
+    {n: 'Furry Friends Grooming', type: 'Groomers', area: 'Cavite', buys: ['Dog Shampoo 500ml', 'Dog Food Sack 20kg', 'Dental Chews 7pc'], monthly: 40000, note: 'Uses shampoo daily, pays on time'}];
+  NF_FIND_BUYERS.splice(0, NF_FIND_BUYERS.length, ...L); } }catch(e){}
+function nf106Find(){
+  document.querySelectorAll('.nf36f-card').forEach(card => { if(card.dataset.nf106) return;
+    const strong = card.querySelectorAll('.nf36f-buys strong').length, all = ((card.querySelector('.nf36f-buys') || {}).textContent || '').replace(/^They buy:\s*/, '').split(',').filter(x => x.trim()).length || 3;
+    const pct = Math.round(strong / all * 100), money = (card.querySelector('.nf36f-money b') || {}).textContent || '';
+    const hot = Number(String(money).replace(/[^\d]/g, '')) >= 100000;
+    const hd = card.querySelector('.nf36f-hd'); if(!hd) return;
+    hd.insertAdjacentHTML('beforebegin', `<div class="nf106-band${hot ? ' hot' : ''}"><span class="mt" style="--p:${pct}%"><b>${pct}%</b></span><span class="mtx"><b>${strong ? `Buys ${strong} of your items` : 'New to your items'}</b><small>${hot ? 'Big buyer · reply fast' : strong >= 2 ? 'Strong match' : 'Worth a hello'}</small></span>${hot ? '<em>🔥 Hot</em>' : ''}</div>`);
+    card.dataset.nf106 = '1'; });
+}
+
+/* ---------- 5. Plans: short, outcome-first, with what you miss ---------- */
+try{ if(typeof NF26_PLANS !== 'undefined'){
+  const set = (k, o) => { const p = NF26_PLANS.find(x => x.k === k); if(p) Object.assign(p, o); };
+  set('free', {who: 'The basics, free for good.', f: ['orders|Orders, stock and sales in one place', 'credit|See who owes you, remind in one tap', 'qr|Your own GCash QR on every bill', 'users|Up to 3 people']});
+  set('pro', {who: 'Stop the money leaks you can\'t see.', f: ['star|Everything in Free, plus:', 'shield|Catch staff overspending before it costs you', 'book|Your real profit, done for you every month', 'wallet|Payroll in minutes, not a whole afternoon', 'megaphone|Tell every buyer about new prices in one tap', 'upload|We set up your items and utang for you', 'users|Up to 10 people']});
+  set('business', {who: 'Run every branch without being there.', f: ['star|Everything in Pro, plus:', 'chart|A 7am briefing: yesterday\'s money, today\'s one priority', 'branch|Every branch side by side, who came up short', 'truck|Drivers\' stops on their phone, cash checked per run', 'lock|Approve big spends right from your phone', 'history|See every edit, discount and deleted sale', 'users|Up to 30 people']});
+} }catch(e){}
+function nf106Plans(){
+  const M = {pro: ['Without Pro', 'you find missing cash and staff overspending only when it\'s too late.'], business: ['Without Business', 'a short branch or a lost delivery shows up at month-end, not the same morning.']};
+  document.querySelectorAll('.nf26-pc.pro, .nf26-pc.business, .nf26-pl.pro, .nf26-pl.business').forEach(card => { if(card.dataset.nf106) return;
+    const k = card.classList.contains('pro') ? 'pro' : 'business', who = card.querySelector('.nf26-who, .nf26-pl-who'); if(!who) return;
+    who.insertAdjacentHTML('afterend', `<p class="nf106-miss"><b>${M[k][0]},</b> ${M[k][1]}</p>`); card.dataset.nf106 = '1'; });
+}
+try{ NF45_AFTER.push(() => { try{ nf106Plans(); }catch(e){} }); }catch(e){}
+setInterval(() => { try{ if(document.querySelector('.nf36f-card:not([data-nf106])')) nf106Find(); if(document.querySelector('#mhDrawer .nf104-d.s-ok')) nf106Cal(); if(document.querySelector('#page-expenses.active')) nf106Exp(); }catch(e){} }, 900);
+
+/* chat thread: photos sent from Nifti show as the picture, not just a file name */
+function nf106ThreadImgs(conv){
+  const body = document.getElementById('threadBody'); if(!body || !conv) return;
+  const map = {}; (conv.messages || []).forEach(m => { const a = m.attachment; if(!a || !(a.image || /^image\//.test(a.type || ''))) return; const u = a._url || (typeof NF29 !== 'undefined' && NF29.urls[a.path]) || ''; if(u) map[a.name] = u; });
+  body.querySelectorAll('.msg-bubble .msg-attachment:not(.nf29-file):not(.nf36v-file)').forEach(el => { const nm = ((el.querySelector('span') || {}).textContent || '').split(' · ')[0].trim(); const u = map[nm]; if(!u) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'nf29-img nf106-img'; b.dataset.nf29u = u; b.dataset.nf29n = nm; b.onclick = () => { try{ nf29Open(b, true); }catch(e){} }; b.innerHTML = `<img src="${u}" alt="${nf106E(nm)}">`; el.parentNode.replaceChild(b, el); });
+}
+try{ const _rt = renderThread; const rt = function(conv){ const r = _rt.apply(this, arguments); try{ nf106ThreadImgs(conv); }catch(e){} return r; }; Object.keys(_rt).forEach(k => { rt[k] = _rt[k]; }); window.renderThread = rt; try{ renderThread = rt; }catch(e){} }catch(e){}
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());

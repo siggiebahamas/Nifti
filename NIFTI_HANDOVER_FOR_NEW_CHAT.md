@@ -1050,3 +1050,12 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - Day view under the calendar (nf30DayHtml wrapper): header (date, chip, counted by), 3 pills (Total sales = should be in drawer, Collected, Short/Over/Matched), "Daily breakdown" card (Counted/Difference rows removed), buttons centred below.
 - Expenses: demo rent now lands on the 1st of the current month (books_core rD) so "Where the money went" keeps several labelled segments; segments 5–14% show a % tag. Edit/Remove/Approve/Send back are same-size pills.
 - Payments "Biggest first": fixed 96px amount column so bars start on one line. Prices: package size to the right of the price (nf105Units, unit from bkUnitOf / nf92Unit). Deliveries run card money box larger. Delivery orders New order buttons solid #1F6B45. Stock: arriving pill without truck icon, date same blue/size as qty; status pills 16px.
+
+## 43. Round 106
+- New: dev/src/r106.js + r106.css (u106_app.py). sw.js nifti-app-v106.
+- Pay QR popup: "Send in Nifti chat to <name>" (matches the chat by name) or a chat picker. nf106QrToChat sends the QR picture as a chat attachment (pendingAttachment + sendMessage; r29 uploads it to chat-files in real accounts), then the text. renderThread wrapper turns image attachments sent from Nifti into pictures.
+- Walk-in: calendar cards centred ("All OK"), Today badge on the top edge, Over in #FACC15 with a black outline (cards + summary %). Day view pills: bigger words, subtext on the right, tinted line icons. "See every item sold" → nf106Items(k): totals + item table (Item/Qty/Paid with/Amount) + paid from drawer. The resolve popup's empty "Sales that day" box is replaced by that button. Demo days that only kept totals show a sample split (+ "Other small items") so the list adds up.
+- Expenses: no "about ₱X a day" line; bigger table, tighter columns; spend comparison as a red/green card with an arrow; approval rule shown as "Your setting … Edit"; "N entries shown" counts the rows actually shown; Waiting for your OK at 17.5px.
+- Payments: duplicate bar removed (the 3 boxes carry it), bold box labels, equal 3-column supplier stats, bigger Biggest first. Money overview side cards + lists bigger.
+- Find customers: demo leads are pet businesses; cards equal height with a match ring ("Buys 2 of your items"), Hot tag for big buyers.
+- Prices: unit beside the price on both sides at 17px. Plans: shorter outcome-first lists (NF26_PLANS), "Without Pro/Business …" loss line, duplicate beta banner hidden, Pro card lifted.

@@ -56,8 +56,8 @@ function nf36FindHtml(){
         <div class="nf36f-acts"><button type="button" class="btn btn-primary" onclick="nf36Msg(${x.i})">Message</button>
           ${x.live ? (x.connected ? '<span class="nf-pill good">Connected</span>' : x.req === 'pending' ? '<span class="nf-pill warn">Request sent</span>' : `<button type="button" class="btn btn-outline" onclick="nfFindConnect('${x.id}')">Connect on Nifti</button>`) : `<button type="button" class="btn btn-outline" onclick="nfFindIntro(${x.i})">Send price list</button>`}
           <button type="button" class="btn btn-outline" onclick="nfFindLead(${x.i})">Save</button></div></article>`).join('') || '<div class="nf-empty">No businesses match yet. Try All Philippines, or search Google Maps below.</div>'}</div>
-    <div class="nf36f-google"><div><b>Find more on Google Maps</b><small>Any shop, builder or fabricator in any area, with their phone number. Found one you like? Add it as a lead.</small></div>
-      <input id="nf36Gq" placeholder="e.g. hardware store, contractor" value="${escapeHtml(NF36F.gq)}" oninput="NF36F.gq=this.value"><button type="button" class="btn btn-primary" onclick="nf36GoogleSearch()">Search Google Maps</button>
+    <div class="nf36f-google"><div><b>Find more on Google Maps</b><small>Any shop or business in any area, with their phone number. Found one you like? Add it as a lead.</small></div>
+      <input id="nf36Gq" placeholder="e.g. pet shop, vet clinic, groomer" value="${escapeHtml(NF36F.gq)}" oninput="NF36F.gq=this.value"><button type="button" class="btn btn-primary" onclick="nf36GoogleSearch()">Search Google Maps</button>
       <button type="button" class="btn btn-outline" onclick="try{ navigate('followups'); setTimeout(fuAddLead, 150); }catch(e){}">Add a lead</button></div>
     <p class="nfx-note">${myBusiness ? 'On Nifti: businesses that chose to be found. They never see your prices or customers until you connect.' : 'Sample businesses for the demo. In your account, this lists real buyers on Nifti who chose to be found.'}</p>`;
 }
