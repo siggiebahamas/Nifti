@@ -6,10 +6,10 @@ const nf107P = n => '₱' + Math.round(Math.abs(Number(n) || 0)).toLocaleString(
 try{
   NF20_GROUPS.splice(0, NF20_GROUPS.length,
     {k: 'main', label: '', items: [['dashboard', 'Home'], ['messages', 'Messages'], ['team', 'Team']]},
-    {k: 'sell', label: 'Selling', items: [['orders', 'Delivery orders'], ['sales', 'Walk-in sales'], ['routes', 'Deliveries'], ['store', 'Online store'], ['returns', 'Returns & credits'], ['discover', 'Find customers']]},
-    {k: 'stock', label: 'Stock & prices', items: [['inventory', 'Stock'], ['profit', 'Prices & profit']]},
-    {k: 'money', label: 'Money', items: [['money', 'Money overview'], ['collections', 'Payments'], ['expenses', 'Expenses'], ['payroll', 'Payroll']]},
-    {k: 'more', label: 'Checks & forms', items: [['cheques', 'Checks'], ['books', 'Tax books'], ['taxforms', 'BIR 2307s']]});
+    {k: 'sell', label: 'Sell & deliver', items: [['orders', 'Delivery orders'], ['sales', 'Walk-in sales'], ['routes', 'Deliveries'], ['store', 'Online store'], ['returns', 'Returns & credits'], ['discover', 'Find customers']]},
+    {k: 'stock', label: 'Stock & pricing', items: [['inventory', 'Stock'], ['profit', 'Prices & profit']]},
+    {k: 'money', label: 'Money in & out', items: [['money', 'Money overview'], ['collections', 'Payments'], ['expenses', 'Expenses'], ['payroll', 'Payroll']]},
+    {k: 'more', label: 'Taxes & checks', items: [['cheques', 'Checks'], ['books', 'Tax books'], ['taxforms', 'BIR 2307s']]});
   NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups', 'ledger');
 }catch(e){ console.warn('nf107 menu', e); }
 
@@ -27,8 +27,8 @@ function nf107Pay(){
   pg.querySelectorAll('.nf93-t3 .t').forEach((t, i) => { if(t.dataset.nf107) return; t.dataset.nf107 = '1'; t.setAttribute('role', 'button'); t.tabIndex = 0;
     t.insertAdjacentHTML('beforeend', '<em class="nf107-see">See who ›</em>');
     t.addEventListener('click', () => { const sup = !!t.closest('.nf-half-buyer'); pg.querySelectorAll(`.nf-half-${sup ? 'buyer' : 'supplier'} .nf93-t3 .t`).forEach(x => x.classList.toggle('nf107-on', x === t));
-      if(!sup){ const who = pg.querySelector('.nf85-who'); const tl = who && who.querySelectorAll('.tls .tl')[i]; if(tl) tl.click(); setTimeout(() => { const w = pg.querySelector('.nf85-who'); if(w) w.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60); }
-      else { const b = [...pg.querySelectorAll('.nf-half-buyer section.panel-card')].find(s => /Bills, oldest first/.test(s.textContent)); if(b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } }); });
+      if(!sup){ const who = pg.querySelector('.nf85-who'); const tl = who && who.querySelectorAll('.tls .tl')[i]; if(tl){ const y = window.scrollY; tl.click(); requestAnimationFrame(() => window.scrollTo(0, y)); } }
+      else { const li = String([...t.parentNode.querySelectorAll(':scope > .t')].indexOf(t)), on = t.classList.contains('nf107-on') && pg.dataset.nf109bf === li; pg.dataset.nf109bf = on ? '' : li; if(on) t.classList.remove('nf107-on'); try{ nf109BillFilter(); }catch(e){} } }); });
 }
 
 /* ---------- 4. Money overview: the three book cards open cleanly, Worth a look has content ---------- */

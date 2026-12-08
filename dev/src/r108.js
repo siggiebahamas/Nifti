@@ -19,14 +19,7 @@ function nf108Pay(){
   pg.classList.add('nf108-pay');
   pg.querySelectorAll('.nf-half-buyer section.panel-card').forEach(sc => { if(!sc.classList.contains('nf108-bills') && /Bills, oldest first/.test((sc.querySelector('h2, .panel-head') || sc).textContent)) sc.classList.add('nf108-bills'); });
   pg.querySelectorAll('.nf107-see').forEach(e => { if(e.parentNode) e.parentNode.removeChild(e); });
-  // supplier bills sit right under "You owe suppliers"; a note explains money already sent
-  const sup = pg.querySelector('.nf-half-buyer .nf93-th');
-  if(sup && !sup.querySelector('.nf108-sent')){
-    const sx = [...sup.querySelectorAll('.nf96-sx > div')].find(d => /Sent, not confirmed/i.test(d.textContent));
-    const v = sx ? Number(((sx.querySelector('b') || {}).textContent || '').replace(/[^\d.]/g, '')) : 0;
-    const tot = Number(((sup.querySelector('.top span') || {}).textContent || '').replace(/[^\d.]/g, ''));
-    if(v > 0 && tot > 0) sup.querySelector('.top').insertAdjacentHTML('afterend', `<p class="nf108-sent">${nf108P(v)} of this is already paid and waiting for the supplier to confirm. Once they do, you owe <b>${nf108P(tot - v)}</b>.</p>`);
-  }
+  pg.querySelectorAll('.nf108-sent').forEach(e => e.remove());
 }
 
 /* ---------- 4. Walk-in: Pending days can be counted later or marked "No sales"; today is clearly today ---------- */

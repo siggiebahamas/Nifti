@@ -107,13 +107,13 @@ function nf85Where(cats, m){
   const seg = shown.map(([k, v], i) => { const pc = v / (total || 1) * 100; return `<i style="width:${pc.toFixed(2)}%;background:${NF82_COL[i % NF82_COL.length]}" title="${nf85E(k)}: ${nf85P(v)}">${pc >= 14 ? `<span>${nf85E(k)} ${Math.round(pc)}%</span>` : pc >= 5 ? `<span>${Math.round(pc)}%</span>` : ''}</i>`; }).join('');
   let ci = 0; const col = {}; shown.forEach(([k]) => { col[k] = NF82_COL[ci++ % NF82_COL.length]; });
   const trs = rows.map(([k, v, pv, off]) => { const pc = total ? Math.round(v / total * 100) : 0;
-    return `<button type="button" class="wr" ${off || !(v >= 1) ? 'disabled' : `onclick="bkExpFilter='${esc(k)}'; renderExpensesPage()"`}><span class="k"><i style="background:${col[k] || '#D0D5DD'}"></i>${nf85E(k)}</span><b>${nf85P(v)}</b><em>${pc}%</em>${R ? `<span class="v">${nf85P(pv)}</span>${chg(v, pv)}` : ''}</button>`; }).join('');
+    return `<button type="button" class="wr" ${off || !(v >= 1) ? 'disabled' : `onclick="bkExpFilter='${esc(k)}'; renderExpensesPage()"`}><span class="k"><i style="background:${col[k] || '#D0D5DD'}"></i>${nf85E(k)}</span><b>${nf85P(v)}</b><em>${pc}%</em></button>`; }).join('');
   return `<section class="panel-card nf76-where nf82-where nf85-where"><div class="panel-head"><h2>Where the money went</h2></div>
-    <div class="top"><div class="tt"><small>${nf85E(mon)}${m === String(APP_TODAY).slice(0, 7) ? ' so far' : ''}</small><b>${nf85P(total)}</b><span>about ${nf85P(total / days)} a day · ${shown.length} kind${shown.length === 1 ? '' : 's'} of expense</span></div>${say ? `<p class="say">${say}</p>` : ''}</div>
+    <div class="top"><div class="tt"><small>${nf85E(mon)}${m === String(APP_TODAY).slice(0, 7) ? ' so far' : ''}</small><b>${nf85P(total)}</b><span>about ${nf85P(total / days)} a day · ${shown.length} kind${shown.length === 1 ? '' : 's'} of expense</span></div></div>
     ${seg ? `<div class="stk" role="img" aria-label="Share of spending by kind">${seg}</div>` : ''}
-    <div class="tb${R ? '' : ' nr'}"><div class="th"><span>Kind</span><span>This month</span><span>Share</span>${R ? `<span>${nf85E(R.label)}</span><span>Difference</span>` : ''}</div>${trs}
-      <div class="tr"><span class="k">Total</span><b>${nf85P(total)}</b><em>100%</em>${R ? `<span class="v">${nf85P(prevT)}</span>${chg(total, prevT)}` : ''}</div></div>
-    <p class="nf76-wn">Tap a kind to see only its expenses. <span class="more">Red</span> = you spent more · <span class="less">green</span> = you spent less.</p></section>`;
+    <div class="tb nr"><div class="th"><span>Kind</span><span>This month</span><span>Share</span></div>${trs}
+      <div class="tr"><span class="k">Total</span><b>${nf85P(total)}</b><em>100%</em></div></div>
+    <p class="nf76-wn">Tap a kind to see only its expenses.</p></section>`;
 }
 try{ nf74Where = nf85Where; window.nf74Where = nf85Where; nf82Where = nf85Where; window.nf82Where = nf85Where; if(typeof nf76Where === 'function'){ nf76Where = nf85Where; window.nf76Where = nf85Where; } }catch(e){}
 

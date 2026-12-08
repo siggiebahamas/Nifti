@@ -18958,6 +18958,13 @@ html body #view-index .r75-jr .r72-replay{display:none !important;}
 html body #view-index .r75-jr .r76-track span i{height:8px !important;background:#E2EBE5 !important;}
 html body #view-index .r75-jr .r76-track span i::after{background:linear-gradient(90deg,#22A35A,#14532D) !important;}
 html body #view-index .r75-jr .r76-track span.on b, html body #view-index .r75-jr .r76-track span.done b{color:#14532D !important;font-weight:800 !important;}
+/* R109: See it in action header uses the same type as the hero (weight, tracking, colours) */
+html body #view-index #mkShow .f5-head h2{font-size:clamp(34px,3.6vw,54px) !important;line-height:1.04 !important;font-weight:900 !important;letter-spacing:-.035em !important;color:#0B0F14 !important;}
+html body #view-index #mkShow .f5-head h2 span{color:#15803D !important;}
+html body #view-index #mkShow .f5-head p{margin-top:14px !important;font-size:clamp(18px,1.45vw,22px) !important;font-weight:700 !important;letter-spacing:-.01em !important;line-height:1.3 !important;color:#0B0F14 !important;}
+html body #view-index #mkShow .f5-head .p2-burst{font-family:Inter,sans-serif !important;font-size:16px !important;font-weight:800 !important;letter-spacing:-.01em !important;text-transform:lowercase !important;line-height:1.2 !important;padding:8px 16px !important;}
+html body #view-index #mkShow .f5-head .p2-burst::first-letter{text-transform:uppercase;}
+@media (max-width:640px){html body #view-index #mkShow .f5-head h2{font-size:32px !important;}}
 
 
 /* ===== Round 101 ===== */
@@ -19873,6 +19880,118 @@ html body .nf108-reg .rc, html body .nf108-reg .rc *{font-family:Inter,system-ui
 html body .nf108-reg .sub{margin:0 !important;}
 html body #mhDrawer .cal .day.nf104-d.nf108-pendday:hover{border-color:#1F6B45 !important;}
 html body #page-money .bk-toolbar select{padding-left:20px !important;padding-right:20px !important;text-align:center !important;text-align-last:center !important;}
+
+
+/* ================= Round 109 ================= */
+/* Payments: supplier bill waiting for confirmation */
+#page-collections .nf108-bills tr.nf109-unc td{background:#FFFBEB}
+#page-collections .nf108-bills tr.nf109-unc{box-shadow:inset 4px 0 0 #F5B800}
+html[data-ty] #view-app #page-collections .nf108-bills em.nf109-wait{display:inline-block;margin-top:4px;padding:3px 10px;border-radius:999px;background:#FEF3C7;border:1.5px solid #F5B800;color:#000;font-style:normal;font-weight:800;font-size:14px;line-height:1.3;white-space:nowrap}
+#page-collections .nf108-bills td.a .bk-row-a{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+#page-collections .nf108-bills .nf109-cbtn{border:1.5px solid #1F6B45;background:#fff;color:#14532D;font-weight:800;font-size:14px;border-radius:10px;padding:7px 12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+#page-collections .nf108-bills .nf109-cbtn:hover{background:#ECFDF3}
+#page-collections .nf108-bills tr[hidden]{display:none!important}
+#page-collections .nf109-none{margin:10px 16px 16px;padding:14px;border-radius:12px;background:#F8FAFC;color:#000;font-weight:700;text-align:center}
+/* Payments: tiles filter in place, no page jump; tiles in both columns line up */
+#page-collections .nf93-t3 .t{cursor:pointer}
+#page-collections .nf93-t3 .t.nf107-on{outline:2.5px solid #1F6B45;outline-offset:2px}
+/* "They confirmed" popup */
+.nf109-c{display:flex;flex-direction:column;gap:16px}
+.nf109-pls{display:flex;flex-direction:column;gap:8px}
+.nf109-pl{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border:1.5px solid #F5B800;background:#FFFBEB;border-radius:12px}
+.nf109-pl span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nf109-pl b{color:#000;font-size:16px}
+.nf109-pl > b{font-size:18px;white-space:nowrap}
+html[data-ty] #view-app .nf109-pl small, .nf109-pl small{color:#000;font-size:14px}
+.nf109-why{margin:0;color:#000;font-size:16px;line-height:1.5}
+.nf109-q{display:flex;flex-direction:column;gap:8px}
+.nf109-q > b{color:#000;font-size:16px}
+.nf109-q > b span{font-weight:500}
+.nf109-via{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nf109-via button{border:1.5px solid #D0D5DD;background:#fff;color:#000;border-radius:10px;padding:10px 12px;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit;text-align:center}
+.nf109-via button.on{border-color:#1F6B45;background:#ECFDF3;color:#14532D}
+.nf109-up{display:flex;align-items:center;justify-content:center;border:1.5px dashed #98A2B3;border-radius:12px;padding:14px;cursor:pointer;color:#000;font-weight:700;font-size:14px;text-align:center}
+.nf109-up:hover{background:#F8FAFC}
+.nf109-ask{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:#F8FAFC}
+.nf109-ask b{color:#000;font-size:14px}
+.nf109-ask > div{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:520px){.nf109-via{grid-template-columns:1fr}}
+
+/* Cash, bank & deposits: big steps only, count circle on the right, left-aligned text */
+#page-collections .nf93-flow s{pointer-events:none}
+#page-collections .nf93-bank .nf93-flow button.st{position:relative;text-align:left;justify-content:flex-start;padding-right:64px!important}
+#page-collections .nf93-bank .nf93-flow button.st > span{text-align:left;align-items:flex-start}
+#page-collections .nf93-bank .nf93-flow button.st > i{display:none!important}
+html[data-ty] #view-app #page-collections .nf93-bank .nf93-flow button.st em.nf109-n{position:absolute;right:16px;top:50%;transform:translateY(-50%);min-width:32px;height:32px;padding:0 8px;border-radius:999px;background:#1F6B45;color:#fff;font-style:normal;font-weight:800;font-size:16px;line-height:32px;text-align:center;border:0;box-shadow:none;margin:0}
+html[data-ty] #view-app #page-collections .nf93-bank .nf93-flow button.st em.nf109-n.z{background:#DCFCE7;color:#14532D}
+#page-collections .nf93-bank .nf93-bt .tb{display:none!important}
+#page-collections .nf109-match{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;padding:12px 14px;border-radius:12px;background:#F8FAFC;color:#000;font-weight:700}
+#nf109C .sl-actions{justify-content:center}
+#nf109C .sl-actions .btn{min-width:220px}
+/* supplier bill cards mirror the customer cards: one big green action, secondary beside it */
+#page-collections .nf108-bills td.a{width:100%}
+#page-collections .nf108-bills td.a .bk-row-a{width:100%;flex-wrap:nowrap}
+html[data-ty] #view-app #page-collections .nf108-bills td.a .sl-link{flex:1;display:inline-flex;align-items:center;justify-content:center;background:#1F6B45;color:#fff!important;border-radius:10px;padding:9px 16px;font-weight:800;font-size:16px;text-decoration:none;border:0;min-height:40px}
+#page-collections .nf108-bills td.a .nf109-cbtn{min-height:40px}
+#page-collections .nf108-bills .nf25-tw{padding:14px 16px 16px!important;overflow:visible}
+#page-collections .nf108-bills table.nf25-t tbody tr{border:1px solid #E4E7EC;border-radius:14px;overflow:hidden;background:#fff}
+#page-collections .nf108-bills table.nf25-t tbody tr + tr{margin-top:12px}
+/* Expenses · Where the money went: Kind, This month, Share only */
+html body .nf82-where .tb.nr .th, html body .nf82-where .tb.nr .wr, html body .nf82-where .tb.nr .tr{grid-template-columns:minmax(0,1.4fr) minmax(120px,1fr) minmax(90px,.8fr) !important;gap:0 16px !important}
+html body .nf85-where .say{display:none!important}
+@media (max-width:640px){html body .nf82-where .tb.nr .th, html body .nf82-where .tb.nr .wr, html body .nf82-where .tb.nr .tr{grid-template-columns:minmax(0,1fr) auto 52px !important;grid-template-areas:"k b e" !important;gap:0 10px !important}}
+/* Money overview side pills: bigger labels, centred on the row; loss month in two even rows */
+html[data-ty] #view-app .nft-side .nft-k small{font-size:24px!important;font-weight:800!important;grid-row:1 / 3!important;align-self:center!important;line-height:1.2}
+html[data-ty] #view-app .nft-side .nft-k > b{font-size:28px!important;align-self:center!important}
+html body .nft-side .nft-k{align-items:center!important;min-height:84px}
+html[data-ty] #view-app .nft-side .nft-k.bad{grid-template-rows:auto auto;row-gap:10px}
+html[data-ty] #view-app .nft-side .nft-k.bad small{grid-row:1!important}
+html[data-ty] #view-app .nft-side .nft-k.bad > b{grid-row:1!important}
+html[data-ty] #view-app .nft-side .nft-k.bad > span{grid-column:1 / 3!important;grid-row:2;font-size:16px!important;font-style:normal!important;color:#000!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0}
+html[data-ty] #view-app .nft-side .nft-k.bad > span b{font-size:16px!important;font-weight:800;color:#B42318}
+@media (min-width:1100px){html[data-ty] #mhHome #nfHomeReport .nft-wrap{grid-template-columns:minmax(0,1.6fr) minmax(400px,1fr)}}
+html[data-ty] #view-app .nft-side .nft-k{column-gap:16px!important}
+/* Walk-in: cash register bar at the top */
+#page-sales .nf109-regbar{display:flex;align-items:center;gap:14px;margin:0 0 14px;padding:12px 16px;border-radius:14px;border:1.5px solid #CFE8D8;background:#F3FBF6;flex-wrap:wrap}
+#page-sales .nf109-regbar .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1F6B45;color:#fff}
+#page-sales .nf109-regbar .ic svg{width:22px;height:22px}
+#page-sales .nf109-regbar .tx{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;gap:2px}
+#page-sales .nf109-regbar .tx b{color:#000;font-size:16px}
+html[data-ty] #view-app #page-sales .nf109-regbar .tx small{color:#000;font-size:14px}
+#page-sales .nf109-regbar .st{flex:none;padding:5px 12px;border-radius:999px;font-weight:800;font-size:14px;color:#000}
+#page-sales .nf109-regbar .st.g{background:#DCFCE7;color:#14532D}
+#page-sales .nf109-regbar .st.w{background:#FEF3C7;border:1.5px solid #F5B800}
+#page-sales .nf109-regbar .bt{flex:none;display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:640px){#page-sales .nf109-regbar .bt{width:100%}#page-sales .nf109-regbar .bt .nf82-btn{flex:1;justify-content:center}}
+html body .nf108-regbtn{display:none!important}
+/* register popup: even brand grid, centred upload, Google Sheets link */
+#nf108Reg .nf108-reg .br{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#nf108Reg .nf108-reg .br button{width:100%;justify-content:center;text-align:center}
+@media (max-width:520px){#nf108Reg .nf108-reg .br{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#nf108Reg .nf108-reg .drop{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center;text-align:center!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box;width:100%}
+#nf108Reg .nf108-reg .drop > *{margin-left:auto!important;margin-right:auto!important}
+#nf108Reg .nf108-reg .nf105-btns, #nf108Reg .nf108-reg details.pst{text-align:center}
+#nf108Reg .nf108-reg details.pst summary{text-align:left}
+#nf108Reg .nf108-reg details.pst .btn{margin:10px auto 0;display:flex}
+.nf109-gs{display:flex;flex-direction:column;gap:6px;padding:14px;border-radius:12px;border:1.5px solid #E4E7EC;background:#fff;margin:4px 0 10px}
+.nf109-gs b{color:#000;font-size:16px}
+.nf109-gs span{color:#000;font-size:14px;line-height:1.45}
+.nf109-gs .r{display:flex;gap:8px;margin-top:4px}
+.nf109-gs input{flex:1;min-width:0;border:1.5px solid #D0D5DD;border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;color:#000}
+@media (max-width:520px){.nf109-gs .r{flex-direction:column}}
+.nf109-rs{display:flex;flex-direction:column;gap:10px}
+.nf109-rs .r{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;background:#F8FAFC;color:#000}
+.nf109-rs .r span{font-weight:600}
+.nf109-rs .r b{text-align:right}
+.nf109-rs .bx{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.nf109-rs .nf109-dc{color:#B42318!important;border-color:#FDA29B!important}
+#nf109Drop{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(15,23,42,.45);pointer-events:none}
+#nf109Drop.on{display:flex}
+#nf109Drop > div{background:#fff;border:3px dashed #1F6B45;border-radius:20px;padding:36px 44px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;max-width:90vw}
+#nf109Drop b{font-size:24px;color:#000}
+#nf109Drop span{font-size:16px;color:#000}
+html body #page-sales #bkSalesBody > .nf109-regbar{order:1!important}
+@media (max-width:640px){#page-sales .nf109-regbar{padding:12px 14px;gap:10px}#page-sales .nf109-regbar .ic{width:34px;height:34px;border-radius:10px}#page-sales .nf109-regbar .tx{flex:1 1 0}}
 
 
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
@@ -58995,13 +59114,13 @@ function nf85Where(cats, m){
   const seg = shown.map(([k, v], i) => { const pc = v / (total || 1) * 100; return `<i style="width:${pc.toFixed(2)}%;background:${NF82_COL[i % NF82_COL.length]}" title="${nf85E(k)}: ${nf85P(v)}">${pc >= 14 ? `<span>${nf85E(k)} ${Math.round(pc)}%</span>` : pc >= 5 ? `<span>${Math.round(pc)}%</span>` : ''}</i>`; }).join('');
   let ci = 0; const col = {}; shown.forEach(([k]) => { col[k] = NF82_COL[ci++ % NF82_COL.length]; });
   const trs = rows.map(([k, v, pv, off]) => { const pc = total ? Math.round(v / total * 100) : 0;
-    return `<button type="button" class="wr" ${off || !(v >= 1) ? 'disabled' : `onclick="bkExpFilter='${esc(k)}'; renderExpensesPage()"`}><span class="k"><i style="background:${col[k] || '#D0D5DD'}"></i>${nf85E(k)}</span><b>${nf85P(v)}</b><em>${pc}%</em>${R ? `<span class="v">${nf85P(pv)}</span>${chg(v, pv)}` : ''}</button>`; }).join('');
+    return `<button type="button" class="wr" ${off || !(v >= 1) ? 'disabled' : `onclick="bkExpFilter='${esc(k)}'; renderExpensesPage()"`}><span class="k"><i style="background:${col[k] || '#D0D5DD'}"></i>${nf85E(k)}</span><b>${nf85P(v)}</b><em>${pc}%</em></button>`; }).join('');
   return `<section class="panel-card nf76-where nf82-where nf85-where"><div class="panel-head"><h2>Where the money went</h2></div>
-    <div class="top"><div class="tt"><small>${nf85E(mon)}${m === String(APP_TODAY).slice(0, 7) ? ' so far' : ''}</small><b>${nf85P(total)}</b><span>about ${nf85P(total / days)} a day · ${shown.length} kind${shown.length === 1 ? '' : 's'} of expense</span></div>${say ? `<p class="say">${say}</p>` : ''}</div>
+    <div class="top"><div class="tt"><small>${nf85E(mon)}${m === String(APP_TODAY).slice(0, 7) ? ' so far' : ''}</small><b>${nf85P(total)}</b><span>about ${nf85P(total / days)} a day · ${shown.length} kind${shown.length === 1 ? '' : 's'} of expense</span></div></div>
     ${seg ? `<div class="stk" role="img" aria-label="Share of spending by kind">${seg}</div>` : ''}
-    <div class="tb${R ? '' : ' nr'}"><div class="th"><span>Kind</span><span>This month</span><span>Share</span>${R ? `<span>${nf85E(R.label)}</span><span>Difference</span>` : ''}</div>${trs}
-      <div class="tr"><span class="k">Total</span><b>${nf85P(total)}</b><em>100%</em>${R ? `<span class="v">${nf85P(prevT)}</span>${chg(total, prevT)}` : ''}</div></div>
-    <p class="nf76-wn">Tap a kind to see only its expenses. <span class="more">Red</span> = you spent more · <span class="less">green</span> = you spent less.</p></section>`;
+    <div class="tb nr"><div class="th"><span>Kind</span><span>This month</span><span>Share</span></div>${trs}
+      <div class="tr"><span class="k">Total</span><b>${nf85P(total)}</b><em>100%</em></div></div>
+    <p class="nf76-wn">Tap a kind to see only its expenses.</p></section>`;
 }
 try{ nf74Where = nf85Where; window.nf74Where = nf85Where; nf82Where = nf85Where; window.nf82Where = nf85Where; if(typeof nf76Where === 'function'){ nf76Where = nf85Where; window.nf76Where = nf85Where; } }catch(e){}
 
@@ -65481,10 +65600,10 @@ const nf107P = n => '₱' + Math.round(Math.abs(Number(n) || 0)).toLocaleString(
 try{
   NF20_GROUPS.splice(0, NF20_GROUPS.length,
     {k: 'main', label: '', items: [['dashboard', 'Home'], ['messages', 'Messages'], ['team', 'Team']]},
-    {k: 'sell', label: 'Selling', items: [['orders', 'Delivery orders'], ['sales', 'Walk-in sales'], ['routes', 'Deliveries'], ['store', 'Online store'], ['returns', 'Returns & credits'], ['discover', 'Find customers']]},
-    {k: 'stock', label: 'Stock & prices', items: [['inventory', 'Stock'], ['profit', 'Prices & profit']]},
-    {k: 'money', label: 'Money', items: [['money', 'Money overview'], ['collections', 'Payments'], ['expenses', 'Expenses'], ['payroll', 'Payroll']]},
-    {k: 'more', label: 'Checks & forms', items: [['cheques', 'Checks'], ['books', 'Tax books'], ['taxforms', 'BIR 2307s']]});
+    {k: 'sell', label: 'Sell & deliver', items: [['orders', 'Delivery orders'], ['sales', 'Walk-in sales'], ['routes', 'Deliveries'], ['store', 'Online store'], ['returns', 'Returns & credits'], ['discover', 'Find customers']]},
+    {k: 'stock', label: 'Stock & pricing', items: [['inventory', 'Stock'], ['profit', 'Prices & profit']]},
+    {k: 'money', label: 'Money in & out', items: [['money', 'Money overview'], ['collections', 'Payments'], ['expenses', 'Expenses'], ['payroll', 'Payroll']]},
+    {k: 'more', label: 'Taxes & checks', items: [['cheques', 'Checks'], ['books', 'Tax books'], ['taxforms', 'BIR 2307s']]});
   NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups', 'ledger');
 }catch(e){ console.warn('nf107 menu', e); }
 
@@ -65502,8 +65621,8 @@ function nf107Pay(){
   pg.querySelectorAll('.nf93-t3 .t').forEach((t, i) => { if(t.dataset.nf107) return; t.dataset.nf107 = '1'; t.setAttribute('role', 'button'); t.tabIndex = 0;
     t.insertAdjacentHTML('beforeend', '<em class="nf107-see">See who ›</em>');
     t.addEventListener('click', () => { const sup = !!t.closest('.nf-half-buyer'); pg.querySelectorAll(`.nf-half-${sup ? 'buyer' : 'supplier'} .nf93-t3 .t`).forEach(x => x.classList.toggle('nf107-on', x === t));
-      if(!sup){ const who = pg.querySelector('.nf85-who'); const tl = who && who.querySelectorAll('.tls .tl')[i]; if(tl) tl.click(); setTimeout(() => { const w = pg.querySelector('.nf85-who'); if(w) w.scrollIntoView({behavior: 'smooth', block: 'start'}); }, 60); }
-      else { const b = [...pg.querySelectorAll('.nf-half-buyer section.panel-card')].find(s => /Bills, oldest first/.test(s.textContent)); if(b) b.scrollIntoView({behavior: 'smooth', block: 'start'}); } }); });
+      if(!sup){ const who = pg.querySelector('.nf85-who'); const tl = who && who.querySelectorAll('.tls .tl')[i]; if(tl){ const y = window.scrollY; tl.click(); requestAnimationFrame(() => window.scrollTo(0, y)); } }
+      else { const li = String([...t.parentNode.querySelectorAll(':scope > .t')].indexOf(t)), on = t.classList.contains('nf107-on') && pg.dataset.nf109bf === li; pg.dataset.nf109bf = on ? '' : li; if(on) t.classList.remove('nf107-on'); try{ nf109BillFilter(); }catch(e){} } }); });
 }
 
 /* ---------- 4. Money overview: the three book cards open cleanly, Worth a look has content ---------- */
@@ -65622,14 +65741,7 @@ function nf108Pay(){
   pg.classList.add('nf108-pay');
   pg.querySelectorAll('.nf-half-buyer section.panel-card').forEach(sc => { if(!sc.classList.contains('nf108-bills') && /Bills, oldest first/.test((sc.querySelector('h2, .panel-head') || sc).textContent)) sc.classList.add('nf108-bills'); });
   pg.querySelectorAll('.nf107-see').forEach(e => { if(e.parentNode) e.parentNode.removeChild(e); });
-  // supplier bills sit right under "You owe suppliers"; a note explains money already sent
-  const sup = pg.querySelector('.nf-half-buyer .nf93-th');
-  if(sup && !sup.querySelector('.nf108-sent')){
-    const sx = [...sup.querySelectorAll('.nf96-sx > div')].find(d => /Sent, not confirmed/i.test(d.textContent));
-    const v = sx ? Number(((sx.querySelector('b') || {}).textContent || '').replace(/[^\d.]/g, '')) : 0;
-    const tot = Number(((sup.querySelector('.top span') || {}).textContent || '').replace(/[^\d.]/g, ''));
-    if(v > 0 && tot > 0) sup.querySelector('.top').insertAdjacentHTML('afterend', `<p class="nf108-sent">${nf108P(v)} of this is already paid and waiting for the supplier to confirm. Once they do, you owe <b>${nf108P(tot - v)}</b>.</p>`);
-  }
+  pg.querySelectorAll('.nf108-sent').forEach(e => e.remove());
 }
 
 /* ---------- 4. Walk-in: Pending days can be counted later or marked "No sales"; today is clearly today ---------- */
@@ -65783,6 +65895,210 @@ function nf108RegBtn(){ const pg = document.querySelector('#page-sales.active');
 function nf108All(){ try{ nf108Names(); nf108Pay(); nf108PendLabel(); nf108RegBtn(); }catch(e){} }
 try{ NF45_AFTER.push(nf108All); }catch(e){}
 setInterval(nf108All, 800);
+
+/* ================= Round 109 ================= */
+const nf109E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const nf109P = n => '₱' + Math.round(Math.abs(Number(n) || 0)).toLocaleString('en-PH');
+const nf109Day = d => { try{ return new Date(String(d).slice(0, 10) + 'T00:00:00').toLocaleDateString('en-PH', {month: 'short', day: 'numeric'}); }catch(e){ return String(d || ''); } };
+const nf109Ago = d => { try{ return Math.max(0, Math.round((new Date(APP_TODAY + 'T00:00:00') - new Date(String(d).slice(0, 10) + 'T00:00:00')) / 864e5)); }catch(e){ return 0; } };
+
+/* ---------- 1. Payments: supplier bills show "waiting for supplier" clearly, and the owner can close it themselves ----------
+   A supplier that isn't on Nifti can never tap "confirm". The bill row now highlights the unconfirmed payment, says how long
+   it has waited, and offers "They confirmed": pick how they confirmed (message, call, receipt, bank statement), add a photo if
+   you have one, and it counts. It is logged in the order history as confirmed by you, and can be undone. */
+function nf109Pending(po){ return (((po && po.invoice && po.invoice.payments) || []).filter(p => typeof paymentNeedsSupplierAction === 'function' && paymentNeedsSupplierAction(p))); }
+function nf109Bills(){
+  const sec = document.querySelector('#page-collections.active .nf108-bills'); if(!sec) return;
+  sec.querySelectorAll('tbody tr').forEach(tr => {
+    const id = ((tr.getAttribute('onclick') || '').match(/openOrderDetailModal\('([^']+)'/) || [])[1]; if(!id) return;
+    const po = typeof getPO === 'function' ? getPO(id) : null; if(!po) return;
+    tr.dataset.nf109due = (po.invoice && po.invoice.dueDate) || '';
+    const pend = nf109Pending(po), sig = pend.map(p => p.id + p.confirmStatus).join('|');
+    if(tr.dataset.nf109 === sig) return; tr.dataset.nf109 = sig;
+    tr.classList.toggle('nf109-unc', pend.length > 0);
+    const l2 = tr.querySelector('td.w .nf26-l2'), act = tr.querySelector('td.a .bk-row-a') || tr.querySelector('td.a');
+    tr.querySelectorAll('.nf109-cbtn').forEach(b => b.remove());
+    if(!pend.length) return;
+    const old = pend.reduce((m, p) => (!m || String(p.date) < m) ? String(p.date || APP_TODAY) : m, ''), d = nf109Ago(old);
+    if(l2) l2.outerHTML = `<em class="nf109-wait">Not confirmed yet${d >= 1 ? ' · ' + d + (d === 1 ? ' day' : ' days') : ''}</em>`;
+    if(act) act.insertAdjacentHTML('beforeend', `<button type="button" class="nf109-cbtn" onclick="event.stopPropagation(); nf109Conf('${id}')">They confirmed</button>`);
+  });
+  nf109BillFilter();
+}
+function nf109BillFilter(){
+  const pg = document.querySelector('#page-collections.active'); if(!pg) return; const sec = pg.querySelector('.nf108-bills'); if(!sec) return;
+  const f = pg.dataset.nf109bf || '', t7 = new Date(APP_TODAY + 'T00:00:00'); t7.setDate(t7.getDate() + 7); const in7 = t7.niftiDay();
+  let shown = 0;
+  sec.querySelectorAll('tbody tr').forEach(tr => { const due = tr.dataset.nf109due || '9999', b = due < APP_TODAY ? '0' : due <= in7 ? '1' : '2', on = !f || f === b;
+    if(tr.hidden === on) tr.hidden = !on; if(on) shown++; });
+  let em = sec.querySelector('.nf109-none');
+  if(f && !shown){ const lab = ['overdue', 'due in the next 7 days', 'due later'][+f];
+    if(!em){ sec.insertAdjacentHTML('beforeend', '<p class="nf109-none"></p>'); em = sec.querySelector('.nf109-none'); }
+    em.textContent = `No bills ${lab}.`; } else if(em) em.remove();
+  pg.querySelectorAll('.nf-half-buyer .nf93-t3 .t').forEach((t, i) => t.classList.toggle('nf107-on', f === String(i)));
+}
+const NF109C = {via: 'msg', proof: null};
+function nf109Conf(id){
+  const po = getPO(id); if(!po) return; const pend = nf109Pending(po); if(!pend.length){ showToast('Nothing is waiting on this bill.', 'success'); return; }
+  NF109C.via = 'msg'; NF109C.proof = null; const who = po.supplierName || 'The supplier';
+  const lines = pend.map(p => `<div class="nf109-pl"><span><b>${nf109E(PAYMENT_METHOD_LABELS[p.method] || p.method)}${p.reference ? ' · ref ' + nf109E(p.reference) : ''}</b><small>Sent ${nf109E(nf109Day(p.date))} · waiting ${nf109Ago(p.date)} ${nf109Ago(p.date) === 1 ? 'day' : 'days'}</small></span><b>${nf109P(p.amount)}</b></div>`).join('');
+  const via = [['msg', 'They messaged me'], ['call', 'They called'], ['receipt', 'They gave a receipt'], ['bank', 'My bank shows it went through']];
+  nf98Pop('nf109C', 'Did the supplier confirm?', `<div class="nf109-c">
+      <div class="nf109-pls">${lines}</div>
+      <p class="nf109-why">If <b>${nf109E(who)}</b> isn't on Nifti, they can't tap confirm here. Once they tell you they got it, mark it yourself.</p>
+      <div class="nf109-q"><b>How did they confirm?</b><div class="nf109-via">${via.map(([k, l]) => `<button type="button" class="${k === 'msg' ? 'on' : ''}" onclick="NF109C.via='${k}'; this.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === this))">${l}</button>`).join('')}</div></div>
+      <div class="nf109-q"><b>Proof <span>(optional)</span></b><label class="nf109-up"><input type="file" accept="image/*" hidden data-nf-cam="1" onchange="nf109Proof(this)"><span id="nf109PfT">Add a screenshot or receipt photo</span></label></div>
+      <div class="nf109-ask"><b>Not sure yet? Ask them first.</b><div><button type="button" class="nf82-btn s" onclick="nf109Ask('${id}', 'copy')">Copy message</button><button type="button" class="nf82-btn s" onclick="nf109Ask('${id}', 'viber')">Send on Viber</button></div></div>
+    </div>`, `<button type="button" class="btn btn-primary" onclick="nf109ConfDo('${id}')">Mark as confirmed</button>`);
+}
+function nf109Proof(inp){
+  const f = inp.files && inp.files[0]; if(!f) return; const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(1, 720 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); NF109C.proof = c.toDataURL('image/jpeg', 0.6); const t = document.getElementById('nf109PfT'); if(t) t.textContent = '✓ ' + f.name; }; im.src = r.result; };
+  r.readAsDataURL(f);
+}
+function nf109AskText(po){
+  const p = nf109Pending(po), sum = p.reduce((a, x) => a + (Number(x.amount) || 0), 0), x = p[0] || {};
+  return `Hi ${po.supplierName || ''}! We sent ${nf109P(sum)}${x.method ? ' by ' + String(PAYMENT_METHOD_LABELS[x.method] || x.method).toLowerCase() : ''}${x.reference ? ' (ref ' + x.reference + ')' : ''} on ${nf109Day(x.date)} for order ${String(po.poNumber || '').replace(/^PO-\d{4}-/, '#')}. Can you confirm you received it? Thank you!`;
+}
+function nf109Ask(id, how){ const po = getPO(id); if(!po) return; const t = nf109AskText(po);
+  if(how === 'viber'){ window.location.href = 'viber://forward?text=' + encodeURIComponent(t); return; }
+  try{ navigator.clipboard.writeText(t).then(() => showToast('Message copied. Paste it in your chat with them.', 'success'), () => showToast(t, 'info')); }catch(e){ showToast(t, 'info'); } }
+function nf109ConfDo(id){
+  const po = getPO(id); if(!po) return; const pend = nf109Pending(po); if(!pend.length){ slClose('nf109C'); return; }
+  const was = JSON.stringify(po.invoice), wasStatus = po.status, via = {msg: 'they messaged', call: 'they called', receipt: 'they gave a receipt', bank: 'bank statement shows it'}[NF109C.via] || 'told directly';
+  pend.forEach(p => { p.confirmStatus = 'confirmed'; p.confirmedAt = APP_TODAY; p.confirmedBy = 'buyer'; p.confirmVia = NF109C.via; if(NF109C.proof) p.confirmProof = NF109C.proof; if(p.method === 'check') p.checkStatus = 'cleared';
+    try{ mirrorPaymentStatus(po, 'invoice', p); }catch(e){} });
+  try{ settleInvoiceStatus(po); }catch(e){}
+  const sum = pend.reduce((a, x) => a + (Number(x.amount) || 0), 0);
+  try{ poLogHistory(po, 'buyer', `Marked ${nf109P(sum)} as received by ${po.supplierName || 'the supplier'} (${via})${NF109C.proof ? ' · proof attached' : ''}`); }catch(e){}
+  slClose('nf109C'); nf109After(po);
+  nf84Undo(`${nf109P(sum)} now counts as paid.`, () => { po.invoice = JSON.parse(was); po.status = wasStatus; try{ poLogHistory(po, 'buyer', `Undid: ${nf109P(sum)} back to waiting for the supplier`); }catch(e){} nf109After(po); }, 8);
+}
+function nf109After(po){ try{ afterPaymentChange(po); }catch(e){} try{ if(typeof renderCollectionsPage === 'function' && document.querySelector('#page-collections.active')){ const y = window.scrollY; Promise.resolve(renderCollectionsPage()).then(() => { window.scrollTo(0, y); nf109Bills(); }); } }catch(e){} }
+
+/* ---------- 2. Cash, bank & deposits: only the three big steps; each opens its list right below ----------
+   Fixes: the arrow between steps no longer swallows clicks; step 3 opens its list in place (no popup); the small tab row
+   is gone; numbers 1/2/3 are gone; a green circle at the right shows how many need action; the demo counts match the rows. */
+function nf109UnmRows(){
+  const D = nf87BankData(), demo = typeof nf87Demo === 'function' && nf87Demo();
+  let rows = D.unB.map(x => ({d: x.date, who: x.po.buyerName, how: (PAYMENT_METHOD_LABELS[x.method] || x.method) + (x.ref ? ' · ref ' + x.ref : ''), a: x.amount, oc: `openOrderDetailModal('${x.po.id}', true)`}))
+    .concat(D.unD.map(d => ({d: d.deposited_on, who: 'Cash deposit', how: (d.bank || 'Bank') + (d.reference ? ' · slip #' + d.reference : ''), a: d.amount, oc: `nf87DepOpen('${d.id}')`})))
+    .sort((a, b) => String(b.d).localeCompare(String(a.d)));
+  if(demo) rows = rows.slice(0, 3);
+  return rows;
+}
+function nf109BankUnm(host){
+  const demo = typeof nf87Demo === 'function' && nf87Demo(); let rows = nf109UnmRows();
+  const q = String((typeof NF93B !== 'undefined' && NF93B.q) || '').toLowerCase().trim();
+  if(q) rows = rows.filter(r => (r.who + ' ' + r.how + ' ' + r.a).toLowerCase().includes(q));
+  const all = rows.length;
+  const tbl = host.querySelector('.nf93-tbl'); if(!tbl) return {n: all, sum: 0};
+  tbl.className = 'nf93-tbl t-unm';
+  tbl.innerHTML = rows.length ? rows.map(r => `<div class="tr r94 ck nf95-br" onclick="${r.oc}"><span class="who"><i class="b">₱</i><span><b>${nf109E(r.who)}</b><small>${nf109E(r.how)}</small></span></span>
+      <span class="mid"><small>Paid</small><b>${nf109E(nf109Day(r.d))}</b><small>Not found in your statement yet</small></span>
+      <span class="end"><b class="amt">${nf109P(r.a)}</b><em class="pl nf95-cr">To match</em></span></div>`).join('')
+    + `<div class="nf109-match"><span>Have your bank or GCash statement?</span><button type="button" class="nf82-btn p" onclick="nf45BankMatch()">Match my statement</button></div>` : '<p class="em">Everything is matched.</p>';
+  const bf = host.querySelector('.nf93-bf span'); if(bf) bf.textContent = `Showing ${rows.length} of ${all}`;
+  return {n: demo ? rows.length : all, sum: rows.reduce((a, r) => a + (Number(r.a) || 0), 0)};
+}
+function nf109BankFix(host){
+  if(!host) return; const flow = host.querySelector('.nf93-flow'); if(!flow) return;
+  const tab = (typeof NF93B !== 'undefined' && NF93B.tab) || 'cash', keys = ['cash', 'deps', 'unm'], demo = typeof nf87Demo === 'function' && nf87Demo();
+  let unm = null; if(tab === 'unm') unm = nf109BankUnm(host);
+  const tbl = host.querySelector('.nf93-tbl'), shownRows = tbl ? tbl.querySelectorAll('.tr').length : 0;
+  flow.querySelectorAll('button.st').forEach((b, i) => {
+    const k = keys[i]; if(!k) return; b.setAttribute('onclick', `nf93BankTab('${k}')`); b.classList.toggle('on', k === tab);
+    const n0 = b.querySelector('i'); if(n0) n0.remove();
+    const em = b.querySelector('em'); let n = em ? (parseInt((em.textContent.match(/\d+/) || ['0'])[0], 10) || 0) : 0;
+    if(demo && k === tab && k !== 'unm') n = shownRows; // the sample shows exactly what is listed
+    if(demo && k === 'unm'){ const ur = nf109UnmRows(); n = ur.length; const bb = b.querySelector('b'); if(bb) bb.textContent = nf109P(ur.reduce((a, r) => a + (Number(r.a) || 0), 0)); }
+    if(em){ em.className = 'nf109-n' + (n ? '' : ' z'); em.textContent = n ? String(n) : '✓'; em.title = n ? n + ' to act on' : 'Nothing to do'; }
+  });
+  const bt = host.querySelector('.nf93-bt .tb'); if(bt) bt.remove();
+}
+(function(){ const orig = nf87BankRender; nf87BankRender = function(host){ const r = orig.apply(this, arguments); try{ nf109BankFix(host); }catch(e){} return r; }; try{ window.nf87BankRender = nf87BankRender; }catch(e){} })();
+try{ const _bt = nf93BankTab; nf93BankTab = function(k){ const y = window.scrollY; const r = _bt.apply(this, arguments); requestAnimationFrame(() => window.scrollTo(0, y)); return r; }; window.nf93BankTab = nf93BankTab; }catch(e){}
+
+
+/* ---------- 3. Money overview: loss month reads in two even rows, the biggest cost in one short line ---------- */
+function nf109Money(){
+  document.querySelectorAll('.nft-side .nft-k > small').forEach(sm => { const t = sm.textContent.trim(), m = t.match(/^(Sales|Profit|Loss), 6 months$/); if(m) sm.textContent = 'Total ' + m[1].toLowerCase(); });
+  document.querySelectorAll('.nft-side .nft-k.bad > span').forEach(sp => { if(sp.dataset.nf109) return; const t = sp.textContent.trim();
+    const m = t.match(/^Biggest cost:\s*([^·₱]+?)\s*(?:·.*?)?\s*(₱[\d,]+)\s*$/); sp.dataset.nf109 = '1'; sp.classList.add('nf109-why');
+    if(m) sp.innerHTML = `Biggest cost: <b>${nf109E(m[1].trim())} ${nf109E(m[2])}</b>`; });
+}
+
+
+/* ---------- 4. Walk-in sales: the cash register becomes part of the day, not a separate chore ----------
+   A slim bar at the top of Walk-in sales. Before setup: one button to connect. After the first import it shows which
+   register, when sales last came in, and whether yesterday is still missing; one tap brings them in with the saved columns.
+   If the register saves to a Google Sheet, link it once: new sales come in by themselves each time Walk-in sales opens.
+   A register file can also be dropped anywhere on the page. */
+const NF109R_KEY = () => 'nf109-reg-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo');
+function nf109RegGet(){ try{ return JSON.parse(localStorage.getItem(NF109R_KEY()) || 'null') || {}; }catch(e){ return {}; } }
+function nf109RegSet(v){ try{ localStorage.setItem(NF109R_KEY(), JSON.stringify(Object.assign(nf109RegGet(), v))); }catch(e){} }
+function nf109RegDays(){ const set = new Set(); (BK.sales || []).forEach(x => { const m = String(x.note || '').match(/^Register .* · (\d{4}-\d{2}-\d{2})$/); if(m) set.add(m[1]); }); return set; }
+try{ nf108RegBtn = function(){ document.querySelectorAll('.nf108-regbtn').forEach(b => b.remove()); }; window.nf108RegBtn = nf108RegBtn; }catch(e){}
+function nf109RegBar(){
+  const pg = document.querySelector('#page-sales.active'); if(!pg) return; const body = pg.querySelector('#bkSalesBody'); if(!body) return; const bar0 = body.querySelector(':scope > .nf55-bar');
+  const S = nf109RegGet(), brand = (NF108_BRANDS.find(b => b[0] === S.brand) || [])[1], days = nf109RegDays(), y = typeof addDaysIso === 'function' ? addDaysIso(APP_TODAY, -1) : '';
+  const on = !!S.brand, missY = on && y && !days.has(y);
+  const sig = [on, S.brand, S.last && S.last.at, S.sheet ? 1 : 0, missY].join('|');
+  let el = body.querySelector('.nf109-regbar'); if(el && el.dataset.sig === sig && (bar0 ? el.previousElementSibling === bar0 : el === body.firstElementChild)) return;
+  if(!el){ el = document.createElement('div'); el.className = 'nf109-regbar'; }
+  el.dataset.sig = sig;
+  const ic = '<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M7 14h4M15 14h2M7 17h10"/></svg></span>';
+  if(!on) el.innerHTML = `${ic}<span class="tx"><b>Using a cash register?</b><small>Its sales come in here with your stock and profit. No Excel.</small></span><span class="bt"><button type="button" class="nf82-btn p" onclick="NF108R.step=1; nf108Pop()">Connect my register</button></span>`;
+  else { const L = S.last || {}; const when = L.day ? nf109Day(L.day) : '';
+    el.innerHTML = `${ic}<span class="tx"><b>${nf109E(brand || 'Cash register')} connected${S.sheet ? ' · syncs from Google Sheets' : ''}</b><small>${L.at ? `Last brought in ${nf109E(when)}${L.n ? ' · ' + L.n + ' receipt' + (L.n === 1 ? '' : 's') : ''}` : 'Ready when you are'}</small></span>
+      <span class="st ${missY ? 'w' : 'g'}">${missY ? 'Yesterday not in yet' : 'Up to date'}</span>
+      <span class="bt">${S.sheet ? `<button type="button" class="nf82-btn p" onclick="nf109SheetSync(true)">Sync now</button>` : `<button type="button" class="nf82-btn p" onclick="NF108R.brand='${nf109E(S.brand)}'; NF108R.step=1; nf108Pop()">Bring in sales</button>`}<button type="button" class="nf82-btn s" onclick="nf109RegSettings()">Settings</button></span>`; }
+  if(bar0) bar0.after(el); else body.prepend(el);
+}
+function nf109RegSettings(){ const S = nf109RegGet(), brand = (NF108_BRANDS.find(b => b[0] === S.brand) || [])[1] || 'Cash register';
+  nf98Pop('nf109Rs', 'Cash register', `<div class="nf109-rs"><div class="r"><span>Register</span><b>${nf109E(brand)}</b></div><div class="r"><span>Google Sheet</span><b>${S.sheet ? 'Linked · new sales come in when you open Walk-in sales' : 'Not linked'}</b></div>
+      <div class="r"><span>Last brought in</span><b>${S.last && S.last.day ? nf109E(nf109Day(S.last.day)) + ' · ' + (S.last.n || 0) + ' receipts' : 'Not yet'}</b></div>
+      <div class="bx"><button type="button" class="nf82-btn s" onclick="slClose('nf109Rs'); NF108R.step=1; nf108Pop()">Change register or file</button>${S.sheet ? `<button type="button" class="nf82-btn s" onclick="nf109RegSet({sheet: null}); slClose('nf109Rs'); nf109RegBar(); showToast('Google Sheet unlinked.', 'success')">Unlink Google Sheet</button>` : ''}<button type="button" class="nf82-btn s nf109-dc" onclick="nf109RegOff()">Disconnect</button></div></div>`, '');
+}
+function nf109RegOff(){ const was = nf109RegGet(); try{ localStorage.removeItem(NF109R_KEY()); }catch(e){} slClose('nf109Rs'); document.querySelectorAll('.nf109-regbar').forEach(b => b.remove()); nf109RegBar();
+  nf84Undo('Register disconnected. Sales already brought in stay.', () => { nf109RegSet(was); document.querySelectorAll('.nf109-regbar').forEach(b => b.remove()); nf109RegBar(); }, 8); }
+// remember the register once a file comes in
+try{ const _imp = nf108Import; nf108Import = async function(){ const before = (BK.sales || []).length; const r = await _imp.apply(this, arguments); const n = (BK.sales || []).length - before;
+    if(n > 0){ const days = nf108Sales().map(x => x.date).sort(); nf109RegSet({brand: NF108R.brand, last: {at: new Date().toISOString(), n, day: days[days.length - 1] || APP_TODAY}, sheet: NF108R.sheetPending || nf109RegGet().sheet || null}); NF108R.sheetPending = null; }
+    document.querySelectorAll('.nf109-regbar').forEach(b => b.dataset.sig = ''); setTimeout(nf109RegBar, 50); return r; }; window.nf108Import = nf108Import; }catch(e){}
+// step 1 of the popup: brands in an even grid, upload button centred, and a Google Sheets link option
+try{ const _pop = nf108Pop; nf108Pop = function(){ const r = _pop.apply(this, arguments); try{ const reg = document.querySelector('#nf108Reg .nf108-reg'); if(reg && NF108R.step === 1 && !reg.querySelector('.nf109-gs')){
+      const pst = reg.querySelector('details.pst'); if(pst) pst.insertAdjacentHTML('beforebegin', `<div class="nf109-gs"><b>Register saves to Google Sheets?</b><span>Paste the sheet link once. New sales then come in by themselves each time you open Walk-in sales. In the sheet, set Share → Anyone with the link can view.</span><div class="r"><input id="nf109GsU" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" value="${nf109E(nf109RegGet().sheet || '')}"><button type="button" class="nf82-btn p" onclick="nf109SheetLink()">Link sheet</button></div></div>`); } }catch(e){} return r; }; window.nf108Pop = nf108Pop; }catch(e){}
+function nf109SheetUrl(u){ const m = String(u || '').match(/\/spreadsheets\/d\/([\w-]{20,})/); if(!m) return null; const g = (String(u).match(/[#&?]gid=(\d+)/) || [])[1]; return `https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${g ? '&gid=' + g : ''}`; }
+async function nf109SheetFetch(u){ const url = nf109SheetUrl(u); if(!url) throw new Error('bad link'); const res = await fetch(url, {credentials: 'omit'}); if(!res.ok) throw new Error('http ' + res.status); const t = await res.text(); if(/<html/i.test(t.slice(0, 200))) throw new Error('private'); return nf108Csv(t); }
+async function nf109SheetLink(){ const u = ((document.getElementById('nf109GsU') || {}).value || '').trim(); if(!nf109SheetUrl(u)) return showToast('Paste the full link of the Google Sheet.', 'warn');
+  try{ const rows = await nf109SheetFetch(u); NF108R.file = 'Google Sheet'; NF108R.sheetPending = u; nf108Load(rows); }catch(e){ showToast(/private/.test(e.message) ? "Nifti can't open that sheet yet. In the sheet, tap Share → Anyone with the link → Viewer, then try again." : "Couldn't read that sheet. Check the link and try again.", 'warn'); } }
+async function nf109SheetSync(manual){ const S = nf109RegGet(); if(!S.sheet) return; if(nf109SheetSync.busy) return; nf109SheetSync.busy = true;
+  try{ const rows = await nf109SheetFetch(S.sheet); let saved = null; try{ saved = JSON.parse(localStorage.getItem('nf108-map-' + S.brand) || 'null'); }catch(e){}
+    const hi = rows.slice(0, 6).findIndex(r => r.filter(x => /[a-z]/i.test(String(x))).length >= 3), h = hi >= 0 ? hi : 0, head = (rows[h] || []).map(x => String(x).trim());
+    if(!saved || saved.head !== head.join('|')){ NF108R.brand = S.brand; NF108R.file = 'Google Sheet'; NF108R.sheetPending = S.sheet; nf108Load(rows); return; } // columns changed: let the person check them
+    Object.assign(NF108R, {brand: S.brand, head, rows: rows.slice(h + 1), map: saved.map, file: 'Google Sheet'});
+    const have = new Set((BK.sales || []).map(x => String(x.note || ''))), fresh = nf108Sales().filter(x => !have.has('Register ' + x.receipt + ' · ' + x.date));
+    nf109RegSet({checked: Date.now()});
+    if(fresh.length) await nf108Import(); else if(manual) showToast('All register sales are already in.', 'success');
+  }catch(e){ if(manual) showToast("Couldn't reach the Google Sheet. Check that it is still shared with anyone with the link.", 'warn'); }
+  finally{ nf109SheetSync.busy = false; } }
+function nf109AutoSync(){ const pg = document.querySelector('#page-sales.active'); if(!pg) return; const S = nf109RegGet(); if(!S.sheet) return; if(Date.now() - (S.checked || 0) < 10 * 60 * 1000) return; nf109RegSet({checked: Date.now()}); nf109SheetSync(false); }
+// drop a register file anywhere on Walk-in sales
+(function(){ let depth = 0; const ov = () => { let o = document.getElementById('nf109Drop'); if(!o){ o = document.createElement('div'); o.id = 'nf109Drop'; o.innerHTML = '<div><b>Drop your register file</b><span>CSV or Excel. Nifti reads it and shows you the sales first.</span></div>'; document.body.appendChild(o); } return o; };
+  const onSales = e => !!document.querySelector('#page-sales.active') && e.dataTransfer && [...(e.dataTransfer.types || [])].includes('Files');
+  document.addEventListener('dragenter', e => { if(!onSales(e)) return; depth++; ov().classList.add('on'); });
+  document.addEventListener('dragover', e => { if(onSales(e)) e.preventDefault(); });
+  document.addEventListener('dragleave', e => { if(!onSales(e)) return; depth = Math.max(0, depth - 1); if(!depth) ov().classList.remove('on'); });
+  document.addEventListener('drop', e => { if(!onSales(e)) return; e.preventDefault(); depth = 0; ov().classList.remove('on'); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if(!f) return;
+    if(!/\.(csv|tsv|txt|xlsx|xls|ods)$/i.test(f.name)) return showToast('Drop a CSV or Excel file from your register.', 'warn'); const S = nf109RegGet(); if(S.brand) NF108R.brand = S.brand; nf108File({files: [f]}); });
+})();
+
+/* ---------- loop ---------- */
+function nf109All(){ try{ nf109Bills(); }catch(e){} try{ nf109Money(); }catch(e){} try{ nf109RegBar(); nf109AutoSync(); }catch(e){} }
+try{ NF45_AFTER.push(nf109All); }catch(e){}
+setInterval(nf109All, 800);
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
