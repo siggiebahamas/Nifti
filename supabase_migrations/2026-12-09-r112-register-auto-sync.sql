@@ -1,0 +1,4 @@
+-- R112: cash register auto-sync (applied via MCP as migration register_auto_sync)
+-- register_links (per business: gsheet or loyverse), register_tokens (server-only), register_save_token(), register_sync_now(),
+-- register_kick_sync() (posts to edge function register-sync with the dispatch secret), cron 'nifti-register-sync' every 15 minutes.
+-- See dev/edge_functions/register-sync.index.ts for the sync logic.

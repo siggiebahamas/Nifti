@@ -112,14 +112,14 @@ setInterval(() => { try{ nf110Rule(); }catch(e){} }, 1000);
 const NF110_REGIC = '<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M7 9V5h10v4M7 14h4M15 14h2M7 17h10"/>';
 function nf110HomeReg(){
   const t = document.getElementById('nf99Today'); if(!t || !document.querySelector('#page-dashboard.active')) return;
-  const S = typeof nf109RegGet === 'function' ? nf109RegGet() : {}, y = addDaysIso(APP_TODAY, -1), miss = S.brand && !nf109RegDays().has(y);
+  const S = typeof nf109RegGet === 'function' ? nf109RegGet() : {}, y = addDaysIso(APP_TODAY, -1), auto = !!(S.auto || S.sheet), miss = S.brand && !auto && ![...nf109RegDays()].some(d => d >= addDaysIso(APP_TODAY, -7));
   const brand = (NF110_BRANDS.find(b => b[0] === S.brand) || [])[1] || 'Your register';
   const html = !S.brand ? `<span class="ic">${nf110Ic(NF110_REGIC, 20)}</span><span class="tx"><b>Using a cash register?</b><small>Connect it once. Its sales then show up here with your stock and profit.</small></span><button type="button" class="nf82-btn s" onclick="go('sales'); setTimeout(() => nf110RegOpen(), 350)">Connect</button>`
-    : miss ? `<span class="ic">${nf110Ic(NF110_REGIC, 20)}</span><span class="tx"><b>Bring in yesterday's register sales</b><small>${nf110E(brand)} · so stock, profit and the cash count match</small></span><button type="button" class="nf82-btn p" onclick="go('sales'); setTimeout(() => nf110RegOpen(), 350)">Bring in</button>`
-    : `<span class="ic">${nf110Ic(NF110_REGIC, 20)}</span><span class="tx"><b>${nf110E(brand)} sales are up to date</b><small>Yesterday's register sales are in.</small></span>`;
+    : miss ? `<span class="ic">${nf110Ic(NF110_REGIC, 20)}</span><span class="tx"><b>Bring in this week's register sales</b><small>${nf110E(brand)} · one file covers the whole week</small></span><button type="button" class="nf82-btn p" onclick="go('sales'); setTimeout(() => nf110RegOpen(), 350)">Bring in</button>`
+    : `<span class="ic">${nf110Ic(NF110_REGIC, 20)}</span><span class="tx"><b>${nf110E(brand)} sales are up to date</b><small>${auto ? 'Syncing by itself every 15 minutes.' : 'This week\'s register sales are in.'}</small></span>`;
   let el = document.getElementById('nf110HomeReg'); if(!el){ el = document.createElement('div'); el.id = 'nf110HomeReg'; }
   el.className = 'nf110-hreg ' + (!S.brand ? 'n' : miss ? 'w' : 'g'); if(el.dataset.k !== html){ el.dataset.k = html; el.innerHTML = html; }
-  if(el.previousElementSibling !== t) t.after(el);
+  if(!el.isConnected) t.after(el);
 }
 try{ NF45_AFTER.push(nf110HomeReg); }catch(e){}
 setInterval(() => { try{ nf110HomeReg(); }catch(e){} }, 1200);

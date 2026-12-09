@@ -18,7 +18,7 @@ const NF111I = {
    customers owe you, and stock on the shelves. "Owe" is everything you still have to pay: supplier bills, other unpaid bills,
    VAT for the BIR (VAT collected minus VAT paid), and staff contributions. Compare with yesterday, last week or last month;
    a 30-day trend; tap any line to see where the number comes from. The accountant's full books stay one link away. */
-const NF111 = {cmp: 'day', open: ''};
+const NF111 = {cmp: 'day', open: new Set()};
 function nf111Snap(d){
   const s = lgSums(null, d), b = c => lgR(lgBal(s, c));
   const cash = {drawer: b('1000'), ewallet: b('1010'), bank: b('1020')}, cashT = cash.drawer + cash.ewallet + cash.bank;
@@ -60,14 +60,16 @@ function nf111Detail(k, now){
     return (r.slice(0, 5).map(g => row(nf111E(g.name), nf111P(g.total))).join('') || row('Nobody owes you', '₱0')) + `<button type="button" class="go" onclick="go('collections')">See everyone in Payments ›</button>`; }
   if(k === 'stock'){ const inv = (typeof inventoryData !== 'undefined' ? inventoryData : []).map(i => ({n: i.name, v: Math.max(0, Number(i.onHand) || 0) * (Number(i.unitCost) || 0), q: Number(i.onHand) || 0})).filter(i => i.v > 0).sort((a, b) => b.v - a.v);
     return inv.slice(0, 5).map(i => row(`${nf111E(i.n)} <small>${i.q.toLocaleString('en-PH')} on hand</small>`, nf111P(i.v))).join('') + `<p class="nt">Valued at what you paid for it.</p><button type="button" class="go" onclick="go('inventory')">See Stock Levels ›</button>`; }
-  if(k === 'sup'){ let r = []; try{ r = unpaidInvoicesFor('buyer'); }catch(e){} const by = {}; r.forEach(x => { by[x.po.supplierName] = (by[x.po.supplierName] || 0) + x.balance; });
-    return (Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => row(nf111E(n), nf111P(v))).join('') || row('No unpaid supplier bills', '₱0')) + `<button type="button" class="go" onclick="go('collections')">Pay in Payments ›</button>`; }
+  if(k === 'sup'){ let r = []; try{ r = unpaidInvoicesFor('buyer'); }catch(e){} const by = {}, sent = {}; r.forEach(x => { const p = Number(x.pending) || 0; by[x.po.supplierName] = (by[x.po.supplierName] || 0) + Math.max(0, x.balance - p); sent[x.po.supplierName] = (sent[x.po.supplierName] || 0) + p; });
+    return (Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, v]) => row(nf111E(n) + (sent[n] ? ` <small>${nf111P(sent[n])} more already sent</small>` : ''), nf111P(v))).join('') || row('No unpaid supplier bills', '₱0')) + `<button type="button" class="go" onclick="go('collections')">Pay in Payments ›</button>`; }
   if(k === 'vat') return row('VAT you collected from customers', nf111P(now.vatOut)) + row('− VAT you paid on purchases', nf111P(now.vatIn)) + `<div class="dr tot"><span>To pay the BIR</span><b>${nf111P(now.owe.vat)}</b></div>`;
   if(k === 'team') return row('Taken from staff pay, waiting to be sent', nf111P(now.owe.team)) + `<button type="button" class="go" onclick="go('payroll')">Open Payroll ›</button>`;
   if(k === 'bills') return row('Bills you recorded but have not paid', nf111P(now.owe.bills)) + `<button type="button" class="go" onclick="go('expenses')">Open Expenses ›</button>`;
   if(k === 'card') return row('Spent on the credit card, not paid yet', nf111P(now.owe.card));
   return '';
 }
+function nf111Vs(now, was, goodUp){ const d = Math.round(now - was), good = goodUp ? d > 0 : d < 0;
+  return `<div class="vs ${Math.abs(d) < 1 ? 'same' : good ? 'good' : 'bad'}"><b>${Math.abs(d) < 1 ? 'No change' : (d > 0 ? '▲ ' : '▼ ') + nf111P(Math.abs(d))}</b><span>vs yesterday</span></div>`; }
 function nf111Html(){
   const now = nf111Snap(APP_TODAY), was = nf111Snap(nf111CmpDate()), lab = nf111CmpLabel();
   const H = [['cash', 'Cash you have', 'Drawer, GCash, Maya and bank', NF111I.cash, now.have.cash, was.have.cash],
@@ -76,25 +78,22 @@ function nf111Html(){
   const O = [['sup', 'Supplier bills', 'For goods you already got', NF111I.bill, now.owe.sup, was.owe.sup], ['bills', 'Other unpaid bills', 'Recorded, not paid yet', NF111I.bill, now.owe.bills, was.owe.bills],
     ['card', 'Credit card', 'To pay the bank', NF111I.card, now.owe.card, was.owe.card], ['vat', 'VAT to pay the BIR', 'Collected minus what you paid', NF111I.tax, now.owe.vat, was.owe.vat],
     ['team', 'SSS, PhilHealth, Pag-IBIG', 'From staff pay, to send', NF111I.team, now.owe.team, was.owe.team]].filter(r => Math.abs(r[4]) >= 1 || Math.abs(r[5]) >= 1);
-  const line = (r, side) => { const [k, t, sub, ic, v, w] = r, tot = side === 'h' ? now.tH : now.tO, pct = tot > 0 ? Math.max(2, Math.round(v / tot * 100)) : 0, on = NF111.open === k;
-    return `<div class="ln${on ? ' on' : ''}"><button type="button" class="lh" aria-expanded="${on}" onclick="NF111.open = NF111.open === '${k}' ? '' : '${k}'; nf111Paint()">
-      <span class="ic">${nf111Ic(ic, 22)}</span><span class="w"><b>${t}</b><small>${sub}</small></span><span class="v"><b>${nf111P(v)}</b>${nf111Chg(v, w, side === 'h')}</span>
+  const line = (r, side) => { const [k, t, sub, ic, v, w] = r, tot = side === 'h' ? now.tH : now.tO, pct = tot > 0 ? Math.max(2, Math.round(v / tot * 100)) : 0, on = NF111.open.has(k);
+    return `<div class="ln${on ? ' on' : ''}"><button type="button" class="lh" aria-expanded="${on}" onclick="NF111.open.has('${k}') ? NF111.open.delete('${k}') : NF111.open.add('${k}'); nf111Paint()">
+      <span class="ic">${nf111Ic(ic, 22)}</span><span class="w"><b>${t}</b><small>${sub}</small></span><span class="v"><b>${nf111P(v)}</b></span>
       <i class="bar" aria-hidden="true"><s style="width:${pct}%"></s></i></button>${on ? `<div class="dt">${nf111Detail(k, now)}</div>` : ''}</div>`; };
   const big = Math.max(now.tH, now.tO, 1);
   return `<div class="nf111">
-    <div class="tb"><span class="as">Today, ${nf111E(new Date(APP_TODAY + 'T00:00:00').toLocaleDateString('en-PH', {month: 'long', day: 'numeric'}))}</span>
-      <div class="cmp" role="tablist" aria-label="Compare with">${[['day', 'vs yesterday'], ['week', 'vs last week'], ['month', 'vs last month']].map(([k, l]) => `<button type="button" role="tab" aria-selected="${NF111.cmp === k}" class="${NF111.cmp === k ? 'on' : ''}" onclick="NF111.cmp='${k}'; nf111Paint()">${l}</button>`).join('')}</div></div>
+    <div class="tb"><span class="as">Today, ${nf111E(new Date(APP_TODAY + 'T00:00:00').toLocaleDateString('en-PH', {month: 'long', day: 'numeric'}))}</span></div>
     <section class="nf111-hero">
-      <div class="side h"><small>You have</small><b>${nf111P(now.tH)}</b>${nf111Chg(now.tH, was.tH, true)}<span class="since">since ${lab}</span></div>
-      <div class="side o"><small>You owe</small><b>${nf111P(now.tO)}</b>${nf111Chg(now.tO, was.tO, false)}<span class="since">since ${lab}</span></div>
-      <div class="scale" aria-hidden="true"><span>Have</span><div><i class="h" style="width:${(now.tH / big * 100).toFixed(1)}%"></i></div><span>Owe</span><div><i class="o" style="width:${(now.tO / big * 100).toFixed(1)}%"></i></div></div>
-      <div class="left ${now.net < 0 ? 'neg' : ''}"><span class="lb">${now.net < 0 ? 'You owe more than you have by' : 'Yours after you collect and pay everything'}</span><b>${nf111P(Math.abs(now.net))}</b>${nf111Chg(now.net, was.net, true)}</div>
+      <div class="side h"><div class="l"><small>You have</small><b>${nf111P(now.tH)}</b></div>${nf111Vs(now.tH, was.tH, true)}</div>
+      <div class="side o"><div class="l"><small>You owe</small><b>${nf111P(now.tO)}</b></div>${nf111Vs(now.tO, was.tO, false)}</div>
+      <div class="left ${now.net < 0 ? 'neg' : ''}"><span class="lb">${now.net < 0 ? 'You owe more than you have by' : 'Yours after you collect and pay everything'}</span><b>${nf111P(Math.abs(now.net))}</b></div>
     </section>
     <div class="nf111-cols">
       <section class="nf111-card"><h3><span class="dot g"></span>What you have<em>${nf111P(now.tH)}</em></h3>${H.map(r => line(r, 'h')).join('')}</section>
       <section class="nf111-card"><h3><span class="dot r"></span>What you owe<em>${nf111P(now.tO)}</em></h3>${O.length ? O.map(r => line(r, 'o')).join('') : '<p class="none">Nothing. Every bill is paid.</p>'}</section>
     </div>
-    ${nf111Trend()}
     <p class="nf111-acct"><button type="button" onclick="window._nfAcct = true; renderLedgerPage()">For your accountant: the full books ›</button></p>
   </div>`;
 }
@@ -150,7 +149,7 @@ try{ const _rb = nf110RegBody; nf110RegBody = function(){
       <div class="nf111-how"><b>How it works</b>
         <div class="hw"><span>${nf111Ic(NF111R_IC.sheet, 22)}</span><p><b>Your sales go into a Google Sheet.</b> Your staff types them in, or your register adds them.</p></div>
         <div class="hw"><span>${nf111Ic(NF111R_IC.link, 22)}</span><p><b>You give Nifti the sheet's link.</b> Only once.</p></div>
-        <div class="hw"><span>${nf111Ic(NF111R_IC.sync, 22)}</span><p><b>Nifti adds new sales by itself</b> every time you open Walk-in sales. Nothing to upload, nothing to type. Sales already brought in are never added twice.</p></div></div>
+        <div class="hw"><span>${nf111Ic(NF111R_IC.sync, 22)}</span><p><b>Nifti adds new sales by itself</b> every 15 minutes, even when Nifti is closed. Nothing to upload, nothing to type. Sales already brought in are never added twice.</p></div></div>
       <b class="q">Set it up (1 minute)</b>
       <ol class="nf111-st">
         <li><span class="ic">${nf111Ic(NF111R_IC.sheet, 20)}</span><span>Open your sales sheet in Google Sheets.</span></li>
@@ -177,8 +176,8 @@ try{ const _rb = nf110RegBody; nf110RegBody = function(){
 // after a Google Sheet is linked: say plainly that it now runs by itself
 try{ const _imp3 = nf108Import; nf108Import = async function(){ const wasSheet = !!NF108R.sheetPending, before = (BK.sales || []).length; const r = await _imp3.apply(this, arguments); const n = (BK.sales || []).length - before;
   if(n > 0 && wasSheet) setTimeout(() => { nf98Pop('nf108Reg', 'Google Sheet connected', `<div class="nf110-reg"><div class="nf110-ok big">${nf111Ic(NF111R_IC.check, 34)}<b>${n} sale${n === 1 ? ' is' : 's are'} in Walk-in sales.</b><span>From now on this runs by itself.</span></div>
-      <div class="nf110-next"><b>What happens next</b><ol><li>Keep adding sales to the sheet, like you do now.</li><li>Open Walk-in sales. Nifti checks the sheet and adds the new sales. The bar at the top shows when it last checked.</li><li>Want them in right away? Tap <b>Sync now</b> on that bar.</li></ol></div>
+      <div class="nf110-next"><b>What happens next</b><ol><li>Keep adding sales to the sheet, like you do now.</li><li>Nifti checks the sheet every 15 minutes, day and night, even when Nifti is closed, and adds the new sales.</li><li>That's it. You never have to upload anything again.</ol></div>
       <div class="nf110-two"><button type="button" class="nf82-btn p" onclick="slClose('nf108Reg')">Got it</button></div></div>`, '', {}); }, 450);
   return r; }; window.nf108Import = nf108Import; }catch(e){}
 // the bar says when the sheet was last checked
-try{ const _bar2 = nf109RegBar; nf109RegBar = function(){ const r = _bar2.apply(this, arguments); try{ const S = nf109RegGet(); const sm = document.querySelector('#page-sales .nf109-regbar .tx small'); if(S.sheet && sm && S.checked){ const t = 'Checks the sheet each time you open this page · last checked ' + new Date(S.checked).toLocaleTimeString('en-PH', {hour: 'numeric', minute: '2-digit'}); if(sm.textContent !== t) sm.textContent = t; } }catch(e){} return r; }; window.nf109RegBar = nf109RegBar; }catch(e){}
+try{ const _bar2 = nf109RegBar; nf109RegBar = function(){ const r = _bar2.apply(this, arguments); try{ const S = nf109RegGet(); const sm = document.querySelector('#page-sales .nf109-regbar .tx small'); if(S.sheet && sm && S.checked){ const t = 'Syncs by itself every 15 minutes · last checked ' + new Date(S.checked).toLocaleTimeString('en-PH', {hour: 'numeric', minute: '2-digit'}); if(sm.textContent !== t) sm.textContent = t; } }catch(e){} return r; }; window.nf109RegBar = nf109RegBar; }catch(e){}
