@@ -47,14 +47,20 @@ function guess(head: string[]) {
 async function sheetSales(link: any): Promise<Sale[]> {
   const m = String(link.sheet_url || "").match(/\/spreadsheets\/d\/([\w-]{20,})/); if (!m) throw new Error("The sheet link is not a Google Sheets link.");
   const gid = (String(link.sheet_url).match(/[#&?]gid=(\d+)/) || [])[1];
-  const res = await fetch(`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${gid ? "&gid=" + gid : ""}`);
-  if (!res.ok) throw new Error("Google Sheets said " + res.status + ". Check the sheet is shared with anyone with the link.");
-  const text = await res.text(); if (/<html/i.test(text.slice(0, 300))) throw new Error("The sheet is private. Share it with anyone with the link.");
-  const rows = csv(text); if (rows.length < 2) return [];
-  const hi = rows.slice(0, 6).findIndex((r) => r.filter((x) => /[a-z]/i.test(x)).length >= 3), h = hi >= 0 ? hi : 0;
-  const head = rows[h].map((x) => x.trim()); const saved = link.col_map && link.col_map.map;
-  const map = saved && link.col_map.head === head.join("|") ? saved : guess(head);
-  if (map.item == null || (map.amount == null && map.price == null)) throw new Error("Nifti can't tell which column is the item or the price. Open the setup and check the columns.");
+  const load = async (g: string | undefined) => {
+    const res = await fetch(`https://docs.google.com/spreadsheets/d/${m[1]}/gviz/tq?tqx=out:csv${g ? "&gid=" + g : ""}`);
+    if (!res.ok) throw new Error("Google Sheets said " + res.status + ". Check the sheet is shared with anyone with the link.");
+    const text = await res.text(); if (/<html/i.test(text.slice(0, 300))) throw new Error("The sheet is private. Share it with anyone with the link.");
+    const rows = csv(text);
+    const hi = rows.slice(0, 6).findIndex((r) => r.filter((x) => /[a-z]/i.test(x)).length >= 3), h = hi >= 0 ? hi : 0;
+    const head = (rows[h] || []).map((x) => x.trim()); const saved = link.col_map && link.col_map.map;
+    const map = saved && link.col_map.head === head.join("|") ? saved : guess(head);
+    return { rows, h, map, ok: map.item != null && (map.amount != null || map.price != null) };
+  };
+  // a link copied while another tab (like "How to use") was open: fall back to the first tab
+  let got = await load(gid); if (!got.ok && gid) got = await load(undefined);
+  const { rows, h, map } = got; if (rows.length < 2) return [];
+  if (!got.ok) throw new Error("Nifti can't tell which column is the item or the price. Open the setup and check the columns.");
   const get = (r: string[], k: string) => (map[k] != null ? r[map[k]] : "");
   const out: Record<string, Sale> = {};
   rows.slice(h + 1).forEach((r, i) => {
