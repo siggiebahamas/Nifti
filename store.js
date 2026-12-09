@@ -64,7 +64,7 @@
     if(!list.length) return '<div class="ns-empty">No products match' + (S.cat ? ' in ' + esc(S.cat) : '') + '.</div>';
     return list.map(function(it){
       var n = S.cart[it.product] || 0, k = esc(JSON.stringify(it.product));
-      var p = it.promo_price != null ? '<b class="ns-sale">' + peso(it.promo_price) + '</b> <s>' + peso(it.price) + '</s> <span class="ns-tag">Sale until ' + niceDate(it.promo_until) + '</span>'
+      var p = it.promo_price != null ? '<b class="ns-sale">' + peso(it.promo_price) + '</b> <s>' + peso(it.price) + '</s> <span class="ns-tag">' + (it.promo_until ? 'Sale until ' + niceDate(it.promo_until) : 'Sale') + '</span>'
         : it.price != null ? '<b>' + peso(it.price) + '</b>' : '<span class="ns-dim">Price on request</span>';
       var ph = S.d.photos && S.d.photos[it.product] ? STORAGE + encodeURI(S.d.photos[it.product]) : '';
       var so = soldOut(it);

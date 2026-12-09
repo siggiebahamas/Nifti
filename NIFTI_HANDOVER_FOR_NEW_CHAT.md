@@ -1120,3 +1120,15 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - Landing showcase: no floating notifications; phone screens without the boxed frame, larger, result bubble to the right of the phone; rail subtext replaced by punchy benefit lines, bigger.
 - Shipping options artifact (5 looks for "orders ready to go out"): https://claude.ai/artifact/SbxzayJNqCgc3D5B1QcGkY
 - Fixed loops: Have & Owe title/subtitle (now set via NF43_TITLE/NF43_SUB/PAGE_DISPLAY_NAMES) and Home register strip (insert only when missing).
+
+## 50. Round 113
+- New: dev/src/r113.js + r113.css (u113_app.py); landing additions in r100_land.css; sw.js nifti-app-v113; new folder landing/ (real app screenshots, .webp, copied to _site by the workflow); templates/nifti-sales-sheet.xlsx.
+- Home · Who owes you: the 3 total tiles are gone; the colour columns (Late / Due in 7 days / Not due yet) open inline under the column with Show more (no popup). Columns use auto-fit (min 300px) so nothing clips on 900–1200px screens. Card buttons wrap instead of spilling.
+- Home · money pills: label on row 1, amount + subtext together on row 2 (grid areas).
+- Grow Your Shop is its own page (page id 'shopgrow', section#page-shopgrow, appPages): hero, order link with Copy + share row, 3 cards (QR poster, Invite a shop, Month highlights). nf99Grow → go('shopgrow'). Paints once per visit (an older version re-rendered forever because nf100OutRow makes random ids).
+- Cash register · Google Sheet: "No sheet yet? Use ours" card with a preview, Download the sales sheet (templates/nifti-sales-sheet.xlsx: Sales tab first, headers Date | Receipt no. | Item | Qty | Price each | Total (formula) | Paid with (dropdown), green header, frozen row, How to use tab) and the import steps; "Using your own sheet? It works if…" rules (header row, one row per item, other tab → open it before copying the link, fix mistakes in Nifti). Server and client column matching already accept these headers.
+- Have & Owe: compare chips back (Yesterday / Last week / Last month / Pick a date) and the hero shows "Dec 8: ₱X" beside the change; numbers aligned on one right edge (tabular, fixed value column); bigger text. The accountant's full-books view is removed (window._nfAcct is forced false) because it showed different totals; replaced by a big "For your accountant" card: period chips + downloads (Profit & loss, Balance sheet, Cash flow, Every entry, Trial balance) via lgExport.
+- Prices & profit: picked-date words are green.
+- Landing · See it in action: active rail text white again; result bubble removed; visuals are real screenshots (landing/stock, owed, routes, buying, store, books .webp), centred against the rail; height stays 684px for every tab. To refresh them, capture from the demo at deviceScaleFactor 2.
+- Phone fixes: supplier chat header (filter buttons were off-screen; #threadHeadInfo min-width), Have & Owe padding, template card button, storefront "Sale" tag without a date. Demo chat no longer mentions angle bars.
+- Shipping label phone options (5): https://claude.ai/artifact/SbxzayJNqCgc3D5B1QcGkY (version 2).

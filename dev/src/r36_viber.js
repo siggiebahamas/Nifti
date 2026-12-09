@@ -63,7 +63,7 @@ function nf36vSeed(){
       M('vt1', 'out', 'Opo, bukas ng umaga. Same price po, ₱265 per bag.', 'text', at(Y, '16:20')),
       M('vt1', 'in', 'Ito po yung pirmadong DR kahapon', 'photo', at(T, '09:02'), {media_status: 'ok', media_name: 'DR-0412.jpg', _url: dr}),
       M('vt1', 'in', 'Salamat po! Order ulit next week.', 'text', at(T, '13:12'))],
-    vt2: [M('vt2', 'in', 'Price update po: angle bar 1.5mm ₱385 na simula Lunes.', 'text', at(T, '11:31')),
+    vt2: [M('vt2', 'in', 'Price update po: Adult Dog Food 1kg ₱185 na simula Lunes.', 'text', at(T, '11:31')),
       M('vt2', 'out', 'Noted po, salamat. Pa-reserve po ng 40 pcs sa lumang presyo kung kaya pa.', 'text', at(T, '11:40'))],
     vt3: [M('vt3', 'in', 'Good afternoon po! May stock pa po ba kayo ng Lucky Me pancit canton? 5 boxes po sana', 'text', at(T, '14:12')),
       M('vt3', 'in', 'SOA_October.pdf', 'file', at(T, '14:20'), {body: '', media_status: 'ok', media_name: 'SOA_October.pdf', media_size: 182000, _url: 'data:application/pdf;base64,JVBERi0xLjQKJcfsj6IKMSAwIG9iago8PC9UeXBlL0NhdGFsb2cvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlL1BhZ2VzL0tpZHNbXS9Db3VudCAwPj4KZW5kb2JqCnRyYWlsZXIKPDwvUm9vdCAxIDAgUj4+CiUlRU9GCg=='})],
