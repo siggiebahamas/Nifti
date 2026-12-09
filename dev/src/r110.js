@@ -6,7 +6,7 @@ const nf110Ic = (p, s) => `<svg viewBox="0 0 24 24" width="${s || 20}" height="$
 /* ---------- 1. Monthly Summary: its own page in the menu (What you own and owe · Every peso · Worth a look) ----------
    "At a glance" repeated Money overview (sales, costs, profit by month), so it is gone. Worth a look is the one thing only
    this page had, so it became its own tab. The three "Your books" cards on Money overview are removed. */
-try{ const mg = NF20_GROUPS.find(g => g.k === 'money'); if(mg && !mg.items.some(x => x[0] === 'ledger')){ const i = mg.items.findIndex(x => x[0] === 'money'); mg.items.splice(i + 1, 0, ['ledger', 'Monthly Summary']); }
+try{ const mg = NF20_GROUPS.find(g => g.k === 'money'); if(mg && !mg.items.some(x => x[0] === 'ledger')){ const i = mg.items.findIndex(x => x[0] === 'money'); mg.items.splice(i + 1, 0, ['ledger', 'Have & Owe']); }
   NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups'); }catch(e){ console.warn('nf110 menu', e); }
 try{ nf90Books = function(){ document.querySelectorAll('#page-money .nf90-bk').forEach(s => s.remove()); }; window.nf90Books = nf90Books; }catch(e){}
 try{ if(typeof NF20_ICONS !== 'undefined' && !NF20_ICONS.ledger) NF20_ICONS.ledger = '<path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>'; }catch(e){}
@@ -72,7 +72,7 @@ try{ if(!window._nf110BsOrig){ window._nf110BsOrig = lgBsHtml; lgBsHtml = nf110B
 
 function nf110Ledger(){
   const pg = document.querySelector('#page-ledger.active'); if(!pg) return;
-  const h1 = pg.querySelector('.page-head h1'); if(h1){ const n = [...h1.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if(n && n.textContent.trim() !== 'Monthly Summary') n.textContent = 'Monthly Summary '; }
+  const h1 = pg.querySelector('.page-head h1'); if(h1){ const n = [...h1.childNodes].find(x => x.nodeType === 3 && x.textContent.trim()); if(n && n.textContent.trim() !== 'What You Have & Owe') n.textContent = 'What You Have & Owe '; }
   [...pg.querySelectorAll('p')].filter(p => /^Your month at a glance/.test(p.textContent.trim())).forEach(p => { p.textContent = 'What you own and owe, every peso in and out, and costs worth a look.'; });
   const help = pg.querySelector('.nf69-tab-help'), HT = {bs: 'What your business has, what it owes, and what is left for you. Tap any line to see every peso behind it.', summary: 'Costs that went up compared with the same days last month. Tap one to see each bill.'};
   if(help && HT[LGV.tab] && help.textContent !== HT[LGV.tab]) help.textContent = HT[LGV.tab];
@@ -89,7 +89,7 @@ function nf110Ledger(){
 try{ NF45_AFTER.push(nf110Ledger); }catch(e){}
 
 /* ---------- 2. Menu: headers and pages in title case; Stock Levels; Find Partners (customers and suppliers) ---------- */
-const NF110_NAMES = {inventory: 'Stock Levels', discover: 'Find Partners', ledger: 'Monthly Summary', routes: 'Shipping Routes'};
+const NF110_NAMES = {inventory: 'Stock Levels', discover: 'Find Partners', ledger: 'Have & Owe', routes: 'Shipping Routes'};
 function nf110Title(t){ const small = new Set(['&', 'and', 'of', 'to', 'a', 'the', 'for', 'on']);
   return String(t).split(' ').map((w, i) => (i && small.has(w.toLowerCase())) ? w.toLowerCase() : w.replace(/^([a-z])/, c => c.toUpperCase()).replace(/-([a-z])/g, (m, c) => '-' + c)).join(' '); }
 try{ const L = {sell: 'Sell & Deliver', stock: 'Stocks & Pricing', money: 'Money In & Out', more: 'Taxes & Checks'};
@@ -137,13 +137,12 @@ function nf110BillCards(){
     const ini = String(po.supplierName || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
     const old = pend.reduce((m, p) => (!m || String(p.date) < m) ? String(p.date || APP_TODAY) : m, ''), d = old ? nf109Ago(old) : 0;
     const open = `setLens('buyer'); openOrderDetailModal('${po.id}', false)`;
-    const btns = pend.length ? `<button type="button" class="nf82-btn p" onclick="event.stopPropagation(); ${open}">Order details</button><button type="button" class="nf82-btn s nf110-tc" onclick="event.stopPropagation(); nf109Conf('${po.id}')">They confirmed</button>`
+    const btns = pend.length ? `<button type="button" class="nf82-btn p" onclick="event.stopPropagation(); ${open}">Order details</button><button type="button" class="nf82-btn s nf110-tc" onclick="event.stopPropagation(); nf109Conf('${po.id}')">✓ They confirmed</button>`
       : `<button type="button" class="nf82-btn p" onclick="event.stopPropagation(); ${open}">Pay</button><button type="button" class="nf82-btn s" onclick="event.stopPropagation(); ${open}">Order details</button>`;
     return `<article class="nf85-pc ${cls} nf110-bc${pend.length ? ' wait' : ''}" data-b="${b}">
       <div class="hd" role="button" tabindex="0" onclick="${open}"><span class="av" aria-hidden="true">${nf110E(ini)}</span>
-        <div class="nm"><b>${nf110E(po.supplierName || 'Supplier')}</b><div class="st"><span class="s ${s}">${late ? `Overdue · ${r.daysOverdue} day${r.daysOverdue === 1 ? '' : 's'}` : due ? 'Due ' + nf110E(nf109Day(due)) : 'No due date'}</span>${paid ? `<span class="k">You paid ${nf110P(paid)}</span>` : ''}</div>
-          ${pend.length ? `<div class="st"><span class="s nf110-wait">Not confirmed yet${d >= 1 ? ' · ' + d + (d === 1 ? ' day' : ' days') : ''}</span></div>` : ''}</div>
-        <div class="am"><b>${nf110P(r.balance)}</b><span class="k">you owe</span></div></div>
+        <div class="nm"><b>${nf110E(po.supplierName || 'Supplier')}</b><div class="st"><span class="s ${s}">${late ? `${r.daysOverdue} day${r.daysOverdue === 1 ? '' : 's'} late` : due ? 'Due ' + nf110E(nf109Day(due)) : 'No due date'}</span>${pend.length ? `<span class="s nf110-wait" title="You paid ${nf110P(paid)}${d >= 1 ? ' ' + d + ' day' + (d === 1 ? '' : 's') + ' ago' : ''}. The supplier has not confirmed it yet.">Awaiting OK</span>` : ''}</div></div>
+        <div class="am"><b>${nf110P(r.balance)}</b><span class="k${paid ? ' paid' : ''}">${paid ? `${nf110P(paid)} paid` : 'you owe'}</span></div></div>
       <div class="ac nf110-ac">${btns}</div></article>`; }).join('');
   let box = sec.querySelector('.nf110-bills'); if(!box){ box = document.createElement('div'); box.className = 'nf110-bills'; sec.appendChild(box); }
   if(box.dataset.k !== html){ box.dataset.k = html; box.innerHTML = html || '<p class="nf109-none">No supplier bills to pay.</p>'; }

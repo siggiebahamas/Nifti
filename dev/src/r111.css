@@ -1,0 +1,153 @@
+/* ================= Round 111 ================= */
+/* Have & Owe */
+.nf111{display:flex;flex-direction:column;gap:18px}
+.nf111 .tb{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.nf111 .tb .as{font-size:18px;font-weight:800;color:#000}
+.nf111 .cmp{display:flex;gap:6px;padding:4px;border-radius:999px;background:#F2F4F7}
+.nf111 .cmp button{border:0;background:transparent;border-radius:999px;padding:8px 16px;font:inherit;font-size:16px;font-weight:700;color:#000;cursor:pointer}
+.nf111 .cmp button.on{background:#fff;color:#14532D;box-shadow:0 1px 4px rgba(16,24,40,.12)}
+.nf111-hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px;border-radius:22px;background:linear-gradient(135deg,#F0FDF4 0%,#FFFFFF 55%,#FEF2F2 100%);border:1.5px solid #E4E7EC}
+.nf111-hero .side{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:18px;background:#fff;border:1.5px solid #E4E7EC}
+.nf111-hero .side.h{border-color:#86EFAC}.nf111-hero .side.o{border-color:#FCA5A5}
+html[data-ty] #view-app .nf111-hero .side small{font-size:18px!important;font-weight:800;color:#000}
+.nf111-hero .side b{font-size:36px;font-weight:900;letter-spacing:-.02em;line-height:1.05;color:#000}
+.nf111-hero .side.h b{color:#15803D}.nf111-hero .side.o b{color:#B42318}
+.nf111-hero .since{font-size:14px;color:#000}
+.nf111-hero .scale{grid-column:1 / -1;display:flex;flex-direction:column;gap:6px}
+.nf111-hero .scale i{display:block;height:12px;border-radius:999px;transition:width .5s ease}
+.nf111-hero .scale i.h{background:linear-gradient(90deg,#22C55E,#16A34A)}.nf111-hero .scale i.o{background:linear-gradient(90deg,#FCA5A5,#F87171)}
+.nf111-hero .left{grid-column:1 / -1;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;border-radius:16px;background:#1F6B45;color:#fff}
+.nf111-hero .left.neg{background:#B42318}
+.nf111-hero .left span{font-size:18px;font-weight:700;flex:1 1 220px}
+.nf111-hero .left b{font-size:36px;font-weight:900;letter-spacing:-.02em}
+.nf111-hero .left .chg{background:rgba(255,255,255,.18);color:#fff!important}
+.nf111 .chg{display:inline-flex;align-items:center;gap:2px;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:800;white-space:nowrap}
+.nf111 .chg.good{background:#DCFCE7;color:#14532D}.nf111 .chg.bad{background:#FEE2E2;color:#B42318}.nf111 .chg.same{background:#F2F4F7;color:#000}
+.nf111-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.nf111-card{background:#fff;border:1.5px solid #E4E7EC;border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.nf111-card h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:20px;color:#000}
+.nf111-card h3 em{margin-left:auto;font-style:normal;font-weight:900;font-size:22px}
+.nf111-card .dot{width:12px;height:12px;border-radius:50%}.nf111-card .dot.g{background:#16A34A}.nf111-card .dot.r{background:#F87171}
+.nf111 .ln{border:1.5px solid #E4E7EC;border-radius:16px;overflow:hidden;transition:border-color .2s}
+.nf111 .ln.on{border-color:#1F6B45}
+.nf111 .lh{position:relative;display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;padding:14px 16px 18px;border:0;background:#fff;cursor:pointer;text-align:left;font-family:inherit}
+.nf111 .lh:hover{background:#FAFCFB}
+.nf111 .lh .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:#F0FDF4;color:#15803D}
+.nf111-cols .nf111-card:last-child .lh .ic{background:#FEF2F2;color:#B42318}
+.nf111 .lh .ic svg{display:block}
+.nf111 .lh .w{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nf111 .lh .w b{font-size:18px;color:#000}
+html[data-ty] #view-app .nf111 .lh .w small{font-size:14px!important;color:#000;font-weight:500}
+.nf111 .lh .v{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.nf111 .lh .v b{font-size:24px;font-weight:900;color:#000;white-space:nowrap}
+.nf111 .lh .v .chg{align-self:flex-end}
+.nf111 .lh .bar{position:absolute;left:16px;right:16px;bottom:8px;height:4px;border-radius:999px;background:#F2F4F7}
+.nf111 .lh .bar s{display:block;height:100%;border-radius:999px;background:#22C55E;text-decoration:none}
+.nf111-cols .nf111-card:last-child .lh .bar s{background:#F87171}
+.nf111 .dt{padding:4px 16px 14px;background:#FAFCFB;border-top:1px solid #E4E7EC;display:flex;flex-direction:column;gap:2px}
+.nf111 .dr{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed #E4E7EC;font-size:16px;color:#000}
+.nf111 .dr:last-of-type{border-bottom:0}
+.nf111 .dr b{white-space:nowrap}
+html[data-ty] #view-app .nf111 .dr small{font-size:14px!important;color:#000;font-weight:500;margin-left:6px}
+.nf111 .dr.tot{border-top:2px solid #000;border-bottom:0;font-weight:900}
+.nf111 .dt .nt{margin:6px 0 0;font-size:14px;color:#000}
+.nf111 .dt .go{align-self:flex-start;margin-top:8px;border:0;background:none;color:#14532D;font-weight:800;font-size:16px;cursor:pointer;padding:4px 0;font-family:inherit}
+.nf111 .none{margin:0;padding:14px;border-radius:12px;background:#F0FDF4;color:#000;font-weight:700}
+.nf111-trend .th{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nf111-trend h3{margin:0}
+.nf111-trend .lg{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:#000}
+.nf111-trend .lg i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-left:8px}.nf111-trend .lg i.g{background:#16A34A}.nf111-trend .lg i.r{background:#F87171}
+.nf111-trend svg{width:100%;height:170px;display:block}
+.nf111-trend .tx{display:flex;justify-content:space-between;font-size:14px;color:#000;font-weight:600}
+.nf111-trend .say{margin:4px 0 0;font-size:16px;color:#000}
+.nf111-trend .say b.good{color:#15803D}.nf111-trend .say b.bad{color:#B42318}
+.nf111-acct{margin:0;text-align:center}
+.nf111-acct button{border:0;background:none;color:#14532D;font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;font-family:inherit}
+@media (max-width:860px){.nf111-hero,.nf111-cols{grid-template-columns:1fr}.nf111-hero .side b,.nf111-hero .left b{font-size:28px}.nf111 .lh .v b{font-size:18px}}
+.nf111-hero .scale{display:grid!important;grid-template-columns:auto 1fr;align-items:center;column-gap:12px;row-gap:8px}
+.nf111-hero .scale span{font-size:14px;font-weight:800;color:#000}
+.nf111-hero .scale div{height:12px;border-radius:999px;background:rgba(0,0,0,.05);overflow:hidden}
+.nf111-hero .scale i{height:100%!important}
+.nf111-hero .left span{flex:none}
+.nf111-hero .left span.lb{flex:1 1 220px}
+/* Payments cards: same shape both sides, bigger amounts and status */
+html body #view-app #page-collections .nf85-pc .hd .am{display:flex;flex-direction:column;align-items:flex-end;gap:2px;min-width:0}
+html body #view-app #page-collections .nf85-pc .hd .am > b{font-size:28px!important;font-weight:900!important;letter-spacing:-.01em;line-height:1.1}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .am .k{font-size:14px!important;font-weight:700;color:#000;white-space:nowrap;background:none!important;padding:0!important}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .am .k.paid{color:#14532D;font-weight:900;font-size:16px!important}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm .st{display:flex;flex-wrap:nowrap;gap:6px;margin-top:4px;overflow:hidden}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm .st .s{font-size:16px!important;font-weight:800!important;padding:4px 12px!important;border-radius:999px!important;white-space:nowrap;line-height:1.3}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm .st .s.nf110-wait{font-size:14px!important;padding:4px 10px!important}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm > b{font-size:18px!important}
+html body #view-app #page-collections .nf85-pc .hd .am .suki{display:none!important}
+/* Details: the buttons below are green */
+html body #view-app #page-collections .nf85-pc .dt .mo .nf82-btn{background:#1F6B45!important;border-color:#1F6B45!important;color:#fff!important}
+html body #view-app #page-collections .nf85-pc .dt .mo .nf82-btn:hover{background:#14532D!important}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm .st .s.y{background:#FEF3C7!important;color:#000!important}
+html[data-ty] #view-app #page-collections .nf85-pc .hd .nm .st .s.g{background:#DCFCE7!important;color:#14532D!important}
+/* Money overview · Costs this month vs last month: one line per change, light red */
+html body #view-app .nf81-ct .tr .c small, html body #view-app .nf81-ct .tr .c em{display:none!important}
+html body #view-app .nf81-ct .tr .c.up b, html body #view-app .nf81-ct .tr .c.up{color:#F87171!important}
+html body #view-app .nf81-ct .say b.up{color:#F87171!important}
+/* Sidebar: the same space above and below each divider line */
+html body #view-app .sidebar .nf20-nav > .nf20-g{margin-top:10px!important;padding-top:10px!important}
+html body #view-app .sidebar .nf20-nav > .nf20-g > .nf20-h{margin-top:0!important;padding-top:2px!important}
+html body #view-app .sidebar .nf26-foot{margin-top:0!important;padding-top:0!important}
+html body #view-app .sidebar .nf26-foot > .nf90-oth{margin-top:10px!important;padding-top:12px!important}
+/* Prices · Change your selling prices: bigger text, dates and presets on the right, sale toggle in light blue */
+html body #view-app #page-profit .nf75-pc .nf85-step b{font-size:20px!important}
+html body #view-app #page-profit .nf75-pc .nf75-pci .nm b{font-size:18px!important}
+html[data-ty] #view-app #page-profit .nf75-pc .nf75-pci .nm small{font-size:16px!important;color:#000!important}
+html body #view-app #page-profit .nf75-pc .nf85-pin input{font-size:18px!important}
+html body #view-app #page-profit .nf75-pc .nf85-pin em{font-size:18px!important}
+html body #view-app #page-profit .nf86-when .fld{display:grid!important;grid-template-columns:minmax(140px,1fr) auto;align-items:center;column-gap:10px;row-gap:8px}
+html body #view-app #page-profit .nf86-when .fld > label{grid-column:1 / -1;font-size:16px!important;font-weight:800!important;color:#000!important}
+html body #view-app #page-profit .nf86-when .fld input[type=date]{width:100%!important;min-width:0;font-size:16px!important;margin:0!important}
+html body #view-app #page-profit .nf86-when .fld .qk{display:flex!important;flex-wrap:nowrap!important;gap:6px!important;margin:0!important;justify-content:flex-end}
+html body #view-app #page-profit .nf86-when .fld .qk button{font-size:14px!important;padding:8px 12px!important;white-space:nowrap}
+html body #view-app #page-profit .nf86-when label.sw{background:#EFF6FF!important;border:1.5px solid #93C5FD!important}
+html body #view-app #page-profit .nf86-when label.sw b{font-size:18px!important;color:#000!important}
+html[data-ty] #view-app #page-profit .nf86-when label.sw small{font-size:16px!important;color:#000!important}
+html body #view-app #page-profit .nf86-when .say, html body #view-app #page-profit .nf86-when .say span{font-size:16px!important;line-height:1.5}
+html body #view-app #page-profit .nf75-pc [role=tablist] button, html body #view-app #page-profit .nf75-pc .nf85-who-t button{font-size:16px!important}
+html body #view-app #page-profit .nf75-pc .nf75-pcb, html body #view-app #page-profit .nf75-pc .nf75-pcb *{font-size:16px}
+html body #view-app #page-profit .nf75-pc table td, html body #view-app #page-profit .nf75-pc .nf85-bt b, html body #view-app #page-profit .nf75-pc label b{font-size:18px}
+html body #view-app #page-profit .nf75-pc textarea{font-size:16px!important}
+@media (max-width:520px){html body #view-app #page-profit .nf86-when .fld{grid-template-columns:1fr}html body #view-app #page-profit .nf86-when .fld .qk{justify-content:flex-start;flex-wrap:wrap!important}}
+/* Cash register setup: steps with pictures */
+.nf110-regpop{max-width:600px!important}
+.nf111-rhero{display:flex;align-items:center;gap:14px;padding:16px;border-radius:16px;background:linear-gradient(135deg,#F0FDF4,#fff);border:1.5px solid #DCFCE7}
+.nf111-rhero > span{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#1F6B45;color:#fff}
+.nf111-rhero > span svg{display:block}
+.nf111-rhero b{display:block;font-size:18px;color:#000}
+html[data-ty] #view-app .nf111-rhero small, .nf111-rhero small{font-size:14px;color:#000}
+.nf111-st{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nf111-st li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:#F8FAFC;border:1.5px solid #EEF2F6;color:#000;font-size:16px;line-height:1.4}
+.nf111-st .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#1F6B45;color:#fff;font-weight:900;font-size:14px}
+.nf111-st .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;border:1.5px solid #DCFCE7;color:#15803D}
+.nf111-st .ic svg{display:block}
+.nf111-help{border:1.5px solid #E4E7EC;border-radius:14px;padding:12px 14px}
+.nf111-help summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+.nf111-help summary::-webkit-details-marker{display:none}
+.nf111-help summary > span{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#EFF6FF;color:#1D4ED8}
+.nf111-help summary b{font-size:16px;color:#000;flex:1}
+.nf111-help summary i{font-style:normal;font-weight:800;color:#14532D;font-size:14px;white-space:nowrap}
+.nf111-help p{margin:12px 0 6px;color:#000;font-size:14px}
+.nf111-help pre{margin:0;white-space:pre-wrap;font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;color:#000;background:#F8FAFC;border:1.5px dashed #CBD5E1;border-radius:12px;padding:12px}
+.nf111-help .bx{display:flex;gap:8px;margin-top:10px}
+.nf111-help .bx .nf82-btn{flex:1 1 0;justify-content:center;gap:6px}
+.nf111-gsc{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #E4E7EC;background:#fff;cursor:pointer;font-family:inherit;text-align:left}
+.nf111-gsc:hover{border-color:#1F6B45;background:#F0FDF4}
+.nf111-gsc > span{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:#F0FDF4;color:#15803D}
+.nf111-gsc b{flex:1;font-size:16px;color:#000}
+.nf111-gsc i{font-style:normal;font-size:22px;color:#14532D}
+.nf111-how{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:16px;background:#F0FDF4;border:1.5px solid #DCFCE7}
+.nf111-how > b{font-size:18px;color:#000}
+.nf111-how .hw{display:flex;gap:12px;align-items:flex-start}
+.nf111-how .hw > span{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#1F6B45;color:#fff}
+.nf111-how .hw p{margin:0;font-size:16px;line-height:1.45;color:#000}
+.nf111-gl{display:flex;gap:8px}
+.nf111-gl input{flex:1;min-width:0;border:1.5px solid #D0D5DD;border-radius:12px;padding:12px;font:inherit;font-size:16px;color:#000}
+.nf111-gl .nf82-btn{flex:none;min-height:46px}
+.nf111-sm{margin:0;font-size:14px;color:#000}
+@media (max-width:520px){.nf111-gl{flex-direction:column}}
