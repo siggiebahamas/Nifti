@@ -14,7 +14,9 @@ type Line = { product: string; qty: number; unitPrice: number; unitCost: number 
 type Sale = { date: string; receipt: string; pay: string; lines: Line[] };
 
 const manila = (ts: string | number | Date) => new Date(ts).toLocaleDateString("en-CA", { timeZone: "Asia/Manila" });
-const num = (v: unknown) => { const n = Number(String(v ?? "").replace(/[₱,\s]|PHP/gi, "")); return isFinite(n) ? n : 0; };
+// forgiving numbers (same as the app, r117): "2 pcs", "P150", "₱150.00 each", "1,250", "(50)" all read
+const num = (v: unknown) => { const s = String(v ?? "").replace(/,/g, "").trim(); if (!s) return 0; const neg = /^\(.*\)$/.test(s) || /^-/.test(s.replace(/^[₱P\s]+/i, "")); const m = s.match(/\d+(\.\d+)?/); if (!m) return 0; const n = parseFloat(m[0]); return neg ? -n : n; };
+const norm = (s: string) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
 const payKey = (p: string) => { p = String(p || "").toLowerCase(); return /gcash/.test(p) ? "gcash" : /maya|paymaya/.test(p) ? "maya" : /card|visa|master|debit|credit/.test(p) ? "card" : /bank|transfer|instapay|pesonet/.test(p) ? "bank" : "cash"; };
 
 function csv(text: string): string[][] {
@@ -41,7 +43,7 @@ function dateOf(v: string, dayFirst = false): string {
   if (m) { const y = m[3].length === 2 ? "20" + m[3] : m[3], a = +m[1], b = +m[2], mm = a > 12 ? b : a, dd = a > 12 ? a : b; return `${y}-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`; }
   const d = new Date(s); return isNaN(+d) ? "" : manila(d);
 }
-const KEYS: Record<string, RegExp> = { date: /date|time|day|petsa/i, receipt: /receipt|transaction|trans\b|order|ticket|invoice|or\s*no|^#|resibo/i, item: /item|product|name|description|produkto/i, qty: /qty|quantity|count|pcs|dami/i, price: /unit\s*price|price|presyo/i, amount: /total|amount|net sales|gross|halaga/i, pay: /payment|paid|tender|method|bayad/i };
+const KEYS: Record<string, RegExp> = { date: /date|time|day|petsa/i, receipt: /receipt|transaction|trans\b|order|ticket|invoice|or\s*no|^#|resibo/i, item: /item|product|name|description|particular|sku|produkto|paninda/i, qty: /qty|quantity|count|pcs|pieces|units?\b|dami|ilan/i, price: /unit\s*price|price|presyo|srp|selling|each/i, amount: /total|amount|net sales|gross|halaga|subtotal|sales/i, pay: /payment|paid|tender|method|bayad|mode/i };
 function guess(head: string[]) {
   const map: Record<string, number | null> = {};
   for (const k of Object.keys(KEYS)) { const i = head.findIndex((h, j) => KEYS[k].test(h) && !Object.values(map).includes(j) && !(k === "amount" && /unit/i.test(h)) && !(k === "price" && /total/i.test(h))); map[k] = i >= 0 ? i : null; }
@@ -67,18 +69,22 @@ async function sheetSales(link: any): Promise<{ sales: Sale[]; skipped: number }
   if (!got.ok) throw new Error("Nifti can't tell which column is the item or the price. Open the setup and check the columns.");
   const get = (r: string[], k: string) => (map[k] != null ? r[map[k]] : "");
   const out: Record<string, Sale> = {};
+  // Stock list: blank prices come from it, and item names match it whatever the capitals or spacing
+  const { data: inv } = await admin.from("inventory_items").select("name,sell_price").eq("business_id", link.business_id).limit(5000);
+  const ix: Record<string, { name: string; sell_price: number }> = {}; (inv || []).forEach((i: any) => { const k = norm(i.name); if (k) ix[k] = i; });
   let skipped = 0; const tomorrow = manila(Date.now() + 864e5), seen: Record<string, number> = {};
   const body = rows.slice(h + 1), dayFirst = map.date != null && dayFirstCol(body.map((r) => get(r, "date")));
   body.forEach((r) => {
-    const item = String(get(r, "item") || "").trim(); if (!item || /^(total|subtotal|grand total)/i.test(item)) return;
+    let item = String(get(r, "item") || "").trim(); if (!item || /^(total|subtotal|grand total)/i.test(item)) return;
+    const st = ix[norm(item)]; if (st) item = st.name;
     const qRaw = String(get(r, "qty") || "").trim();
-    const date = dateOf(get(r, "date"), dayFirst) || manila(Date.now()), qty = qRaw === "" ? 1 : num(qRaw), amt = num(get(r, "amount")), price = num(get(r, "price")) || (amt && qty ? amt / qty : 0);
+    const date = dateOf(get(r, "date"), dayFirst) || manila(Date.now()), qty = qRaw === "" ? 1 : num(qRaw), amt = num(get(r, "amount")), price0 = num(get(r, "price")) || (amt && qty ? Math.abs(amt / qty) : 0), price = price0 > 0 ? price0 : (st && Number(st.sell_price) > 0 ? Number(st.sell_price) : 0);
     // still being typed (no price yet), Qty 0, or a date in the future: leave it out and say so
     // returns (minus Qty) are left out too: they belong in Returns, not sales
     if (qty < 0 || !(price > 0) || qty === 0 || date > tomorrow) { skipped++; return; }
-    // no receipt no.: key the line by what is on it, so inserting or deleting rows never adds it twice
+    // no receipt no.: key = date + item + its count that day, so inserting rows or fixing a price/Qty never adds it twice
     let rc = String(get(r, "receipt") || "").trim();
-    if (!rc) { const base = "L" + hashKey([date, item.toLowerCase(), qty, Math.round(price * 100)].join("|")); seen[base] = (seen[base] || 0) + 1; rc = base + "-" + seen[base]; }
+    if (!rc) { const base = "L" + hashKey([date, norm(item)].join("|")); seen[base] = (seen[base] || 0) + 1; rc = base + "-" + seen[base]; }
     const key = date + "|" + rc;
     const s = out[key] = out[key] || { date, receipt: rc, pay: String(get(r, "pay") || "Cash").trim(), lines: [] };
     s.lines.push({ product: item, qty, unitPrice: Math.round(price * 100) / 100, unitCost: 0 });
