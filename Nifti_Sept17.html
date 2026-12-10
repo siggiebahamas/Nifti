@@ -69040,15 +69040,15 @@ document.addEventListener('click', e => {
   if(!t || !document.getElementById('view-app') || !t.closest('#view-app, .share-modal-backdrop, #orderDetailModal, .notif-dropdown')) return;
   if(t.closest('.sidebar, #bottomNav, .bnav-item, .more-sheet, .nav-item, #nf82Spot, #nf118G, #nf82Onb')) return;
   const txt = (t.textContent || '').trim();
-  if(NF118_NAV.test(txt) && !t.closest('.share-modal-backdrop, #orderDetailModal')) return;
+  const nav = NF118_NAV.test(txt) && !t.closest('.share-modal-backdrop, #orderDetailModal'); // open/see/back: moving is fine, unless all it did was open a popup
   const y = window.scrollY; if(y < 150) return;
-  Object.assign(NF118, {t: performance.now(), y, pg: nf118Pg(), sig: nf118Sig()});
+  Object.assign(NF118, {t: performance.now(), y, pg: nf118Pg(), sig: nf118Sig(), nav});
   if(NF118.live) return; NF118.live = true;
   const loop = () => {
     const now = performance.now(), modal = nf118Modal();
     if(now - NF118.t > (modal ? 600000 : 1600) || nf118Pg() !== NF118.pg || NF118.ok > NF118.t){ NF118.live = false; return; }
     const s = nf118Sig(); if(s && NF118.sig && s !== NF118.sig){ NF118.live = false; return; } // a sub-page opened: top is right
-    if(window.scrollY < NF118.y - 200){ const max = document.documentElement.scrollHeight - innerHeight; const to = Math.min(NF118.y, max); if(to > window.scrollY + 40) window.scrollTo({top: to, behavior: 'instant'}); }
+    if(window.scrollY < NF118.y - 200 && (!NF118.nav || modal)){ const max = document.documentElement.scrollHeight - innerHeight; const to = Math.min(NF118.y, max); if(to > window.scrollY + 40) window.scrollTo({top: to, behavior: 'instant'}); }
     if(modal) NF118.t = Math.max(NF118.t, now - 1000); // keep watching until the popup closes, then one more second
     requestAnimationFrame(loop);
   };
