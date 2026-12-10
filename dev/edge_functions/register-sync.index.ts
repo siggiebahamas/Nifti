@@ -44,7 +44,7 @@ function guess(head: string[]) {
   return map;
 }
 
-async function sheetSales(link: any): Promise<Sale[]> {
+async function sheetSales(link: any): Promise<{ sales: Sale[]; skipped: number }> {
   const m = String(link.sheet_url || "").match(/\/spreadsheets\/d\/([\w-]{20,})/); if (!m) throw new Error("The sheet link is not a Google Sheets link.");
   const gid = (String(link.sheet_url).match(/[#&?]gid=(\d+)/) || [])[1];
   const load = async (g: string | undefined) => {
@@ -59,18 +59,22 @@ async function sheetSales(link: any): Promise<Sale[]> {
   };
   // a link copied while another tab (like "How to use") was open: fall back to the first tab
   let got = await load(gid); if (!got.ok && gid) got = await load(undefined);
-  const { rows, h, map } = got; if (rows.length < 2) return [];
+  const { rows, h, map } = got; if (rows.length < 2) return { sales: [], skipped: 0 };
   if (!got.ok) throw new Error("Nifti can't tell which column is the item or the price. Open the setup and check the columns.");
   const get = (r: string[], k: string) => (map[k] != null ? r[map[k]] : "");
   const out: Record<string, Sale> = {};
+  let skipped = 0; const tomorrow = manila(Date.now() + 864e5);
   rows.slice(h + 1).forEach((r, i) => {
     const item = String(get(r, "item") || "").trim(); if (!item || /^(total|subtotal|grand total)/i.test(item)) return;
-    const date = dateOf(get(r, "date")) || manila(Date.now()), qty = num(get(r, "qty")) || 1, amt = num(get(r, "amount")), price = num(get(r, "price")) || (amt && qty ? amt / qty : 0);
+    const qRaw = String(get(r, "qty") || "").trim();
+    const date = dateOf(get(r, "date")) || manila(Date.now()), qty = qRaw === "" ? 1 : num(qRaw), amt = num(get(r, "amount")), price = num(get(r, "price")) || (amt && qty ? amt / qty : 0);
+    // still being typed (no price yet), Qty 0, or a date in the future: leave it out and say so
+    if (!(price > 0) || qty === 0 || date > tomorrow) { skipped++; return; }
     const rc = String(get(r, "receipt") || "").trim() || "row" + (h + 1 + i), key = date + "|" + rc;
     const s = out[key] = out[key] || { date, receipt: rc, pay: String(get(r, "pay") || "Cash").trim(), lines: [] };
     s.lines.push({ product: item, qty, unitPrice: Math.round(price * 100) / 100, unitCost: 0 });
   });
-  return Object.values(out);
+  return { sales: Object.values(out), skipped };
 }
 
 async function loyverseSales(link: any): Promise<{ sales: Sale[]; cursor: string | null }> {
@@ -101,22 +105,29 @@ async function loyverseSales(link: any): Promise<{ sales: Sale[]; cursor: string
 async function syncOne(link: any) {
   const now = new Date().toISOString();
   try {
-    let sales: Sale[] = [], cursor: string | null = null;
-    if (link.kind === "gsheet") sales = await sheetSales(link);
+    let sales: Sale[] = [], cursor: string | null = null, skipped = 0, held = 0; const pend: Record<string, string> = {};
+    if (link.kind === "gsheet") { const r = await sheetSales(link); sales = r.sales; skipped = r.skipped; }
     else { const r = await loyverseSales(link); sales = r.sales; cursor = r.cursor; }
     let added = 0;
     if (sales.length) {
       const dates = [...new Set(sales.map((s) => s.date))].sort();
       const { data: have } = await admin.from("downstream_sales").select("note").eq("business_id", link.business_id).gte("sale_date", dates[0]).lte("sale_date", dates[dates.length - 1]).like("note", "Register %");
       const seen = new Set((have || []).map((x: any) => x.note));
-      const rows = sales.filter((s) => !seen.has(`Register ${s.receipt} · ${s.date}`)).map((s) => {
+      // Google Sheet: a sale from today is added only once it looks the same as 15 minutes ago,
+      // so a receipt someone is still typing is never added half-done
+      const today = manila(Date.now()), prev = (link.sync_state && link.sync_state.pending) || {};
+      const ready = sales.filter((s) => !seen.has(`Register ${s.receipt} · ${s.date}`)).filter((s) => {
+        if (link.kind !== "gsheet" || s.date < today) return true;
+        const k = s.date + "|" + s.receipt, hsh = JSON.stringify(s.lines.map((l) => [l.product, l.qty, l.unitPrice]).sort());
+        if (prev[k] === hsh) return true; pend[k] = hsh; held++; return false; });
+      const rows = ready.map((s) => {
         const total = Math.round(s.lines.reduce((a, l) => a + l.qty * l.unitPrice, 0) * 100) / 100, m = payKey(s.pay);
         return { business_id: link.business_id, sale_date: s.date, customer_name: "Walk-in", line_items: s.lines, payments: [{ method: m, amount: total, date: s.date }], total, paid_with: m, note: `Register ${s.receipt} · ${s.date}`, created_by_name: "Cash register (auto)" };
       });
       for (let i = 0; i < rows.length; i += 200) { const { error } = await admin.from("downstream_sales").insert(rows.slice(i, i + 200)); if (error) throw new Error(error.message); added += Math.min(200, rows.length - i); }
     }
-    await admin.from("register_links").update({ last_sync_at: now, last_status: "ok", last_new: added, last_error: null, ...(cursor ? { cursor_at: cursor } : {}) }).eq("id", link.id);
-    return { id: link.id, added };
+    await admin.from("register_links").update({ last_sync_at: now, last_status: "ok", last_new: added, last_error: null, sync_state: { pending: pend, held, skipped, at: now }, ...(cursor ? { cursor_at: cursor } : {}) }).eq("id", link.id);
+    return { id: link.id, added, held, skipped };
   } catch (e) {
     await admin.from("register_links").update({ last_sync_at: now, last_status: "error", last_error: String((e as Error).message || e).slice(0, 300) }).eq("id", link.id);
     return { id: link.id, error: String((e as Error).message || e) };

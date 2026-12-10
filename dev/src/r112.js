@@ -30,7 +30,7 @@ try{ const _imp4 = nf108Import; nf108Import = async function(){ const sample = /
 
 const NF112L = {at: 0, links: []};
 async function nf112Links(force){ if(!nf112Real()) return NF112L.links; if(!force && Date.now() - NF112L.at < 30000) return NF112L.links;
-  try{ const {data} = await sb.from('register_links').select('id,kind,brand,sheet_url,enabled,last_sync_at,last_status,last_new,last_error').eq('business_id', myBusiness.id); NF112L.links = data || []; NF112L.at = Date.now(); }catch(e){}
+  try{ const {data} = await sb.from('register_links').select('id,kind,brand,sheet_url,enabled,last_sync_at,last_status,last_new,last_error,sync_state').eq('business_id', myBusiness.id); NF112L.links = data || []; NF112L.at = Date.now(); }catch(e){}
   return NF112L.links; }
 async function nf112SaveLink(kind, fields){
   const row = Object.assign({business_id: myBusiness.id, kind, enabled: true}, fields);
@@ -92,7 +92,7 @@ async function nf112Bar(){
   const ls = await nf112Links(), l = ls.find(x => x.enabled) || null, sm = bar.querySelector('.tx small'), st = bar.querySelector('.st'), bt = bar.querySelector('.bt'); if(!sm) return;
   const when = d => d ? new Date(d).toLocaleString('en-PH', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}) : '';
   let t = 'Syncs by itself every 15 minutes', cls = 'g', lab = 'Auto sync on';
-  if(l){ if(l.last_status === 'error'){ t = l.last_error || 'The last check did not work.'; cls = 'w'; lab = 'Needs a fix'; } else if(l.last_sync_at) t = `Syncs by itself every 15 minutes · last check ${when(l.last_sync_at)}${l.last_new ? ' · ' + l.last_new + ' new' : ''}`; }
+  if(l){ if(l.last_status === 'error'){ t = l.last_error || 'The last check did not work.'; cls = 'w'; lab = 'Needs a fix'; } else if(l.last_sync_at) { const ss = l.sync_state || {}; t = `Syncs by itself every 15 minutes · last check ${when(l.last_sync_at)}${l.last_new ? ' · ' + l.last_new + ' new' : ''}${ss.held ? ' · ' + ss.held + ' from today added in 15 min (in case you are still typing)' : ''}${ss.skipped ? ' · ' + ss.skipped + ' line' + (ss.skipped === 1 ? '' : 's') + ' left out (no price, Qty 0 or a future date)' : ''}`; } }
   if(sm.textContent !== t) sm.textContent = t; if(st){ st.className = 'st ' + cls; st.textContent = lab; }
   const b = bar.querySelector('.tx b'); if(b && !/automatic/.test(b.textContent)) b.textContent = b.textContent.replace(/ connected.*$/, '') + ' · automatic';
   if(bt && l && !bt.querySelector('.nf112-sn')){ bt.innerHTML = `<button type="button" class="nf82-btn s nf112-sn" onclick="nf112SyncNow('${l.id}')">Check now</button>${l.last_status === 'error' ? `<button type="button" class="nf82-btn p" onclick="NF108R.brand='${nf112E(l.brand || (l.kind === 'loyverse' ? 'loyverse' : 'other'))}'; NF110R.view='${l.kind === 'loyverse' ? 'lvauto' : 'sheet'}'; NF108R.step=1; nf108Pop()">Fix</button>` : ''}<button type="button" class="nf82-btn s" onclick="nf109RegSettings()">Settings</button>`; }

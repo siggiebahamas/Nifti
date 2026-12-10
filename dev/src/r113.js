@@ -116,6 +116,6 @@ function nf113Land(){ try{
   const s = document.getElementById('mkShow'); if(!s || !s.classList.contains('nf110-show') || s.dataset.nf113) return; s.dataset.nf113 = '1'; s.classList.add('nf113-real');
   [...s.querySelectorAll('.nf20-sp')].forEach((pn, i) => { const sh = NF113_SHOTS[i], m = pn.querySelector('.f4-main'); if(!sh || !m) return;
     m.className = 'f4-main nf113-shot ' + (sh[1] === 'p' ? 'ph' : 'dk');
-    m.innerHTML = `<img src="./landing/${sh[0]}.webp" alt="${sh[2]}" loading="${i ? 'lazy' : 'eager'}" decoding="async" width="${sh[1] === 'p' ? 390 : 600}" height="${sh[1] === 'p' ? 560 : 560}">`; });
+    m.innerHTML = `<img src="./landing/${sh[0]}.webp?v=115" alt="${sh[2]}" loading="${i ? 'lazy' : 'eager'}" decoding="async" width="${sh[1] === 'p' ? 390 : 600}" height="${sh[1] === 'p' ? 560 : 560}">`; });
 }catch(e){ console.warn('nf113 land', e); } }
 try{ setTimeout(nf113Land, 700); setTimeout(nf113Land, 2100); setTimeout(nf113Land, 4000); }catch(e){}
