@@ -1,0 +1,106 @@
+/* ===== Round 116 ===== */
+/* copy link + message button: dashboard green, status on the right */
+html body .nf102-both{display:flex!important;align-items:center!important;gap:12px!important;background:#1F6B45!important;background-image:none!important;color:#fff!important;border:0!important;box-shadow:none!important;text-align:left}
+html body .nf102-both:hover{background:#17573A!important}
+html body .nf102-both .nf116-st{margin-left:auto;flex:none}
+html body .nf102-both .nf116-st i{font-style:normal;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:14px;font-weight:800;color:#fff;white-space:nowrap}
+html body .nf102-both.nf116-done .nf116-st i{background:#DCFCE7;color:#14532D!important}
+html body .nf102-both.nf116-done{background:#14532D!important}
+@media (max-width:560px){html body .nf102-both{flex-wrap:wrap}html body .nf102-both .nf116-st{margin-left:0;flex-basis:100%}}
+html body .nf102-both b{font-size:17px!important;font-weight:800!important;color:#fff!important;display:block}html body .nf102-both small{font-size:14px!important;font-weight:600!important;color:#fff!important;display:block}
+.nf116-notes{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:12px 16px;border-radius:12px;background:#EFF6FF;border:1.5px solid #BFDBFE}
+.nf116-notes p{margin:0;color:#000;font-size:15px;line-height:1.45;padding-left:16px;position:relative}
+.nf116-notes p::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:#2563EB}
+/* R116 header tiles: no empty third row when a tile has no sub-line, so text sits in the vertical middle */
+html body #view-app .nf43-pills .nf43-pill:not(:has(.nf99-sub:not(:empty))){grid-template-areas:"ic k k" "ic v v"!important;grid-template-rows:auto auto!important;align-content:center!important}
+@media (max-width:1280px) and (min-width:901px){html body #view-app .nf43-pills .nf43-pill:not(:has(.nf99-sub:not(:empty))){grid-template-areas:"ic k k" "ic v v"!important}}
+/* page-title help + tour pills: same height, text centred */
+html body #view-app .nf22-help,html body #view-app .nf53-btn{height:38px!important;min-height:38px!important;box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;padding-block:0!important;line-height:1!important;vertical-align:middle}
+/* R116 reports: right-aligned amounts that line up, summary tiles */
+html body #view-app#view-app#view-app#view-app table.nf114-t :is(th,td).n{text-align:right!important;padding-right:20px!important;font-variant-numeric:tabular-nums!important;white-space:nowrap!important}
+html body #view-app#view-app#view-app#view-app table.nf114-t :is(th,td):first-child{text-align:left!important}
+html body #view-app .nf114-t th.n:last-child{color:#14532D}
+.nf116-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:4px 0 16px}
+.nf116-t{display:flex;flex-direction:column;justify-content:flex-start;text-align:left!important;gap:4px;padding:14px 18px;border-radius:16px;background:#F8FAFC;border:1.5px solid #E4E7EC;min-width:0}
+.nf116-t .l{font-size:15px;font-weight:800;color:#000}
+.nf116-t b{font-size:26px;font-weight:900;color:#000;font-variant-numeric:tabular-nums;line-height:1.15;white-space:nowrap}
+.nf116-t .c{font-size:14px;font-weight:700;color:#000;text-align:left!important;line-height:1.35}
+.nf116-t .c.up{color:#15803D}.nf116-t .c.dn{color:#DC2626}
+.nf116-t.g{background:#F0FDF4;border-color:#BBF7D0}.nf116-t.g b{color:#15803D}
+.nf116-t.r{background:#FEF2F2;border-color:#FECACA}.nf116-t.r b{color:#DC2626}
+@media (max-width:600px){.nf116-tiles{grid-template-columns:1fr 1fr}.nf116-t{padding:12px 14px}.nf116-t b{font-size:21px}}
+/* R116 reports on phones: each row is a card, labels left, amounts right, nothing cut off */
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) tr{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:2px!important;padding:10px 0!important}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) td{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:baseline!important;gap:12px!important;width:auto!important;height:auto!important;min-width:0!important;grid-column:1/-1!important;text-align:right!important;padding:3px 16px!important;white-space:normal!important;border:0!important}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) td::before{position:static!important;width:auto!important;flex:0 0 auto;text-align:left!important;font-weight:700;color:#000}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) td:first-child{justify-content:flex-start!important;text-align:left!important;font-weight:800;font-size:16px}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) td:first-child::before{display:none!important}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable :is(tbody,tfoot) td:empty{display:none!important}
+html.nf-phone body #view-app#view-app#view-app#view-app table.nf114-t.nf-cardtable tbody tr{border-bottom:1px solid #EEF1EF!important}
+/* R116 Shipping routes: ready header + who/when chips */
+.nf116-rh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:4px 0 16px;border-bottom:1.5px dashed #BBF7D0;margin-bottom:16px}
+.nf116-rh .num{width:78px;height:78px;border-radius:20px;background:#1F6B45;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.nf116-rh .num b{font-size:36px;font-weight:900;color:#fff}.nf116-rh .num span{font-size:13px;font-weight:800;color:#fff;margin-top:4px}
+.nf116-rh h3{margin:0 0 4px!important;font-size:24px!important;font-weight:900!important;color:#000!important;line-height:1.15}
+.nf116-rh p{margin:0!important;font-size:16px!important;color:#000!important}
+.nf116-rh .chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.nf116-rh .chips span{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;font-size:15px;font-weight:700;color:#000;background:#fff;border:1.5px solid #DCFCE7;line-height:1}
+.nf116-rh .chips b{font-weight:900}.nf116-rh .chips .c1{background:#FEF9C3;border-color:#FDE68A}
+html body #view-app .nf76-ready .go.nf116-go{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important}
+html body #view-app .nf76-ready .go.nf116-go>label{display:none!important}
+html body #view-app .nf76-ready .go.nf116-go>.btn-primary{align-self:center}
+.nf116-who{background:#fff;border:1.5px solid #DCFCE7;border-radius:18px;padding:16px 18px}
+.nf116-who h4{margin:0 0 12px!important;font-size:18px!important;font-weight:900!important;color:#000!important}
+.nf116-who .row{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center;padding:6px 0}
+.nf116-who .lab{font-size:15px;font-weight:800;color:#000}
+.nf116-who .opts{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
+.nf116-who button{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px 6px 6px;border-radius:999px;border:1.5px solid #E4E7EC;background:#fff;color:#000;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+.nf116-who button.dc{padding:6px 18px;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}
+.nf116-who button i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#ECFDF3;color:#14532D;font-style:normal;font-weight:900;font-size:15px;flex:0 0 auto}
+.nf116-who button span{display:flex;flex-direction:column;line-height:1.2}
+.nf116-who button b{font-size:16px;font-weight:800;color:#000}.nf116-who button small{font-size:13px;color:#000}
+.nf116-who button:hover{border-color:#86EFAC}
+.nf116-who button.on{border-color:#16A34A;background:#F0FDF4;box-shadow:0 0 0 3px #DCFCE7}
+.nf116-who button.on i{background:#1F6B45;color:#fff}
+.nf116-who .sum{margin:10px 0 0!important;padding:10px 14px;border-radius:12px;background:#F0FDF4;font-size:16px!important;color:#000!important}
+@media (max-width:700px){.nf116-rh{grid-template-columns:auto minmax(0,1fr)}.nf116-rh .chips{grid-column:1/-1;justify-content:flex-start}.nf116-rh .num{width:64px;height:64px}.nf116-rh .num b{font-size:30px}.nf116-who .row{grid-template-columns:1fr;gap:6px}}
+html body #view-app .nf116-who .opts{justify-content:flex-start!important;align-items:stretch!important}
+html body #view-app .nf116-who .row{align-items:start!important}
+html body #view-app .nf116-who .lab{padding-top:15px;text-align:left!important}
+@media (max-width:700px){html body #view-app .nf116-who .opts{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.nf116-who .lab{padding-top:0}.nf116-who button{padding-right:10px}.nf116-who button b{font-size:15px}.nf116-who button i{width:34px;height:34px;font-size:13px}}
+html body #view-app#view-app#view-app .nf116-who .opts{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important;justify-items:stretch!important}
+html body #view-app#view-app#view-app .nf116-who .opts>button{width:100%!important;margin:0!important;justify-content:flex-start!important}
+@media (max-width:700px){html body #view-app#view-app#view-app .nf116-who .opts{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}}
+/* R116 order popup: held invisible until settled, then one calm fade */
+#orderDetailModal.nf116-hold{opacity:0!important;transition:none!important}
+#orderDetailModal.nf116-hold *{animation-play-state:paused!important}
+#orderDetailModal.nf116-in{animation:nf116Fade .18s ease-out both}
+@keyframes nf116Fade{from{opacity:0}to{opacity:1}}
+/* Needed / Done pills */
+.nf116-rq{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;font-style:normal;font-size:13px;font-weight:800;line-height:1;background:#FEF3C7;color:#000;border:1.5px solid #FCD34D;white-space:nowrap}
+.nf116-rq.ok{background:#DCFCE7;color:#14532D;border-color:#86EFAC}
+html body .nff-lbl{align-items:center!important}
+/* progress dots above the green button */
+.nf116-prog{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 0 10px;font-size:15px;color:#000}
+.nf116-prog .dots{display:inline-flex;gap:6px}
+.nf116-prog .dots i{width:12px;height:12px;border-radius:50%;background:#FDE68A;border:1.5px solid #F59E0B;transition:background .25s,border-color .25s,transform .25s}
+.nf116-prog .dots i.ok{background:#22C55E;border-color:#16A34A;transform:scale(1.1)}
+.nf116-prog.ok .tx b{color:#15803D}
+/* the friendly nudge */
+.nff-task.nff-need{animation:none!important}
+.nff-task.nf116-nudge{position:relative;animation:nf116Glow 1.6s ease-in-out 2;border-radius:18px}
+@keyframes nf116Glow{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}50%{box-shadow:0 0 0 6px rgba(250,204,21,.45)}}
+.nf116-bub{position:absolute;left:50%;top:-14px;transform:translate(-50%,-100%);z-index:5;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:#FACC15;color:#000;font-weight:800;font-size:15px;white-space:nowrap;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);animation:nf116Pop .38s cubic-bezier(.3,1.6,.5,1) both}
+.nf116-bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#FACC15;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.nf116-bub .ar{display:inline-block;animation:nf116Bob .7s ease-in-out infinite alternate}
+.nf116-bub.out{opacity:0;transform:translate(-50%,-90%);transition:opacity .4s,transform .4s}
+@keyframes nf116Pop{from{opacity:0;transform:translate(-50%,-70%) scale(.7)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+@keyframes nf116Bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+#orderDetailModal .nff-btn1.lock.shake{animation:none!important}
+#orderDetailModal .nff-btn1.lock.nf116-boop{animation:nf116Boop .45s ease}
+@keyframes nf116Boop{0%,100%{transform:scale(1)}40%{transform:scale(.97)}70%{transform:scale(1.02)}}
+@media (max-width:600px){.nf116-bub{white-space:normal;max-width:86vw;text-align:center}}
+html body #orderDetailModal .nf116-prog{flex:0 0 100%!important;width:100%!important;order:-1!important;justify-content:center!important;margin:0 0 8px!important}
+html body #orderDetailModal .nff-lbl small,html body #orderDetailModal .nf116-rq{white-space:nowrap!important;flex:0 0 auto}
+html body #orderDetailModal .nff-tile span{word-break:normal!important;overflow-wrap:normal!important;hyphens:none}
+@media (max-width:480px){html body #orderDetailModal .nff-tile span{font-size:14px!important}html body #orderDetailModal .nff-tiles.n4{gap:6px!important}}

@@ -29,8 +29,12 @@ function csv(text: string): string[][] {
   }
   row.push(cur); if (row.some((x) => x.trim())) rows.push(row); return rows;
 }
-function dateOf(v: string): string {
+// same rulebook as the app (r116.js): a column with any 13/05-style date is read day first
+function hashKey(t: string): string { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h << 5) + h + t.charCodeAt(i)) | 0; return (h >>> 0).toString(36); }
+function dayFirstCol(vals: string[]): boolean { return vals.some((v) => { const m = String(v || "").trim().match(/^(\d{1,2})[-/.](\d{1,2})[-/.]\d{2,4}/); return !!m && +m[1] > 12 && +m[2] <= 12; }); }
+function dateOf(v: string, dayFirst = false): string {
   const s = String(v || "").trim(); if (!s) return "";
+  if (dayFirst) { const d = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/); if (d) { const y = d[3].length === 2 ? "20" + d[3] : d[3]; return `${y}-${d[2].padStart(2, "0")}-${d[1].padStart(2, "0")}`; } }
   if (/^\d{5}(\.\d+)?$/.test(s)) return new Date(Math.round((Number(s) - 25569) * 86400000)).toISOString().slice(0, 10);
   let m = s.match(/^(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})/); if (m) return `${m[1]}-${m[2].padStart(2, "0")}-${m[3].padStart(2, "0")}`;
   m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})/);
@@ -63,14 +67,19 @@ async function sheetSales(link: any): Promise<{ sales: Sale[]; skipped: number }
   if (!got.ok) throw new Error("Nifti can't tell which column is the item or the price. Open the setup and check the columns.");
   const get = (r: string[], k: string) => (map[k] != null ? r[map[k]] : "");
   const out: Record<string, Sale> = {};
-  let skipped = 0; const tomorrow = manila(Date.now() + 864e5);
-  rows.slice(h + 1).forEach((r, i) => {
+  let skipped = 0; const tomorrow = manila(Date.now() + 864e5), seen: Record<string, number> = {};
+  const body = rows.slice(h + 1), dayFirst = map.date != null && dayFirstCol(body.map((r) => get(r, "date")));
+  body.forEach((r) => {
     const item = String(get(r, "item") || "").trim(); if (!item || /^(total|subtotal|grand total)/i.test(item)) return;
     const qRaw = String(get(r, "qty") || "").trim();
-    const date = dateOf(get(r, "date")) || manila(Date.now()), qty = qRaw === "" ? 1 : num(qRaw), amt = num(get(r, "amount")), price = num(get(r, "price")) || (amt && qty ? amt / qty : 0);
+    const date = dateOf(get(r, "date"), dayFirst) || manila(Date.now()), qty = qRaw === "" ? 1 : num(qRaw), amt = num(get(r, "amount")), price = num(get(r, "price")) || (amt && qty ? amt / qty : 0);
     // still being typed (no price yet), Qty 0, or a date in the future: leave it out and say so
-    if (!(price > 0) || qty === 0 || date > tomorrow) { skipped++; return; }
-    const rc = String(get(r, "receipt") || "").trim() || "row" + (h + 1 + i), key = date + "|" + rc;
+    // returns (minus Qty) are left out too: they belong in Returns, not sales
+    if (qty < 0 || !(price > 0) || qty === 0 || date > tomorrow) { skipped++; return; }
+    // no receipt no.: key the line by what is on it, so inserting or deleting rows never adds it twice
+    let rc = String(get(r, "receipt") || "").trim();
+    if (!rc) { const base = "L" + hashKey([date, item.toLowerCase(), qty, Math.round(price * 100)].join("|")); seen[base] = (seen[base] || 0) + 1; rc = base + "-" + seen[base]; }
+    const key = date + "|" + rc;
     const s = out[key] = out[key] || { date, receipt: rc, pay: String(get(r, "pay") || "Cash").trim(), lines: [] };
     s.lines.push({ product: item, qty, unitPrice: Math.round(price * 100) / 100, unitCost: 0 });
   });
