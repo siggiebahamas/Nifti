@@ -208,6 +208,8 @@ async function nf83SaveItems(){
   nf83Grab(); const err = document.getElementById('nf83BrErr');
   const rows = NF83B.items.map(r => ({n: String(r.n || '').trim().slice(0, 120), p: Number(String(r.p || '').replace(/[,₱\s]/g, '')) || 0, q: Math.max(0, parseInt(String(r.q || '').replace(/[,\s]/g, '')) || 0)})).filter(r => r.n);
   if(!rows.length){ if(err) err.textContent = 'Type at least one item name.'; return; }
+  const np = rows.filter(r => !(r.p > 0)).map(r => r.n), sig = np.join('|'); // no price = every sale of it adds ₱0, so ask once
+  if(np.length && NF83B.okNoPrice !== sig){ NF83B.okNoPrice = sig; if(err) err.textContent = `No selling price yet for ${np.slice(0, 3).join(', ')}${np.length > 3 ? ' and ' + (np.length - 3) + ' more' : ''}. Type the price, or tap Save again to add ${np.length === 1 ? 'it' : 'them'} now and price later.`; return; }
   const dup = rows.find(r => (inventoryData || []).some(x => String(x.name).toLowerCase() === r.n.toLowerCase())); if(dup){ if(err) err.textContent = `${dup.n} is already in Stock.`; return; }
   if(typeof requirePermission === 'function' && !requirePermission('editInventory')) return;
   const made = rows.map(r => { const code = generateUniqueSkuCode('SKU-', inventoryData, 1000, 8999), rop = 5; const it = {id: newRecordId(), code, name: r.n, warehouse: (inventoryData[0] && inventoryData[0].warehouse) || 'main', onHand: r.q, rop, maxLevel: rop * 3, lot: null, exp: null, status: r.q <= rop ? 'critical' : 'healthy', supplier: 'Not set', daysLeft: 14, leadTime: 5, sellPrice: r.p || null}; try{ assignBarcodeIfMissing(it, '48'); }catch(e){} inventoryData.push(it); return it; });

@@ -150,7 +150,7 @@ function nf99TodayPaint(force){
   if(!el){ el = document.createElement('section'); el.id = 'nf99Today'; el.className = 'nf99-today panel-card'; el.setAttribute('aria-labelledby', 'nf99TodayH'); }
   if(force || el.dataset.k !== html){ const openHow = el.querySelector('details.how[open]'), openDn = el.querySelector('details.dn[open]'); el.innerHTML = html; el.dataset.k = html;
     if(openHow){ const h = el.querySelector('details.how'); if(h) h.open = true; } if(openDn){ const h = el.querySelector('details.dn'); if(h) h.open = true; } }
-  const a = home.querySelector('.hero, .page-head'); if(a && a.nextElementSibling !== el) a.insertAdjacentElement('afterend', el); else if(!a && !el.isConnected) home.prepend(el);
+  const sw = document.getElementById('nf82StartW'); const a = (window.NF118_FIRST && sw && sw.parentElement === home) ? sw : home.querySelector('.hero, .page-head'); if(a && a.nextElementSibling !== el) a.insertAdjacentElement('afterend', el); else if(!a && !el.isConnected) home.prepend(el);
   // greeting line counts what's on the list
   try{ const p = home.querySelector('.hero p'); if(p){ const open = el.querySelectorAll('.lead .nf99-r, .l:not(.more) > .nf99-r:not(.ok)').length, later = el.querySelectorAll('.l.more > .nf99-r').length; const date = new Date(APP_TODAY + 'T00:00:00').toLocaleDateString('en-PH', {weekday: 'long', month: 'long', day: 'numeric'});
     const t = `${date} · ${open ? `${open} thing${open === 1 ? '' : 's'} for today${later ? `, ${later} more when you can` : ''}` : 'all clear today'}`; if(p.textContent !== t) p.textContent = t; } }catch(e){}

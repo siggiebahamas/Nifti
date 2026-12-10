@@ -43,6 +43,7 @@ window.nf94Change = nf94Change;
 (function(){ const base = nf95FootHtml; nf95FootHtml = function(){ const s = NF88O; if(!s || !s.walkin) return base.apply(this, arguments);
   const chosen = nf95Chosen(), n = chosen.length, p = nf96Pay(), noPrice = chosen.filter(([, l]) => !(Number(l.price) > 0)).map(([pp]) => pp), can = n && !noPrice.length;
   return `${noPrice.length ? `<div class="nf94-warn">No selling price yet: ${noPrice.map(nf88E).join(', ')}. Set it in Prices &amp; profit, then save.</div>` : ''}
+    ${!n ? '<div class="nf118-hint">Tap an item above to add it. The total adds up here, then Save sale turns on.</div>' : ''}
     <div class="bar"><div class="tot"><small>Total${n ? ` · ${n} item${n === 1 ? '' : 's'}` : ''}</small><b>${nf88P(p.total)}</b></div><div class="bt"><button type="button" class="nf82-btn p big" ${can ? '' : 'disabled'} onclick="nf96SaveClick()">${p.utang > 0 && n ? `<span class="nf96-sv">Save sale<small>${nf88P(p.utang)} utang</small></span>` : 'Save sale'}</button></div></div>
     ${s.err ? `<div class="sl-err" id="nf94Err">${nf88E(s.err)}</div>` : ''}`; }; window.nf95FootHtml = nf95FootHtml; })();
 function nf96SaveClick(){ const s = NF88O; if(!s) return; const who = nf96Who(); s.name = who; const p = nf96Pay();

@@ -207,6 +207,7 @@ function nf82StartPaint(force){
   if(w.dataset.k !== html){ const keep = document.activeElement && w.contains(document.activeElement) && document.activeElement.id; w.dataset.k = html; w.innerHTML = html; if(keep){ const e = document.getElementById(keep); if(e) e.focus(); } }
   const old26 = document.getElementById('nf26Start'); if(old26) old26.classList.add('nf82-merged');
   let head = home.querySelector('.hero, .page-head'); const now98 = head && head.nextElementSibling && ['nf98Now', 'nf99Today'].includes(head.nextElementSibling.id) ? head.nextElementSibling : null; if(now98) head = now98; const wk98 = head && head.nextElementSibling && head.nextElementSibling.id === 'nf98Week' ? head.nextElementSibling : null; if(wk98) head = wk98;
+  const h0 = home.querySelector('.hero, .page-head'); if(window.NF118_FIRST && h0) head = h0; // new shops: the checklist comes first, right under the greeting
   if(head){ if(head.nextElementSibling !== w) head.insertAdjacentElement('afterend', w); } else if(!w.isConnected) home.prepend(w);
 }
 NF45_AFTER.push(page => { try{ if(page && page.id === 'page-dashboard' && !(document.activeElement && document.activeElement.closest && document.activeElement.closest('#nf82StartW .pf'))) nf82StartPaint(); }catch(e){} });
