@@ -39,17 +39,21 @@ window.NF43P = NF43P;
     if(!NF43P.on) return;
     const n = runQueue();
     if(NF43P.runs > 400){ (NF43P.def = NF43P.def || []).push('CAP ' + NF43P.q.length + ' left'); finish(); return; }
-    idle = n ? 0 : idle + 1;
+    // R121: page-wide tidy passes (r25, r26) asked for during the batch run once, after the timers settle, not once per change
+    let m = 0;
+    if(!n && NF43P.late && NF43P.late.size && (NF43P.lateRounds = (NF43P.lateRounds || 0) + 1) <= 1){ const L = [...NF43P.late]; NF43P.late.clear(); L.forEach(f => { try{ f(); }catch(e){ console.warn('nf43 late', e); } }); m = L.length; }
+    idle = (n || m) ? 0 : idle + 1;
     if(idle >= 3) finish(); else Promise.resolve().then(() => step(idle));
   }
   function finish(){
     // menu counts show or hide in the same paint as the page, not on the next sweep
     try{ if(typeof nf37Sweep === 'function') nf37Sweep(); }catch(e){}
-    NF43P.on = false; NF43P.runs = 0; NF43P.per = new Map();
+    NF43P.on = false; NF43P.runs = 0; NF43P.per = new Map(); NF43P.lateRounds = 0;
+    if(NF43P.late && NF43P.late.size){ const L = [...NF43P.late]; NF43P.late.clear(); realST(() => L.forEach(f => { try{ f(); }catch(e){} }), 120); }
     const base = NF43P.now, left = NF43P.q; NF43P.q = []; NF43P.now = 0;
     left.forEach(t => realST(() => { try{ t.fn.apply(window, t.args); }catch(e){ console.warn(e); } }, Math.max(0, t.at - base)));
   }
-  function start(){ if(NF43P.on) return; NF43P.on = true; NF43P.runs = 0; NF43P.now = 0; NF43P.per = new Map(); Promise.resolve().then(() => step(0)); }
+  function start(){ if(NF43P.on) return; NF43P.on = true; NF43P.lateRounds = 0; NF43P.runs = 0; NF43P.now = 0; NF43P.per = new Map(); Promise.resolve().then(() => step(0)); }
   NF43P.start = start;
   ['click', 'change', 'submit', 'popstate', 'hashchange'].forEach(ev => window.addEventListener(ev, start, true));
   // Any redraw starts the same guard the moment it begins, so timers it sets up are caught too

@@ -381,5 +381,5 @@ function nf98Tuck(){
     <div class="ls"><p>Not opened in 14 days. Open one and it comes back.</p>${tucked.map(t => `<button type="button" onclick="go('${t.p}')">${nf98qE(t.l)}</button>`).join('')}</div>`;
   const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop(); if(lastG) lastG.insertAdjacentElement('afterend', g); else nav.appendChild(g);
 }
-NF45_AFTER.push(page => { try{ if(page && page.id) nf98VisMark(page.id.replace(/^page-/, '')); nf98Tuck(); }catch(e){} });
+NF45_AFTER.push(page => { try{ if(!page || !page.id || page.id === NF45_AFTER._n98) return; NF45_AFTER._n98 = page.id; nf98VisMark(page.id.replace(/^page-/, '')); nf98Tuck(); }catch(e){} }); // R121: once per page change
 setInterval(() => { try{ nf98Tuck(); }catch(e){} }, 5000);

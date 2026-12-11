@@ -134,9 +134,10 @@ function nf84Undo(text, undo, secs, label){
 function nf84IsBlack(c){ const m = String(c).match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/); if(!m) return false; if(m[4] !== undefined && Number(m[4]) < .5) return false; const [r, g, b] = [m[1], m[2], m[3]].map(Number); return r < 56 && g < 56 && b < 64 && Math.abs(r - g) < 22 && Math.abs(g - b) < 26; }
 function nf84NoBlack(root){
   (root || document).querySelectorAll('button, [role=tab], [role=radio], [role=button], label, a, .on, .active, .sel, .selected, [aria-pressed=true], [aria-selected=true], [class*=pill], [class*=chip], [class*=seg], [class*=tab], span[class], i[class], b[class], em[class]').forEach(e => {
-    if(e.classList.contains('nf84-nb') || e.closest('#bottomNav, .notif-toast')) return;
+    if(e._n84 === e.className) return; e._n84 = e.className; // R121: each element is checked once per look; colour first, size only if black
+    if(e.classList.contains('nf84-nb') || !nf84IsBlack(getComputedStyle(e).backgroundColor) || e.closest('#bottomNav, .notif-toast')) return;
     const r = e.getBoundingClientRect(); if(r.width < 8 || r.height < 8) return;
-    if(nf84IsBlack(getComputedStyle(e).backgroundColor)){ e.classList.add('nf84-nb'); e.classList.remove('nf83-lt'); e.querySelectorAll('.nf83-lt').forEach(x => x.classList.remove('nf83-lt')); }
+    { e.classList.add('nf84-nb'); e.classList.remove('nf83-lt'); e.querySelectorAll('.nf83-lt').forEach(x => x.classList.remove('nf83-lt')); }
   });
 }
 let nf84NbT = null;

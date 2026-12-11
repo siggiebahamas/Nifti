@@ -105,10 +105,11 @@ function nf26Pass(){
   try{ if(typeof nf26AfterPass === 'function') nf26AfterPass(page); }catch(e){ console.warn('nf26 after', e); }
 }
 (function(){
-  let t = 0, busy = false;
-  const run = () => { if(busy) return; busy = true; try{ nf26Pass(); }catch(e){} finally{ busy = false; } };
+  let t = 0, busy = false, mo = null;
+  // R121: the pass's own changes must not schedule another pass (that loop ran 2-3 full passes before every first frame)
+  const run = () => { if(busy) return; busy = true; try{ nf26Pass(); }catch(e){} finally{ busy = false; if(mo) mo.takeRecords(); clearTimeout(t); } };
   const start = () => { nf26English(); run();
     if(!document.body.dataset.nf26){ document.body.dataset.nf26 = '1';
-      new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 110); }).observe(document.body, {childList: true, subtree: true}); } };
+      mo = new MutationObserver(() => { if(window.NF43P && NF43P.on){ (NF43P.late = NF43P.late || new Set()).add(run); return; } clearTimeout(t); t = setTimeout(run, 110); }); mo.observe(document.body, {childList: true, subtree: true}); } };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 900)); else setTimeout(start, 900);
 })();

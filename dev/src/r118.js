@@ -54,7 +54,9 @@ const NF118_CH = ['Set up your shop', 'Your first day', 'Bonus'];
 try{ const _st118 = nf82Steps; nf82Steps = function(){ const st = _st118.apply(this, arguments); if(!st.some(s => s.k === 'qr')){ const sk = nf82Skipped(); const done = !!nf118LS('qr'); st.push({k: 'qr', t: 'Share your shop QR', d: 'Customers scan it to order or pay you.', m: '1 min', opt: true, done, skipped: !done && sk.includes('qr')}); } return st; }; window.nf82Steps = nf82Steps; }catch(e){}
 document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('.nf117-qr button, #nf117QrSh, .nf117-qrov button'); if(b) nf118LS('qr', '1'); }, true);
 
-function nf118State(){
+const NF118SC = {t: 0, v: null};
+function nf118State(){ const now = Date.now(); if(NF118SC.v && now - NF118SC.t < 1500) return NF118SC.v; NF118SC.v = nf118StateRaw(); NF118SC.t = now; return NF118SC.v; }
+function nf118StateRaw(){
   const st = nf82Steps(), active = st.filter(s => !s.skipped), done = active.filter(s => s.done).length, need = active.filter(s => !s.opt);
   const next = active.find(s => !s.done && !s.opt) || active.find(s => !s.done);
   const mins = active.filter(s => !s.done).reduce((a, s) => a + (s.m === '30 sec' ? 0.5 : parseFloat(s.m) || 1), 0);
@@ -94,15 +96,15 @@ try{ nf82StartHtml = function(){
 }; window.nf82StartHtml = nf82StartHtml; }catch(e){}
 try{ nf82StartHide = function(){ nf118LS('collapsed', '1'); const el = document.getElementById('nf82StartW'); if(el) el.remove(); try{ localStorage.setItem('nifti-start-hide:' + (myBusiness ? myBusiness.id : 'demo'), APP_TODAY); }catch(e){} nf118Coach(); showToast('Closed. Your checklist is in the green Getting started button, bottom corner.', 'info'); }; window.nf82StartHide = nf82StartHide; }catch(e){}
 
-async function nf118Skip(k){ await nf83Skip(k); nf118Coach(); if(document.getElementById('nf118Pop')) nf118PopOpen(); }
+async function nf118Skip(k){ NF118SC.v = null; await nf83Skip(k); nf118Coach(); if(document.getElementById('nf118Pop')) nf118PopOpen(); }
 
 // small button on every page until the basics are done
 function nf118Own(){ try{ return isPrivilegedUser() && !previewRole && typeof BK !== 'undefined' && BK.loaded; }catch(e){ return false; } }
 function nf118Coach(){
   let c = document.getElementById('nf118Coach');
-  const app = document.getElementById('view-app'), show = app && app.offsetParent !== null && nf118Own() && !nf118LS('gone') && !NF118G.guide;
+  const app = document.getElementById('view-app'), show = app && !app.classList.contains('hidden') && nf118Own() && !nf118LS('gone') && !NF118G.guide;
   let S = null; if(show) try{ S = nf118State(); }catch(e){}
-  const homeCard = document.getElementById('nf82StartW'), onHome = homeCard && homeCard.isConnected && homeCard.offsetParent;
+  const homeCard = document.getElementById('nf82StartW'), onHome = homeCard && homeCard.isConnected && !!document.querySelector('#page-dashboard.active');
   if(!show || !S || S.all || onHome){ if(c) c.hidden = true; return; }
   if(!c){ c = document.createElement('div'); c.id = 'nf118Coach'; document.body.appendChild(c); }
   const html = `<button type="button" class="go" onclick="nf118PopOpen()" aria-label="Getting started, ${S.done} of ${S.total} done"><span class="r">${nf118Ring(S.pct, 40)}<i>${S.done}/${S.total}</i></span><span class="t"><b>Getting started</b><small>Next: ${nf82E(S.next ? S.next.t : 'all done')}</small></span></button><button type="button" class="x" onclick="nf118Gone()" aria-label="Hide Getting started" title="Hide">${nf82Ic('<path d="M18 6 6 18M6 6l12 12"/>', 14)}</button>`;
@@ -235,7 +237,7 @@ function nf118Check(loud){
   if(!document.querySelector('.share-modal-backdrop')) nf118Win(st, S); else setTimeout(() => { if(!document.querySelector('.share-modal-backdrop')) nf118Win(st, S); }, 1500);
   try{ nf82StartPaint(true); }catch(e){} nf118Coach();
 }
-NF45_AFTER.push(() => { try{ nf118Check(); nf118Coach(); }catch(e){} });
+NF45_AFTER.push(() => { const rt = (window.NF43P && NF43P.rt) || setTimeout; if(NF118SC.q) return; NF118SC.q = 1; requestAnimationFrame(() => rt(() => { NF118SC.q = 0; try{ nf118Check(); nf118Coach(); }catch(e){} }, 0)); });
 setInterval(() => { try{ if(nf118Own()){ nf118Check(); nf118Coach(); } }catch(e){} }, 2600);
 
 // after the 2-question welcome: go straight into the checklist instead of a dead end

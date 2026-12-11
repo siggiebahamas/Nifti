@@ -58,7 +58,8 @@ function nf88Head(){
 try{ nf85MsgQA = function(){ try{ nf88Head(); }catch(e){} }; window.nf85MsgQA = nf85MsgQA; }catch(e){}
 /* "Make an order from this" on what the customer wrote */
 function nf88MsgTools(){
-  const body = document.getElementById('threadBody'); if(!body || !body.offsetParent) return;
+  if(!document.querySelector('#page-messages.active')) return; // R121: nothing to do off the Messages page (and no layout read)
+  const body = document.getElementById('threadBody'); if(!body) return;
   const id = typeof activeConvId !== 'undefined' ? activeConvId : null, kind = id ? nf88Kind(id) : null; if(kind !== 'customer' && kind !== 'supplier') return;
   body.querySelectorAll('.msg-bubble-row.them').forEach(r => {
     if(r.querySelector('.nf88-mk')) return; const tx = (r.querySelector('.nf36v-tx') || r.querySelector('.msg-bubble') || {}).textContent || '';

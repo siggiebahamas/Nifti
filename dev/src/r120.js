@@ -35,7 +35,7 @@ try{ nf119Week = function(){ const S = [
     <div class="ft"><button type="button" class="p2-nx-btn p" onclick="navigate('login'); try{ nf20ToSignup(); }catch(e){}">Start your first week free</button></div></div></section>`; }; window.nf119Week = nf119Week; }catch(e){}
 function nf120Week(){ const w = document.querySelector('.p6-week:not(.nf120-week)'); if(w){ const d = document.createElement('div'); d.innerHTML = nf119Week(); w.replaceWith(d.firstElementChild); } }
 
-function nf120Land(){ try{ nf120Tabs(); nf120Tog(); nf120Plans(); nf120Week(); }catch(e){ console.warn('nf120 land', e); } }
+function nf120Land(){ const va = document.getElementById('view-app'); if(va && !va.classList.contains('hidden')) return; try{ nf120Tabs(); nf120Tog(); nf120Plans(); nf120Week(); }catch(e){ console.warn('nf120 land', e); } }
 try{ const _l120 = nf119Land; nf119Land = function(){ const r = _l120.apply(this, arguments); nf120Land(); return r; }; window.nf119Land = nf119Land; }catch(e){}
 setTimeout(nf120Land, 900); setTimeout(nf120Land, 2600); setTimeout(nf120Land, 6000);
 try{ const _sg120 = nf20ShowGo; nf20ShowGo = function(){ const r = _sg120.apply(this, arguments); try{ nf120Tabs(); }catch(e){} return r; }; window.nf20ShowGo = nf20ShowGo; }catch(e){}

@@ -73,6 +73,7 @@ function nf53Paint(){
   if(off || !cur || !cur.k || !NF53[cur.k]) return;
   const seen = !!(nf53S(NF53_SEEN) || {})[cur.k];
   let b = cur.el.querySelector('.nf53-btn');
+  if(b && b._n53 === cur.k + ':' + seen) return; // R121: already placed for this page
   let help = cur.el.querySelector('.nf22-help'); if(help && help.offsetParent === null) help = null;
   const vb = cur.k === 'messages' ? cur.el.querySelector('.nf53-vb') : null;
   const hd = (!help && !vb) ? [...cur.el.querySelectorAll('h1, h2')].find(h => h.offsetParent !== null && h.getBoundingClientRect().top < 520 && h.textContent.trim().length > 2 && !h.closest('.nf53-ov, .modal, [role=dialog]')) : null;
@@ -80,7 +81,7 @@ function nf53Paint(){
   if(b) b.remove();
   b = document.createElement('button'); b.type = 'button'; b.className = 'nf53-btn' + (seen ? ' seen' : ' fresh');
   b.innerHTML = `<span class="nf53-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><em>${seen ? 'Replay tour' : '1-min tour'}</em>`;
-  b.title = 'A one-minute tour of this page'; b.setAttribute('aria-label', 'One-minute tour of this page'); b.onclick = () => nf53Open(cur.k);
+  b.title = 'A one-minute tour of this page'; b.setAttribute('aria-label', 'One-minute tour of this page'); b.onclick = () => nf53Open(cur.k); b._n53 = cur.k + ':' + seen;
   if(help) help.insertAdjacentElement('afterend', b);
   else if(vb) vb.appendChild(b);
   else if(hd) hd.appendChild(b);

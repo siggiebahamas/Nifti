@@ -292,8 +292,9 @@ const NF86_CAP_SKIP = '.nf116-tiles, .nf114-rep, .nf113-acct, .nf117-stats, #nf1
 function nf86Sig(e){ return e.tagName + '.' + (String(e.className || '').trim().split(/\s+/)[0] || ''); }
 function nf86Variant(e, sig){ const base = sig.split('.')[1]; return String(e.className || '').split(/\s+/).filter(c => c && c !== base && !/^(open|active|on|nf86|nf26-rowoff)/.test(c)).sort().join(' '); }
 function nf86CapOne(c){
+  { const cnt = {}; let mx = 0; for(const k of c.children){ const s = nf86Sig(k); cnt[s] = (cnt[s] || 0) + 1; if(cnt[s] > mx) mx = cnt[s]; } if(mx < 4) return; } // R121: no layout reads unless it's a list
   if(c.dataset.nf86all || c.closest(NF86_CAP_SKIP)) return;
-  const kids = [...c.children].filter(k => !k.classList.contains('nf86-seeall') && (k.offsetParent || k.classList.contains('nf86-cut')));
+  const kids = [...c.children].filter(k => !k.classList.contains('nf86-seeall') && !k.hidden && k.style.display !== 'none'); // R121: no per-item layout reads
   if(kids.length < 4) return;
   const by = {}; kids.forEach(k => { const s = nf86Sig(k); (by[s] = by[s] || []).push(k); });
   const [sig, items] = Object.entries(by).sort((a, b) => b[1].length - a[1].length)[0];
@@ -301,7 +302,7 @@ function nf86CapOne(c){
   if(/^(TH|COL|OPTION|LI)\./.test(sig) && c.closest('thead')) return;
   if(items.some(k => [...k.querySelectorAll('input:not([type=checkbox]), textarea, select')].some(i => i.offsetParent))) return;
   if(items.some(k => k.matches('section, .panel-card, .sect, .rows') || k.querySelector(':scope > .panel-head, :scope > .sect-h, :scope > h2'))) return;
-  const h = items.reduce((a, k) => a + (k.offsetHeight || 0), 0) / items.length; if(h && h < 30 && !/^TR\./.test(sig)) return;
+  if(!items[0].offsetParent && !items[0].classList.contains('nf86-cut')) return; const h = items[0].offsetHeight || items[1].offsetHeight || 0; // one read per list if(h && h < 30 && !/^TR\./.test(sig)) return;
   if(/^(BUTTON|A|LABEL|INPUT|TEXTAREA|SELECT|SPAN|I|B|EM|SMALL)\./.test(sig) && h < 60) return; // chips and small pills are controls, not examples
   if(items.some(k => /^(total|kabuuan)/i.test((k.textContent || '').trim()))) return;
   // pick 3 that look different (late / soon / paid …), keep their order
@@ -321,7 +322,7 @@ function nf86Cap(){
   const act = document.querySelector('#view-app .app-page.active'); if(!act) return;
   const key = act.id + ':' + act.getElementsByTagName('*').length + ':' + act.getElementsByClassName('nf86-cut').length + ':' + act.getElementsByClassName('nf86-seeall').length; if(act.id === NF86C.last && key === NF86C.key) return; NF86C.last = act.id; NF86C.key = key;
   const scopes = act.id === 'page-messages' ? [...act.querySelectorAll('.msg-conv-list')] : [act];
-  scopes.forEach(s => { s.querySelectorAll('tbody, div, section, ul, ol').forEach(c => { if(c.children.length >= 4) try{ nf86CapOne(c); }catch(e){} }); });
+  scopes.forEach(s => { s.querySelectorAll('tbody, div, section, ul, ol').forEach(c => { const k = c.children.length; if(k >= 4 && c._n86 !== k){ c._n86 = k; try{ nf86CapOne(c); }catch(e){} } }); });
 }
 const NF86C = {last: '', key: '', at: 0}; let nf86CapT = null; function nf86CapSoon(){ if(nf86CapT) return; const wait = Math.max(350, 1200 - (Date.now() - NF86C.at)); nf86CapT = setTimeout(() => { nf86CapT = null; NF86C.at = Date.now(); try{ nf86Cap(); }catch(e){} }, wait); }
 try{ new MutationObserver(m => { if(m.some(x => x.type === 'childList' && [...x.addedNodes].some(n => n.nodeType === 1 && !(n.classList && n.classList.contains('nf86-seeall'))))) nf86CapSoon(); }).observe(document.body, {childList: true, subtree: true}); }catch(e){}

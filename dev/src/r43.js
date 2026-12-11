@@ -123,6 +123,7 @@ function nf43PillsFor(box, cfg){
 function nf43Fit(row){
   if(!row || !row.isConnected || !row.parentElement) return;
   const n = Number(row.dataset.n) || 0; if(!n) return;
+  const sig = n + ':' + (row.clientWidth || 0) + ':' + innerWidth; if(row._n43 === sig) return; row._n43 = sig;
   const phone = document.documentElement.classList.contains('nf-phone') || window.innerWidth <= 760;
   let c = 1;
   if(!phone){

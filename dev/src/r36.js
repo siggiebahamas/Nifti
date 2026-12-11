@@ -9,9 +9,10 @@ function nf36GroupTodo(g){ return [...g.querySelectorAll('.nav-item')].filter(it
 
 /* ---------- 2. Wide summary boxes: label and number on the left, the details on the right ---------- */
 function nf36Wide(page){
-  page.querySelectorAll('.sl-tile, .bk-tile').forEach(t => {
-    if(t.closest('.nf30-pills')) return;
-    const wide = t.getBoundingClientRect().width >= 440;
+  const tiles = [...page.querySelectorAll('.sl-tile, .bk-tile')].filter(t => !t.closest('.nf30-pills')); // R121: read all sizes first, then write (no layout thrash)
+  const ws = tiles.map(t => t.getBoundingClientRect().width >= 440);
+  tiles.forEach((t, i) => {
+    const wide = ws[i];
     if(t.classList.contains('nf36-wide') !== wide) t.classList.toggle('nf36-wide', wide);
     const sub = t.querySelector(':scope > span:not(.bk-tile-l):not(.bk-tile-v), :scope > .bk-tile-s');
     if(wide && sub && !sub.dataset.nf36 && / · /.test(sub.textContent) && !sub.querySelector('*')){

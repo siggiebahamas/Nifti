@@ -99,10 +99,11 @@ function nf25Lists(){
 const NF25_SMALL_OK = 'svg, .nfd-c, .nfd-dow, .nfd-st, .bnav-label, .nfo-dt, .nav-badge, .nf22-new, .nf-bar-k, .s-done, .s-fail, .user-chip, .nf24-badge, .sl-n, [class*="badge"], .nf-db, .sr-act, .nft-chart, .nf-chart, .nft-bars, canvas, .lg-pill, .nf25-t thead, .nf24-tb thead';
 function nf25MinFont(root){
   if(!root) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, k = 0; const fix = [];
-  while((n = w.nextNode()) && k < 6000){ k++; const el = n.parentElement; if(!el || el.dataset.nf25f || !n.nodeValue.trim()) continue; el.dataset.nf25f = '1';
-    if(el.closest(NF25_SMALL_OK)) continue; if(el.offsetParent === null && getComputedStyle(el).position !== 'fixed') continue;
-    const fs = parseFloat(getComputedStyle(el).fontSize); if(fs > 0 && fs < 14) fix.push(el); }
+  // R121: read every font size first, then write (marking each element before reading forced one style recalc per element)
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n, k = 0; const cand = [];
+  while((n = w.nextNode()) && k < 6000){ k++; const el = n.parentElement; if(!el || el._n25 || el.dataset.nf25f || !n.nodeValue.trim()) continue; el._n25 = 1; cand.push(el); }
+  const fix = cand.filter(el => { if(el.closest(NF25_SMALL_OK)) return false; const fs = parseFloat(getComputedStyle(el).fontSize); return fs > 0 && fs < 14; });
+  cand.forEach(el => { el.dataset.nf25f = '1'; });
   fix.forEach(el => el.style.setProperty('font-size', '14px', 'important'));
 }
 
@@ -192,6 +193,6 @@ function nf25Owed(page){
   let t = 0, busy = false;
   const run = () => { if(busy) return; busy = true; try{ nf25Lists(); }catch(e){ console.warn('nf25 lists', e); } finally{ busy = false; } };
   const start = () => { run(); const app = document.getElementById('view-app'); if(app && !app.dataset.nf25ui){ app.dataset.nf25ui = '1';
-      new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 90); }).observe(app, {childList: true, subtree: true}); } };
+      new MutationObserver(() => { if(window.NF43P && NF43P.on){ (NF43P.late = NF43P.late || new Set()).add(run); return; } clearTimeout(t); t = setTimeout(run, 90); }).observe(app, {childList: true, subtree: true}); } };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(start, 800)); else setTimeout(start, 800);
 })();

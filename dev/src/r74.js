@@ -309,9 +309,9 @@ function nf74BigSub(el){
 function nf74AlignHeads(){
   const page = document.querySelector('#view-app .app-page.active'); if(!page) return;
   page.querySelectorAll('table').forEach(t => {
+    const head = t.tHead && t.tHead.rows[0]; if(!head || t._n74 === head) return;
     if(!t.offsetParent || t.closest('.nf74-sdt')) return;
-    const head = t.tHead && t.tHead.rows[0]; if(!head) return;
-    const row = [...(t.tBodies[0] ? t.tBodies[0].rows : [])].find(r => r.cells.length === head.cells.length && !r.querySelector('td[colspan]')); if(!row) return;
+    const row = [...(t.tBodies[0] ? t.tBodies[0].rows : [])].find(r => r.cells.length === head.cells.length && !r.querySelector('td[colspan]')); if(!row) return; t._n74 = head;
     [...head.cells].forEach((th, i) => { const td = row.cells[i]; if(!td) return;
       let want = getComputedStyle(td).textAlign; if(want === 'start') want = 'left'; if(want === 'end') want = 'right';
       let have = getComputedStyle(th).textAlign; if(have === 'start') have = 'left'; if(have === 'end') have = 'right';

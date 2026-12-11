@@ -249,7 +249,8 @@ function nf89StoreSale(n){ const st = nf89St(), promos = Object.assign({}, st.pr
 function nf89StoreSaleGo(n){ const p = Number(document.getElementById('nf89SaleP').value), u = document.getElementById('nf89SaleU').value; if(!(p > 0)){ showToast('Type the sale price.', 'warn'); return; }
   const promos = Object.assign({}, nf89St().promos || {}); promos[n] = {price: p, until: u}; slClose('nf89Sale'); nf89StoreSave({promos}, `${n} is on sale until ${bkDayLabel(u)}.`); }
 function nf89StorePaint(force){
-  const root = document.getElementById('storeContent'); if(!root || !root.offsetParent) return; if(typeof NF49S !== 'undefined' && NF49S.view && NF49S.view !== 'home') return;
+  if(!document.querySelector('#page-store.active')) return; // R121: only on the store page
+  const root = document.getElementById('storeContent'); if(!root) return; if(typeof NF49S !== 'undefined' && NF49S.view && NF49S.view !== 'home') return;
   const hero = root.querySelector('.nf49-hero'); let cur = root.querySelector('.nf89-st');
   const html = nf89StoreHtml(); const sig = (html.match(/data-sig="([^"]*)"/) || [])[1];
   if(cur && !force && cur.dataset.sig === sig) return;

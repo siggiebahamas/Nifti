@@ -593,9 +593,10 @@ function nf45Help(btn){ const h = btn.dataset.h, row = NF45_HELP.find(([re]) => 
 function nf45HelpMarks(){
   const act = [...document.querySelectorAll('[id^="page-"]')].find(e => e.classList.contains('active')); if(!act) return;
   act.querySelectorAll('h2, h3, h4, .panel-head b, b, span').forEach(e => {
-    if(e.dataset.nf45h || e.offsetParent === null || e.closest('button, a, table, .nf43-pills, .sl-row, .nf44-prs, .nf45-pop, label')) return;
+    if(e._n45 || e.dataset.nf45h) return; e._n45 = 1; // R121: cheap text test first; layout is only read for the few that match
     const own = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent).join('').replace(/\s+/g, ' ').trim(); if(!own || own.length > 60) return;
     const row = NF45_HELP.find(([re]) => re.test(own)); if(!row) return;
+    if(e.offsetParent === null){ e._n45 = 0; return; } if(e.closest('button, a, table, .nf43-pills, .sl-row, .nf44-prs, .nf45-pop, label')) return;
     if(e.tagName === 'SPAN' || e.tagName === 'B'){ const fs = parseFloat(getComputedStyle(e).fontSize); if(fs < 17) return; }
     e.dataset.nf45h = '1';
     const b = document.createElement('button'); b.type = 'button'; b.className = 'nf45-qi'; b.dataset.h = own; b.setAttribute('aria-label', 'What is ' + own + '?'); b.title = 'What is this?';

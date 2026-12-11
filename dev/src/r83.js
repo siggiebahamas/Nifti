@@ -5,8 +5,9 @@ function nf83Lum(c){ const m = String(c || '').match(/[\d.]+/g); if(!m) return n
 function nf83FixContrast(root){
   try{
     (root || document).querySelectorAll('button, a.btn, .btn, [role="button"], label.nf82-btn, .nf77-b, .nf53-btn').forEach(el => {
-      if(el.classList.contains('nf83-lt') || !el.offsetParent) return;
-      const cs = getComputedStyle(el), lb = nf83Lum(cs.backgroundColor); if(lb == null || lb > 0.2) return;
+      const k = el.className.replace(/\s*\bnf83-lt\b/g, ''); if(el._n83 === k) return; el._n83 = k; // R121: checked once per look, colour before layout
+      if(el.classList.contains('nf83-lt')) el.classList.remove('nf83-lt'); // its look changed (e.g. unselected): check again, never stay white on light
+      const cs = getComputedStyle(el), lb = nf83Lum(cs.backgroundColor); if(lb == null || lb > 0.2) return; if(!el.offsetParent){ el._n83 = ''; return; } try{ if(el.getAnimations && el.getAnimations().length){ el._n83 = ''; setTimeout(() => nf83FixContrast(el.parentElement || document), 420); return; } }catch(e){}
       const lt = nf83Lum(cs.color); if(lt != null && lt < 0.45) el.classList.add('nf83-lt');
     });
   }catch(e){}

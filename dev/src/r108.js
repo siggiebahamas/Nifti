@@ -3,8 +3,8 @@ const nf108E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '
 const nf108P = n => '₱' + Math.round(Math.abs(Number(n) || 0)).toLocaleString('en-PH');
 
 /* ---------- 1. Pages settle at once: the demo "3 examples" trim runs right after a page draws, not a second later ---------- */
-try{ NF45_AFTER.unshift(() => { try{ if(typeof nf86Cap === 'function'){ NF86C.key = ''; NF86C.at = Date.now(); nf86Cap(); } }catch(e){} }); }catch(e){}
-try{ const _g = go; go = function(){ const r = _g.apply(this, arguments); try{ requestAnimationFrame(() => { try{ NF86C.key = ''; nf86Cap(); nf107Pay && nf107Pay(); nf108Pay(); }catch(e){} }); }catch(e){} return r; }; window.go = go; }catch(e){}
+try{ NF45_AFTER.unshift(() => { try{ if(typeof nf86Cap === 'function'){ NF86C.at = Date.now(); nf86Cap(); } }catch(e){} }); }catch(e){}
+try{ const _g = go; go = function(){ const r = _g.apply(this, arguments); try{ requestAnimationFrame(() => { try{ nf86Cap(); nf107Pay && nf107Pay(); nf108Pay(); }catch(e){} }); }catch(e){} return r; }; window.go = go; }catch(e){}
 
 /* ---------- 2. Menu: Deliveries is now Shipping routes (not confused with Delivery orders) ---------- */
 try{ NF20_GROUPS.forEach(g => g.items.forEach(it => { if(it[0] === 'routes') it[1] = 'Shipping routes'; })); }catch(e){}
