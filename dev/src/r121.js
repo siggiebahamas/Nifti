@@ -75,7 +75,6 @@ function nf121RowMenu(id, btn){
   const it = (ic, t, act, cls) => `<button type="button" class="${cls || ''}" onclick="nf121RowAct('${nf121E(id)}', '${act}')">${nf121Ic(ic, 20)}<span>${t}</span></button>`;
   const m = document.createElement('div'); m.id = 'nf121Menu'; m.setAttribute('role', 'menu');
   m.innerHTML = it(isUn ? NF121I.read : NF121I.unread, isUn ? 'Mark as read' : 'Mark as unread', isUn ? 'read' : 'unread') + it(mu ? NF121I.bell : NF121I.mute, mu ? 'Unmute notifications' : 'Mute notifications', 'mute')
-    + '<div class="sep"></div>' + it(NF121I.phone, 'Audio call', 'audio') + it(NF121I.video, 'Video call', 'video')
     + '<div class="sep"></div>' + it(NF121I.archive, ar ? 'Unarchive chat' : 'Archive chat', 'arch') + it(NF121I.trash, 'Delete chat', 'del', 'red');
   document.body.appendChild(m);
   const b = btn.getBoundingClientRect(), w = 270; m.style.width = w + 'px';
@@ -89,7 +88,6 @@ function nf121RowAct(id, a){
   else if(a === 'mute'){ const on = nf121Toggle('muted', id); showToast(on ? `${name} is muted. Their messages still come in, just quietly.` : `${name} is unmuted.`, 'success'); }
   else if(a === 'arch'){ const on = nf121Toggle('arch', id); if(on) nf119Undo(`${name} archived.`, () => { nf121Toggle('arch', id, false); nf121Repaint(); }); else showToast(`${name} is back in your chats.`, 'success'); }
   else if(a === 'del'){ nf121DelAsk(id); return; }
-  else if(a === 'audio' || a === 'video'){ nf121Call(id, a); return; }
   nf121Repaint();
 }
 function nf121Repaint(){ try{ nf33Paint(); }catch(e){ try{ nf119ListMarks(); }catch(e2){} } try{ updateMessagesBadge(); }catch(e){} }
@@ -149,111 +147,10 @@ try{ const _pu121 = nf119PrUse; nf119PrUse = function(){ const r = _pu121.apply(
 document.addEventListener('click', e => { const p = document.getElementById('nf121Qr'); if(p && !e.target.closest('#nf121Qr, .nf119-qb')) p.remove(); }, true);
 
 // header: call buttons beside the name, like every messenger
-function nf121Head(){ const head = document.querySelector('#page-messages .msg-thread-head'); if(!head || head.querySelector('.nf121-cb')) return; const c = nf119Conv(); if(!c || c.id === 'team') return;
-  const mk = (k, ic, lab) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'icon-btn nf121-cb'; b.title = lab; b.setAttribute('aria-label', lab); b.innerHTML = nf121Ic(ic, 20); b.onclick = () => nf121Call(activeConvId, k); return b; };
-  const kind = head.querySelector('.nf84-kind'); const a = mk('audio', NF121I.phone, 'Audio call'), v = mk('video', NF121I.video, 'Video call');
-  if(kind){ kind.insertAdjacentElement('afterend', v); kind.insertAdjacentElement('afterend', a); } else { head.appendChild(a); head.appendChild(v); } }
-
-function nf121MsgPass(){ if(!document.querySelector('#page-messages.active')) return; try{ nf121SentLines(); nf121DotsPlace(); nf121Head(); }catch(e){ console.warn('nf121 msg', e); } }
-try{ const _rt121 = renderThread; const rt = function(){ const r = _rt121.apply(this, arguments); try{ nf121SentLines(); nf121DotsPlace(); nf121Head(); }catch(e){} return r; }; Object.keys(_rt121).forEach(k => { rt[k] = _rt121[k]; }); window.renderThread = rt; try{ renderThread = rt; }catch(e){} }catch(e){}
+function nf121MsgPass(){ if(!document.querySelector('#page-messages.active')) return; try{ nf121SentLines(); nf121DotsPlace(); }catch(e){ console.warn('nf121 msg', e); } }
+try{ const _rt121 = renderThread; const rt = function(){ const r = _rt121.apply(this, arguments); try{ nf121SentLines(); nf121DotsPlace(); }catch(e){} return r; }; Object.keys(_rt121).forEach(k => { rt[k] = _rt121[k]; }); window.renderThread = rt; try{ renderThread = rt; }catch(e){} }catch(e){}
 NF45_AFTER.push(page => { if(page && page.id === 'page-messages') nf121MsgPass(); });
 (window.NF_TIDY = window.NF_TIDY || []).push(nf121MsgPass);
-
-/* =================== Audio & video calls (WebRTC; Supabase private channels carry the setup) =================== */
-const NF121C = {st: 'idle', inbox: null, peers: {}, pend: [], qIce: []};
-const NF121_ICE = [{urls: ['stun:stun.l.google.com:19302', 'stun:stun1.l.google.com:19302']}];
-function nf121Uuid(s){ return /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(s || '')); }
-async function nf121Inbox(){ if(NF121C.inbox || typeof myBusiness === 'undefined' || !myBusiness || !window.sb || !sb.channel) return;
-  try{ if(sb.realtime && sb.realtime.setAuth) await sb.realtime.setAuth(); }catch(e){}
-  try{ const ch = sb.channel('nfcall:' + myBusiness.id, {config: {private: true, broadcast: {self: false}}}); ch.on('broadcast', {event: '*'}, m => { try{ nf121Sig(m.event, m.payload || {}); }catch(e){ console.warn('nf121 call', e); } }); ch.subscribe(); NF121C.inbox = ch; }catch(e){ console.warn('nf121 inbox', e); } }
-setInterval(() => { try{ nf121Inbox(); }catch(e){} }, 5000);
-async function nf121Send(to, event, payload){ try{ let ch = NF121C.peers[to]; if(!ch){ ch = sb.channel('nfcall:' + to, {config: {private: true}}); NF121C.peers[to] = ch; } await ch.send({type: 'broadcast', event, payload: Object.assign({from: myBusiness.id, callId: NF121C.id}, payload)}); }catch(e){ console.warn('nf121 send', e); } }
-function nf121Init(name){ return String(name || '?').split(/\s+/).map(w => w[0]).filter(Boolean).slice(0, 2).join('').toUpperCase() || '?'; }
-
-// ring tones made in the browser (no sound files): ringback for the caller, a soft ring for the person called
-function nf121Tone(on, kind){ try{ if(NF121C.tone){ clearInterval(NF121C.tone.iv); try{ NF121C.tone.ctx.close(); }catch(e){} NF121C.tone = null; } if(!on) return;
-  const ctx = new (window.AudioContext || window.webkitAudioContext)(); const beep = () => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = kind === 'in' ? 660 : 440; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.0001, ctx.currentTime); g.gain.exponentialRampToValueAtTime(0.08, ctx.currentTime + 0.05); g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.9); o.start(); o.stop(ctx.currentTime + 1); };
-  beep(); NF121C.tone = {ctx, iv: setInterval(beep, kind === 'in' ? 2000 : 3000)}; }catch(e){} }
-
-function nf121Screen(name, kind, status){
-  let o = document.getElementById('nf121Call'); if(o) o.remove();
-  o = document.createElement('div'); o.id = 'nf121Call'; o.className = kind === 'video' ? 'vid' : 'aud'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-label', (kind === 'video' ? 'Video' : 'Audio') + ' call with ' + name);
-  o.innerHTML = `<video class="rv" autoplay playsinline></video><audio class="ra" autoplay></audio>
-    <div class="who"><div class="av"><span>${nf121E(nf121Init(name))}</span><i></i><i></i></div><b>${nf121E(name)}</b><span class="st" id="nf121St">${nf121E(status)}</span><span class="tm" id="nf121Tm"></span></div>
-    <video class="lv" autoplay playsinline muted></video>
-    <div class="note" id="nf121Note" hidden></div>
-    <div class="ctl"><button type="button" class="c mic" onclick="nf121Mic()" aria-label="Mute">${nf121Ic(NF121I.mic, 26)}<small>Mute</small></button>
-      ${kind === 'video' ? `<button type="button" class="c cam" onclick="nf121Cam()" aria-label="Camera off">${nf121Ic(NF121I.video, 26)}<small>Camera</small></button>` : ''}
-      <button type="button" class="c end" onclick="nf121Hang(true)" aria-label="End call">${nf121Ic(NF121I.phone, 28, 'style="transform:rotate(135deg)"')}<small>End</small></button></div>`;
-  document.body.appendChild(o); requestAnimationFrame(() => o.classList.add('in')); return o; }
-function nf121Status(t, cls){ const s = document.getElementById('nf121St'); if(s){ s.textContent = t; s.className = 'st' + (cls ? ' ' + cls : ''); } }
-function nf121Timer(){ const o = document.getElementById('nf121Call'); if(o) o.classList.add('live'); NF121C.t0 = Date.now(); clearInterval(NF121C.tiv); const tick = () => { const s = Math.floor((Date.now() - NF121C.t0) / 1000), el = document.getElementById('nf121Tm'); if(el) el.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }; tick(); NF121C.tiv = setInterval(tick, 1000); nf121Status('Connected', 'ok'); }
-async function nf121Media(kind){ try{ return await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}, video: kind === 'video' ? {width: {ideal: 1280}, height: {ideal: 720}, facingMode: 'user'} : false}); }
-  catch(e){ if(kind === 'video'){ try{ const s = await navigator.mediaDevices.getUserMedia({audio: true}); showToast('Camera not available, so this is a voice call.', 'info'); return s; }catch(e2){} } return null; } }
-function nf121Attach(local){ const o = document.getElementById('nf121Call'); if(!o) return; if(local){ const lv = o.querySelector('.lv'); if(lv && NF121C.ls && NF121C.ls.getVideoTracks().length){ lv.srcObject = NF121C.ls; o.classList.add('hasl'); } } }
-function nf121Mic(){ const s = NF121C.ls; if(!s) return; const on = !s.getAudioTracks().some(t => t.enabled); s.getAudioTracks().forEach(t => t.enabled = on); const b = document.querySelector('#nf121Call .mic'); if(b){ b.classList.toggle('off', !on); b.innerHTML = nf121Ic(on ? NF121I.mic : NF121I.micOff, 26) + `<small>${on ? 'Mute' : 'Unmute'}</small>`; } }
-function nf121Cam(){ const s = NF121C.ls; if(!s) return; const v = s.getVideoTracks(); if(!v.length) return; const on = !v.some(t => t.enabled); v.forEach(t => t.enabled = on); const b = document.querySelector('#nf121Call .cam'); if(b){ b.classList.toggle('off', !on); b.innerHTML = nf121Ic(on ? NF121I.video : NF121I.videoOff, 26) + `<small>${on ? 'Camera' : 'Camera off'}</small>`; } const o = document.getElementById('nf121Call'); if(o) o.classList.toggle('camoff', !on); }
-function nf121Pc(){ const pc = new RTCPeerConnection({iceServers: NF121_ICE}); NF121C.pc = pc;
-  pc.onicecandidate = e => { if(e.candidate && NF121C.peer && NF121C.real) nf121Send(NF121C.peer, 'ice', {c: e.candidate.toJSON()}); };
-  pc.ontrack = e => { const o = document.getElementById('nf121Call'); if(!o) return; const st = e.streams[0]; if(e.track.kind === 'video'){ const rv = o.querySelector('.rv'); rv.srcObject = st; o.classList.add('hasr'); } else { const ra = o.querySelector('.ra'); ra.srcObject = st; } };
-  pc.onconnectionstatechange = () => { const s = pc.connectionState; if(s === 'connected'){ nf121Tone(false); clearTimeout(NF121C.to); nf121Timer(); } else if(s === 'failed'){ nf121Fail("Couldn't connect. Your networks may be blocking calls. Try again on Wi-Fi, or call them on Viber."); } else if(s === 'disconnected'){ nf121Status('Reconnecting…'); } };
-  return pc; }
-async function nf121Ice(c){ try{ if(NF121C.pc && NF121C.pc.remoteDescription) await NF121C.pc.addIceCandidate(c); else NF121C.qIce.push(c); }catch(e){} }
-async function nf121Flush(){ const q = NF121C.qIce.splice(0); for(const c of q){ try{ await NF121C.pc.addIceCandidate(c); }catch(e){} } }
-
-async function nf121Call(id, kind){
-  nf121MenuClose(); if(NF121C.st !== 'idle') return showToast('You\'re already in a call.', 'warn');
-  const c = nf121ConvById(id) || nf119Conv(), name = nf119Name(c) || 'Contact';
-  if(!navigator.mediaDevices || !window.RTCPeerConnection) return showToast('This browser can\'t make calls. Try Chrome or the Nifti app.', 'warn');
-  const real = typeof myBusiness !== 'undefined' && myBusiness && nf121Uuid(id);
-  if(typeof myBusiness !== 'undefined' && myBusiness && !real){
-    slModal('nf121NoCall', `<div class="sl-sheet-h"><b>${kind === 'video' ? 'Video' : 'Audio'} call</b><button class="sl-x" onclick="slClose('nf121NoCall')" aria-label="Close">✕</button></div><div class="nf121-del"><span class="ic g">${nf121Ic(kind === 'video' ? NF121I.video : NF121I.phone, 26)}</span><p><b>${nf121E(name)}</b> isn't on Nifti yet, so a Nifti call can't reach them.</p><p class="sm">Call them on Viber or your phone for now. Once they join Nifti, calls work right here.</p><div class="ac"><button type="button" class="nf82-btn p" onclick="slClose('nf121NoCall')">OK</button></div></div>`); return; }
-  Object.assign(NF121C, {st: 'out', peer: String(id), kind, name, real: !!real, id: 'c' + Date.now() + Math.random().toString(36).slice(2, 7), qIce: []});
-  nf121Screen(name, kind, 'Calling…'); nf121Tone(true, 'out');
-  NF121C.ls = await nf121Media(kind); if(NF121C.st !== 'out') return;
-  if(!NF121C.ls){ nf121Fail('Nifti needs your microphone for calls. Allow it in your browser settings, then try again.'); return; }
-  nf121Attach(true);
-  if(!real){ // demo: a realistic walk-through of the call screen
-    const n = document.getElementById('nf121Note'); if(n){ n.hidden = false; n.textContent = 'Demo call. In your real account this rings ' + name + '\'s Nifti app.'; }
-    NF121C.to = setTimeout(() => { if(NF121C.st !== 'out') return; nf121Tone(false); NF121C.st = 'live'; nf121Timer(); }, 2600); return; }
-  const pc = nf121Pc(); NF121C.ls.getTracks().forEach(t => pc.addTrack(t, NF121C.ls));
-  const offer = await pc.createOffer(); await pc.setLocalDescription(offer);
-  await nf121Send(NF121C.peer, 'ring', {kind, name: myBusiness.name || 'A Nifti shop', sdp: pc.localDescription.toJSON()});
-  nf121Status('Ringing…'); NF121C.to = setTimeout(() => { if(NF121C.st === 'out'){ nf121Send(NF121C.peer, 'end', {}); nf121Fail('No answer. Try again later, or send them a message.'); } }, 40000);
-}
-function nf121Sig(ev, p){
-  if(ev === 'ring'){ if(NF121C.st !== 'idle'){ nf121SendTo(p.from, 'busy', p.callId); return; } NF121C.inc = p; nf121Incoming(p); return; }
-  if(p.callId && p.callId !== NF121C.id && !(NF121C.inc && NF121C.inc.callId === p.callId)) return;
-  if(ev === 'answer' && NF121C.st === 'out' && NF121C.pc){ NF121C.st = 'conn'; nf121Status('Connecting…'); NF121C.pc.setRemoteDescription(p.sdp).then(nf121Flush).catch(() => nf121Fail('Couldn\'t connect the call.')); }
-  else if(ev === 'ice'){ nf121Ice(p.c); }
-  else if(ev === 'decline'){ nf121Fail(NF121C.name + ' can\'t talk right now.'); }
-  else if(ev === 'busy'){ nf121Fail(NF121C.name + ' is on another call.'); }
-  else if(ev === 'end'){ if(NF121C.st === 'ringing'){ const nm = (NF121C.inc && NF121C.inc.name) || 'a shop'; nf121InClose(); nf121Reset(); showToast('Missed call from ' + nm + '.', 'info'); } else nf121Hang(false, 'Call ended'); }
-}
-function nf121SendTo(to, ev, callId){ const keep = NF121C.id; NF121C.id = callId; nf121Send(to, ev, {}); NF121C.id = keep; }
-function nf121Incoming(p){
-  NF121C.st = 'ringing'; let muted = false; try{ muted = nf121Has2(nf121St().muted, p.from); }catch(e){} if(!muted) nf121Tone(true, 'in');
-  let d = document.getElementById('nf121In'); if(d) d.remove(); d = document.createElement('div'); d.id = 'nf121In'; d.setAttribute('role', 'alertdialog');
-  d.innerHTML = `<div class="cd"><div class="av"><span>${nf121E(nf121Init(p.name))}</span><i></i><i></i></div><small>Incoming ${p.kind === 'video' ? 'video' : 'audio'} call</small><b>${nf121E(p.name || 'A Nifti shop')}</b>
-    <div class="bt"><button type="button" class="no" onclick="nf121Decline()">${nf121Ic(NF121I.phone, 26, 'style="transform:rotate(135deg)"')}<span>Decline</span></button><button type="button" class="ok" onclick="nf121Accept()">${nf121Ic(p.kind === 'video' ? NF121I.video : NF121I.phone, 26)}<span>Accept</span></button></div></div>`;
-  document.body.appendChild(d); NF121C.to = setTimeout(() => { if(NF121C.st === 'ringing'){ nf121InClose(); nf121Reset(); showToast('Missed call from ' + (p.name || 'a shop') + '.', 'info'); } }, 45000); }
-function nf121InClose(){ nf121Tone(false); const d = document.getElementById('nf121In'); if(d) d.remove(); }
-function nf121Decline(){ const p = NF121C.inc; nf121InClose(); if(p) nf121SendTo(p.from, 'decline', p.callId); nf121Reset(); }
-async function nf121Accept(){ const p = NF121C.inc; if(!p) return; nf121InClose(); clearTimeout(NF121C.to);
-  Object.assign(NF121C, {st: 'conn', peer: p.from, kind: p.kind, name: p.name || 'Nifti shop', real: true, id: p.callId});
-  nf121Screen(NF121C.name, p.kind, 'Connecting…'); NF121C.ls = await nf121Media(p.kind); if(!NF121C.ls){ nf121Send(p.from, 'decline', {}); nf121Fail('Nifti needs your microphone for calls. Allow it in your browser settings.'); return; }
-  nf121Attach(true); const pc = nf121Pc(); NF121C.ls.getTracks().forEach(t => pc.addTrack(t, NF121C.ls));
-  await pc.setRemoteDescription(p.sdp); const ans = await pc.createAnswer(); await pc.setLocalDescription(ans); await nf121Flush();
-  await nf121Send(p.from, 'answer', {sdp: pc.localDescription.toJSON()});
-  NF121C.to = setTimeout(() => { if(NF121C.pc && NF121C.pc.connectionState !== 'connected') nf121Fail("Couldn't connect. Try again on Wi-Fi, or call them on Viber."); }, 25000); }
-function nf121Fail(msg){ nf121Tone(false); const o = document.getElementById('nf121Call'); nf121Stop(); if(o){ nf121Status(msg, 'bad'); o.classList.add('done'); o.querySelector('.ctl').innerHTML = `<button type="button" class="c close" onclick="nf121Close()">${nf121Ic(NF121I.x, 26)}<small>Close</small></button>`; } else showToast(msg, 'warn'); NF121C.st = 'idle'; }
-function nf121Hang(send, msg){ if(send && NF121C.real && NF121C.peer) nf121Send(NF121C.peer, 'end', {}); const secs = NF121C.t0 ? Math.floor((Date.now() - NF121C.t0) / 1000) : 0; nf121Tone(false); nf121Stop();
-  const o = document.getElementById('nf121Call'); if(o){ o.classList.add('out'); setTimeout(() => o.remove(), 220); }
-  showToast((msg || 'Call ended') + (secs ? ' · ' + Math.floor(secs / 60) + ':' + String(secs % 60).padStart(2, '0') : ''), 'info'); nf121Reset(); }
-function nf121Close(){ const o = document.getElementById('nf121Call'); if(o) o.remove(); nf121Reset(); }
-function nf121Stop(){ clearTimeout(NF121C.to); clearInterval(NF121C.tiv); try{ if(NF121C.pc) NF121C.pc.close(); }catch(e){} try{ if(NF121C.ls) NF121C.ls.getTracks().forEach(t => t.stop()); }catch(e){} NF121C.pc = null; NF121C.ls = null; }
-function nf121Reset(){ nf121Stop(); Object.assign(NF121C, {st: 'idle', peer: null, inc: null, t0: 0, qIce: [], real: false}); }
-window.addEventListener('beforeunload', () => { try{ if(NF121C.st !== 'idle' && NF121C.real && NF121C.peer) nf121Send(NF121C.peer, 'end', {}); }catch(e){} });
 
 /* ---------- Shipping routes: tap a rider again to unpick, any date, a status that says what's missing ---------- */
 const NF121R = {r: null, w: null, extra: []};
@@ -296,9 +193,9 @@ function nf121Land(){ const va = document.getElementById('view-app'); if(va && !
   document.querySelectorAll('.nf119-win').forEach(w => { w.classList.add('nf121-win'); nf121Fit(w.querySelector('b'), 12.5); });
   document.querySelectorAll('nav .nav-links').forEach(n => { if(n.parentElement) n.parentElement.classList.add('nf121-navin'); });
   // real screens: fresh, sharper copies; their frames follow each picture's own shape so nothing is cut
-  document.querySelectorAll('img[src*="landing/"]').forEach(i => { const s = i.getAttribute('src'); if(/[?&]v=122\b/.test(s)) return; const base = s.replace(/\?.*$/, ''); i.setAttribute('src', base + '?v=122');
+  document.querySelectorAll('img[src*="landing/"]').forEach(i => { const s = i.getAttribute('src'); if(/[?&]v=123\b/.test(s)) return; const base = s.replace(/\?.*$/, ''); i.setAttribute('src', base + '?v=123');
     const k = (base.match(/landing\/(\w+)\.webp/) || [])[1], D = NF121_SHOT[k]; if(D){ i.setAttribute('width', D[0]); i.setAttribute('height', D[1]); } }); }
-const NF121_SHOT = {stock: [828, 431], owed: [828, 576], books: [828, 523], routes: [390, 671], buying: [390, 700], store: [390, 700]};
+const NF121_SHOT = {stock: [828, 431], owed: [828, 576], books: [828, 523], routes: [390, 671], buying: [390, 700], store: [320, 459]};
 try{ const _l121 = nf119Land; nf119Land = function(){ const r = _l121.apply(this, arguments); nf121Land(); return r; }; window.nf119Land = nf119Land; }catch(e){}
 setTimeout(nf121Land, 1000); setTimeout(nf121Land, 2800); setTimeout(nf121Land, 6200);
 try{ const _nv121 = navigate; navigate = function(p){ const r = _nv121.apply(this, arguments); setTimeout(nf121Land, 60); setTimeout(nf121Land, 700); return r; }; window.navigate = navigate; }catch(e){}

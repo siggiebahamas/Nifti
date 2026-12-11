@@ -106,7 +106,7 @@ function nffSpec(o, sell){
         if(nffV('eta', 'today') === 'pick') tasks.push({type: 'date', id: 'etadate', label: 'Pick the day', req: 1, need: 'Pick the day it arrives'});
         tasks.push({type: 'photo', id: 'photo', label: 'Photo of the waybill or delivery receipt', opt: 1});
         return Object.assign(S, {icon: 'box', title: 'Pack it and send it out', text: 'Choose how it goes out. Tap the green button when it leaves.', tasks,
-          primary: {label: "It left. It's on the way", act: 'ship'}, sec: [{ic: 'print', label: 'Print delivery receipt', run: `generateDeliveryReceipt(${q})`}, msg]});
+          primary: {label: 'Delivery confirmed', act: 'ship'}, sec: [{ic: 'print', label: 'Print delivery receipt', run: `generateDeliveryReceipt(${q})`}, msg]});
       }
       case 'in_customs': return Object.assign(S, {icon: 'truck', title: 'At customs', text: 'Update it when it clears customs.', primary: {label: 'Update customs', inline: `openCustomsForm(${q})`}, sec: [msg]});
       case 'shipped': {

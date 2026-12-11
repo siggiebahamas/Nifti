@@ -50,48 +50,6 @@ html body #threadBody .msg-bubble-row.me .msg-ticks{display:none!important}
 #nf121Qr .ex input,#nf121Qr .ex textarea{width:100%;box-sizing:border-box;border:1px solid #D1D5DB;border-radius:12px;padding:9px 12px;font:inherit;font-size:15px}
 #nf121Qr .ex .ac{display:flex;gap:8px;justify-content:flex-end}
 #nf121Qr .ex .nf82-btn.p{background:#1B6B40!important;color:#fff!important}
-html body #page-messages .icon-btn.nf121-cb{width:40px!important;height:40px!important;color:#15803D}
-/* --- call screen --- */
-#nf121Call{position:fixed;inset:0;z-index:2147483500;background:radial-gradient(120% 90% at 50% 10%,#1F6B45 0,#0F3D27 55%,#08261A 100%);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .2s ease}
-#nf121Call.in{opacity:1}#nf121Call.out{opacity:0}
-#nf121Call .rv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:none}
-#nf121Call.hasr .rv{display:block}
-#nf121Call.hasr .who{position:absolute;top:calc(24px + env(safe-area-inset-top,0px));left:24px;flex-direction:row;gap:12px;align-items:center;text-align:left;background:rgba(0,0,0,.35);padding:8px 16px 8px 8px;border-radius:999px;backdrop-filter:blur(8px)}
-#nf121Call.hasr .who .av{width:44px;height:44px;font-size:16px}#nf121Call.hasr .who .av i{display:none}#nf121Call.hasr .who b{font-size:17px}
-#nf121Call .who{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;z-index:2}
-#nf121Call .av{position:relative;width:128px;height:128px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#15803D);display:grid;place-items:center;font-size:44px;font-weight:800;box-shadow:0 10px 40px rgba(0,0,0,.35)}
-#nf121Call .av i,#nf121In .av i{position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(134,239,172,.55);animation:nf121Ring 2s ease-out infinite}
-#nf121Call .av i+i,#nf121In .av i+i{animation-delay:1s}
-#nf121Call.live .av i,#nf121Call.done .av i{display:none}
-@keyframes nf121Ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.45);opacity:0}}
-#nf121Call .who b{font-size:30px;font-weight:800;letter-spacing:-.01em;color:#fff}
-#nf121Call .st{font-size:17px;font-weight:600;color:#DCFCE7}
-#nf121Call .st.bad{color:#FECACA;max-width:440px}
-#nf121Call .tm{font-size:17px;font-variant-numeric:tabular-nums;color:#fff;font-weight:700}
-#nf121Call .lv{position:absolute;right:20px;top:calc(20px + env(safe-area-inset-top,0px));width:min(240px,32vw);aspect-ratio:3/4;object-fit:cover;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.45);border:2px solid rgba(255,255,255,.85);display:none;z-index:3;background:#000;transform:scaleX(-1)}
-#nf121Call.hasl .lv{display:block}#nf121Call.camoff .lv{opacity:.25}
-#nf121Call.aud .lv{display:none!important}
-#nf121Call .note{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;z-index:4;max-width:calc(100vw - 32px);text-align:center}
-#nf121Call.vid.hasl .note{top:auto;bottom:150px}
-#nf121Call .ctl{position:absolute;bottom:calc(36px + env(safe-area-inset-bottom,0px));left:0;right:0;display:flex;justify-content:center;gap:22px;z-index:4}
-#nf121Call .c{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;backdrop-filter:blur(6px);transition:transform .12s,background .12s}
-#nf121Call .c:hover{transform:scale(1.06);background:rgba(255,255,255,.26)}
-#nf121Call .c small{font-size:11.5px;font-weight:700;color:#fff;margin-top:2px}
-#nf121Call .c.off{background:#fff;color:#0B0F14}#nf121Call .c.off small{color:#0B0F14}
-#nf121Call .c.end{background:#DC2626}#nf121Call .c.end:hover{background:#B91C1C}
-#nf121Call .c.close{background:rgba(255,255,255,.22)}
-#nf121In{position:fixed;inset:0;z-index:2147483400;background:rgba(11,15,20,.45);display:grid;place-items:center;padding:16px;animation:nf119Pop .18s ease-out}
-#nf121In .cd{width:min(380px,100%);background:#fff;border-radius:24px;padding:28px 24px 24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-#nf121In .av{position:relative;width:96px;height:96px;margin:0 auto 14px;border-radius:50%;background:linear-gradient(135deg,#22C55E,#15803D);display:grid;place-items:center;color:#fff;font-size:34px;font-weight:800}
-#nf121In .av i{border-color:rgba(34,197,94,.45)}
-#nf121In small{display:block;font-size:14px;font-weight:700;color:#15803D}
-#nf121In b{display:block;font-size:22px;font-weight:800;color:#0B0F14;margin:4px 0 22px}
-#nf121In .bt{display:flex;justify-content:center;gap:40px}
-#nf121In .bt button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:700;color:#0B0F14}
-#nf121In .bt button svg{width:64px;height:64px;padding:18px;border-radius:50%;color:#fff;box-sizing:border-box}
-#nf121In .bt .no svg{background:#DC2626}#nf121In .bt .ok svg{background:#16A34A;animation:nf121Bob 1.2s ease-in-out infinite}
-@keyframes nf121Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-@media (max-width:600px){#nf121Call .av{width:104px;height:104px;font-size:36px}#nf121Call .who b{font-size:26px}#nf121Call .c{width:64px;height:64px}#nf121Call .lv{width:110px}}
 /* chat header: name always readable; calls fit on phone and desktop */
 html body #page-messages .msg-thread-head{min-width:0;flex-wrap:nowrap!important;gap:6px!important}
 html body #page-messages .msg-thread-head > *{flex-shrink:0}
@@ -99,7 +57,6 @@ html body #page-messages .msg-thread-head #threadHeadInfo{flex:1 1 auto!importan
 html body #page-messages .msg-thread-head #threadHeadInfo .conv-avatar{flex-shrink:0}
 html body #page-messages .msg-thread-head #threadHeadInfo > div:not(.conv-avatar){min-width:0}
 html body #page-messages .msg-thread-head #threadHeadInfo .thread-head-name,html body #page-messages .msg-thread-head #threadHeadInfo b,html body #page-messages .msg-thread-head #threadHeadInfo strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
-html body #page-messages .msg-thread-head .nf121-cb{order:5}
 html body #page-messages .msg-thread-head .nf89-fb{order:6}
 html body #page-messages .msg-thread-head .nf119-nb{order:7}
 html body #page-messages .msg-thread-head .icon-btn[data-n119]{order:8}
