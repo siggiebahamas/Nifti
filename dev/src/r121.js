@@ -296,9 +296,9 @@ function nf121Land(){ const va = document.getElementById('view-app'); if(va && !
   document.querySelectorAll('.nf119-win').forEach(w => { w.classList.add('nf121-win'); nf121Fit(w.querySelector('b'), 12.5); });
   document.querySelectorAll('nav .nav-links').forEach(n => { if(n.parentElement) n.parentElement.classList.add('nf121-navin'); });
   // real screens: fresh, sharper copies; their frames follow each picture's own shape so nothing is cut
-  document.querySelectorAll('img[src*="landing/"]').forEach(i => { const s = i.getAttribute('src'); if(/[?&]v=121\b/.test(s)) return; const base = s.replace(/\?.*$/, ''); i.setAttribute('src', base + '?v=121');
+  document.querySelectorAll('img[src*="landing/"]').forEach(i => { const s = i.getAttribute('src'); if(/[?&]v=122\b/.test(s)) return; const base = s.replace(/\?.*$/, ''); i.setAttribute('src', base + '?v=122');
     const k = (base.match(/landing\/(\w+)\.webp/) || [])[1], D = NF121_SHOT[k]; if(D){ i.setAttribute('width', D[0]); i.setAttribute('height', D[1]); } }); }
-const NF121_SHOT = {stock: [828, 431], owed: [828, 576], books: [828, 523], routes: [390, 671], buying: [390, 700], store: [390, 631]};
+const NF121_SHOT = {stock: [828, 431], owed: [828, 576], books: [828, 523], routes: [390, 671], buying: [390, 700], store: [390, 700]};
 try{ const _l121 = nf119Land; nf119Land = function(){ const r = _l121.apply(this, arguments); nf121Land(); return r; }; window.nf119Land = nf119Land; }catch(e){}
 setTimeout(nf121Land, 1000); setTimeout(nf121Land, 2800); setTimeout(nf121Land, 6200);
 try{ const _nv121 = navigate; navigate = function(p){ const r = _nv121.apply(this, arguments); setTimeout(nf121Land, 60); setTimeout(nf121Land, 700); return r; }; window.navigate = navigate; }catch(e){}
