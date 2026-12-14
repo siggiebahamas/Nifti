@@ -6,10 +6,10 @@ PLANS = [
    ['Orders with customers and suppliers', 'Who owes you, with payment reminders sent for you', 'Promises to pay, and your own GCash or bank QR on every bill', 'Messages, stock, shop sales, expenses', 'Online store and Facebook posts', 'Up to 3 people', 'Download everything any time'],
    'Start free', "navigate('login'); try{ nf20ToSignup(); }catch(e){}", 'outline'),
   ('pro', 'Pro', '₱990', '/ month', 'or ₱9,900 a year (2 months free)', 'Owner-run shops that want Nifti to chase money and keep the books.',
-   ['Everything in Free', 'Monthly profit check-up: what leaks and your top 3 fixes', 'We load your items and utang list for you', 'Books, profit and summaries for your bookkeeper', 'Payroll and check tracking', 'Credits and returns that take themselves off', 'Price announcements to all customers', 'Store results, promos, reorder reminders', 'Up to 15 people'],
+   ['Everything in Free', 'Profit coach: your top money moves each month, with a button for each', 'Alerts when cash comes up short or a cost eats your margin', 'Who-to-chase list that gets firmer, and utang limits', 'A Monday summary of last week', 'Books, profit and summaries for your bookkeeper', 'Payroll, checks, credits and returns', 'Price announcements, store promos, reorder reminders', 'We load your items and utang list for you', 'Up to 15 people'],
    'Start with Pro', "navigate('login'); try{ nf20ToSignup(); }catch(e){} try{ localStorage.setItem('nifti-want-plan','pro'); }catch(e){}", 'primary'),
   ('business', 'Business', '₱2,990', '/ month', 'or ₱29,900 a year', 'Distributors with drivers, branches and staff who order and collect.',
-   ['Everything in Pro', 'Delivery routes and driver lists', 'Branches: each with its own drawer and stock', 'Spending caps and alerts when staff overpay', 'Credit limits and a who-pays-late list', 'Purchase history and supplier records', 'Setup by the Nifti team and priority help', 'Up to 75 people (more? message us)'],
+   ['Everything in Pro', 'Delivery routes and driver lists', 'Branches: each with its own drawer and stock', 'Spending caps and alerts when staff overpay', 'Purchase history and supplier records', 'Setup by the Nifti team and priority help', 'Up to 75 people (more? message us)'],
    'Start with Business', "navigate('login'); try{ nf20ToSignup(); }catch(e){} try{ localStorage.setItem('nifti-want-plan','business'); }catch(e){}", 'outline'),
 ]
 def card(p, short=False):

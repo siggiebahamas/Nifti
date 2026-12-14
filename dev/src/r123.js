@@ -146,7 +146,7 @@ const NF123_EX = {
   setup: {t: 'We set up your whole shop for you', p: 'Send us your notebook, Excel or photos. We load it all in. Day one, Nifti already runs your shop.',
     li: ['Every item, price and stock count, loaded', 'Customers, suppliers and old utang brought in', 'GCash and bank QR on every bill', 'Reminders that chase late payers for you', 'Staff, riders and your online store, ready'],
     foot: 'Most money leaks start with a half-done setup.<br>We do it right the first time.', price: '₱3,500', per: 'one time'},
-  check: {t: 'Monthly profit coaching', p: 'Pro shows your check-up in the app. Coaching adds a person: every month a Nifti coach goes through your numbers and emails you a straight-talk plan.',
+  check: {t: 'Monthly profit coaching', p: 'Pro gives you the profit coach in the app. Coaching adds a person: every month a Nifti coach goes through your numbers and emails you a straight-talk plan.',
     li: ['Missing cash and short counts, flagged', 'Late payers and what they really cost you', 'Slow stock sitting on your money', 'Items priced too low to earn', 'Your top 3 fixes for next month'],
     foot: 'Lands in your inbox every month. Cancel anytime.', price: '₱990', per: 'per month'}
 };
