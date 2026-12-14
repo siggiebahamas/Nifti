@@ -93,10 +93,11 @@ try{ const _d123 = nf118Draw; nf118Draw = function(el, st, i, G){ const r = _d12
 const NF123R = {sel: new Set(), scope: false, ed: false};
 try{ const _ready123 = nf75Ready; window.nf123ReadyAll = _ready123;
   nf75Ready = function(){ const all = _ready123.apply(this, arguments); return NF123R.scope ? all.filter(p => NF123R.sel.has(p.id)) : all; }; window.nf75Ready = nf75Ready; }catch(e){ console.warn('nf123 ready', e); }
-function nf123Hidden(){ try{ return (bkSettings().route_hidden_riders || []).map(String); }catch(e){ return []; } }
-async function nf123HideRider(id, hide){ const cur = new Set(nf123Hidden()); hide ? cur.add(String(id)) : cur.delete(String(id));
-  try{ await bkSaveSettings({route_hidden_riders: [...cur]}); }catch(e){}
-  nf123RoutesPass(); if(hide){ const m = (nf75Team() || []).find(x => String(x.id) === String(id)); const msg = `${m ? String(m.name).split(' ')[0] : 'Rider'} removed from riders.`; if(typeof nf119Undo === 'function') nf119Undo(msg, () => nf123HideRider(id, false)); else showToast(msg, 'success'); } }
+function nf123Hidden(){ let a = []; try{ a = (bkSettings().route_hidden_riders || []).map(String); }catch(e){} NF123R.hid = NF123R.hid || {}; Object.keys(NF123R.hid).forEach(k => { if(NF123R.hid[k] && !a.includes(k)) a.push(k); if(!NF123R.hid[k]) a = a.filter(x => x !== k); }); return a; }
+async function nf123HideRider(id, hide){ id = String(id); NF123R.hid = NF123R.hid || {}; NF123R.hid[id] = !!hide; const cur = new Set(nf123Hidden());
+  const r = document.getElementById('nf76Rider'); if(hide && r && r.value === id){ try{ nf121RSel(r, ''); }catch(e){ r.value = ''; r.dispatchEvent(new Event('change', {bubbles: true})); } try{ NF121R.r = ''; }catch(e){} }
+  nf123RoutesPass(); try{ nf117Conf(); }catch(e){}
+  try{ await bkSaveSettings({route_hidden_riders: [...cur]}); }catch(e){} if(hide){ const m = (nf75Team() || []).find(x => String(x.id) === String(id)); const msg = `${m ? String(m.name).split(' ')[0] : 'Rider'} removed from riders.`; if(typeof nf119Undo === 'function') nf119Undo(msg, () => nf123HideRider(id, false)); else showToast(msg, 'success'); } }
 function nf123Pick(id){ NF123R.sel.has(id) ? NF123R.sel.delete(id) : NF123R.sel.add(id); nf123RoutesPass(); try{ nf117Conf(); }catch(e){} }
 function nf123PickAll(on){ const all = window.nf123ReadyAll ? nf123ReadyAll() : nf75Ready(); NF123R.sel = new Set(on ? all.map(p => p.id) : []); nf123RoutesPass(); try{ nf117Conf(); }catch(e){} }
 function nf123RoutesPass(){ try{ const box = document.querySelector('#page-routes.active .nf76-ready'); if(!box) return;
@@ -124,10 +125,12 @@ function nf123RoutesPass(){ try{ const box = document.querySelector('#page-route
   const who = box.querySelector('.nf116-who'); if(who){ const h4 = who.querySelector('h4'); if(h4 && !h4.querySelector('.nf123-ed')){ h4.classList.add('nf123-h4'); h4.insertAdjacentHTML('beforeend', `<button type="button" class="nf123-ed" onclick="NF123R.ed = !NF123R.ed; nf123RoutesPass()">Edit</button>`); }
     const eb = who.querySelector('.nf123-ed'); if(eb) eb.textContent = NF123R.ed ? 'Done' : 'Edit'; who.classList.toggle('nf123-edit', NF123R.ed);
     const hid = nf123Hidden(), r = document.getElementById('nf76Rider');
-    who.querySelectorAll('.opts .rc[data-k="r"]').forEach(b => { const off = hid.includes(String(b.dataset.v)) && !(r && r.value === b.dataset.v && !NF123R.ed); b.hidden = off && !NF123R.ed; b.classList.toggle('nf123-gone', off);
+    who.querySelectorAll('.opts .rc[data-k="r"]').forEach(b => { const off = hid.includes(String(b.dataset.v)); b.hidden = off; b.classList.toggle('nf123-gone', off); if(off && b.classList.contains('on')) b.classList.remove('on');
       let mn = b.querySelector('.nf123-rm'); if(!mn){ mn = document.createElement('span'); mn.className = 'nf123-rm'; mn.setAttribute('role', 'button'); mn.setAttribute('aria-label', 'Remove from riders'); mn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"><path d="M6 12h12"/></svg>'; mn.addEventListener('click', ev => { ev.stopPropagation(); ev.preventDefault(); nf123HideRider(b.dataset.v, !b.classList.contains('nf123-gone')); }, true); b.appendChild(mn); }
       mn.title = b.classList.contains('nf123-gone') ? 'Put back on the list' : 'Remove from riders'; });
-    const se = who.querySelector('.nf122-se'); if(se && !se.dataset.n123){ se.dataset.n123 = 1; se.innerHTML = `<i>${nf123Ic('<path d="M12 5v14M5 12h14"/>', 18)}</i><span><b>Add a person</b></span>`; } }
+    const row1 = who.querySelector('.row'); let bk = who.querySelector('.nf123-bk'); const nHid = hid.filter(x => [...who.querySelectorAll('.opts .rc[data-k="r"]')].some(b => String(b.dataset.v) === x)).length;
+    if(NF123R.ed && nHid){ if(!bk){ bk = document.createElement('button'); bk.type = 'button'; bk.className = 'nf123-bk'; bk.onclick = () => { hid.forEach(x => nf123HideRider(x, false)); }; (row1 || who).after(bk); } bk.textContent = `Bring back ${nHid} removed rider${nHid > 1 ? 's' : ''}`; } else if(bk) bk.remove();
+    const se = who.querySelector('.nf122-se'); if(se && !se.dataset.n123){ se.dataset.n123 = 1; se.innerHTML = `<b>${nf123Ic('<path d="M12 5v14M5 12h14"/>', 18)}Add a person</b><small>Team or someone new</small>`; } }
   }catch(e){ console.warn('nf123 routes', e); } }
 try{ const _cf123 = nf117Conf; nf117Conf = function(){ const s = document.getElementById('nf116Sum'); if(s && !NF123R.sel.size && document.querySelector('#page-routes.active .nf115-labels')){
       const html = `<span class="av">${nf123Ic('<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>', 22)}</span><span class="tx"><small>Not ready yet</small><b>Tick the orders to send</b><em>Tap the box on each label above.</em></span>`;
@@ -142,7 +145,7 @@ NF45_AFTER.push(() => { if(document.querySelector('#page-routes.active')) nf123R
 const NF123_EX = {
   setup: {t: 'We set up your whole shop for you', p: 'Send us your notebook, Excel or photos. We load it all in. Day one, Nifti already runs your shop.',
     li: ['Every item, price and stock count, loaded', 'Customers, suppliers and old utang brought in', 'GCash and bank QR on every bill', 'Reminders that chase late payers for you', 'Staff, riders and your online store, ready'],
-    foot: 'Most money leaks start with a half-done setup. We do it right the first time.', price: '₱3,500', per: 'one time'},
+    foot: 'Most money leaks start with a half-done setup.<br>We do it right the first time.', price: '₱3,500', per: 'one time'},
   check: {t: 'Monthly profit check-up', p: 'Every month we dig through your numbers and email you a straight-talk report: what\'s leaking, who owes, what to fix first.',
     li: ['Missing cash and short counts, flagged', 'Late payers and what they really cost you', 'Slow stock sitting on your money', 'Items priced too low to earn', 'Your top 3 fixes for next month'],
     foot: 'Lands in your inbox every month. Cancel anytime.', price: '₱990', per: 'per month'}
