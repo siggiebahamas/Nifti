@@ -1287,5 +1287,5 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - Price ruler `nf127Ruler` → `.nf128-ru`: cost is a tick under the track, Now (yellow) and New (green) are flags above, merged into one "Now → New" flag when close; `nf128Clamp` keeps flags inside the card.
 - Switches `.nf125-sw` fixed sitewide (56×32, knob centred; a global min-height had stretched them).
 - Home/Money coach banner: button text navy on white (it was white on white), sub-text pure white.
-- Messages on computers has an 18px right gutter.
+- Messages on computers has an 18px right gutter. Payments header button says "Import data" from the start (no shift); u80 patch line retired.
 - Email looks artifact: https://claude.ai/artifact/66DxFXYSsnY6y5pEcXbGdJ (Ledger, Night shift, Scorecard, Editorial, Wallet blue). When the owner picks one, port it into supabase/functions/coach-mail/tpl.js and redeploy coach-mail (engine.js was regenerated this round but not redeployed; emails cannot send until the Gmail sender is set anyway).

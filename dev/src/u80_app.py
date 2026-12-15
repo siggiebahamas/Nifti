@@ -9,7 +9,7 @@ S['text'] = t[:k] + '\n' + rd('r80.css') + '\n' + t[k:]
 P("function renderSidebarForViewAsRole(){", rd('r80.js') + "\nfunction renderSidebarForViewAsRole(){")
 
 # --- plainer names for the "someone owes me" buttons (not only utang) ---
-P("Bring in old utang</button>", "Bring in old records</button>")
+pass  # R128: the Payments header button says "Import data" in r74.js from the start
 P('onclick="openOpeningBalances()">+ Add what a customer owes</button>', 'onclick="openOpeningBalances()">+ Someone owes me</button>')
 P('<div class="notif-text">Add what a customer owes you</div>', '<div class="notif-text">Someone owes me</div>')
 S['text'] = S['text'].replace('Tap "+ Add what a customer owes".', 'Tap "+ Someone owes me".').replace('tap "+ Add what a customer owes".', 'tap "+ Someone owes me".')
