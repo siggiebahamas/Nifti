@@ -2,7 +2,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
 :root{--ink:#101828;--ink2:#344054;--ink3:#667085;--line:#E4E7EC;--g:#1F6B45;--red:#E41E3F;
-  --team:#F59E0B;--teamBg:#FFF7E6;--teamInk:#92400E;--cus:#3B82F6;--cusBg:#EFF6FF;--cusInk:#1D4ED8;--sup:#10B981;--supBg:#ECFDF5;--supInk:#047857;}
+  --team:#F59E0B;--teamBg:#FFF7E6;--teamInk:#EAB308;--cus:#3B82F6;--cusBg:#EFF6FF;--cusInk:#1D4ED8;--sup:#10B981;--supBg:#ECFDF5;--supInk:#047857;}
 *{box-sizing:border-box}html,body{margin:0}body{font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);background:#F2F4F7;-webkit-font-smoothing:antialiased}
 button{font:inherit;cursor:pointer;color:inherit}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}.tin{max-width:1240px;margin:0 auto;padding:12px 20px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -58,7 +58,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .tm-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
 .score{display:flex;gap:10px;flex-wrap:wrap}.score div{border-radius:14px;padding:10px 14px;min-width:130px;border:1.5px solid}
 .score em{display:block;font-style:normal;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.score b{font-size:24px;font-weight:800}
-.sc-g{background:#F0FDF4;border-color:#86EFAC}.sc-g em,.sc-g b{color:#15803D}.sc-y{background:#FEF9C3;border-color:#FACC15}.sc-y em{color:#854D0E}.sc-r{background:#FEF2F2;border-color:#FCA5A5}.sc-r em,.sc-r b{color:#B42318}.sc-b{background:#EFF6FF;border-color:#93C5FD}.sc-b em,.sc-b b{color:#1D4ED8}
+.sc-g{background:#F0FDF4;border-color:#86EFAC}.sc-g em,.sc-g b{color:#15803D}.sc-y{background:#FEF9C3;border-color:#FACC15}.sc-y em{color:#0B0F14}.sc-r{background:#FEF2F2;border-color:#FCA5A5}.sc-r em,.sc-r b{color:#B42318}.sc-b{background:#EFF6FF;border-color:#93C5FD}.sc-b em,.sc-b b{color:#1D4ED8}
 .addt{display:flex;gap:8px;flex:1;min-width:260px}.addt input{flex:1;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;font:inherit}.addt select{border:1.5px solid var(--line);border-radius:12px;padding:0 10px;font:inherit;background:#fff}
 .btn{border:0;border-radius:12px;background:var(--g);color:#fff;font-weight:800;padding:10px 16px}.btn.o{background:#fff;color:var(--ink);border:1.5px solid #D0D5DD}
 /* A: board */
@@ -69,7 +69,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 .card{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:grab;display:grid;gap:6px;box-shadow:0 1px 2px rgba(16,24,40,.05)}
 .card:active{cursor:grabbing}.card b{font-size:15px}.card .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:13px}
 .card .who{display:flex;align-items:center;gap:6px;font-weight:700}.card .who .av{width:24px;height:24px;font-size:11px}
-.pill{border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px}.p-r{background:#FEE4E2;color:#B42318}.p-y{background:#FEF3C7;color:#92400E}.p-g{background:#DCFCE7;color:#15803D}.p-b{background:#DBEAFE;color:#1D4ED8}.p-n{background:#F2F4F7;color:#475467}
+.pill{border-radius:999px;padding:2px 9px;font-weight:800;font-size:12.5px}.p-r{background:#FEE4E2;color:#B42318}.p-y{background:#FEF3C7;color:#0B0F14}.p-g{background:#DCFCE7;color:#15803D}.p-b{background:#DBEAFE;color:#1D4ED8}.p-n{background:#F2F4F7;color:#475467}
 .col[data-s=done] .card b{text-decoration:line-through;color:var(--ink3)}
 .xp{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.xp div{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;font-size:14px}
 .xp .bar{width:80px;height:8px;border-radius:99px;background:#EAECF0;overflow:hidden}.xp .bar i{display:block;height:100%;background:#16A34A}
@@ -195,7 +195,7 @@ button{font:inherit;cursor:pointer;color:inherit}
 <script>
 const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 function toast(t){ const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 1800); }
-const COLORS = ['#1D4ED8','#15803D','#B45309','#0E7490','#7C2D12','#334155','#0369A1','#166534','#9F1239','#1E3A8A'];
+const COLORS = ['#1D4ED8','#15803D','#EAB308','#0E7490','#EAB308','#334155','#0369A1','#166534','#9F1239','#1E3A8A'];
 const ini = n => n.split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 const avc = n => COLORS[[...n].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 const CHATS = [
@@ -308,7 +308,7 @@ function sideHtml(k){ return `<div class="side"><div class="lg">Nifti</div><butt
 function pageHtml(t){ return `<div class="page"><h4>${t}</h4><div class="ph" style="width:60%"></div><div class="ph" style="width:85%"></div><div class="ph" style="width:40%"></div><div class="ph" style="width:75%"></div><p style="margin-top:20px">👈 Tap <b>Help</b> at the bottom of the menu.</p></div>`; }
 const CONVO = [{me:1, t:'Hi, how do I put my GCash QR on my bills?', w:'9:12 AM'}, {me:0, t:'Hi! Go to Settings → How customers pay you → Add GCash QR. Snap your QR and save. It shows on every bill from then on. 🙂', w:'9:40 AM · Joy from Nifti', nw:1}];
 function renderH(){
-  $('#hA').innerHTML = sideHtml('A') + pageHtml('Expenses') + `<div class="overlay" onclick="closeHelp('A')"></div><div class="drawer"><div class="dh"><span class="faces"><span class="av" style="background:#0E7490">JY</span><span class="av" style="background:#B45309">MK</span><span class="av" style="background:#1D4ED8">SG</span></span><div><b>Nifti team</b><small>Usually answers within an hour</small></div><button class="x" onclick="closeHelp('A')">✕</button></div>
+  $('#hA').innerHTML = sideHtml('A') + pageHtml('Expenses') + `<div class="overlay" onclick="closeHelp('A')"></div><div class="drawer"><div class="dh"><span class="faces"><span class="av" style="background:#0E7490">JY</span><span class="av" style="background:#EAB308">MK</span><span class="av" style="background:#1D4ED8">SG</span></span><div><b>Nifti team</b><small>Usually answers within an hour</small></div><button class="x" onclick="closeHelp('A')">✕</button></div>
     <div class="dbody">${CONVO.map(m => (m.nw ? '<div class="newline">New reply</div>' : '') + `<div class="hb${m.me ? ' me' : ''}${m.nw ? ' new' : ''}">${esc(m.t)}<small>${m.w}</small></div>`).join('')}</div>
     <div class="qchips"><button>How do I add a customer?</button><button>My count is short</button><button>Change my plan</button></div><div class="dsend"><input placeholder="Type your question…"><button class="btn">Send</button></div></div>`;
   $('#hB').innerHTML = sideHtml('B') + pageHtml('Getting paid') + `<div class="overlay" onclick="closeHelp('B')"></div><div class="hc"><div class="hch"><div style="display:flex;align-items:center"><h5>How can we help?</h5><button class="btn o" style="margin-left:auto;padding:6px 12px" onclick="closeHelp('B')">✕</button></div><div class="srch"><input placeholder='Try "utang", "receipt", "GCash QR"'></div></div>

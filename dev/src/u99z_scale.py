@@ -4,7 +4,7 @@
 import re
 from patchlib import S
 t = S['text']
-SKIP = re.compile(r'badge|bnav|kbd|avatar|initial|\.av\b|\bsvg\b|\.ico\b|nfd-|\.sl-n\b|chart|axis|tick|sup\b|emoji|\.nf-db\b|caret', re.I)
+SKIP = re.compile(r'nf128-|nf127-tabs|badge|bnav|kbd|avatar|initial|\.av\b|\bsvg\b|\.ico\b|nfd-|\.sl-n\b|chart|axis|tick|sup\b|emoji|\.nf-db\b|caret', re.I)
 def snap(x):
     if x <= 0: return x
     if x < 15: return 14
@@ -54,5 +54,11 @@ MKT_VARS = ('\n/* Round 51: marketing pages keep their original type sizes (the 
   'html[data-ty] #view-login p.fine{font-size:calc(15px*var(--ty-k,1))}\n'
   '@media (max-width:760px){ html.nf-phone .marketing-view, html.nf-phone #view-login{--ty-k:.92;--ty-min:13px;--ty-body:15.5px;--ty-lead:15px;--ty-display:24px;--ty-h1:25px;--ty-h2:18.5px;--ty-cap:13px;--ty-lbl:14px;--ty-val:22px;--ty-sub:13.5px;--ty-th:13px;--ty-td:14.5px;--ty-row:15.5px;--ty-small:13.5px;--ty-pill:13px;--ty-tab:14.5px;--ty-btn:15px;--ty-nav:15px} }\n')
 i = t.index('</style>'); t = t[:i] + MKT_VARS + t[i:]
+# Round 128: brown is never allowed. Any brown that slips into any round is turned into black text or yellow fills here,
+# on the finished file, so it cannot ship.
+BROWN = r'#(?:713F12|78350F|92400E|9A3412|7C2D12|B45309|C2410C|A16207|854D0E|B7791F|8B4513|A0522D|D2691E|6B4423|7C4A1E|5C4033|7B3F00|964B00)\b'
+t, nb1 = re.subn(r'((?<![\w-])color\s*:\s*)' + BROWN, lambda m: m.group(1) + '#0B0F14', t, flags=re.I)
+t, nb2 = re.subn(BROWN, '#EAB308', t, flags=re.I)
+if nb1 or nb2: print('brown guard: replaced', nb1, 'text and', nb2, 'fill colours')
 S['text'] = t
 print('six text sizes: snapped', n, 'font-size values, left', kept, 'as they were;', k, 'shorthand checked')

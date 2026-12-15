@@ -43,7 +43,7 @@ const NF53 = {
     {e: '📅', h: 'What is coming up', p: 'Bills to pay and payments to collect, by date, so nothing surprises you.', ui: ['Fri · Pay Metro Steel ₱22,000']},
     {e: '🧮', h: 'Profit that is real', p: 'Sales minus costs and expenses, worked out for you every day.', ui: ['Profit this month <b>₱38,400</b>']},
     {e: '📁', h: 'Ready for your accountant', p: 'Books, tax forms and summaries are kept as you go. Export any time.', ui: ['<u>Monthly summary</u> · <u>Export</u>']}]},
-  expenses: {t: 'Expenses', c: '#B45309', s: [
+  expenses: {t: 'Expenses', c: '#EAB308', s: [
     {e: '🧾', h: 'Snap the receipt', p: 'Add an expense with a photo of the receipt. Takes a few seconds.', ui: ['Diesel · ₱2,500 · photo ✓']},
     {e: '⚡', h: 'Same as before', p: 'Regular bills (rent, power, diesel) are one tap with last time’s details.', ui: ['<u>Same as last month</u>']},
     {e: '🚩', h: 'Odd bills are flagged', p: 'If a bill is much higher than usual, Nifti points it out.', ui: ['Electric bill · <i class=y>32% higher than usual</i>']},
@@ -59,7 +59,7 @@ const NF53 = {
     {e: '📦', h: 'Stock goes down by itself', p: 'Every sale takes the items off your stock count.', ui: ['Cement 40kg · 118 left']},
     {e: '🧮', h: 'Cash count at closing', p: 'Count the drawer at the end of the day. Short or over is shown with a reason.', ui: ['Drawer ₱12,450 · expected ₱12,450 ✓']}]}
 };
-NF53.notebook = {t: 'Notebook reader', c: '#92400E', s: [
+NF53.notebook = {t: 'Notebook reader', c: '#EAB308', s: [
   {e: '📓', h: 'Your old notebook, in Nifti', p: 'Take photos of your utang or sales notebook pages.', ui: ['3 photos added']},
   {e: '🤖', h: 'AI reads the handwriting', p: 'Nifti turns each line into a record. Taglish and shortcuts are fine.', ui: ['11/3 Bayvw semento 10 · 2,280']},
   {e: '✅', h: 'You check every line', p: 'Nothing is saved until you tick it. Fix any line by tapping it.', ui: ['Bayview Construction · ₱2,280 <i class=g>✓</i>']},

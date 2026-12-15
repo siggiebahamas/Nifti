@@ -42,7 +42,14 @@ function nf126Build(m){
       const volume = (r1old - r0both) * m0, mix = both.reduce((a, p) => a + p.qty * p.pricePrev * ((p.pricePrev - p.costPrev) / p.pricePrev), 0) - r1old * m0;
       const price = both.reduce((a, p) => a + p.qty * (p.price - p.pricePrev), 0), cost = -both.reduce((a, p) => a + p.qty * (p.cost - p.costPrev), 0);
       const other = GP1 - GP0 - volume - mix - price - cost;
-      B = {GP0, GP1, parts: [['Sold more or less', volume], ['Mix of items', mix], ['Your prices', price], ['Supplier costs', cost], ['New or stopped items', other]].filter(x => Math.abs(x[1]) >= 1)}; } }
+      const items = {vol: [], mix: [], price: [], cost: [], other: []};
+      both.forEach(p => { const mi = (p.pricePrev - p.costPrev) / p.pricePrev;
+        items.vol.push({name: p.name, v: (p.qty * p.pricePrev - p.rp) * m0, a: p.qp, b: p.qty});
+        items.mix.push({name: p.name, v: p.qty * p.pricePrev * (mi - m0), mg: mi, s0: r0both ? p.rp / r0both : 0, s1: r1old ? p.qty * p.pricePrev / r1old : 0});
+        items.price.push({name: p.name, v: p.qty * (p.price - p.pricePrev), a: p.pricePrev, b: p.price});
+        items.cost.push({name: p.name, v: -p.qty * (p.cost - p.costPrev), a: p.costPrev, b: p.cost, price: p.price, pp: p.pricePrev}); });
+      P.filter(p => both.indexOf(p) < 0).forEach(p => { const v = (p.cogs != null ? p.rev - p.cogs : 0) - (p.cp != null ? p.rp - p.cp : 0); if(Math.abs(v) >= 1) items.other.push({name: p.name, v, st: p.qty > 0 && !(p.qp > 0) ? 'new' : !(p.qty > 0) && p.qp > 0 ? 'stopped' : 'other'}); });
+      B = {GP0, GP1, items, parts: [['Sold more or less', volume], ['Mix of items', mix], ['Your prices', price], ['Supplier costs', cost], ['New or stopped items', other]].filter(x => Math.abs(x[1]) >= 1)}; } }
 
   // product mix: revenue share (popularity) against margin (profitability)
   const PC = P.filter(p => p.mg != null && p.rev > 0), revAll = PC.reduce((a, p) => a + p.rev, 0), gpAll = PC.reduce((a, p) => a + p.gp, 0);

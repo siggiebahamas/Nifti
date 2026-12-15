@@ -27,7 +27,7 @@
 .card .btns span.pri{background:var(--g);color:#fff;border-color:var(--g)}
 /* selling (blue) is the same in every option */
 .sell{border-color:#BFDBFE;background:#F5F9FF}.sell .ch{background:#EFF6FF;border-bottom:1px solid #DBEAFE}.sell .ic{background:#2563EB}.sell .ch b{color:#1D4ED8}.sell .tot strong{color:#1D4ED8}
-.b1{border-color:#E7D3B4;background:#FFFBF4}.b1 .ch{background:#FDF3E3;border-bottom:1px solid #F1E2C9}.b1 .ic{background:#A16207}.b1 .ch b,.b1 .tot strong{color:#854D0E}
+.b1{border-color:#E7D3B4;background:#FFFBF4}.b1 .ch{background:#FDF3E3;border-bottom:1px solid #F1E2C9}.b1 .ic{background:#EAB308}.b1 .ch b,.b1 .tot strong{color:#0B0F14}
 .b2{border-color:#99E2DA;background:#F3FBFA}.b2 .ch{background:#E6F7F5;border-bottom:1px solid #C7EDE8}.b2 .ic{background:#0F766E}.b2 .ch b,.b2 .tot strong{color:#0F766E}
 .b3{border-color:#C7D2FE;background:#F7F8FF}.b3 .ch{background:#EEF1FF;border-bottom:1px solid #DDE3FD}.b3 .ic{background:#3F51B5}.b3 .ch b,.b3 .tot strong{color:#303F9F}
 .b4{border-color:#CBD5E1;background:#F8FAFC}.b4 .ch{background:#1E293B;border-bottom:0;color:#fff}.b4 .ch b,.b4 .ch small,.b4 .tot em,.b4 .tot strong{color:#fff}.b4 .ic{background:#334155}
@@ -46,7 +46,7 @@
 /* H1 black caps + green bar */
 .h1 .hd{font-size:13.5px;font-weight:900;letter-spacing:.08em;color:#0B0F14;border-left:4px solid #1F6B45;padding-left:8px}
 /* H2 each section its own color */
-.h2 .hd{font-size:13.5px;font-weight:900;letter-spacing:.08em}.h2 .hd.m{color:#15803D}.h2 .hd.s{color:#1D4ED8}.h2 .hd.c{color:#7C2D12}
+.h2 .hd{font-size:13.5px;font-weight:900;letter-spacing:.08em}.h2 .hd.m{color:#15803D}.h2 .hd.s{color:#1D4ED8}.h2 .hd.c{color:#0B0F14}
 /* H3 tinted band */
 .h3 .hd{font-size:13px;font-weight:900;letter-spacing:.07em;background:#E9EEF3;border-radius:8px;padding:6px 10px;margin:12px 0 4px}
 /* H4 bigger title case with line */
@@ -71,7 +71,7 @@
 <script>
 const $ = s => document.querySelector(s);
 const IN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>', OUT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
-const OPTS = [['b1','1. Warm sand','#A16207','#FDF3E3','Earthy and calm, feels like "money going out" without looking like a warning.',true],['b2','2. Teal','#0F766E','#E6F7F5','Fresh and clean; a cousin of the blue, so the page feels like one family.'],['b3','3. Indigo','#3F51B5','#EEF1FF','Deep and businesslike. Close to blue, so use it if you want both sides to feel very similar.'],['b4','4. Slate heading','#1E293B','#F8FAFC','A dark heading bar with a light column. Very strong contrast and easy to read.'],['b5','5. Clay','#9A3B1C','#FBEDE7','A muted brick tone. Warm and distinct from the red "late" pills because it is brown, not red.']];
+const OPTS = [['b1','1. Warm sand','#EAB308','#FDF3E3','Earthy and calm, feels like "money going out" without looking like a warning.',true],['b2','2. Teal','#0F766E','#E6F7F5','Fresh and clean; a cousin of the blue, so the page feels like one family.'],['b3','3. Indigo','#3F51B5','#EEF1FF','Deep and businesslike. Close to blue, so use it if you want both sides to feel very similar.'],['b4','4. Slate heading','#1E293B','#F8FAFC','A dark heading bar with a light column. Very strong contrast and easy to read.'],['b5','5. Clay','#9A3B1C','#FBEDE7','A muted brick tone. Warm and distinct from the red "late" pills because it is brown, not red.']];
 const sellCol = `<div class="col sell"><div class="ch"><span class="ic">${IN}</span><div><b>Selling to customers</b><small>What customers order and owe you</small></div><div class="tot"><em>They owe you</em><strong>₱23,804</strong></div></div><div class="cb"><div class="card"><div class="r1"><b>Riverside Builders Corp</b><strong>₱17,504</strong></div><div class="st"><span class="pill p-r">Late 6 days</span><span class="pill p-y">Says paid ₱14,500</span><span class="pill p-g">Promised ₱3,004</span></div><div class="btns"><span class="pri">Remind</span><span>Promise</span></div></div></div></div>`;
 const buyCol = c => `<div class="col ${c}"><div class="ch"><span class="ic">${OUT}</span><div><b>Buying from suppliers</b><small>What you order and owe suppliers</small></div><div class="tot"><em>You owe</em><strong>₱112,896</strong></div></div><div class="cb"><div class="card"><div class="r1"><b>Metro Steel Co.</b><strong>₱112,896</strong></div><div class="st"><span class="pill p-y">Waiting for your OK · ₱30,800</span><span class="pill p-g">Due Dec 2</span></div><div class="btns"><span class="pri">Pay</span><span>Open order</span></div></div></div></div>`;
 $('#pairs').innerHTML = OPTS.map(([c, t, a, b, d, r]) => `<div class="opt"><h3>${t} <span class="sw"><i style="background:${a}"></i><i style="background:${b}"></i></span>${r ? ' <span class="rec">My pick</span>' : ''}</h3><p>${d}</p><div class="pair">${sellCol}${buyCol(c)}</div></div>`).join('');

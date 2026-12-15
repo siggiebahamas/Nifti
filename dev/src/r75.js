@@ -111,7 +111,7 @@ async function nf75RuleSave(){
 NF45_AFTER.push(() => { try{ nf75ExpRule(); }catch(e){} });
 function nf75Where(cats, m, un){
   const total = cats.reduce((a, [, v]) => a + (Number(v) || 0), 0); if(!total) return '';
-  const COL = ['#1F6B45', '#2563EB', '#B7791F', '#7C3AED', '#DB2777', '#0E7490', '#475467'];
+  const COL = ['#1F6B45', '#2563EB', '#EAB308', '#7C3AED', '#DB2777', '#0E7490', '#475467'];
   const top = cats.slice(0, 7), rest = cats.slice(7).reduce((a, [, v]) => a + v, 0); if(rest > 0) top.push(['Everything else', rest]);
   const spikes = {}; ((un && un.spikes) || []).forEach(x => { spikes[x.cat] = x.pct; });
   const days = Math.max(1, m === String(APP_TODAY).slice(0, 7) ? Number(String(APP_TODAY).slice(8, 10)) : new Date(Number(m.slice(0, 4)), Number(m.slice(5, 7)), 0).getDate());

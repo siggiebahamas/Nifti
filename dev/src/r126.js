@@ -104,7 +104,14 @@ function nf126Build(m){
       const volume = (r1old - r0both) * m0, mix = both.reduce((a, p) => a + p.qty * p.pricePrev * ((p.pricePrev - p.costPrev) / p.pricePrev), 0) - r1old * m0;
       const price = both.reduce((a, p) => a + p.qty * (p.price - p.pricePrev), 0), cost = -both.reduce((a, p) => a + p.qty * (p.cost - p.costPrev), 0);
       const other = GP1 - GP0 - volume - mix - price - cost;
-      B = {GP0, GP1, parts: [['Sold more or less', volume], ['Mix of items', mix], ['Your prices', price], ['Supplier costs', cost], ['New or stopped items', other]].filter(x => Math.abs(x[1]) >= 1)}; } }
+      const items = {vol: [], mix: [], price: [], cost: [], other: []};
+      both.forEach(p => { const mi = (p.pricePrev - p.costPrev) / p.pricePrev;
+        items.vol.push({name: p.name, v: (p.qty * p.pricePrev - p.rp) * m0, a: p.qp, b: p.qty});
+        items.mix.push({name: p.name, v: p.qty * p.pricePrev * (mi - m0), mg: mi, s0: r0both ? p.rp / r0both : 0, s1: r1old ? p.qty * p.pricePrev / r1old : 0});
+        items.price.push({name: p.name, v: p.qty * (p.price - p.pricePrev), a: p.pricePrev, b: p.price});
+        items.cost.push({name: p.name, v: -p.qty * (p.cost - p.costPrev), a: p.costPrev, b: p.cost, price: p.price, pp: p.pricePrev}); });
+      P.filter(p => both.indexOf(p) < 0).forEach(p => { const v = (p.cogs != null ? p.rev - p.cogs : 0) - (p.cp != null ? p.rp - p.cp : 0); if(Math.abs(v) >= 1) items.other.push({name: p.name, v, st: p.qty > 0 && !(p.qp > 0) ? 'new' : !(p.qty > 0) && p.qp > 0 ? 'stopped' : 'other'}); });
+      B = {GP0, GP1, items, parts: [['Sold more or less', volume], ['Mix of items', mix], ['Your prices', price], ['Supplier costs', cost], ['New or stopped items', other]].filter(x => Math.abs(x[1]) >= 1)}; } }
 
   // product mix: revenue share (popularity) against margin (profitability)
   const PC = P.filter(p => p.mg != null && p.rev > 0), revAll = PC.reduce((a, p) => a + p.rev, 0), gpAll = PC.reduce((a, p) => a + p.gp, 0);
@@ -270,12 +277,12 @@ async function nf126Render(){
   if(hb) hb.innerHTML = `<div class="nf127-per" role="group" aria-label="How far back to look">${[[30, '30 days'], [90, '90 days']].map(([d, l]) => `<button type="button" class="${NF126.days === d ? 'on' : ''}" aria-pressed="${NF126.days === d}" onclick="nf126Days(${d})">${l}</button>`).join('')}</div>
     <button type="button" class="nf127-mail" onclick="nf126Email()">${nf126Ic(NF126I.mail, 18)}<span>Email me this</span></button>`;
   if(sub) sub.innerHTML = `Your money moves for <b>${nf126Day(C.m.from)} – ${nf126Day(C.m.to)}</b>, compared with the ${C.K.days} days before.`;
-  const tabs = [['plan', 'Your moves', 'bolt'], ['products', 'Products & prices', 'tag'], ['money', 'Customers & cash', 'people'], ['setup', 'Alerts & emails', 'bell']];
+  const tabs = [['plan', 'Your moves', 'bolt'], ['products', 'Products & prices', 'tag'], ['setup', 'Alerts & emails', 'bell']];
   body.innerHTML = `${NF126.days === 90 ? `<div class="nf127-note">${nf126Ic(NF126I.calendar, 20)}<span><b>Looking at 90 days.</b> One-off weeks matter less, so slow trends stand out. Every peso is still shown per month, so it compares with the 30-day view.</span></div>` : ''}
     <div class="nf127-tabs" role="tablist">${tabs.map(([k, l, ic]) => `<button type="button" role="tab" aria-selected="${NF126.tab === k}" class="${NF126.tab === k ? 'on' : ''}" onclick="nf126Tab('${k}')">${nf126Ic(NF126I[ic], 20)}<span>${l}</span></button>`).join('')}</div>
     <div id="nf126Tab">${nf126TabHtml(C)}</div>${C.m.demo ? '<p class="nf126-demo">These are sample numbers from a demo pet supplies shop. Your own coach reads your real sales, costs and stock.</p>' : ''}`;
 }
-function nf126TabHtml(C){ return NF126.tab === 'products' ? nf126ProductsHtml(C) : NF126.tab === 'money' ? nf126MoneyHtml(C) : NF126.tab === 'setup' ? nf126SetupHtml(C) : nf126PlanHtml(C); }
+function nf126TabHtml(C){ if(NF126.tab === 'money') NF126.tab = 'plan'; return NF126.tab === 'products' ? nf126ProductsHtml(C) : NF126.tab === 'setup' ? nf126SetupHtml(C) : nf126PlanHtml(C); }
 function nf126Tab(k){ NF126.tab = k; const t = document.getElementById('nf126Tab'); if(t && NF126.C){ t.innerHTML = nf126TabHtml(NF126.C); document.querySelectorAll('.nf127-tabs button').forEach(b => { const on = b.getAttribute('onclick') === `nf126Tab('${k}')`; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); const tb = document.querySelector('.nf127-tabs'); if(tb && tb.getBoundingClientRect().top < 0) tb.scrollIntoView({block: 'start', behavior: 'smooth'}); } else nf126Render(); }
 async function nf126Days(d){ if(NF126.days === d) return; NF126.days = d; NF126.data = null; NF126.C = null; NF126.err = null; await nf126Render(); showToast(d === 90 ? 'Now looking at the last 90 days.' : 'Now looking at the last 30 days.', 'success'); }
 async function nf126Reload(){ NF126.data = null; NF126.C = null; NF126.err = null; await nf126Render(); }
@@ -286,14 +293,16 @@ function nf126Coach(html, tone){ return `<div class="nf127-say ${tone || ''}"><s
 /* ---- tab 1: the verdict, your numbers, the moves ---- */
 function nf126PlanHtml(C){
   const K = C.K, sumW = C.top.reduce((a, x) => a + x.worth, 0), sumC = C.top.reduce((a, x) => a + x.cash, 0), done = C.top.filter(x => nf126St(x.key) === 'done').length;
-  const drag = C.B ? C.B.parts.slice().sort((a, b) => a[1] - b[1])[0] : null, keep = K.keep, kp = K.keepPrev;
-  const why = drag && drag[1] < 0 && kp != null && keep < kp ? {'Supplier costs': 'supplier costs went up and your prices stayed', 'Your prices': 'your selling prices slipped', 'Mix of items': 'you sold more of your low-margin items', 'Sold more or less': 'you sold less', 'New or stopped items': 'some items stopped selling'}[drag[0]] : null;
-  const line = keep == null ? 'Add what your items cost you, and the coach can show how much of each sale you keep.'
-    : `${kp != null ? `That's ${keep >= kp ? 'up' : 'down'} from <b>${nf126P(kp)}</b> the ${K.days} days before${why ? `, mostly because ${why}` : ''}. ` : ''}${C.top.length ? `The good news: the ${C.top.length} move${C.top.length > 1 ? 's' : ''} below can add about <b>${nf126P(sumW)} a month</b>${sumC >= 1000 ? ` and free up <b>${nf126P(sumC)}</b> in cash` : ''}.` : 'No big leaks right now.'}`;
-  return `<section class="nf127-hero">
-      <div class="l"><span class="k">This period in one line</span><h2>Out of every ₱100 you sold, you kept <em class="${keep != null && keep < 0 ? 'neg' : ''}">${keep == null ? '—' : nf126P(keep)}</em>.</h2>${nf126Coach(line)}</div>
+  const drag = C.B ? C.B.parts.slice().sort((a, b) => a[1] - b[1])[0] : null, keep = K.keep, kp = K.keepPrev, neg = keep != null && keep < 0;
+  const why = drag && drag[1] < 0 && kp != null && keep < kp ? {'Supplier costs': 'Supplier costs rose. Your prices stayed.', 'Your prices': 'Your selling prices slipped.', 'Mix of items': 'More of your sales were thin-margin items.', 'Sold more or less': 'You sold less.', 'New or stopped items': 'Some good items stopped selling.'}[drag[0]] : '';
+  const trend = keep == null || kp == null ? '' : Math.abs(keep - kp) < 0.5 ? `<span class="tr fl">Same as the ${K.days} days before</span>` : `<span class="tr ${keep >= kp ? 'up' : 'dn'}">${nf126Ic(keep >= kp ? NF126I.up : NF126I.down, 16)}${keep >= kp ? 'Up' : 'Down'} from ${nf126P(kp)}</span>`;
+  const pct = C.top.length ? Math.round(done / C.top.length * 100) : 0;
+  return `<section class="nf128-hero${neg ? ' neg' : ''}">
+      <div class="v"><span class="k">Out of every ₱100 you sold</span>
+        ${keep == null ? `<p class="big na">Add your item costs to see what you keep.</p>` : `<p class="big">you ${neg ? 'lost' : 'kept'}&nbsp;<b>${nf126P(Math.abs(keep))}</b></p>`}
+        ${trend || why ? `<p class="why">${trend}${why ? `<span>${why}</span>` : ''}</p>` : ''}
+        ${C.top.length ? `<div class="win"><span class="ring" style="--p:${pct}">${done}/${C.top.length}</span><div><b>${done === C.top.length ? 'All moves done. Nice work.' : `${C.top.length} move${C.top.length > 1 ? 's' : ''} can add <em>+${nf126P(sumW)}</em> a month`}</b><span>${done === C.top.length ? 'The coach keeps watching as new sales come in.' : `${sumC >= 1000 ? `and free up ${nf126P(sumC)} in cash. ` : ''}${done ? `${done} done so far.` : 'Start with move 1 below.'}`}</span></div></div>` : `<div class="win"><span class="ring" style="--p:100">${nf126Ic(NF126I.check, 22)}</span><div><b>No big leaks right now.</b><span>The coach checks again as new sales come in.</span></div></div>`}</div>
       ${keep == null ? '' : nf126HundredHtml(K)}</section>
-    ${C.top.length ? `<div class="nf127-prog"><div class="tx"><b>${done === C.top.length ? 'All done this month. Nice work.' : `${done} of ${C.top.length} moves done`}</b><span>${done === C.top.length ? 'The coach checks your numbers again as new sales come in.' : 'Tick each one off as you go. Next month, the coach shows what changed.'}</span></div><div class="dots">${C.top.map((x, i) => `<span class="${nf126St(x.key) === 'done' ? 'on' : ''}">${nf126St(x.key) === 'done' ? nf126Ic(NF126I.check, 18) : i + 1}</span>`).join('<i></i>')}</div></div>` : ''}
     ${nf126KpiHtml(C)}
     <section class="nf126-sec"><div class="nf127-sh"><h2>${C.top.length ? `Do these ${C.top.length} this month` : 'Your moves this month'}</h2><span>Biggest pesos for the least effort come first</span></div>
       ${C.top.length ? `<div class="nf127-moves">${C.top.map((x, i) => nf126MoveHtml(x, i + 1)).join('')}</div>` : '<div class="nf126-empty"><b>No big leaks this month.</b><span>Your prices, stock and collections look healthy. The coach checks again as new sales come in.</span></div>'}</section>
@@ -303,26 +312,26 @@ function nf126PlanHtml(C){
 }
 function nf127GapsHtml(C){ return C.gaps.length ? `<section class="nf126-sec"><div class="nf127-sh"><h2>Make next month sharper</h2><span>The coach is only as good as what you record</span></div><div class="nf127-gaps">${C.gaps.map(g => `<div class="g"><span class="ic">${nf126Ic('<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 22)}</span><p>${nf126E(g[0])}</p><button type="button" class="btn btn-primary" onclick="${g[2]}">${nf126E(g[1])}</button></div>`).join('')}</div></section>` : ''; }
 function nf126HundredHtml(K){
-  // the bar stays readable: every part keeps room for its label, the rest is proportional
+  // one continuous bar; every part keeps room for its amount, the rest is to scale
   const raw = {g: Math.max(0, K.goods || 0), r: Math.max(0, K.run || 0), k: Math.max(0, K.keep || 0)}, neg = (K.keep || 0) < 0;
-  const MIN = 17, parts = neg ? ['g', 'r'] : ['g', 'r', 'k']; const w = {}; let fixed = 0, flex = 0;
+  const MIN = 13, parts = neg ? ['g', 'r'] : ['g', 'r', 'k']; const w = {}; let fixed = 0, flex = 0;
   parts.forEach(p => { if(raw[p] < MIN){ w[p] = MIN; fixed += MIN; } else flex += raw[p]; });
-  parts.forEach(p => { if(w[p] == null) w[p] = raw[p] / flex * (100 - fixed); });
-  const seg = (p, cls, l, v) => `<span class="s ${cls}${w[p] < 26 ? ' nar' : ''}" style="flex:${w[p]}"><b>${nf126P(v)}</b><small>${l}</small></span>`;
-  return `<div class="nf127-hun" aria-label="Where every ₱100 of sales goes"><span class="k">Where every ₱100 went</span>
-    <div class="bar">${seg('g', 'g', 'Goods you sold', K.goods)}${seg('r', 'r', 'Running costs', K.run)}${neg ? '' : seg('k', 'k', 'You keep', K.keep)}</div>
-    <div class="lg"><span><i class="g"></i>What the goods cost you</span><span><i class="r"></i>Rent, wages, fuel, bills</span><span><i class="k"></i>${neg ? 'You lost money' : 'Yours to keep'}</span></div>
-    ${K.breakeven ? `<p class="be">${nf126Ic(K.sales >= K.breakeven ? NF126I.check : '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 18)}<span>To cover your running costs you need <b>${nf126P(K.breakeven)}</b> in sales every ${K.days} days. You made <b>${nf126P(K.sales)}</b>${K.sales >= K.breakeven ? `, so you're <b>${nf126Pc((K.sales / K.breakeven - 1) * 100, 0)} above</b> it.` : ', which is <b>below</b> it.'}</span></p>` : ''}</div>`;
+  parts.forEach(p => { if(w[p] == null) w[p] = flex ? raw[p] / flex * (100 - fixed) : MIN; });
+  const L = {g: ['Goods', 'What the goods cost you'], r: ['Running costs', 'Rent, wages, fuel, bills'], k: ['You keep', 'Your profit']};
+  return `<div class="nf128-hun" aria-label="Where every ₱100 of sales goes"><span class="k">Where every ₱100 went</span>
+    <div class="bar">${parts.map(p => `<span class="s ${p}" style="flex:${w[p]}"><b>${nf126P(K[{g: 'goods', r: 'run', k: 'keep'}[p]])}</b></span>`).join('')}</div>
+    <div class="lb">${parts.map(p => `<span style="flex:${w[p]}"><i class="${p}"></i><b>${L[p][0]}</b><small>${L[p][1]}</small></span>`).join('')}</div>
+    ${K.breakeven ? `<p class="be ${K.sales >= K.breakeven ? 'ok' : 'bad'}">${nf126Ic(K.sales >= K.breakeven ? NF126I.check : '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 18)}<span>${K.sales >= K.breakeven ? `<b>${nf126Pc((K.sales / K.breakeven - 1) * 100, 0)} above</b> the ${nf126P(K.breakeven)} you need to cover your costs.` : `<b>${nf126P(K.breakeven - K.sales)} short</b> of the ${nf126P(K.breakeven)} you need to cover your costs.`}</span></p>` : ''}</div>`;
 }
 function nf126KpiHtml(C){
   const K = C.K, tgt = Math.round(C.tgt * 100);
   const chip = (v, good, txt) => v == null ? '' : Math.abs(v) < 1 && !txt ? '<em class="fl">Same as before</em>' : `<em class="${(v >= 0) === good ? 'up' : 'dn'}">${nf126Ic(v >= 0 ? NF126I.up : NF126I.down, 15)}${txt || nf126Pc(Math.abs(v), 0)}</em>`;
-  const tile = (ic, cls, l, v, mean, ch) => `<div class="t ${cls}"><span class="ic">${nf126Ic(NF126I[ic], 22)}</span><span class="l">${l}</span><b>${v}</b>${ch || ''}<p>${mean}</p></div>`;
-  return `<section class="nf127-kpi">
-    ${tile('coach', 'a', 'Sales', nf126P(K.sales), K.salesPrev ? `Compared with ${nf126P(K.salesPrev)} before.` : 'Your first period with Nifti.', chip(K.salesChg, true))}
-    ${tile('tag', 'b', 'Gross margin', K.margin == null ? '—' : nf126Pc(K.margin * 100), K.margin == null ? 'Add item costs to see it.' : `You make ${nf126P(K.margin * 100)} on every ₱100 before costs. Your target is ${tgt}%.`, K.marginPrev != null && K.margin != null ? chip(K.margin - K.marginPrev, true, Math.abs(Math.round((K.margin - K.marginPrev) * 1000) / 10) + ' pts') : '')}
-    ${tile('cash', 'c', 'Profit after costs', K.profit == null ? '—' : nf126P(K.profit), K.cover < 0.98 && K.cover > 0 ? 'Estimated from the items that have a cost.' : 'What is left after goods, rent, wages and bills.', K.profitPrev != null && K.profit != null ? chip(K.profit - K.profitPrev, true, nf126P(Math.abs(K.profit - K.profitPrev))) : '')}
-    ${tile('calendar', 'd', 'Days to get paid', K.dso == null ? '—' : Math.round(K.dso) + ' days', K.owed ? `${nf126P(K.owed)} is with customers right now. Under 21 days is healthy.` : 'Nobody owes you right now.', '')}</section>`;
+  const tile = (ic, cls, l, v, ch, mean) => `<div class="t ${cls}"><div class="h"><span class="ic">${nf126Ic(NF126I[ic], 20)}</span><span class="l">${l}</span></div><div class="n"><b>${v}</b>${ch || ''}</div><p>${mean}</p></div>`;
+  return `<section class="nf128-kpi">
+    ${tile('coach', 'a', 'Sales', nf126P(K.sales), chip(K.salesChg, true), K.salesPrev ? `vs ${nf126P(K.salesPrev)} the ${K.days} days before` : 'Your first period with Nifti')}
+    ${tile('tag', 'b', 'Gross margin', K.margin == null ? '—' : nf126Pc(K.margin * 100), K.marginPrev != null && K.margin != null ? chip(K.margin - K.marginPrev, true, Math.abs(Math.round((K.margin - K.marginPrev) * 1000) / 10) + ' pts') : '', K.margin == null ? 'Add item costs to see it' : `Your target is ${tgt}%`)}
+    ${tile('cash', 'c', 'Profit after costs', K.profit == null ? '—' : nf126P(K.profit), K.profitPrev != null && K.profit != null ? chip(K.profit - K.profitPrev, true, nf126P(Math.abs(K.profit - K.profitPrev))) : '', K.cover < 0.98 && K.cover > 0 ? 'Estimated from items with a cost' : 'After goods, rent, wages and bills')}
+    ${tile('calendar', 'd', 'Days to get paid', K.dso == null ? '—' : Math.round(K.dso) + ' days', K.dso == null ? '' : `<em class="${K.dso <= 21 ? 'up' : 'dn'}">${K.dso <= 21 ? 'Healthy' : 'Slow'}</em>`, K.owed ? `${nf126P(K.owed)} with customers now` : 'Nobody owes you right now')}</section>`;
 }
 function nf126St(k){ const a = NF126.acts[k]; return a ? a.status : 'open'; }
 function nf127Steps(t){ return String(t || '').replace(/([.!?])\s+(?=[A-Z0-9₱"])/g, '$1\u0001').split('\u0001').filter(s => s.trim().length > 2); }
@@ -357,9 +366,17 @@ function nf126VizHtml(x){
 function nf127Ruler(r){
   const tgt = NF126.C ? NF126.C.tgt : 0.15, cost = Number(r.cost) || 0, now = Number(r.price) || 0, sug = Number(r.sug) || now, good = cost / (1 - tgt);
   const lo = Math.min(cost, now, sug) * 0.9, hi = Math.max(good, now, sug) * 1.08, pc = v => Math.max(0, Math.min(100, (v - lo) / (hi - lo) * 100));
-  return `<div class="nf127-ru"><div class="t"><b>${nf126E(r.name)}</b><span>${nf126P(now)} now → <strong>${nf126P(sug)}</strong></span></div>
-    <div class="track"><span class="z r" style="width:${pc(cost)}%"></span><span class="z a" style="left:${pc(cost)}%;width:${pc(good) - pc(cost)}%"></span><span class="z g" style="left:${pc(good)}%;right:0"></span>
-      <span class="mk c" style="left:${pc(cost)}%"><i></i><em>Cost ${nf126P(cost)}</em></span><span class="mk o" style="left:${pc(now)}%"><i></i><em>Now ${nf126P(now)}</em></span><span class="mk n" style="left:${pc(sug)}%"><i></i><em>New ${nf126P(sug)}</em></span></div>
+  const same = Math.abs(sug - now) < 0.5, close = !same && Math.abs(pc(sug) - pc(now)) < 22, a = pc(Math.min(now, sug)), b = pc(Math.max(now, sug));
+  const zone = v => v < cost ? 'r' : v < good ? 'a' : 'g';
+  const flag = (cls, l, v, at, al) => `<span class="fl ${cls} ${al || ''}" style="left:${at}%"><em>${l} <b>${nf126P(v)}</b></em><i></i></span>`;
+  const al = x => x < 14 ? 'al' : x > 86 ? 'ar' : '';
+  return `<div class="nf128-ru"><div class="t"><b>${nf126E(r.name)}</b><span>${same ? `Keep it at <strong>${nf126P(now)}</strong>` : `${nf126P(now)} now → <strong>${nf126P(sug)}</strong>`}</span></div>
+    <div class="area"><div class="flags">${same ? flag('n', 'Now', now, pc(now), al(pc(now))) : close ? `<span class="fl pair ${al((a + b) / 2)}" style="left:${(a + b) / 2}%"><em><span class="o">Now ${nf126P(now)}</span>${nf126Ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 14)}<span class="nw">New ${nf126P(sug)}</span></em><i></i></span>` : flag('o', 'Now', now, pc(now), al(pc(now))) + flag('n', 'New', sug, pc(sug), al(pc(sug)))}</div>
+      <div class="track"><span class="z r" style="width:${pc(cost)}%"></span><span class="z a" style="left:${pc(cost)}%;width:${pc(good) - pc(cost)}%"></span><span class="z g" style="left:${pc(good)}%;right:0"></span>
+        ${same ? '' : `<span class="mv ${sug >= now ? 'u' : 'd'}" style="left:${a}%;width:${Math.max(0.8, b - a)}%"></span>`}
+        <span class="pin o ${zone(now)}" style="left:${pc(now)}%"></span>${same ? '' : `<span class="pin n" style="left:${pc(sug)}%"></span>`}
+        <span class="tick" style="left:${pc(cost)}%"></span></div>
+      <div class="under"><span class="cost ${al(pc(cost))}" style="left:${pc(cost)}%">Cost ${nf126P(cost)}</span>${pc(good) - pc(cost) > 16 ? `<span class="gd ${al(pc(good))}" style="left:${pc(good)}%">${Math.round(tgt * 100)}% line ${nf126P(nf126R5(good))}</span>` : ''}</div></div>
     <div class="key"><span><i class="r"></i>Losing money</span><span><i class="a"></i>Thin, under ${Math.round(tgt * 100)}%</span><span><i class="g"></i>Healthy</span></div></div>`;
 }
 function nf126SinceHtml(C){
@@ -379,31 +396,59 @@ function nf126ProductsHtml(C){
   if(!C.PC.length) return `<div class="nf126-empty"><b>No sold items with a cost yet.</b><span>Add what your items cost you in Stock, and this tab shows which ones make your money.</span><button type="button" class="btn btn-primary" onclick="nf126Costs()">Add the costs</button></div>`;
   const cell = k => { const q = NF127Q[k], items = (k === 'sitter' ? C.Q.sitter.concat(C.Q.dead.map(d => ({name: d.name, dead: d}))) : C.Q[k].slice().sort((a, b) => b.gp - a.gp));
     return `<div class="qc q-${k}"><div class="qh"><span class="ic">${nf126Ic(NF126I[q[3]], 22)}</span><div><b>${q[0]}</b><span>${q[1]}</span></div><em>${items.length}</em></div><p class="do">${nf126Ic('<path d="m9 18 6-6-6-6"/>', 16)}${q[2]}</p>
-      <div class="its">${items.length ? items.slice(0, 5).map(p => `<button type="button" onclick="nf126Item(${nf126J(p.name)})"><span>${nf126E(p.name)}</span>${p.dead ? '<em class="nd">Not selling</em>' : `<em>${nf126Pc(p.mg * 100, 0)}</em>`}</button>`).join('') + (items.length > 5 ? `<small>+${items.length - 5} more in the list below</small>` : '') : '<small>None right now.</small>'}</div></div>`; };
+      <div class="its">${items.length ? items.slice(0, 5).map(p => `<button type="button" onclick="nf126Item(${nf126J(p.name)})"><span>${nf126E(p.name)}</span>${p.dead ? '<em class="nd">Not selling</em>' : `<em class="${p.mg < 0 ? 'neg' : ''}">${nf126Pc(p.mg * 100, 0)}</em>`}</button>`).join('') + (items.length > 5 ? `<small>+${items.length - 5} more in the list below</small>` : '') : '<small>None right now.</small>'}</div></div>`; };
+  const rows = C.PC.slice().sort((a, b) => b.gp - a.gp), pos = rows.reduce((a, p) => a + Math.max(0, p.gp), 0) || 1, mx = Math.max(...rows.map(x => Math.abs(x.gp)), 1);
   return `<section class="nf126-sec"><div class="nf127-sh"><h2>Your product mix</h2><span>Every item you sold, sorted into 4 groups. Tap one to act on it.</span></div>
-      ${nf126Coach(`Think of it like a team: <b>Stars</b> carry you, <b>crowd pullers</b> bring people in, <b>hidden earners</b> deserve more attention, and <b>slow and thin</b> items take up shelf space and cash.`)}
+      ${nf126Coach(`<b>Stars</b> carry you. <b>Crowd pullers</b> bring people in. <b>Hidden earners</b> deserve more attention. <b>Slow and thin</b> items take shelf space and cash.`)}
       <div class="nf127-mx"><span class="cx"></span><span class="ch">Sells a lot</span><span class="ch">Sells a little</span>
         <span class="rh">Earns well</span>${cell('star')}${cell('earner')}
         <span class="rh">Earns little</span>${cell('puller')}${cell('sitter')}</div>
       <p class="nf127-fine">"Earns well" means above your shop's average margin of ${nf126Pc(C.Q.avgM * 100, 0)}. "Sells a lot" means a bigger-than-usual share of your sales.</p></section>
     ${C.B ? nf126BridgeHtml(C) : ''}
-    <section class="nf126-sec"><div class="nf127-sh"><h2>Every item, ranked by profit</h2><span>Tap any item to see its numbers or change its price</span></div><div class="nf127-list">
-      ${C.PC.slice().sort((a, b) => b.gp - a.gp).map((p, i) => { const d = p.qp > 0 ? (p.qty - p.qp) / p.qp * 100 : null, mx = Math.max(...C.PC.map(x => Math.abs(x.gp)), 1);
-        return `<button type="button" class="it q-${p.q}" onclick="nf126Item(${nf126J(p.name)})"><span class="rk">${i + 1}</span><span class="nm"><b>${nf126E(p.name)}</b><small>${p.qty.toLocaleString('en-US')} sold · ${nf126P(p.rev)} sales${d == null ? '' : ` · <i class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}% vs before</i>`}</small></span>
-          <span class="bar"><i class="${p.gp < 0 ? 'neg' : ''}" style="width:${Math.max(4, Math.abs(p.gp) / mx * 100)}%"></i></span><span class="mg ${p.mg < 0 ? 'neg' : p.mg < C.tgt ? 'lo' : 'ok'}">${nf126Pc(p.mg * 100, 0)}</span><span class="gp ${p.gp < 0 ? 'neg' : ''}">${nf126P(p.gp)}</span>${nf126Ic('<path d="m9 18 6-6-6-6"/>', 20)}</button>`; }).join('')}
-      ${C.Q.dead.map(x => `<button type="button" class="it q-sitter" onclick="nf126Item(${nf126J(x.name)})"><span class="rk">–</span><span class="nm"><b>${nf126E(x.name)}</b><small>Nothing sold in ${C.K.days} days · ${x.onHand} on the shelf</small></span><span class="bar"></span><span class="mg neg">Not selling</span><span class="gp">${nf126P(x.value)} stuck</span>${nf126Ic('<path d="m9 18 6-6-6-6"/>', 20)}</button>`).join('')}
+    <section class="nf126-sec"><div class="nf127-sh"><h2>Every item, ranked by profit</h2><span>Tap any item to see its numbers or change its price</span></div>
+      <div class="nf128-list"><div class="lh"><span>#</span><span>Item</span><span>Share of your profit</span><span>Margin</span><span>Profit</span><span></span></div>
+      ${rows.map((p, i) => { const d = p.qp > 0 ? (p.qty - p.qp) / p.qp * 100 : null, sh = p.gp > 0 ? p.gp / pos * 100 : 0, ng = p.gp < 0;
+        return `<button type="button" class="it ${ng ? 'neg' : ''}" onclick="nf126Item(${nf126J(p.name)})"><span class="rk">${i + 1}</span><span class="nm"><b>${nf126E(p.name)}</b><small>${p.qty.toLocaleString('en-US')} sold · ${nf126P(p.rev)}${d == null ? '' : ` · <i class="${d >= 0 ? 'up' : 'dn'}">${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}%</i>`}</small></span>
+          <span class="sh"><span class="bar"><i class="${ng ? 'neg' : ''}" style="width:${ng ? Math.max(3, Math.abs(p.gp) / mx * 100) : Math.max(3, p.gp / mx * 100)}%"></i></span><small>${ng ? 'Losing' : nf126Pc(sh, sh < 1 ? 1 : 0)}</small></span>
+          <span class="mg ${p.mg < 0 ? 'neg' : 'ok'}">${nf126Pc(p.mg * 100, 0)}</span><span class="gp ${ng ? 'neg' : ''}">${ng ? '−' : ''}${nf126P(Math.abs(p.gp))}</span>${nf126Ic('<path d="m9 18 6-6-6-6"/>', 20)}</button>`; }).join('')}
+      ${C.Q.dead.map(x => `<button type="button" class="it neg" onclick="nf126Item(${nf126J(x.name)})"><span class="rk">–</span><span class="nm"><b>${nf126E(x.name)}</b><small>Nothing sold in ${C.K.days} days · ${x.onHand} on the shelf</small></span><span class="sh"><span class="bar"></span><small>Not selling</small></span><span class="mg neg">0%</span><span class="gp neg">${nf126P(x.value)} stuck</span>${nf126Ic('<path d="m9 18 6-6-6-6"/>', 20)}</button>`).join('')}
     </div></section>`;
 }
+const NF128BR = {
+  'Supplier costs': ['cash', ['Suppliers charged you more', 'Suppliers charged you less'], 'cost'],
+  'Your prices': ['tag', ['You sold for less than before', 'You raised your prices'], 'price'],
+  'Mix of items': ['box', ['More of your sales were thin-margin items', 'More of your sales were high-margin items'], 'mix'],
+  'Sold more or less': ['coach', ['You sold fewer pieces', 'You sold more pieces'], 'vol'],
+  'New or stopped items': ['bolt', ['Items that stopped or started selling', 'New items added profit'], 'other']};
 function nf126BridgeHtml(C){
-  const B = C.B, mx = Math.max(...B.parts.map(p => Math.abs(p[1])), 1), big = B.parts.slice().sort((a, b) => Math.abs(b[1]) - Math.abs(a[1]))[0];
-  const say = {'Sold more or less': 'How much you sold', 'Mix of items': 'Which items you sold', 'Your prices': 'Your selling prices', 'Supplier costs': 'What suppliers charged you', 'New or stopped items': 'New or stopped items'};
-  const hint = {'Sold more or less': 'More pieces sold adds profit, fewer takes it away.', 'Mix of items': 'Selling more low-margin items pulls profit down.', 'Your prices': 'Discounts or price changes at the counter.', 'Supplier costs': 'Cost increases you did not pass on.', 'New or stopped items': 'Items that started or stopped selling.'};
-  return `<section class="nf126-sec"><div class="nf127-sh"><h2>Why your profit changed</h2><span>Profit on goods, the ${C.K.days} days before → now</span></div>
-    <div class="nf127-br"><div class="end"><span>Before</span><b>${nf126P(B.GP0)}</b></div>
-      ${B.parts.map(p => `<div class="r ${p[1] >= 0 ? 'up' : 'dn'}"><div class="l"><b>${nf126E(say[p[0]] || p[0])}</b><small>${nf126E(hint[p[0]] || '')}</small></div><div class="track"><span class="mid"></span><i style="width:${Math.abs(p[1]) / mx * 50}%"></i></div><em>${p[1] >= 0 ? '+' : '−'}${nf126P(Math.abs(p[1]))}</em></div>`).join('')}
-      <div class="end now"><span>Now</span><b>${nf126P(B.GP1)}</b><em class="${B.GP1 >= B.GP0 ? 'up' : 'dn'}">${B.GP1 >= B.GP0 ? '+' : '−'}${nf126P(Math.abs(B.GP1 - B.GP0))}</em></div></div>
-    ${big ? nf126Coach(nf126BridgeRead(big, C), big[1] < 0 ? 'warn' : '') : ''}</section>`;
+  const B = C.B, mx = Math.max(...B.parts.map(p => Math.abs(p[1])), 1), chg = B.GP1 - B.GP0;
+  const order = B.parts.map((p, i) => [p, i]).sort((a, b) => a[0][1] - b[0][1]);
+  if(NF126.brOpen == null){ const first = order[0]; NF126.brOpen = first && first[0][1] < 0 ? first[1] : -1; }
+  return `<section class="nf126-sec" id="nf128Br"><div class="nf127-sh"><h2>Why your profit changed</h2><span>Tap a reason to see the items behind it, and fix them</span></div>
+    <div class="nf128-br">
+      <div class="sum"><div><span>Profit on goods, ${C.K.days} days before</span><b>${nf126P(B.GP0)}</b></div><span class="ar">${nf126Ic('<path d="M5 12h14M13 6l6 6-6 6"/>', 26)}</span><div><span>Now</span><b>${nf126P(B.GP1)}</b></div><em class="${chg >= 0 ? 'up' : 'dn'}">${chg >= 0 ? '+' : '−'}${nf126P(Math.abs(chg))}</em></div>
+      ${order.map(([p, i]) => nf128BrRow(C, p, i, mx)).join('')}
+    </div></section>`;
 }
+function nf128BrRow(C, p, i, mx){
+  const d = NF128BR[p[0]] || ['bolt', [p[0], p[0]], 'other'], v = p[1], up = v >= 0, open = NF126.brOpen === i;
+  const its = ((C.B.items || {})[d[2]] || []).filter(x => up ? x.v > 0.5 : x.v < -0.5).sort((a, b) => up ? b.v - a.v : a.v - b.v);
+  const det = x => d[2] === 'cost' ? `Cost ${nf126P(x.a)} → ${nf126P(x.b)}. Price ${Math.abs(x.price - x.pp) < 1 ? `stayed at ${nf126P(x.price)}` : `${nf126P(x.pp)} → ${nf126P(x.price)}`}.`
+    : d[2] === 'price' ? `Average price ${nf126P(x.a)} → ${nf126P(x.b)}.`
+    : d[2] === 'vol' ? `Sold ${Math.round(x.a).toLocaleString('en-US')} → ${Math.round(x.b).toLocaleString('en-US')} pieces.`
+    : d[2] === 'mix' ? `Earns ${nf126Pc(x.mg * 100, 0)}. Now ${nf126Pc(x.s1 * 100, 0)} of your sales, was ${nf126Pc(x.s0 * 100, 0)}.`
+    : x.st === 'new' ? 'New this period.' : x.st === 'stopped' ? 'Stopped selling.' : 'Cost or sales missing before.';
+  const fixP = d[2] === 'cost' && !up;
+  const tip = {cost: up ? 'Keep your prices where they are. This is extra profit.' : 'Move your selling price the same week your cost moves.', price: up ? 'Your price changes stuck. Keep them.' : 'Usually discounts at the counter. Hold one price per item.', mix: up ? 'Keep these in stock and in sight.' : 'Put your high-margin items beside these, where people see them.', vol: up ? 'Make sure utang did not grow faster than sales.' : 'Check for stock-outs and buyers who stopped ordering.', other: 'Check items that stopped selling: stock-out or a buyer you lost?'}[d[2]];
+  return `<div class="r ${up ? 'up' : 'dn'}${open ? ' open' : ''}">
+    <button type="button" class="hd" aria-expanded="${open}" onclick="nf128Br(${i})"><span class="ic">${nf126Ic(NF126I[d[0]], 22)}</span>
+      <span class="l"><b>${nf126E(d[1][up ? 1 : 0])}</b><small>${its.length ? `${its.length} item${its.length > 1 ? 's' : ''} · ${tip}` : tip}</small></span>
+      <span class="track"><span class="mid"></span><i style="width:${Math.max(2, Math.abs(v) / mx * 50)}%"></i></span>
+      <em>${up ? '+' : '−'}${nf126P(Math.abs(v))}</em><span class="cv">${nf126Ic(open ? NF126I.up : NF126I.down, 20)}</span></button>
+    ${open ? `<div class="bd">${its.length ? `<div class="its">${its.slice(0, 6).map(x => `<div class="it"><div class="nm"><b>${nf126E(x.name)}</b><small>${det(x)}</small></div><em>${x.v >= 0 ? '+' : '−'}${nf126P(Math.abs(x.v))}</em>${fixP && C.P.some(q => q.name === x.name && q.cost != null) ? `<button type="button" class="nf127-btn p" onclick="nf126PriceOpen('item', ${nf126J(x.name)})">Fix price</button>` : `<button type="button" class="nf127-btn s" onclick="nf126Item(${nf126J(x.name)})">Open</button>`}</div>`).join('')}</div>${its.length > 6 ? `<p class="more">+${its.length - 6} smaller ones</p>` : ''}
+      ${fixP && its.length > 1 ? `<div class="ac"><button type="button" class="nf127-btn p" onclick="nf126PriceOpen('items', ${nf126J(its.slice(0, 6).map(x => x.name).join('\u0001'))})">Fix all ${Math.min(6, its.length)} prices at once</button></div>` : ''}` : '<p class="more">No single item stands out. It is spread across many small ones.</p>'}</div>` : ''}</div>`;
+}
+function nf128Br(i){ NF126.brOpen = NF126.brOpen === i ? -1 : i; const s = document.getElementById('nf128Br'); if(s && NF126.C){ const y = window.scrollY; s.outerHTML = nf126BridgeHtml(NF126.C); window.scrollTo(0, y); } }
 function nf126BridgeRead(big, C){
   const v = big[1], a = nf126P(Math.abs(v));
   if(big[0] === 'Mix of items') return v < 0 ? `The biggest change is <b>which items you sold</b>: more of your sales came from low-margin items, which cost you ${a}. Steering customers toward your hidden earners wins this back without raising a single price.` : `Your mix improved by ${a}: more of your sales came from items that earn well. Keep those in stock and in sight.`;
@@ -518,7 +563,8 @@ function nf126CopyFallback(t, done){ const a = document.createElement('textarea'
 const NF126PP = {rows: [], key: null, tell: false};
 function nf126PriceOpen(key, name){
   const C = NF126.C; if(!C) return; let rows = [];
-  if(key === 'item'){ const p = C.P.find(x => x.name === name); if(!p) return; const sug = p.mg != null && p.mg < C.tgt ? nf126R5(p.cost / (1 - C.tgt)) : nf126R5(p.price * 1.02); rows = [{name: p.name, cost: p.cost, price: p.price, qty: p.qty, sug}]; }
+  if(key === 'items'){ rows = String(name || '').split('\u0001').map(n => C.P.find(x => x.name === n)).filter(p => p && p.cost != null).map(p => ({name: p.name, cost: p.cost, price: p.price, qty: p.qty, sug: p.mg != null && p.mg < C.tgt ? nf126R5(p.cost / (1 - C.tgt)) : nf126R5(p.price * 1.02)})); }
+  else if(key === 'item'){ const p = C.P.find(x => x.name === name); if(!p) return; const sug = p.mg != null && p.mg < C.tgt ? nf126R5(p.cost / (1 - C.tgt)) : nf126R5(p.price * 1.02); rows = [{name: p.name, cost: p.cost, price: p.price, qty: p.qty, sug}]; }
   else if(key === 'slow'){ rows = C.Q.dead.filter(d => d.p || d.onHand).slice(0, 4).map(d => { const inv = (typeof inventoryData !== 'undefined' ? inventoryData : []).find(i => i.name === d.name) || {}; const cost = d.p ? d.p.cost : (Number(inv.unitCost) || (d.onHand ? d.value / d.onHand : 0)); const price = d.p ? d.p.price : (Number(inv.sellPrice) || cost * 1.15); return {name: d.name, cost, price, qty: 0, sug: nf126R5(cost * 1.03)}; }); }
   else { const x = C.M.find(m => m.key === key); rows = x && x.prices ? x.prices.map(r => Object.assign({}, r)) : []; }
   if(!rows.length) return;
@@ -743,3 +789,7 @@ function nf126LadderCard(){
     if(pro) pro.f = pro.f.filter(t => !/check-up/i.test(t)); if(bus) bus.f = bus.f.filter(t => !/credit limits and a who-pays-late/i.test(t)); }catch(e){}
   try{ if(typeof PRO_FEATURE_LABELS === 'object') Object.assign(PRO_FEATURE_LABELS, {profit_checkup: 'The profit coach', cash_alerts: 'Cash short pattern alerts', margin_alerts: 'Margin alerts', chase_ladder: 'Who to chase today', weekly_owner: 'The weekly owner summary'}); }catch(e){}
 })();
+
+/* R128: keep the price ruler's flags inside their card, however close or wide the prices are */
+function nf128Clamp(root){ (root || document).querySelectorAll('.nf128-ru .area').forEach(a => { const ar = a.getBoundingClientRect(); a.querySelectorAll('.fl em, .under span').forEach(e => { e.style.translate = ''; const r = e.getBoundingClientRect(); if(!r.width) return; let dx = 0; if(r.right > ar.right) dx = ar.right - r.right; if(r.left + dx < ar.left) dx = ar.left - r.left; if(dx) e.style.translate = Math.round(dx) + 'px 0'; }); }); }
+try{ const nf128Mo = new MutationObserver(ms => { if(ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1 && (n.matches && n.matches('.nf128-ru, .share-modal-backdrop, #nf126Tab *') || (n.querySelector && n.querySelector('.nf128-ru')))))) requestAnimationFrame(() => nf128Clamp()); }); nf128Mo.observe(document.body, {childList: true, subtree: true}); window.addEventListener('resize', () => nf128Clamp()); }catch(e){}

@@ -22,12 +22,12 @@ P("  const tabs = `<div class=\"lens-tabs lg-tabs\" role=\"tablist\">${LG_TABS.m
   "  const tabs = typeof nf76LgTabsHtml === 'function' ? nf76LgTabsHtml() : `<div class=\"lens-tabs lg-tabs\" role=\"tablist\">${LG_TABS.map(([k, l]) => `<button role=\"tab\" class=\"${LGV.tab === k ? 'on' : ''}\" onclick=\"LGV.tab='${k}'; renderLedgerPage()\">${l}</button>`).join('')}</div>`;")
 # --- No brown anywhere: brown text becomes black, brown fills become yellow (with black text), brown accents get a clean colour ---
 import re as _re
-P('<i style="background:#B45309">MK</i>', '<i style="background:#EAB308;color:#0B0F14">MK</i>', S['text'].count('<i style="background:#B45309">MK</i>') or 1)
-P('.nf45-av.t-y{background:#B45309;}', '.nf45-av.t-y{background:#EAB308;color:#0B0F14 !important;}')
-P("email: {l: 'Email', c: '#B45309'", "email: {l: 'Email', c: '#0E7490'")
-P("expenses: {t: 'Expenses', c: '#B45309'", "expenses: {t: 'Expenses', c: '#7C3AED'")
-P("t: 'Notebook reader', c: '#92400E'", "t: 'Notebook reader', c: '#475467'")
-P("'#1F6B45', '#2563EB', '#B7791F'", "'#1F6B45', '#2563EB', '#EAB308'")
+P('<i style="background:#EAB308">MK</i>', '<i style="background:#EAB308;color:#0B0F14">MK</i>', S['text'].count('<i style="background:#EAB308">MK</i>') or 1)
+P('.nf45-av.t-y{background:#EAB308;}', '.nf45-av.t-y{background:#EAB308;color:#0B0F14 !important;}')
+P("email: {l: 'Email', c: '#EAB308'", "email: {l: 'Email', c: '#0E7490'")
+P("expenses: {t: 'Expenses', c: '#EAB308'", "expenses: {t: 'Expenses', c: '#7C3AED'")
+P("t: 'Notebook reader', c: '#EAB308'", "t: 'Notebook reader', c: '#475467'")
+P("'#1F6B45', '#2563EB', '#EAB308'", "'#1F6B45', '#2563EB', '#EAB308'")
 S['text'] = _re.sub(r'#(92400E|B45309|78350F|854D0E|A16207|713F12|93370D|7A2E0E|B54708|7A4D00|8A6100|6B4500|8A5A00|3A2C00|9A3412|7C2D12|C2410C|7A5200|B7791F|5C3D00)\b', '#0B0F14', S['text'], flags=_re.I)
 # every other brown shade (any hex that is a dark orange-brown): borders/shadows/fills go yellow, everything else goes black
 P('.app-toast-warn .app-toast-icon{background:var(--warn);color:#fff;}', '.app-toast-warn .app-toast-icon{background:#FACC15;color:#0B0F14;}')

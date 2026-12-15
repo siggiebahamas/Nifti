@@ -39,7 +39,7 @@ function tiles(list){ // 2 x 2 number tiles
 function hundred(K){ // where every ₱100 went: a bar that always leaves room for each label
   const raw = {g: Math.max(0, K.goods || 0), r: Math.max(0, K.run || 0), k: Math.max(0, K.keep || 0)}, parts = (K.keep || 0) < 0 ? ['g', 'r'] : ['g', 'r', 'k'], MIN = 16, w = {}; let fixed = 0, flex = 0;
   parts.forEach(p => { if(raw[p] < MIN){ w[p] = MIN; fixed += MIN; } else flex += raw[p]; }); parts.forEach(p => { if(w[p] == null) w[p] = raw[p] / flex * (100 - fixed); });
-  const col = {g: ['#E2E8F0', C.ink, 'Goods'], r: ['#FDE68A', '#713F12', 'Costs'], k: [C.green2, '#FFFFFF', 'You keep']}, val = {g: K.goods, r: K.run, k: K.keep};
+  const col = {g: ['#E2E8F0', C.ink, 'Goods'], r: ['#FDE68A', C.ink, 'Costs'], k: [C.green2, '#FFFFFF', 'You keep']}, val = {g: K.goods, r: K.run, k: K.keep};
   return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate;border-spacing:3px 0"><tr>${parts.map(p => `<td width="${Math.round(w[p])}%" align="center" style="background:${col[p][0]};color:${col[p][1]};border-radius:10px;padding:12px 4px;font-family:${SANS}"><div style="font-size:19px;font-weight:700">${peso(val[p])}</div><div style="font-size:11.5px;font-weight:700">${col[p][2]}</div></td>`).join('')}</tr></table>`; }
 
 /* 1. Monthly profit coach */

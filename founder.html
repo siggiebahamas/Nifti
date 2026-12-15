@@ -251,7 +251,7 @@ function setups(){
   $('main').innerHTML = `<h1>Setups</h1><p class="sub">Pro and Business shops can send you their item list or utang list. You load it into their shop here, without logging in as them, then tell them it's done.</p>
     <div class="card" style="padding:4px 8px">${jobs.length ? `<table><thead><tr><th>Shop</th><th>Plan</th><th>Status</th><th class="hide-m">Sent</th><th class="hide-m">Added so far</th></tr></thead><tbody>
       ${jobs.map(x => `<tr class="click" onclick="SU.open='${x.business_id}'; SU.rows=[]; SU.msg=''; setups()"><td><b>${esc(x.business_name)}</b><br><span style="font-size:13.5px;color:var(--ink2)">${esc(x.requested_by || '')}</span></td><td>${planTag(x.plan)}</td>
-        <td>${x.status === 'done' ? '<span class="tag pro">Done</span>' : x.status === 'working' ? '<span class="tag" style="background:#FEF9C3;color:#713F12">In progress</span>' : '<span class="tag bad">Waiting</span>'}</td><td class="hide-m">${ago(x.created_at)}</td><td class="hide-m">${x.items_added} items · ${x.customers_added} customers</td></tr>`).join('')}</tbody></table>`
+        <td>${x.status === 'done' ? '<span class="tag pro">Done</span>' : x.status === 'working' ? '<span class="tag" style="background:#FEF9C3;color:#0B0F14">In progress</span>' : '<span class="tag bad">Waiting</span>'}</td><td class="hide-m">${ago(x.created_at)}</td><td class="hide-m">${x.items_added} items · ${x.customers_added} customers</td></tr>`).join('')}</tbody></table>`
       : '<p class="empty" style="padding:12px">No setup requests yet. When a Pro or Business shop sends its file, it shows here and you get an alert.</p>'}</div>`;
 }
 function setupOne(j){

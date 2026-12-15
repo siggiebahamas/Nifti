@@ -48,7 +48,7 @@ body{font:16px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);bac
 .lines .r{display:grid;grid-template-columns:38px minmax(0,1fr) 34px 64px;gap:6px;padding:7px 10px;border-top:1px solid #F2F4F7;align-items:center}
 .lines .r:first-child{border-top:0;font-size:11.5px;font-weight:800;letter-spacing:.05em;color:var(--mut);background:#F9FAFB}
 .c-date{color:#3E5872}.c-who{color:#1D4ED8;font-weight:700}.c-qty{color:#475467;text-align:right}.c-amt{color:#146C3C;font-weight:800;text-align:right}
-.lines .r.chk{background:#FEF9C3}.lines .r.chk .c-who::after{content:' ?';color:#854D0E}
+.lines .r.chk{background:#FEF9C3}.lines .r.chk .c-who::after{content:' ?';color:#0B0F14}
 .hand{font-family:Caveat,cursive;font-size:21px;line-height:1.1;color:#1E3A8A}
 .paper{border-radius:12px;background:#FFFDF5;border:1px solid #E7E1C8;padding:10px 12px;background-image:repeating-linear-gradient(transparent 0 25px,#D7E3F4 25px 26px);display:grid;gap:0}
 .done{display:grid;gap:12px;justify-items:center;text-align:center;padding-top:20px}
@@ -117,7 +117,7 @@ document.getElementById('pa').innerHTML =
     <div class="cam"><span class="ci">${svg('cam')}</span><button class="btn p">Take a photo of the page</button><button class="btn sm">Choose a photo instead</button><div class="chips"><span>Sales</span><span>Utang</span><span>What I owe</span><span>Stock count</span><span>Expenses</span></div></div>
     <b style="font-size:15px">Pages you already read</b><div class="rec-list"><div><span><b>Sales · Aug 11</b><small>8 lines</small></span><span class="ok">✓ In Counter</span></div><div><span><b>Utang · Jul</b><small>6 customers</small></span><span class="ok">✓ In Getting paid</span></div></div></div>`, 'AI tools') +
   ph('2 · Check', '<span class="back">←</span><b>Your page</b>', `<div class="bd"><div class="found"><span>LOOKS LIKE YOUR SALES</span><b>5 sales · ₱9,350</b><a>Not sales? Change it</a></div>
-    ${lines(2)}<p><b style="color:#854D0E">1 line is yellow:</b> Nifti isn't sure about "wld rod". Tap it to fix, or add it as is.</p><button class="btn p">Add 5 sales</button><button class="btn sm">Fix the yellow line first</button></div>`) +
+    ${lines(2)}<p><b style="color:#0B0F14">1 line is yellow:</b> Nifti isn't sure about "wld rod". Tap it to fix, or add it as is.</p><button class="btn p">Add 5 sales</button><button class="btn sm">Fix the yellow line first</button></div>`) +
   ph('3 · Done, and it takes you there', '<b>Notebook reader</b>', `<div class="bd"><div class="done"><span class="ok">✓</span><h4>5 sales added to Counter</h4><p>Aug 12 now shows ₱9,350. The photo is kept with the sales, and you can undo this for 30 days.</p>
     <span class="go">Opening Counter in 3…</span><button class="btn p">Go to Counter now</button><button class="btn sm">Read another page</button></div></div>`);
 document.getElementById('pb').innerHTML =

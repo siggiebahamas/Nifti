@@ -61,7 +61,7 @@ tr:last-child td{border-bottom:0}
 .who{display:flex;align-items:center;gap:10px;font-weight:700}
 .kind{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:800;border-radius:999px;padding:3px 10px}
 .kind svg{width:15px;height:15px}
-.k-cash{background:#E3F5EA;color:#14532D}.k-order{background:#EAF1FF;color:#1E3A8A}.k-stock{background:#FFF5C2;color:#713F12}.k-money{background:#FDECEC;color:#9F1D14}.k-job{background:#F2F4F7;color:#344054}
+.k-cash{background:#E3F5EA;color:#14532D}.k-order{background:#EAF1FF;color:#1E3A8A}.k-stock{background:#FFF5C2;color:#0B0F14}.k-money{background:#FDECEC;color:#9F1D14}.k-job{background:#F2F4F7;color:#344054}
 .day{font-size:13.5px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#344054;padding:14px 16px 6px}
 .li{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;border-top:1px solid #F2F4F7}
 .li .ki{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
@@ -143,7 +143,7 @@ const ICON = {
   up: '<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>', in: '<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 21h16"/>', out: '<path d="M12 21V9M7 14l5-5 5 5"/><path d="M4 3h16"/>', flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>', thumb: '<path d="M7 11v10H3V11zM7 11l4-8a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.3 7A2 2 0 0 1 17.7 21H7"/>',
   pct: '<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>', truck: '<path d="M1 6h13v10H1z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="5.5" cy="17.5" r="2"/><circle cx="17.5" cy="17.5" r="2"/>', clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/>',
 };
-const TONE = {red: ['#FDECEC', '#B42318'], yel: ['#FEF7C3', '#A16207'], grn: ['#E3F5EA', '#15803D'], blu: ['#E1EDFA', '#1A4F8C'], gray: ['#EEF0F3', '#344054']};
+const TONE = {red: ['#FDECEC', '#B42318'], yel: ['#FEF7C3', '#EAB308'], grn: ['#E3F5EA', '#15803D'], blu: ['#E1EDFA', '#1A4F8C'], gray: ['#EEF0F3', '#344054']};
 const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
 // [tone, icon, today's title, today's value, today's line, clearer title, clearer line, red line?]
 const PAGES = [
@@ -176,7 +176,7 @@ paint();
 
 /* ---------- team activity ---------- */
 const PPL = {Ana: ['AR', '#0F766E'], Mark: ['MS', '#334155'], Dela: ['DC', '#1D4ED8']};
-const KIND = {cash: ['Cash', 'cash', 'k-cash', '#15803D', '#E3F5EA'], order: ['Orders', 'truck', 'k-order', '#1E3A8A', '#EAF1FF'], stock: ['Stock', 'box', 'k-stock', '#713F12', '#FFF5C2'], money: ['Money', 'wallet', 'k-money', '#9F1D14', '#FDECEC'], job: ['Jobs', 'check', 'k-job', '#344054', '#F2F4F7']};
+const KIND = {cash: ['Cash', 'cash', 'k-cash', '#15803D', '#E3F5EA'], order: ['Orders', 'truck', 'k-order', '#1E3A8A', '#EAF1FF'], stock: ['Stock', 'box', 'k-stock', '#EAB308', '#FFF5C2'], money: ['Money', 'wallet', 'k-money', '#9F1D14', '#FDECEC'], job: ['Jobs', 'check', 'k-job', '#344054', '#F2F4F7']};
 const ACT = [
   {who: 'Dela', full: 'Dela Cruz (You)', what: 'approved a ₱1,200 fuel expense', kind: 'money', day: 'Today', time: '9:40 AM'},
   {who: 'Mark', full: 'Mark Santos', what: 'marked Order 0798 as received', kind: 'order', day: 'Today', time: '9:10 AM'},

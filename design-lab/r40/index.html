@@ -252,7 +252,7 @@ document.getElementById('plusRows').innerHTML = PAGES.map(pg => `<div class="prp
 
 /* ---------- 25 people ---------- */
 const NAMES = ['Ana Reyes', 'Mark Santos', 'Dela Cruz (You)', 'Rico Bautista', 'Liza Mendoza', 'Jun Villanueva', 'Grace Tan', 'Paolo Garcia', 'Mae Ramos', 'Carlo Aquino', 'Joy Navarro', 'Ben Torres', 'Rose Castillo', 'Arnel Cruz', 'Dina Flores', 'Noel Rivera', 'Cathy Lim', 'Edwin Ong', 'Faye Domingo', 'Gil Mercado', 'Hazel Pascual', 'Ivan Sison', 'Jenny Salazar', 'Kiko Lopez', 'Lorna Dizon'];
-const COLORS = ['#2563EB', '#334155', '#0F766E', '#7C3AED', '#B45309', '#15803D', '#BE123C', '#0369A1', '#4D7C0F', '#9333EA', '#C2410C', '#1D4ED8'];
+const COLORS = ['#2563EB', '#334155', '#0F766E', '#7C3AED', '#EAB308', '#15803D', '#BE123C', '#0369A1', '#4D7C0F', '#9333EA', '#EAB308', '#1D4ED8'];
 const PEOPLE = NAMES.map((n, i) => ({n, ini: n.replace(/\(.*\)/, '').trim().split(' ').map(x => x[0]).join('').slice(0, 2), bg: COLORS[i % COLORS.length], todo: (i * 7) % 4, doing: (i * 3) % 3, done: (i * 5) % 4, late: [0, 3, 7, 12].includes(i) ? 1 : 0}))
   .sort((a, b) => (b.late - a.late) || ((b.todo + b.doing) - (a.todo + a.doing)) || a.n.localeCompare(b.n));
 const avatar = p => `<span class="av" style="background:${p.bg}">${p.ini}</span>`;
