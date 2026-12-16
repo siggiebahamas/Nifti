@@ -4,7 +4,7 @@ function nf94DemoCat(n){ const s = String(n).toLowerCase(); return /cat|kitten|l
 (function(){ const base = nf89St; nf89St = function(){ const st = base.apply(this, arguments);
   if(typeof nf90Demo === 'function' && nf90Demo() && !window._nf94StoreSeeded){ window._nf94StoreSeeded = 1;
     const cats = {}; try{ (nf22Items() || []).forEach(i => { cats[i.name] = nf94DemoCat(i.name); }); }catch(e){}
-    Object.assign(st, {cats: Object.assign(cats, st.cats || {}), cutoff: st.cutoff || '14:00', pickup: st.pickup != null ? st.pickup : true, pickup_where: st.pickup_where || 'Front counter, Dela Cruz Pet Supplies', delivery_fee: st.delivery_fee != null ? st.delivery_fee : 80, confirm_msg: st.confirm_msg || NF94_CONFIRM});
+    Object.assign(st, {cats: Object.assign(cats, st.cats || {}), cutoff: st.cutoff || '14:00', pickup: st.pickup != null ? st.pickup : true, pickup_where: st.pickup_where || '1180 Aurora Blvd, Cubao, Quezon City', delivery_fee: st.delivery_fee != null ? st.delivery_fee : 80, confirm_msg: st.confirm_msg || NF94_CONFIRM});
     window._demoStore = Object.assign({}, window._demoStore || {}, st); }
   return Object.assign({cats: {}, sold_out: []}, st); }; window.nf89St = nf89St; })();
 function nf94Hm(t){ const m = String(t || '').match(/^(\d\d):(\d\d)$/); if(!m) return ''; const h = +m[1]; return (h % 12 || 12) + (m[2] !== '00' ? ':' + m[2] : '') + (h < 12 ? ' AM' : ' PM'); }

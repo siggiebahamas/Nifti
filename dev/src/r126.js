@@ -379,8 +379,11 @@ function nf126HundredHtml(K){
   parts.forEach(p => { if(raw[p] < MIN){ w[p] = MIN; fixed += MIN; } else flex += raw[p]; });
   parts.forEach(p => { if(w[p] == null) w[p] = flex ? raw[p] / flex * (100 - fixed) : MIN; });
   const L = {g: ['Cost of goods'], r: ['Operating expenses'], k: ['Profit']};
+  // whole pesos that add up to exactly ₱100 (largest remainder), the same rounding the emailed reports use
+  const SH = {}; { const v = parts.map(p => Math.max(0, {g: K.goods, r: K.run, k: K.keep}[p] || 0)), t = v.reduce((a, b) => a + b, 0) || 1, pc = v.map(x => x / t * 100), fl = pc.map(Math.floor); let rest = 100 - fl.reduce((a, b) => a + b, 0);
+    pc.map((x, i) => [x - fl[i], i]).sort((a, b) => b[0] - a[0]).forEach(([, i]) => { if(rest > 0){ fl[i]++; rest--; } }); parts.forEach((p, i) => { SH[p] = fl[i]; }); }
   return `<div class="nf128-hun nf26-raw" aria-label="Where every ₱100 of sales goes"><span class="k">Where every ₱100 went</span>
-    <div class="bar">${parts.map(p => `<span class="s ${p}" style="flex:${w[p]}"><b>${nf126P(K[{g: 'goods', r: 'run', k: 'keep'}[p]])}</b></span>`).join('')}</div>
+    <div class="bar">${parts.map(p => `<span class="s ${p}" style="flex:${w[p]}"><b>${nf126P(SH[p])}</b></span>`).join('')}</div>
     <div class="lb">${parts.map(p => `<span><i class="${p}"></i><b>${L[p][0]}</b></span>`).join('')}</div>
     ${K.breakeven ? `<p class="be ${K.sales >= K.breakeven ? 'ok' : 'bad'}">${nf126Ic(K.sales >= K.breakeven ? NF126I.check : '<circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/>', 18)}<span>${K.sales >= K.breakeven ? `<b>${nf126Pc((K.sales / K.breakeven - 1) * 100, 0)} above</b> the ${nf126P(K.breakeven)} you need to cover your costs.` : `<b>${nf126P(K.breakeven - K.sales)} short</b> of the ${nf126P(K.breakeven)} you need to cover your costs.`}</span></p>` : ''}</div>`;
 }

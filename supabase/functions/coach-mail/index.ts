@@ -86,8 +86,17 @@ Deno.serve(async (req) => {
   // ---- an owner asks for this month's email now ----
   if (!req.headers.get("x-dispatch-secret")) {
     const me = createClient(URL_, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: req.headers.get("Authorization") || "" } } });
-    const { data: t, error } = await me.rpc("coach_email_target");
-    if (error || !t || !t.ok) return json({ error: (t && t.error) || "Not allowed." }, 403);
+    if (body.test === true) { // the founder checks the email sender from the founder panel
+      const { data: adm } = await me.rpc("is_platform_admin");
+      if (adm !== true) return json({ error: "Not allowed." }, 403);
+      const { data: u } = await me.auth.getUser(); const to = u?.user?.email; if (!to) return json({ error: "Your login has no email." }, 400);
+      smtp = null;
+      try { await send(to, { subject: "Nifti email sender works", html: `<p style="font-family:Arial,sans-serif;font-size:16px">This is a test from Nifti. Reports, reminders and alerts can now be emailed.</p>` }); return json({ ok: true, to }); }
+      catch (e) { const m = String((e as Error).message || e); return json({ error: /set up/.test(m) ? "No sender saved yet." : /auth|535|534|Username|password/i.test(m) ? "Gmail refused the login. Check the address and make a new app password." : "Couldn't send: " + m.slice(0, 160) }, 502); }
+      finally { try { await smtp?.close(); } catch (_) { /* ignore */ } smtp = null; }
+    }
+    const { data: t, error } = await me.rpc("coach_email_target2", { p_to: typeof body.to === "string" && body.to.trim() ? body.to.trim() : null });
+    if (error || !t || !t.ok) return json({ error: (t && t.error) || "Not allowed.", need_email: !!(t && t.need_email) }, t && t.need_email ? 400 : 403);
     const ask = KINDS.includes(body.report) ? String(body.report) : "monthly";
     if (body.preview === true) { // just show it in the app; nothing is sent
       try { const m = await reportFor(ask, t.business_id, t.shop || "your shop", true, false); return json({ ok: true, html: m.html, subject: m.subject }); }
@@ -96,6 +105,7 @@ Deno.serve(async (req) => {
     const day = iso(manila());
     const { count } = await admin.from("coach_email_log").select("ref", { count: "exact", head: true }).eq("business_id", t.business_id).eq("kind", "self").like("ref", day + "%");
     if ((count ?? 0) >= 3) return json({ error: "You've emailed this 3 times today. Try again tomorrow." }, 429);
+    if (!t.sender) return json({ error: "Email sending is being switched on by the Nifti team. You can save this report as a PDF for now.", no_sender: true, to: t.email }, 503);
     try { const m = await reportFor(ask, t.business_id, t.shop || "your shop", true); await send(t.email, m); await once(t.business_id, "self", day + ":" + crypto.randomUUID().slice(0, 8), t.email); return json({ ok: true, to: t.email }); }
     catch (e) { console.error("self mail", e); return json({ error: String((e as Error).message || e).includes("set up") ? "Email isn't set up yet. The Nifti team is adding the sender." : "Couldn't send right now. Try again in a few minutes." }, 502); }
     finally { try { await smtp?.close(); } catch (_) { /* ignore */ } }
