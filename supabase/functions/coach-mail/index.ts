@@ -52,6 +52,8 @@ async function coach(biz: string, days = 30) {
   const { data: b } = await admin.from("businesses").select("books_settings").eq("id", biz).maybeSingle();
   const S = b?.books_settings || {};
   m.settings = { cash_alert: S.cash_alert ?? 100, margin_target: S.margin_target ?? 15, margin_alerts: S.margin_alerts !== false, weekly_owner: S.weekly_owner !== false };
+  const { data: ops } = await admin.rpc("nifti_ops_facts", { p_business: biz, p_days: days });
+  if (ops) m.ops = { ...ops, kind: S?.nf_onb?.type || null };
   const per = iso(manila()).slice(0, 7);
   const { data: prev } = await admin.from("coach_snapshots").select("period,metrics").eq("business_id", biz).lt("period", per).order("period", { ascending: false }).limit(1).maybeSingle();
   if (prev) m.previous = { ...prev.metrics, period: prev.period };

@@ -13,7 +13,9 @@ def grab(start):
 helpers = '\n'.join(line for line in s.splitlines() if re.match(r'^const nf126(E|P|Pc|J) = ', line))
 r5 = grab('function nf126R5(')
 build = grab('function nf126Build(')
-out = '// GENERATED from dev/src/r126.js by gen_coach_engine.py. Do not edit here.\n' + helpers + '\n' + r5 + '\n' + build + '\nexport { nf126Build, nf126P, nf126Pc };\n'
+lab = [l for l in s.splitlines() if l.startswith('const NF126_LABOR = ')][0]
+opsf = grab('function nf126Ops(')
+out = '// GENERATED from dev/src/r126.js by gen_coach_engine.py. Do not edit here.\n' + helpers + '\n' + r5 + '\n' + lab + '\n' + opsf + '\n' + build + '\nexport { nf126Build, nf126P, nf126Pc };\n'
 dst = os.path.join(HERE, '..', '..', 'supabase', 'functions', 'coach-mail', 'engine.js')
 open(dst, 'w', encoding='utf-8').write(out)
 print('engine', len(out))

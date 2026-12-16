@@ -4,6 +4,56 @@ const nf126P = n => (Number(n) < 0 ? '−' : '') + '₱' + Math.round(Math.abs(N
 const nf126Pc = (n, d) => (n == null || !isFinite(n)) ? '—' : (Math.round(n * Math.pow(10, d == null ? 1 : d)) / Math.pow(10, d == null ? 1 : d)) + '%';
 const nf126J = v => JSON.stringify(v).replace(/"/g, '&quot;');
 function nf126R5(x){ x = Number(x) || 0; return x >= 50 ? Math.ceil(x / 5) * 5 : Math.ceil(x); }
+const NF126_LABOR = {sarisari: [3, 8, 'sari-sari stores'], hardware: [5, 9, 'hardware and construction supply shops'], distributor: [4, 8, 'distributors and wholesalers'], food: [25, 35, 'carinderias and restaurants'], retail: [8, 14, 'retail shops']};
+function nf126Ops(o, X){
+  const out = {moves: [], card: null}; if(!o) return out;
+  const {K, mo, tgt} = X, days = Number(o.days) || K.days, sales = Number(o.sales) || K.sales, kind = NF126_LABOR[o.kind] ? o.kind : (o.orders > o.tickets ? 'distributor' : 'retail');
+  const band = NF126_LABOR[kind], labor = Number(o.labor) > 0 ? Number(o.labor) : Number(o.labor_from_expenses) || 0, ldays = Number(o.labor_days) || 0;
+  const rate = ldays > 0 ? labor / ldays : null, openDays = Number(o.open_days) || Math.round(days * 6 / 7), onDuty = ldays > 0 && openDays > 0 ? ldays / openDays : null;
+  const pct = sales > 0 && labor > 0 ? labor / sales * 100 : null, spl = ldays > 0 ? sales / ldays : null;
+  const splPrev = Number(o.labor_days_prev) > 0 ? Number(o.sales_prev) / Number(o.labor_days_prev) : null;
+  const ex = n => { const e = (o.expenses || []).filter(x => n.test(x.category)); return e.reduce((a, x) => a + (Number(x.now) || 0), 0); };
+  const deliv = ex(/fuel|transport|deliver|shipping/i), dsum = (o.drivers || []).reduce((a, d) => ({runs: a.runs + (Number(d.runs) || 0), stops: a.stops + (Number(d.stops) || 0)}), {runs: 0, stops: 0});
+  const mk = x => out.moves.push(Object.assign({worth: 0, cash: 0, conf: 'Medium', effort: 'This week', acts: [], type: 'Team'}, x));
+  const P = nf126P, Pc = nf126Pc;
+  out.card = {kind, band, labor, pct, spl, splPrev, rate, onDuty, headcount: Number(o.headcount) || (o.staff || []).length, staff: o.staff || [], drivers: o.drivers || [], deliv, dsum, weekday: o.weekday || [], days};
+  // 1. Wages against the band for this kind of shop, and WHY they are high: sales fell, or paid days grew
+  if(pct != null && pct > band[1] + 1 && labor > 3000){
+    const fellSales = splPrev && spl < splPrev * 0.88, extra = (pct - band[1]) / 100 * sales;
+    mk({key: 'labor', title: `Wages are ${Pc(pct, 0)} of sales. Shops like yours run ${band[0]}–${band[1]}%`, short: fellSales ? `Sales per paid day fell from ${P(splPrev)} to ${P(spl)}. The team stayed the same size.` : `You pay for more staff days than your sales need.`,
+      why: `You paid ${P(labor)} in wages over ${days} days for ${Math.round(ldays)} paid days, about ${onDuty ? onDuty.toFixed(1) : '?'} people a day. Each paid day brings in ${P(spl)} of sales. For ${band[2]}, wages usually stay at ${band[0]}–${band[1]}% of sales. ${fellSales ? 'The work did not grow; sales per person dropped.' : 'More paid days than your sales need.'}`,
+      how: `First move day-offs to your slowest day, so everyone works your busy days. Teach one person to cover counter and stock together on slow days. Hold any new hire until each paid day brings in at least ${P(nf126R5(labor / ldays / (band[1] / 100)))}. Look at headcount last, and only if the first three don't close the gap.`,
+      kpi: `Wages back under ${band[1]}% of sales, or each paid day bringing in ${P(nf126R5(labor / ldays / (band[1] / 100)))}.`, worth: extra * mo * 0.35, conf: 'Medium', effort: 'This month', ops: 'labor',
+      acts: [{l: 'See the team numbers', f: `nf131Do('labor')`, p: 1}]}); }
+  // 2. A slow weekday staffed like a busy one: put the day-offs there
+  const w = (o.weekday || []).filter(x => Number(x.days) > 0).map(x => ({dow: x.dow, avg: Number(x.sales) / Number(x.days), days: Number(x.days)}));
+  if(w.length >= 5 && onDuty && onDuty >= 1.8 && rate){
+    const avg = w.reduce((a, x) => a + x.avg, 0) / w.length, lo = w.slice().sort((a, b) => a.avg - b.avg)[0], hi = w.slice().sort((a, b) => b.avg - a.avg)[0];
+    const DOW = ['', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+    if(lo.avg < avg * 0.72){ const save = rate * lo.days * mo;
+      mk({key: 'shift', title: `Schedule day-offs on ${DOW[lo.dow]}s, your slowest day`, short: `${DOW[lo.dow]} sells ${Pc((1 - lo.avg / avg) * 100, 0)} less than an average day, with the same team on.`, effort: '10 minutes', conf: 'High',
+        why: `${DOW[lo.dow]}s average ${P(lo.avg)} in sales; ${DOW[hi.dow]}s average ${P(hi.avg)}. About ${onDuty.toFixed(1)} people work every day either way, so a paid day on ${DOW[lo.dow]} earns about half what it earns on ${DOW[hi.dow]}.`,
+        how: `Move each person's weekly day-off to ${DOW[lo.dow]}, so everyone is on for ${DOW[hi.dow]}. Nobody loses pay if they are monthly. If you pay by the day, one fewer person on ${DOW[lo.dow]} saves about ${P(rate)} a week. Check after 2 weeks that ${DOW[lo.dow]} customers still get served fast.`,
+        kpi: `Sales per paid day on ${DOW[lo.dow]} up to at least ${P(nf126R5(lo.avg / Math.max(1, onDuty - 1)))}.`, worth: save, ops: 'shift', dow: lo.dow,
+        acts: [{l: 'See the week', f: `nf131Do('shift')`, p: 1}]}); } }
+  // 3. Delivery runs that go out half-empty
+  if(dsum.runs >= 6 && dsum.stops > 0){
+    const spr = dsum.stops / dsum.runs, perRun = (deliv + (rate || 0) * dsum.runs) / dsum.runs, perStop = perRun / spr;
+    const ord = Number(o.orders) || 0, gpOrder = ord > 0 && K.margin ? sales / ord * K.margin : null, target = Math.max(6, Math.ceil(spr * 1.6)), runsAfter = Math.ceil(dsum.stops / target), saved = Math.max(0, dsum.runs - runsAfter);
+    const best = (o.drivers || []).filter(d => Number(d.runs) >= 3).map(d => ({n: d.name, s: Number(d.stops) / Number(d.runs)})).sort((a, b) => b.s - a.s);
+    if(spr < 6 && saved >= 2) mk({key: 'runs', title: `Combine delivery runs: ${dsum.runs} trips carried only ${dsum.stops} stops`, short: `About ${spr.toFixed(1)} stops a trip. Each trip costs about ${P(perRun)} in fuel and driver time.`, effort: 'This week', conf: 'High',
+      why: `Over ${days} days your drivers made ${dsum.runs} trips and ${dsum.stops} stops, ${spr.toFixed(1)} stops a trip. Fuel and delivery costs were ${P(deliv)}, about ${P(perRun)} a trip with the driver's day, or ${P(perStop)} a stop${gpOrder ? `, against about ${P(gpOrder)} you earn on an average order` : ''}.${best.length > 1 && best[0].s > best[best.length - 1].s * 1.5 ? ` ${best[0].n} averages ${best[0].s.toFixed(1)} stops a trip and ${best[best.length - 1].n} ${best[best.length - 1].s.toFixed(1)}.` : ''}`,
+      how: `Pick 2 or 3 fixed delivery days per area and tell buyers the cut-off. Hold orders until a trip has ${target} stops, unless it's urgent and they pay a rush fee. Plan stops in order on Shipping routes. That's about ${runsAfter} trips instead of ${dsum.runs}.`,
+      kpi: `At least ${target} stops a trip; trips down to about ${runsAfter} a month.`, worth: saved * perRun * mo, ops: 'runs',
+      acts: [{l: 'See the trips', f: `nf131Do('runs')`, p: 1}]}); }
+  // 4. Paying a lot of extra and overtime: a schedule problem, not a people problem
+  const xtra = Number(o.labor_extra) || 0;
+  if(labor > 0 && xtra / labor > 0.12 && xtra > 1500) mk({key: 'extra', title: `${Pc(xtra / labor * 100, 0)} of wages went to extra and overtime pay`, short: `${P(xtra)} in extra pay. Usually that means the schedule, not the team size.`, effort: '1 hour',
+    why: `Of ${P(labor)} in wages, ${P(xtra)} was extra pay on top of the normal rate. Regular overtime costs more than the same hours on a normal shift.`,
+    how: `Look at which days the extra hours happen. If it's always the same days (stock arrival, month-end), start a shift later or bring in a part-timer for those days only.`,
+    kpi: `Extra pay under 8% of wages.`, worth: (xtra - labor * 0.08) * mo * 0.6, ops: 'extra', acts: [{l: 'See the team numbers', f: `nf131Do('extra')`, p: 1}]});
+  return out;
+}
 function nf126Build(m){
   const days = Number(m.days) || 30, mo = 30 / Math.max(1, days), S = m.settings || {}, tgt = Math.max(5, Number(S.margin_target) || 15) / 100;
   const sales = Number(m.sales_all_now != null ? m.sales_all_now : m.sales_now) || 0, salesPrev = Number(m.sales_all_before != null ? m.sales_all_before : m.sales_before) || 0;
@@ -169,6 +219,9 @@ function nf126Build(m){
   if(!Number(m.sales_count) && !Number(m.order_sales_now)) gaps.push(['No sales recorded in these 30 days. The coach gets sharp after about two weeks of sales.', 'Record a sale', `nf126Go('sales')`]);
   if(cover < 0.8 && sales > 0) gaps.push([`Only ${nf126Pc(cover * 100, 0)} of your sales have a cost, so margins are estimated from those.`, 'Add the costs', `nf126Costs()`]);
 
+  // operations and manpower (R131)
+  const OPS = nf126Ops(m.ops, {K, mo, tgt}); OPS.moves.forEach(x => M.push(x));
+  if(M.some(x => x.key === 'runs')){ const j = M.findIndex(x => x.key === 'opex' && /fuel|deliver|transport/i.test(String((m.expense_jumps || [])[0] && m.expense_jumps[0].category))); if(j >= 0) M.splice(j, 1); }
   // rank: pesos a month, adjusted for how sure and how easy
   const effW = {'5 minutes': 1, '10 minutes': 1, '1 hour': 1.25, 'This week': 1.4, 'This month': 2}, confW = {High: 1, Medium: 0.8};
   M.forEach(x => { x.score = (x.worth + x.cash * 0.04) * (confW[x.conf] || 0.8) / (effW[x.effort] || 1.2); });
@@ -178,6 +231,6 @@ function nf126Build(m){
 
   // weekday pattern
   let wk = null; { const w = (m.weekday || []).filter(x => x.days > 0).map(x => ({dow: x.dow, avg: x.sales / x.days})); if(w.length >= 5){ const avg = w.reduce((a, x) => a + x.avg, 0) / w.length; const lo = w.slice().sort((a, b) => a.avg - b.avg)[0], hi = w.slice().sort((a, b) => b.avg - a.avg)[0]; wk = {w, avg, lo, hi}; } }
-  return {m, K, P, PC, Q, B, M, top, rest, gaps, wk, tgt};
+  return {m, K, P, PC, Q, B, M, top, rest, gaps, wk, tgt, ops: OPS.card};
 }
 export { nf126Build, nf126P, nf126Pc };

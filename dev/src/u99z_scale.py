@@ -4,7 +4,7 @@
 import re
 from patchlib import S
 t = S['text']
-SKIP = re.compile(r'nf128-|nf127-tabs|badge|bnav|kbd|avatar|initial|\.av\b|\bsvg\b|\.ico\b|nfd-|\.sl-n\b|chart|axis|tick|sup\b|emoji|\.nf-db\b|caret', re.I)
+SKIP = re.compile(r'nf128-|nf131-|nf127-tabs|nf127-mv|nf127-mx|nf127-cb|badge|bnav|kbd|avatar|initial|\.av\b|\bsvg\b|\.ico\b|nfd-|\.sl-n\b|chart|axis|tick|sup\b|emoji|\.nf-db\b|caret', re.I)
 def snap(x):
     if x <= 0: return x
     if x < 15: return 14
