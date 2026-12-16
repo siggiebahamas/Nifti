@@ -3,6 +3,8 @@ import { createClient } from "jsr:@supabase/supabase-js@2";
 import { SMTPClient } from "https://deno.land/x/denomailer@1.6.0/mod.ts";
 import { nf126Build } from "./engine.js";
 import * as T from "./tpl.js";
+import * as S from "./summit.js";
+import { art } from "./art.js";
 
 // Nifti's newsletter-style emails: the monthly profit coach, the Monday summary, cash and margin alerts, and the Pro month.
 // Built from the same engine as the app (engine.js is generated from dev/src/r126.js), sent from Nifti's own Gmail sender.
@@ -55,30 +57,27 @@ async function coach(biz: string, days = 30) {
   if (prev) m.previous = { ...prev.metrics, period: prev.period };
   return nf126Build(m);
 }
-function lastMonth() { const d = manila(); d.setUTCDate(0); return MONTH[d.getUTCMonth()]; }
+function lastMonth() { const d = manila(); d.setUTCDate(0); return `${MONTH[d.getUTCMonth()]} ${d.getUTCFullYear()}`; }
 
-async function monthlyFor(biz: string, shop: string) {
-  const C = await coach(biz, 30);
-  return T.monthly({ C, shop, month: lastMonth(), issue: issue(), img });
+// the three Summit reports (summit.js): the same code renders the email and the in-app view
+async function facts(biz: string) {
+  const { data, error } = await admin.rpc("nifti_report_facts", { p_business: biz });
+  if (error || !data) throw new Error(error?.message || "no data");
+  return data;
 }
-async function weeklyFor(biz: string, shop: string) {
-  const now = manila(), dow = (now.getUTCDay() + 6) % 7, mon = new Date(now.getTime() - (dow + 7) * 864e5), sun = new Date(mon.getTime() + 6 * 864e5), pmon = new Date(mon.getTime() - 7 * 864e5), psun = new Date(mon.getTime() - 864e5);
-  const [{ data: r }, { data: rp }, { data: items }] = await Promise.all([
-    admin.rpc("weekly_recap_for", { p_business: biz, p_from: iso(mon), p_to: iso(sun) }), admin.rpc("weekly_recap_for", { p_business: biz, p_from: iso(pmon), p_to: iso(psun) }),
-    admin.rpc("nifti_week_items", { p_business: biz, p_from: iso(mon), p_to: iso(sun) })]);
-  const sales = (r?.sell?.orders_value || 0) + (r?.books?.counter_sales || 0), prevSales = (rp?.sell?.orders_value || 0) + (rp?.books?.counter_sales || 0);
-  const list = (items || []) as any[], gp = list.reduce((a, x) => a + (Number(x.gp) || 0), 0), revC = list.filter(x => x.gp != null).reduce((a, x) => a + Number(x.rev), 0);
-  let todo: string[] = [];
-  try { const C = await coach(biz, 30); todo = C.top.map((x: any) => x.title); } catch (_) { /* keep defaults */ }
-  if (!todo.length) todo = ["Count the drawer every day this week", "Chase the oldest money owed to you", "Add the cost of any item that is missing one"];
-  const W = { sales, prev: prevSales, gp: revC > 0 ? gp : null, margin: revC > 0 ? gp / revC : null, exp: r?.books?.expenses || 0, collected: r?.sell?.collected || 0, owed: r?.sell?.owed_now || 0, short: r?.books?.cash_short || 0,
-    best: list.filter(x => x.gp != null)[0] || null, todo };
-  const fmt = (d: Date) => `${MON[d.getUTCMonth()].charAt(0)}${MON[d.getUTCMonth()].slice(1).toLowerCase()} ${d.getUTCDate()}`;
-  return T.weekly({ W, shop, range: `${fmt(mon)} – ${fmt(sun)}`, issue: issue(), img });
+async function reportFor(kind: string, biz: string, shop: string, live = false, mail = true) {
+  if (kind === "daily") return S.daily(S.dailyData(await facts(biz), shop, mail));
+  if (kind === "weekly") return S.weekly(S.weeklyData(await facts(biz), shop, mail));
+  return S.monthly(S.monthlyData(await coach(biz, 30), shop, live ? "Last 30 days" : lastMonth(), mail));
 }
+const KINDS = ["daily", "weekly", "monthly"];
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
+  if (req.method === "GET") { // the two pictures that follow a shop's numbers (art.js); the address holds shapes only, no amounts
+    const pic = await art(new URL(req.url)).catch(() => null);
+    return pic ? new Response(pic, { headers: { ...CORS, "Content-Type": "image/png", "Cache-Control": "public, max-age=31536000, immutable" } }) : json({ error: "not found" }, 404);
+  }
   if (req.method !== "POST") return json({ error: "method" }, 405);
   let body: any = {}; try { body = await req.json(); } catch (_) { /* empty */ }
 
@@ -87,10 +86,15 @@ Deno.serve(async (req) => {
     const me = createClient(URL_, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: req.headers.get("Authorization") || "" } } });
     const { data: t, error } = await me.rpc("coach_email_target");
     if (error || !t || !t.ok) return json({ error: (t && t.error) || "Not allowed." }, 403);
+    const ask = KINDS.includes(body.report) ? String(body.report) : "monthly";
+    if (body.preview === true) { // just show it in the app; nothing is sent
+      try { const m = await reportFor(ask, t.business_id, t.shop || "your shop", true, false); return json({ ok: true, html: m.html, subject: m.subject }); }
+      catch (e) { console.error("preview", ask, e); return json({ error: "Couldn't build this report right now. Try again in a minute." }, 500); }
+    }
     const day = iso(manila());
     const { count } = await admin.from("coach_email_log").select("ref", { count: "exact", head: true }).eq("business_id", t.business_id).eq("kind", "self").like("ref", day + "%");
     if ((count ?? 0) >= 3) return json({ error: "You've emailed this 3 times today. Try again tomorrow." }, 429);
-    try { const m = await monthlyFor(t.business_id, t.shop || "your shop"); await send(t.email, m); await once(t.business_id, "self", day + ":" + crypto.randomUUID().slice(0, 8), t.email); return json({ ok: true, to: t.email }); }
+    try { const m = await reportFor(ask, t.business_id, t.shop || "your shop", true); await send(t.email, m); await once(t.business_id, "self", day + ":" + crypto.randomUUID().slice(0, 8), t.email); return json({ ok: true, to: t.email }); }
     catch (e) { console.error("self mail", e); return json({ error: String((e as Error).message || e).includes("set up") ? "Email isn't set up yet. The Nifti team is adding the sender." : "Couldn't send right now. Try again in a few minutes." }, 502); }
     finally { try { await smtp?.close(); } catch (_) { /* ignore */ } }
   }
@@ -99,15 +103,18 @@ Deno.serve(async (req) => {
   if (req.headers.get("x-dispatch-secret") !== (await secret("dispatch_secret"))) return json({ error: "no" }, 403);
   const kind = String(body.kind || "");
   if (!(await mailer())) return json({ skipped: "no email sender yet" });
-  const { data: targets } = await admin.rpc("nifti_mail_targets", { p_kind: kind });
+  const { data: targets } = kind === "daily" ? await admin.rpc("nifti_daily_mail_targets") : await admin.rpc("nifti_mail_targets", { p_kind: kind });
   let sent = 0, failed = 0;
   for (const t of (targets || []) as any[]) {
     try {
-      if (kind === "monthly") {
-        const ref = iso(manila()).slice(0, 7); const m = await monthlyFor(t.business_id, t.shop);
+      if (kind === "daily") {
+        const ref = iso(manila()); const m = await reportFor("daily", t.business_id, t.shop);
+        for (const to of t.emails) if (await sendOnce(t.business_id, "daily", ref + ":" + to, to, m)) sent++;
+      } else if (kind === "monthly") {
+        const ref = iso(manila()).slice(0, 7); const m = await reportFor("monthly", t.business_id, t.shop);
         for (const to of t.emails) if (await sendOnce(t.business_id, "monthly", ref + ":" + to, to, m)) sent++;
       } else if (kind === "weekly") {
-        const ref = iso(manila()); const m = await weeklyFor(t.business_id, t.shop);
+        const ref = iso(manila()); const m = await reportFor("weekly", t.business_id, t.shop);
         for (const to of t.emails) if (await sendOnce(t.business_id, "weekly", ref + ":" + to, to, m)) sent++;
       } else if (kind === "alerts") {
         const { data: al } = await admin.from("nifti_alerts").select("*").eq("business_id", t.business_id).is("emailed_at", null).gt("created_at", new Date(Date.now() - 2 * 864e5).toISOString()).order("created_at").limit(5);
