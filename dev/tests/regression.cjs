@@ -9,6 +9,7 @@
    Env:   QUICK=1 skips the slow button sweep (local runs only). */
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
+const fakeShop = require('./fakeshop.cjs'); // answers every database request inside the test browser: nothing reaches the real database
 
 const ROOT = path.resolve(process.argv[2] || '_site');
 const BASE = 'http://nifti.test/';
@@ -71,6 +72,7 @@ async function run(W) {
   console.log(`\n=== ${tag} (${W}px) ===`);
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: W, height: 900 }, isMobile: W < 500, hasTouch: W < 500, serviceWorkers: 'block' });
+  await fakeShop(ctx, { signedIn: false });
   await serve(ctx);
   const p = await ctx.newPage();
   const errs = []; p.on('pageerror', e => errs.push(String(e.message || e).slice(0, 180)));
@@ -196,10 +198,68 @@ async function run(W) {
   await b.close();
 }
 
+/* A signed-in owner with a brand-new, EMPTY shop (R135). This is what every new customer sees first.
+   - The website stays on the website (no jumping into the app, no pop-ups over it) with one "Open my shop" button.
+   - Not one sample name or sample number shows anywhere in their own shop.
+   - Every page opens with no script error (Messages used to crash with no chats).
+   - "See the sample shop" still opens the full sample shop. */
+const SAMPLE = /Dela Cruz|JM Pet|\bRico\b|\bLiza\b|Bayview|Kuya Ramil|Mang Bert|Cebu Pet|Metro Pet|Cat Food|Dog Food|Aling Nena|Marikina|Bulacan|Cat Litter|Dog Shampoo/g;
+async function runEmpty(W) {
+  const tag = (W < 500 ? 'phone' : 'computer') + ' empty shop';
+  console.log(`\n=== ${tag} (${W}px, signed in, no data) ===`);
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: W, height: 900 }, isMobile: W < 500, hasTouch: W < 500, serviceWorkers: 'block' });
+  const fk = await fakeShop(ctx); await serve(ctx);
+  // this test owner is also the founder, so the founder pieces are checked too
+  await ctx.route(/rpc\/(is_platform_admin|admin_service_status)/, r => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(/is_platform_admin/.test(r.request().url()) ? true : { email: false, email_user: 'nifti.admin@gmail.com' }) }));
+  const p = await ctx.newPage();
+  const errs = []; p.on('pageerror', e => errs.push(String(e.message || e).slice(0, 180)));
+  const takeErrs = where => { const e = errs.splice(0); if (e.length) fail(where, 'script error: ' + e.slice(0, 3).join(' || ')); return e.length; };
+  await p.goto(BASE); await wait(p, 8000);
+  const st = await p.evaluate(() => ({ landing: !document.getElementById('view-index').classList.contains('hidden') && !!document.getElementById('view-index').offsetParent, app: !document.getElementById('view-app').classList.contains('hidden'), bar: !!document.querySelector('#nf135Bar .nf135-go'),
+    pops: [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); if (c.position !== 'fixed' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width >= innerWidth * .5 && r.height >= innerHeight * .4 && e.id !== 'nf135Bar'; }).map(e => (e.id || e.className || e.tagName).toString().slice(0, 40)) }));
+  if (!st.landing || st.app) fail(`${tag} website`, 'a signed-in visitor was thrown into the app instead of seeing the website');
+  if (!st.bar) fail(`${tag} website`, 'the "Open my shop" button is missing for a signed-in visitor');
+  if (st.pops.length) fail(`${tag} website`, 'app pop-ups opened over the website: ' + st.pops.join(', '));
+  if (st.landing && st.bar && !st.app && !st.pops.length) pass(`${tag}: website first, one "Open my shop" button, no pop-ups`);
+  takeErrs(`${tag} website`);
+  await p.evaluate(() => document.querySelector('#nf135Bar .nf135-go').click()); await wait(p, 4000);
+  await p.evaluate(() => { const l = [...document.querySelectorAll('a,button')].find(e => /I'll do this later/i.test(e.textContent) && e.offsetParent); if (l) l.click(); }); await wait(p, 500);
+  for (const pg of PAGES) {
+    await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 1500);
+    const a = await p.evaluate(([PAT, PF]) => { const page = document.querySelector('#view-app .app-page.active'); const t = page ? page.innerText : ''; return { id: page && page.id, len: t.trim().length, sample: [...new Set(t.match(new RegExp(PAT, PF)) || [])], bad: (t.match(/\bundefined\b|\bNaN\b|\[object \w+\]|Invalid Date/g) || []), sw: document.documentElement.scrollWidth }; }, [SAMPLE.source, 'g']);
+    const where = `${tag} ${pg}`; let bad = 0;
+    if (a.id !== 'page-' + pg) { fail(where, 'page did not open'); bad++; }
+    if (a.len < 40) { fail(where, 'page is blank'); bad++; }
+    if (a.sample.length) { fail(where, 'sample-shop data is showing in a real shop: ' + a.sample.join(', ')); bad++; }
+    if (a.bad.length) { fail(where, 'broken text: ' + a.bad.slice(0, 3).join(', ')); bad++; }
+    if (a.sw > W + 1) { fail(where, `sideways scroll (${a.sw}px)`); bad++; }
+    bad += takeErrs(where); if (!bad) pass(where + ' (no sample data)');
+  }
+  const tiles = await p.evaluate(() => { go('inventory'); return new Promise(r => setTimeout(() => r([...document.querySelectorAll('#page-inventory .nf43-pills .nf43-pill')].filter(e => e.offsetParent).length), 1500)); });
+  if (tiles !== 5) fail(`${tag} stock tiles`, `expected 5 tiles in an empty shop, found ${tiles}`); else pass(`${tag} stock tiles: 5`);
+  // the founder can always reach the Email sender: menu item visible, founder page tab has the password box (R135)
+  const fm = await p.evaluate(() => { const a = document.querySelector('#view-app .nav-item[data-page="admin"]'); return !!(a && a.offsetParent); });
+  if (W >= 1000 && !fm) fail(`${tag} founder`, 'the "Founder dashboard" menu item is hidden for the founder');
+  const fp = await ctx.newPage(); await fp.goto(BASE + 'founder.html#email'); await wait(fp, 5000);
+  const es = await fp.evaluate(() => ({ box: !!document.getElementById('esP'), tab: [...document.querySelectorAll('button')].some(b => /Email sender/.test(b.textContent)) }));
+  if (!es.box || !es.tab) fail(`${tag} founder`, 'founder page has no Email sender tab / password box'); else if (W < 1000 || fm) pass(`${tag} founder: menu item + Email sender page with the password box`);
+  await fp.close();
+  // the sample shop is one tap away and still full
+  const p2 = await ctx.newPage(); p2.on('pageerror', e => errs.push(String(e.message || e).slice(0, 180)));
+  await p2.goto(BASE + '?demo=1'); await wait(p2, 3000); await p2.evaluate(() => startDemoOrder()); await wait(p2, 7000);
+  const demo = await p2.evaluate(() => ({ biz: typeof myBusiness !== 'undefined' && myBusiness ? 'real' : 'sample', t: (document.querySelector('#view-app .app-page.active') || {}).innerText || '' }));
+  if (demo.biz !== 'sample' || !/Dela Cruz|Pet/.test(demo.t)) fail(`${tag} sample shop`, '"See the sample shop" did not open the full sample shop'); else pass(`${tag} "See the sample shop" opens the full sample`);
+  takeErrs(`${tag} sample shop`);
+  if (fk.blocked.length) console.log(`  info  ${fk.blocked.length} saves were answered inside the test browser (none reached the real database)`);
+  await b.close();
+}
+
 (async () => {
   if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error('No index.html in ' + ROOT); process.exit(2); }
   const t0 = Date.now();
   for (const W of [1440, 390]) { try { await run(W); } catch (e) { fail(`${W}px run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
+  for (const W of [1440, 390]) { try { await runEmpty(W); } catch (e) { fail(`${W}px empty-shop run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
   console.log(`\n${fails.length ? fails.length + ' problem(s) found' : 'All checks passed'} in ${Math.round((Date.now() - t0) / 1000)}s`);
   if (fails.length) { console.log('\n' + fails.map(f => ' - ' + f).join('\n')); process.exit(1); }
 })();
