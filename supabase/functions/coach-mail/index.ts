@@ -30,10 +30,16 @@ async function mailer() {
   smtp = new SMTPClient({ connection: { hostname: (await secret("smtp_host")) || "smtp.gmail.com", port: 465, tls: true, auth: { username: user, password: pass } } });
   return smtp;
 }
+// the founder panel shows when the sender last worked and the last error, so a broken password never goes unnoticed
+async function note(name: string, value: string) { try { await admin.from("app_secrets").upsert({ name, value: value.slice(0, 300) }, { onConflict: "name" }); } catch (_) { /* never block a send on this */ } }
 async function send(to: string, m: { subject: string; html: string }) {
   const c = await mailer(); if (!c) throw new Error("Email isn't set up yet. Add Nifti's email sender in Settings.");
-  await c.send({ from, to, subject: m.subject, content: strip(m.html), html: m.html });
+  try { await c.send({ from, to, subject: m.subject, content: strip(m.html), html: m.html }); await note("email_last_ok", new Date().toISOString()); }
+  catch (e) { await note("email_last_error", new Date().toISOString() + " " + String((e as Error).message || e)); smtp = null; throw e; }
 }
+// consumer Gmail allows about 500 recipients a day; stay under it and pick up the rest on the retry run
+const DAILY_CAP = 450;
+async function sentToday() { const { count } = await admin.from("coach_email_log").select("ref", { count: "exact", head: true }).gt("sent_at", new Date(Date.now() - 864e5).toISOString()); return count ?? 0; }
 async function once(biz: string, kind: string, ref: string, to: string) {
   const { error } = await admin.from("coach_email_log").insert({ business_id: biz, kind, ref, sent_to: to });
   return !error; // the primary key makes each (shop, kind, ref, …) send at most once
@@ -116,8 +122,9 @@ Deno.serve(async (req) => {
   const kind = String(body.kind || "");
   if (!(await mailer())) return json({ skipped: "no email sender yet" });
   const { data: targets } = kind === "daily" ? await admin.rpc("nifti_daily_mail_targets") : await admin.rpc("nifti_mail_targets", { p_kind: kind });
-  let sent = 0, failed = 0;
+  let sent = 0, failed = 0, room = DAILY_CAP - (await sentToday());
   for (const t of (targets || []) as any[]) {
+    if (room - sent <= 0) { await note("email_last_error", new Date().toISOString() + " Daily sending limit reached; the rest go out on the next run."); break; }
     try {
       if (kind === "daily") {
         const ref = iso(manila()); const m = await reportFor("daily", t.business_id, t.shop);

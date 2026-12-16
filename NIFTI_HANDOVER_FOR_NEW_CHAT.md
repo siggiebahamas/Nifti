@@ -1325,3 +1325,14 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - Coach: KPI headers 21px one line; Move/type/time chips right of the title; product-mix axis labels green (sells a lot / earns well) and amber (sells a little / earns little).
 - Online store pickup: new picker (`nf95PickHtml` replaced): Google's place box cropped, green Nifti pin at the spot, dropdown moves the pin, Edit/Delete (with confirm + undo), no Waze, no "This is the spot". All other maps also lost the Waze card. Demo pickup = 1180 Aurora Blvd, Cubao.
 - New order window (`#createPoModal`): Escape closes it, changing page closes it, red X button (was a span). Found by the 394-click sweep: it stayed open over other pages.
+
+## 70. Round 133 — no page jumps, Money loop, speed, move numbers, fast reports, email safeguards
+- `dev/src/r133.js` + `r133.css` via `u133_app.py`. sw `nifti-app-v133`. Migration `2026-12-17-r133-email-retries.sql`.
+- **Jumps**: `history.scrollRestoration='manual'` + open at top (was restoring the old spot on every reload → "snaps to the bottom"). In-app `scroll-behavior` instant. Guard: `window.scrollTo/scroll/scrollBy`, `scrollIntoView`, `focus` only move the page within 1.5 s of a user action (or 0.8 s after `go()`, or a `#do-` link in the first 20 s); otherwise the page keeps its place (inner scrollers still move). Redraws keep `body` min-height for 0.7 s so content swaps can't pull the page.
+- **Money loop**: R125 `nf125CkCard` was still in `NF45_AFTER`/`NF_TIDY` by reference → endless add/remove with R127 (17 freezes / 4 s). Removed from both lists.
+- **Speed**: landing-only layout (`nf119Land`, `nf122Plans`, `nf124PlanStyle`, `nf122Extras`, `nf123Extras`) now skips while the app is shown (~290 ms saved per page switch; switches ~40% faster).
+- Moves: numbered green circle under the icon (`.nf133-n`), "Move n" chip removed.
+- Reports: all three built in parallel when the popup opens, prefetched 1.8 s after Profit coach opens, cached in sessionStorage for the day.
+- Pickup: "+ Add address" left, Edit/Delete right; picking an address (even the same one) or the round button reloads the map so the pin is back on the spot.
+- **Email**: sender address saved (`smtp_user`, `email_from` = Nifti <nifti.admin@gmail.com>); founder still pastes the Gmail app password in the founder panel card. coach-mail: records `email_last_ok` / `email_last_error` (shown on the card), daily cap 450 (Gmail ≈500/day), resets the SMTP client after a failure. Retry runs: daily 8:35 AM, weekly Mon 11:43 AM, monthly 1st 12:41 PM Manila (each send happens once; retries only fill gaps).
+- Delivery stop sheet (`.rt-dim`): Escape closes it and it has a red X (it only closed by tapping outside).

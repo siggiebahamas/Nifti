@@ -23392,6 +23392,27 @@ html body .nf132-map iframe,html body .nf132-mw iframe{position:absolute;left:0;
 .nf132-x{width:40px;height:40px;border-radius:50%;border:1.5px solid #FECACA;background:#FFFFFF;color:#DC2626;font-size:18px;font-weight:900;cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 8px rgba(15,23,42,.12)}.nf132-x:hover{background:#FEF2F2}
 
 
+/* ===== R133 ===== */
+html{overflow-anchor:auto}
+/* Moves: icon with a numbered circle under it */
+.nf133-lc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.nf133-n{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#16A34A,#0F7A38);box-shadow:0 0 0 4px #DCFCE7,0 4px 10px -4px rgba(21,128,61,.6)}
+.nf133-n b{color:#FFFFFF;font-size:18px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.nf127-mv.done .nf133-n{background:#94A3B8;box-shadow:0 0 0 4px #F1F5F9}
+.nf127-mv.sm .nf133-n{width:34px;height:34px}.nf127-mv.sm .nf133-n b{font-size:16px}
+@media(max-width:700px){.nf133-lc{flex-direction:row;gap:10px}.nf133-n{width:34px;height:34px}.nf133-n b{font-size:16px}}
+/* Pickup: Add left, Edit / Delete right; back-to-pin button on the map */
+.nf133-ed{display:flex!important;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.nf133-ed[hidden]{display:none!important}
+.nf133-ed .r{display:flex;gap:8px;margin-left:auto}
+.nf133-add{background:#F0FDF4!important;border-color:#86EFAC!important;color:#15803D!important;font-weight:800}
+.nf133-back{position:absolute;right:10px;top:10px;z-index:3;width:40px;height:40px;border-radius:50%;border:1.5px solid #D0D5DD;background:#FFFFFF;color:#15803D;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(15,23,42,.18)}
+.nf133-back:hover{background:#F0FDF4}
+.nf133-next{background:#FEF9C3;border-radius:10px;padding:10px 12px;margin:0;font-size:15px;color:#0B0F14}
+.nf133-st{margin:0;font-size:15px;color:#0B0F14}.nf133-st .bad{color:#B91C1C;font-weight:700}
+.rt-sheet{position:relative}.nf133-rtx{position:absolute;top:10px;right:12px;z-index:2}
+
+
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
 .marketing-view, #view-login{--ty-k:1.0625;--ty-min:14px;--ty-body:17px;--ty-lead:17.5px;--ty-display:40px;--ty-h1:36px;--ty-h2:22px;--ty-cap:14px;--ty-lbl:17px;--ty-val:29px;--ty-sub:16px;--ty-th:14.5px;--ty-td:16.5px;--ty-row:17.5px;--ty-small:16px;--ty-pill:14px;--ty-tab:16.5px;--ty-btn:16.5px;--ty-nav:16.5px}
 html[data-ty] .marketing-view details.p2-compare > summary, html[data-ty] .marketing-view .mk-table td{font-size:calc(16px*var(--ty-k,1))}
@@ -73738,6 +73759,8 @@ async function nf132SenderCard(body){
   const card = document.createElement('div'); card.className = 'panel-card nf132-snd';
   card.innerHTML = `<div class="adm-h">Email sender (reports, alerts, reminders)</div><div class="nf25-svcb"><div class="nf25-svch"><b>Nifti's Gmail sender</b><span class="nf25-pill ${s.email ? 'on' : ''}">${s.email ? 'On' : 'Off'}</span></div>
     <p>${s.email ? `Sending from <b>${nf132E(s.email_user || '')}</b>. ${Number(s.emails_week) || 0} email${Number(s.emails_week) === 1 ? '' : 's'} sent in the last 7 days.` : 'Off. Owners can read their reports in the app, but nothing is emailed yet. Every shop uses this one sender; their own login emails are where the reports arrive.'}</p>
+    ${s.email_user && !s.email ? `<p class="nf133-next"><b>Almost done:</b> the sender is set to <b>${nf132E(s.email_user)}</b>. Paste its 16-letter app password below and tap Switch on.</p>` : ''}
+    ${s.email ? `<p class="nf133-st">${s.email_last_ok ? `Last email sent ${nf132E(new Date(s.email_last_ok).toLocaleString('en-PH', {month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'}))}.` : 'No email sent yet. Tap Send me a test.'}${s.email_last_error && (!s.email_last_ok || String(s.email_last_error).slice(0, 24) > String(s.email_last_ok).slice(0, 24)) ? ` <span class="bad">Last problem: ${nf132E(String(s.email_last_error).slice(25))}</span>` : ''}</p>` : ''}
     <ol><li>Make or pick a Gmail just for Nifti, for example <b>nifti.reports@gmail.com</b>.</li><li>Open <b>myaccount.google.com</b> on that Gmail → <b>Security</b> → turn on <b>2-Step Verification</b>.</li><li>Search <b>App passwords</b> at the top of that page, name it "Nifti", and tap <b>Create</b>. Google shows a 16-letter code.</li><li>Type the Gmail and paste the code below. Then tap <b>Send me a test</b>.</li></ol>
     <div class="nf25-in nf132-in"><input id="nf132SmU" type="email" autocomplete="off" placeholder="The Gmail address" aria-label="Sender Gmail address" value="${nf132E(s.email_user || '')}"><input id="nf132SmP" type="password" autocomplete="new-password" placeholder="The 16-letter app password" aria-label="App password"><button type="button" class="btn btn-primary" onclick="nf132SenderSave()">${s.email ? 'Replace' : 'Switch on'}</button></div>
     <div class="nf132-row">${s.email ? `<button type="button" class="btn btn-outline" id="nf132SmT" onclick="nf132SenderTest()">Send me a test</button><button type="button" class="btn btn-outline nf132-off" onclick="nf132SenderOff()">Switch off</button>` : ''}</div>
@@ -73847,7 +73870,7 @@ window.nf131CloseRun = nf131CloseRun;
 const NF132_PIN = '<svg class="pin" viewBox="0 0 48 64" width="44" height="58" aria-hidden="true"><defs><linearGradient id="nf132pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E"/><stop offset="1" stop-color="#15803D"/></linearGradient></defs><path d="M24 62C24 62 4 38.5 4 24a20 20 0 0 1 40 0c0 14.5-20 38-20 38z" fill="url(#nf132pg)" stroke="#FFFFFF" stroke-width="3"/><circle cx="24" cy="24" r="10.5" fill="#FFFFFF"/><path d="M18.5 22.5h11l-1-4h-9zM19 22.5v7h10v-7M22.5 29.5v-4h3v4" fill="none" stroke="#15803D" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/></svg>';
 function nf132MapHtml(a, label, h){ h = h || 320; if(!a || a.length < 5) return `<p class="nf96-mph">Type the address to see it on the map.</p>`;
   return `<div class="nf132-map" style="height:${h}px"><iframe title="Map of ${nf132E(a)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${nf96MapSrc(a)}" style="height:${h + 135}px"></iframe><span class="ring" aria-hidden="true"></span>${NF132_PIN}</div>
-    <p class="nf132-at">${typeof nf95DI === 'function' ? nf95DI('pin', 16) : ''}<span>${label ? `<b>${nf132E(label)}</b> · ` : ''}${nf132E(a)}</span></p><small class="nf132-tip">Drag the map to look around. The green pin is the spot buyers go to.</small>`; }
+    <p class="nf132-at">${typeof nf95DI === 'function' ? nf95DI('pin', 16) : ''}<span>${label ? `<b>${nf132E(label)}</b> · ` : ''}${nf132E(a)}</span></p><small class="nf132-tip">The green pin is the spot buyers go to. Moved the map? Tap the round button or pick the address again.</small>`; }
 // every other map in the app: no Waze button either
 try{ nf96MapFrame = function(a, h, id){ if(!a) return ''; return `<div class="nf96-mw nf132-mw" style="height:${h || 340}px"><iframe class="nf96-map"${id ? ` id="${id}"` : ''} style="height:${(h || 340) + 135}px" title="Map of ${nf96E(a)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen src="${nf96MapSrc(a)}"></iframe><span class="ring" aria-hidden="true"></span>${NF132_PIN}</div>`; }; window.nf96MapFrame = nf96MapFrame; }catch(e){}
 nf95PickHtml = function(st){ const ls = nf95Places(st), cur = st.pickup_where || (ls[0] || {}).address || '', on = !!st.pickup, ci = Math.max(0, ls.findIndex(p => p.address === cur)), lab = (ls[ci] || {}).label || '';
@@ -73902,6 +73925,103 @@ function nf132PickRepaint(){ const old = document.querySelector('.nf95-pk'); if(
   if(typeof go === 'function' && !go._n132){ const g = go; go = function(){ try{ if(open()) closeCreatePOModal(); }catch(x){} return g.apply(this, arguments); }; go._n132 = 1; go._n131 = 1; window.go = go; }
   const fix = () => { const x = document.querySelector('#createPoModal span[onclick="closeCreatePOModal()"]'); if(x){ const b = document.createElement('button'); b.type = 'button'; b.className = 'nf132-x'; b.setAttribute('aria-label', 'Close'); b.textContent = '✕'; b.onclick = () => closeCreatePOModal(); x.replaceWith(b); } };
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fix); else fix(); })();
+
+/* ===== Round 133 =====
+   1) No more page jumps. Root causes found and fixed:
+      a) After a reload the browser put you back where you were while the page was still being built, so you landed near the
+         bottom. The app now always opens at the top (deep links still go where they point).
+      b) Money Overview ran a never-ending loop: the R125 check-up card kept being added (it sat in two task lists by reference,
+         so switching it off by name did nothing) and the R127 banner kept removing it. ~17 freezes every 4 seconds. Removed.
+      c) The whole site used animated ("smooth") scrolling, so every programmatic scroll became a visible slide. Now instant
+         inside the app.
+      d) Guard: code may only move the page within a second and a half of something you did (tap, key, wheel); anything else
+         keeps your place. Pages that redraw keep their height for a moment so the browser doesn't pull you up or down.
+   2) Moves: the number sits under the icon as a numbered circle.
+   3) Reports load at once: all three are built together and kept for the day.
+   4) Pickup map: Add on the left, Edit and Delete on the right; picking an address (even the same one) puts the pin back. */
+
+/* ---------- 1b. the Money Overview loop ---------- */
+(function(){ const drop = a => { if(!Array.isArray(a)) return; for(let i = a.length - 1; i >= 0; i--){ const f = a[i]; if(f && /nf125-ckc/.test(String(f)) && /insertAdjacentHTML/.test(String(f))) a.splice(i, 1); } };
+  try{ drop(window.NF45_AFTER); drop(window.NF_TIDY); if(typeof NF45_AFTER !== 'undefined') drop(NF45_AFTER); }catch(e){} })();
+
+/* ---------- 1a. always open at the top after a reload ---------- */
+try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+(function(){ const top = () => { if(!/^#do-/.test(location.hash)) window.scrollTo(0, 0); }; if(document.readyState === 'complete') top(); else window.addEventListener('load', top); top(); })();
+
+/* ---------- 1c + 1d. instant scrolling in the app, and no unasked-for jumps ---------- */
+const NF133 = {act: 0, nav: 0, hash: location.hash};
+(function(){
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => window.addEventListener(ev, () => { NF133.act = performance.now(); }, {capture: true, passive: true}));
+  const asked = () => performance.now() - NF133.act < 1500 || performance.now() - NF133.nav < 800 || (performance.now() < 20000 && /^#do-/.test(location.hash || NF133.hash || ''));
+  const inApp = () => nf133InApp();
+  const setBehavior = () => { document.documentElement.style.scrollBehavior = inApp() ? 'auto' : ''; };
+  if(typeof go === 'function' && !go._n133){ const g = go; go = function(){ NF133.nav = performance.now(); const r = g.apply(this, arguments); setBehavior(); return r; }; go._n133 = go._n132 = go._n131 = 1; window.go = go; }
+  setInterval(setBehavior, 1500); setBehavior();
+  const keep = (fn) => function(){ if(asked() || !inApp()) return fn.apply(this, arguments); const y = window.scrollY, r = fn.apply(this, arguments); if(Math.abs(window.scrollY - y) > 2) nfRealTo(y); return r; };
+  const realTo = window.scrollTo.bind(window); window.nfRealTo = y => realTo({top: y, behavior: 'instant'});
+  window.scrollTo = keep(window.scrollTo); window.scroll = keep(window.scroll); window.scrollBy = keep(window.scrollBy);
+  const sIV = Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView = function(o){ if(asked() || !inApp() || this.closest('.sl-sheet, .sl-modal, [role="dialog"], #orderDetailModal, #createPoModal, #threadBody, .msg-thread, .nf130-view')){ return sIV.apply(this, arguments); }
+    const y = window.scrollY; sIV.call(this, typeof o === 'object' && o ? Object.assign({}, o, {behavior: 'instant'}) : o); if(Math.abs(window.scrollY - y) > 2) nfRealTo(y); };
+  const foc = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function(o){ if(asked() || !inApp() || (o && o.preventScroll)) return foc.apply(this, arguments); return foc.call(this, Object.assign({}, o || {}, {preventScroll: true})); };
+  // a redraw never pulls the page: the content keeps its height until the new one is in
+  let lastH = 0, t = 0; const content = () => document.querySelector('#view-app .content') || document.querySelector('#view-app main');
+  const ro = new ResizeObserver(() => { lastH = document.documentElement.scrollHeight; }); const tryObs = () => { const c = content(); if(c){ ro.observe(c); return true; } return false; };
+  const mo = new MutationObserver(() => { if(!inApp() || !lastH) return; const b = document.body; if(!b.style.minHeight) b.style.minHeight = lastH + 'px'; const RT = (window.NF43P && NF43P.rt) || setTimeout, RC = (window.NF43P && NF43P.rc) || clearTimeout; RC(t); t = RT(() => { b.style.minHeight = ''; lastH = document.documentElement.scrollHeight; }, 700); });
+  const arm = () => { const c = content(); if(c && !c.dataset.n133){ c.dataset.n133 = '1'; tryObs(); mo.observe(c, {childList: true, subtree: true}); } };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', arm); else arm(); setTimeout(arm, 2500);
+})();
+
+/* ---------- 2. Moves: a numbered circle under the icon (like the weekly report's numbered steps) ---------- */
+(function(){ if(typeof nf126MoveHtml !== 'function') return; const mh = nf126MoveHtml;
+  nf126MoveHtml = function(x, n){ let h = mh.apply(this, arguments);
+    h = h.replace(/<span class="no">Move \d+<\/span>/, '');
+    const a = h.indexOf('<span class="ic">'), b = a < 0 ? -1 : h.indexOf('</svg></span>', a);
+    if(a >= 0 && b > a){ const ic = h.slice(a, b + 13); h = h.slice(0, a) + `<div class="nf133-lc">${ic}<span class="nf133-n" aria-label="Move ${n}"><b>${n}</b></span></div>` + h.slice(b + 13); }
+    return h; };
+  window.nf126MoveHtml = nf126MoveHtml; })();
+
+/* ---------- 3. Reports: build all three at once, keep them for the day ---------- */
+(function(){ if(typeof nf130Html !== 'function') return; const base = nf130Html; const P = {};
+  const key = k => 'nf133r:' + nf130Biz() + ':' + k + ':' + APP_TODAY;
+  nf130Html = function(kind){ const k = key(kind); if(NF130.cache[nf130Biz() + kind + APP_TODAY]) return Promise.resolve(NF130.cache[nf130Biz() + kind + APP_TODAY]);
+    try{ const s = sessionStorage.getItem(k); if(s){ NF130.cache[nf130Biz() + kind + APP_TODAY] = s; return Promise.resolve(s); } }catch(e){}
+    if(!P[k]) P[k] = base.call(this, kind).then(h => { try{ sessionStorage.setItem(k, h); }catch(e){} return h; }).catch(e => { delete P[k]; throw e; });
+    return P[k]; };
+  window.nf130Html = nf130Html;
+  window.nf133Prefetch = () => { try{ if(nf126Real() && (!nf126Admin() || !nf126Pro())) return; }catch(e){ return; } NF130_K.forEach(([k]) => { nf130Html(k).catch(() => {}); }); };
+  if(typeof nf130Open === 'function'){ const op = nf130Open; nf130Open = function(){ window.nf133Prefetch(); return op.apply(this, arguments); }; window.nf130Open = nf130Open; }
+  // get them ready quietly once Profit coach has been opened
+  if(typeof go === 'function'){ const g = go; go = function(pg){ const r = g.apply(this, arguments); if(pg === 'coach'){ const RT = (window.NF43P && NF43P.rt) || setTimeout; RT(() => { const run = () => window.nf133Prefetch(); 'requestIdleCallback' in window ? requestIdleCallback(run, {timeout: 4000}) : run(); }, 1800); } return r; }; Object.assign(go, {_n133: 1, _n132: 1, _n131: 1}); window.go = go; }
+})();
+
+/* ---------- 4. Pickup: Add on the left, Edit and Delete on the right; picking an address puts the pin back ---------- */
+(function(){ if(typeof nf95PickHtml !== 'function') return; const ph = nf95PickHtml;
+  nf95PickHtml = function(st){ let h = ph.apply(this, arguments);
+    h = h.replace(/<div class="ed" id="nf132PickEd"([^>]*)>([\s\S]*?)<\/div><\/div>/, (m, attrs, inner) => `<div class="ed nf133-ed" id="nf132PickEd"${attrs}><button type="button" class="nf82-btn s nf133-add" onclick="nf133PickAdd()">+ Add address</button><span class="r">${inner}</span></div></div>`);
+    h = h.replace('onchange="nf132PickSel(this.value)"', 'onchange="nf132PickSel(this.value, true)" onclick="nf133Recenter()"');
+    return h; };
+  window.nf95PickHtml = nf95PickHtml;
+  const sel = nf132PickSel; nf132PickSel = function(v, force){ if(force){ const m = document.getElementById('nf95PickMap'); if(m) m.dataset.k = ''; } return sel.apply(this, arguments); };
+  window.nf132PickSel = nf132PickSel; window.nf95PickPick = v => nf132PickSel(v, true);
+})();
+function nf133PickAdd(){ const s = document.getElementById('nf95PickSel'); if(s){ s.disabled = false; s.value = 'new'; } nf132PickSel('new', true); }
+// the map can be dragged; touching the address list (or the round button) puts it back on the pin
+function nf133Recenter(){ const s = document.getElementById('nf95PickSel'); if(!s || s.value === 'new') return; const m = document.getElementById('nf95PickMap'), f = m && m.querySelector('iframe'); if(!f) return; const src = f.getAttribute('src'); f.setAttribute('src', 'about:blank'); requestAnimationFrame(() => f.setAttribute('src', src)); }
+(function(){ const mh = nf132MapHtml; nf132MapHtml = function(a){ const h = mh.apply(this, arguments); if(!a || a.length < 5) return h; return h.replace('<span class="ring"', '<button type="button" class="nf133-back" onclick="nf133Recenter()" aria-label="Back to the pin" title="Back to the pin"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7.5"/></svg></button><span class="ring"'); }; window.nf132MapHtml = nf132MapHtml; })();
+
+/* ---------- 5. Speed: landing-page layout work never runs while you're inside the app ----------
+   Every page change inside the app was re-styling the landing's plan cards and price boxes (~290 ms each time). */
+function nf133InApp(){ const va = document.getElementById('view-app'); return !!(va && !va.classList.contains('hidden') && va.style.display !== 'none'); }
+(function(){ const wrap = n => { const f = window[n]; if(typeof f !== 'function' || f._n133) return; const w = function(){ if(nf133InApp()) return; return f.apply(this, arguments); }; w._n133 = 1; window[n] = w; try{ eval(n + ' = w'); }catch(e){} };
+  ['nf119Land', 'nf122Plans', 'nf124PlanStyle', 'nf122Extras', 'nf123Extras'].forEach(wrap); })();
+
+/* ---------- 6. Delivery stop sheet: Escape closes it (it only closed by tapping outside) ---------- */
+document.addEventListener('keydown', e => { if(e.key !== 'Escape') return; if(document.querySelector('.rt-dim') && typeof closeRouteSheet === 'function'){ e.stopPropagation(); try{ closeRouteSheet(); }catch(x){} } }, true);
+(function(){ if(typeof renderRouteSheet !== 'function') return; const r = renderRouteSheet;
+  renderRouteSheet = function(){ const out = r.apply(this, arguments); try{ const sh = document.querySelector('#routeSheetHost .rt-sheet'); if(sh && !sh.querySelector('.nf132-x')){ const b = document.createElement('button'); b.type = 'button'; b.className = 'nf132-x nf133-rtx'; b.setAttribute('aria-label', 'Close'); b.textContent = '✕'; b.onclick = () => closeRouteSheet(); sh.prepend(b); } }catch(e){} return out; };
+  window.renderRouteSheet = renderRouteSheet; })();
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
