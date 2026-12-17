@@ -51,13 +51,13 @@ async function nf130Mail(){
 (function(){
   const setup = nf126SetupHtml;
   nf126SetupHtml = function(){ let h = setup.apply(this, arguments), B = {}; try{ B = (nf126Real() && myBusiness.books_settings) || NF126.demoMail || {}; }catch(e){}
-    const on = B.email_daily === true, row = `<div class="a"><span class="ic">${nf126Ic(NF126I.mail, 22)}</span><div class="tx"><b>Daily report email</b><span>Every morning: the forecast, what to order, who to remind, and the week ahead.</span></div><div class="ctl"><button type="button" id="nf130Dy" class="nf125-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Daily report email" onclick="this.classList.toggle('on'); this.setAttribute('aria-checked', this.classList.contains('on')); nf127SetDirty()"><i></i></button></div></div>`;
+    const on = B.email_daily !== false, row = `<div class="a"><span class="ic">${nf126Ic(NF126I.mail, 22)}</span><div class="tx"><b>Daily report email</b><span>Every morning: the forecast, what to order, who to remind, and the week ahead.</span></div><div class="ctl"><button type="button" id="nf130Dy" class="nf125-sw${on ? ' on' : ''}" role="switch" aria-checked="${on}" aria-label="Daily report email" onclick="this.classList.toggle('on'); this.setAttribute('aria-checked', this.classList.contains('on')); nf127SetDirty()"><i></i></button></div></div>`;
     const k = h.indexOf('<h2>Emails</h2>'), at = k < 0 ? -1 : h.indexOf('<div class="nf127-set">', k); if(at >= 0){ const p = at + '<div class="nf127-set">'.length; h = h.slice(0, p) + row + h.slice(p); }
     return `<section class="nf126-sec"><div class="nf127-sh"><h2>See your reports</h2><span>The same reports you get by email, ready any time</span></div><div class="nf130-go">${NF130_K.map(([k2, l]) => `<button type="button" class="nf127-btn p" onclick="nf130Open('${k2}')">${l} report</button>`).join('')}</div></section>` + h; };
   window.nf126SetupHtml = nf126SetupHtml;
   const save = nf127SaveSettings;
   nf127SaveSettings = async function(){ const b = document.getElementById('nf130Dy'), on = !!(b && b.classList.contains('on'));
-    if(b && nf126Real()){ const was = !!(myBusiness.books_settings && myBusiness.books_settings.email_daily); if(on !== was){ const {error} = await sb.rpc('set_daily_email', {p_on: on}); if(error){ showToast("Couldn't save the daily email: " + error.message, 'error'); return; } myBusiness.books_settings = Object.assign({}, myBusiness.books_settings || {}, {email_daily: on}); } }
+    if(b && nf126Real()){ const was = !(myBusiness.books_settings && myBusiness.books_settings.email_daily === false); if(on !== was){ const {error} = await sb.rpc('set_daily_email', {p_on: on}); if(error){ showToast("Couldn't save the daily email: " + error.message, 'error'); return; } myBusiness.books_settings = Object.assign({}, myBusiness.books_settings || {}, {email_daily: on}); } }
     const r = await save.apply(this, arguments); if(!nf126Real()) NF126.demoMail = Object.assign({}, NF126.demoMail || {}, {email_daily: on}); return r; };
   window.nf127SaveSettings = nf127SaveSettings;
   const ren = nf126Render;

@@ -239,8 +239,8 @@ async function runEmpty(W) {
   const tiles = await p.evaluate(() => { go('inventory'); return new Promise(r => setTimeout(() => r([...document.querySelectorAll('#page-inventory .nf43-pills .nf43-pill')].filter(e => e.offsetParent).length), 1500)); });
   if (tiles !== 5) fail(`${tag} stock tiles`, `expected 5 tiles in an empty shop, found ${tiles}`); else pass(`${tag} stock tiles: 5`);
   // the founder can always reach the Email sender: menu item visible, founder page tab has the password box (R135)
-  const fm = await p.evaluate(() => { const a = document.querySelector('#view-app .nav-item[data-page="admin"]'); return !!(a && a.offsetParent); });
-  if (W >= 1000 && !fm) fail(`${tag} founder`, 'the "Founder dashboard" menu item is hidden for the founder');
+  const fm = await p.evaluate(() => { const a = document.getElementById('nf136Founder'); const oth = document.querySelector('#nf26Foot .nf90-oth'); return !!(a && a.offsetParent && /founder\.html/.test(a.getAttribute('onclick') || '') && (!oth || a.previousElementSibling === oth)); });
+  if (W >= 1000 && !fm) fail(`${tag} founder`, 'the "Founder dashboard" button is missing from Others (or not opening founder.html)');
   const fp = await ctx.newPage(); await fp.goto(BASE + 'founder.html#email'); await wait(fp, 5000);
   const es = await fp.evaluate(() => ({ box: !!document.getElementById('esP'), tab: [...document.querySelectorAll('button')].some(b => /Email sender/.test(b.textContent)) }));
   if (!es.box || !es.tab) fail(`${tag} founder`, 'founder page has no Email sender tab / password box'); else if (W < 1000 || fm) pass(`${tag} founder: menu item + Email sender page with the password box`);
@@ -255,11 +255,88 @@ async function runEmpty(W) {
   await b.close();
 }
 
+/* The 1-minute tour on every page (R136): it opens from the page's own "1-min tour" button, points at real things on the
+   page, every step's card stays on screen, the pointed-at thing is on screen and not hidden under the card, and closing
+   leaves nothing behind. Runs in the sample shop and in an empty real shop, on a computer and a phone. */
+async function runTours(W, demo) {
+  const tag = (W < 500 ? 'phone' : 'computer') + (demo ? ' sample' : ' empty') + ' tour';
+  console.log(`\n=== ${tag} (${W}px) ===`);
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: W, height: W < 500 ? 844 : 900 }, isMobile: W < 500, hasTouch: W < 500, serviceWorkers: 'block' });
+  await fakeShop(ctx, demo ? { signedIn: false } : {}); await serve(ctx);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message || e).slice(0, 180)));
+  await p.goto(BASE + (demo ? '?demo=1' : '')); await wait(p, 7000);
+  if (demo) { await p.evaluate(() => { try { startDemoOrder(); } catch (e) { } }); await wait(p, 6000); }
+  else { await p.evaluate(() => { const x = document.querySelector('#nf135Bar .nf135-go'); if (x) x.click(); }); await wait(p, 4000); }
+  await p.evaluate(() => document.querySelectorAll('.nf20-ov,#nf26StartOv,#nf82Onb').forEach(e => e.remove()));
+  for (const pg of PAGES) {
+    const where = `${tag} ${pg}`; let bad = 0;
+    await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 1500);
+    const btn = await p.evaluate(() => { const a = document.querySelector('#view-app .app-page.active'); const x = a && [...a.querySelectorAll('.nf53-btn')].find(e => e.offsetParent); if (x) x.click(); return !!x; });
+    if (!btn) { fail(where, 'no "1-min tour" button on the page'); continue; }
+    await wait(p, 700);
+    const on = await p.evaluate(() => !!(typeof NF136TS !== 'undefined' && NF136TS.on && document.getElementById('nf136T')));
+    if (!on) { fail(where, 'the tour did not open'); continue; }
+    let n = await p.evaluate(() => NF136TS.steps.length), real = 0;
+    for (let i = 0; i < n; i++) {
+      n = await p.evaluate(() => NF136TS.steps.length);
+      const st = await p.evaluate(() => { const c = document.querySelector('#nf136T .nf136t-card').getBoundingClientRect(), el = NF136TS.el, e = el ? el.getBoundingClientRect() : null;
+        return { off: c.left < 0 || c.top < 0 || c.right > innerWidth + 1 || c.bottom > innerHeight + 1, el: !!e, elIn: !e || (e.top >= -2 && e.top < innerHeight - 40), under: !!e && e.height < innerHeight * .45 && !(c.bottom <= e.top + 6 || c.top >= e.top + Math.min(e.height, 40) || c.right <= e.left || c.left >= e.right), h: (document.querySelector('#nf136T h3') || {}).textContent || '' }; });
+      if (st.el) real++;
+      if (st.off) { fail(where, `step ${i + 1} card goes off screen ("${st.h}")`); bad++; }
+      if (!st.elIn) { fail(where, `step ${i + 1} points at something off screen ("${st.h}")`); bad++; }
+      if (st.under) { fail(where, `step ${i + 1} card covers what it points at ("${st.h}")`); bad++; }
+      if (i < n - 1) { await p.evaluate(() => nf136TGo(1)); await wait(p, 420); }
+    }
+    if (real < 1) { fail(where, 'the tour points at nothing on the page'); bad++; }
+    await p.evaluate(() => { const x = document.querySelector('#nf136T .nf136t-x'); if (x) x.click(); }); await wait(p, 300);
+    const left = await p.evaluate(() => !!document.getElementById('nf136T') || document.documentElement.classList.contains('nf136t-on') || !!document.querySelector('.nf53-ov'));
+    if (left) { fail(where, 'closing the tour left the dark layer behind'); bad++; }
+    const e = errs.splice(0); if (e.length) { fail(where, 'script error: ' + e.slice(0, 2).join(' || ')); bad++; }
+    if (!bad) pass(`${where}: ${n} steps, ${real} on real buttons, closes clean`);
+  }
+  // the menu never shows a heading with nothing under it, and Home stays in its place (R136)
+  if (W >= 1000) { const m = await p.evaluate(() => [...document.querySelectorAll('#view-app .sidebar .nf20-g')].filter(g => g.offsetParent && ![...g.querySelectorAll('.nav-item')].some(n => n.offsetParent)).map(g => g.innerText.split('\n')[0]));
+    if (m.length) fail(`${tag} menu`, 'empty menu heading showing: ' + m.join(', ')); else pass(`${tag} menu: no empty headings`); }
+  await b.close();
+}
+
+/* A returning visitor (R136): someone who looked around the sample shop, then signs in to their own new shop.
+   Not one sample name or sample peso may follow them into their own shop. */
+async function runReturning() {
+  const tag = 'returning visitor';
+  console.log(`\n=== ${tag} (sample shop first, then their own empty shop) ===`);
+  const b = await chromium.launch();
+  const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const fk = await fakeShop(ctx, { inject: false }); await serve(ctx);
+  const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(String(e.message || e).slice(0, 180)));
+  await p.goto(BASE + '?demo=1'); await wait(p, 4000); await p.evaluate(() => { try { startDemoOrder(); } catch (e) { } }); await wait(p, 6000);
+  for (const pg of ['money', 'sales', 'inventory', 'collections', 'payroll', 'expenses', 'dashboard']) { await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 900); }
+  await p.evaluate(([k, s]) => localStorage.setItem(k, s), [fk.KEY, JSON.stringify(fk.SESSION)]);
+  await p.goto(BASE); await wait(p, 8000);
+  await p.evaluate(() => { const x = document.querySelector('#nf135Bar .nf135-go'); if (x) x.click(); }); await wait(p, 4000);
+  await p.evaluate(() => { const l = [...document.querySelectorAll('a,button')].find(e => /I'll do this later/i.test(e.textContent) && e.offsetParent); if (l) l.click(); }); await wait(p, 500);
+  const real = await p.evaluate(() => typeof myBusiness !== 'undefined' && !!myBusiness);
+  if (!real) { fail(tag, 'did not open their own shop after signing in'); await b.close(); return; }
+  for (const pg of PAGES) {
+    await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 1200);
+    const r = await p.evaluate(PAT => { const a = document.querySelector('#view-app .app-page.active'); const t = a ? a.innerText : ''; return { s: [...new Set(t.match(new RegExp(PAT, 'g')) || [])], peso: [...new Set(t.match(/₱\s?[1-9][\d,]{2,}/g) || [])].filter(x => !/^₱\s?(100|1,250)$/.test(x)) }; }, SAMPLE.source);
+    const where = `${tag} ${pg}`;
+    if (r.s.length) fail(where, 'sample names followed them into their own shop: ' + r.s.join(', '));
+    if (r.peso.length) fail(where, 'sample amounts followed them into their own shop: ' + r.peso.slice(0, 4).join(', '));
+    const e = errs.splice(0); if (e.length) fail(where, 'script error: ' + e.slice(0, 2).join(' || '));
+    if (!r.s.length && !r.peso.length && !e.length) pass(where + ' (clean)');
+  }
+  await b.close();
+}
+
 (async () => {
   if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error('No index.html in ' + ROOT); process.exit(2); }
   const t0 = Date.now();
   for (const W of [1440, 390]) { try { await run(W); } catch (e) { fail(`${W}px run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
   for (const W of [1440, 390]) { try { await runEmpty(W); } catch (e) { fail(`${W}px empty-shop run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
+  try { await runReturning(); } catch (e) { fail('returning visitor run', 'test crashed: ' + String(e.message || e).slice(0, 300)); }
+  for (const [W, demo] of [[1440, true], [390, true], [1440, false], [390, false]]) { if (QUICK && W < 500 && demo) continue; try { await runTours(W, demo); } catch (e) { fail(`${W}px tour run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
   console.log(`\n${fails.length ? fails.length + ' problem(s) found' : 'All checks passed'} in ${Math.round((Date.now() - t0) / 1000)}s`);
   if (fails.length) { console.log('\n' + fails.map(f => ' - ' + f).join('\n')); process.exit(1); }
 })();

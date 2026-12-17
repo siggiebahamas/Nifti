@@ -1361,3 +1361,20 @@ Files: `dev/src/r103.js` + `r103.css` (loaded by `u103_app.py`, after u102_app).
 - **Regression gate:** new `dev/tests/fakeshop.cjs` answers every database request inside the test browser (nothing reaches the real DB; R134 tests had been writing ResizeObserver noise into `client_error_log`). New empty-shop run (computer + phone): website first + one button + no pop-ups; all 20 pages open, not blank, no sample names, no broken text; 5 stock tiles; "See the sample shop" opens the full sample.
 - Gotcha: blocking `bkSeedDemo` before sign-in finished caused an infinite re-render loop (books never "loaded"); the preview is allowed to seed and the purge cleans up after sign-in.
 - Deploys never reload a page by themselves (sw shows "Nifti was updated · Refresh now"); scheduled store rebuilds run the quick gate.
+
+## 73. Round 136 — real shops start at zero, a new 1-minute tour, founder button, daily email on
+
+**Real (empty) shop cleanup** (`dev/src/r136.js` §1–2, wrapped into `nf135Purge`):
+- `nf136Reset()` also clears the payroll (PR) and books-ledger (LG) caches, every `window._demo*` / `_nf*Seeded` flag, and sample rows that were saved into the shop's own browser state (`teamActivityLog`, `notificationsData`, `teamTasks`, `teamChatMessages`, `supportMessages`, `teamHandoffs`, `downstreamSales/Customers`). Once per shop it removes stale `nifti-seen:` / `nifti-wtd-*:` keys (flag `nf136-clean:<bizid>`). Before this, a visitor who had looked at the sample shop and then signed in saw Money ₱164,878 sales, Payroll ₱15,650, Expenses ₱16,550 and sample to-dos in their empty shop.
+- An empty real shop: Today list has no made-up jobs, the change fund defaults to ₱0 (was ₱1,000), and the coach says "Your first money moves come after your first sales" / "Nothing to check yet."
+- `prLoad` before sign-in finishes returns empty for a signed-in visitor.
+
+**Sidebar**: groups with no visible pages get `nf136-empty` (no more empty "Taxes & Checks" heading; Checks and BIR 2307 are off by default and switch on in Settings → Pages in your menu). The founder's **Founder dashboard** is one special light-green button (shield icon, "Only you" tag) right under **Others**, shown only when `body[data-owner="1"]` (is_platform_admin). It opens `founder.html` directly. The old `nav-item[data-page=admin]` is hidden.
+
+**Returns & credits header**: the three tiles have an icon column (clock / check / swap) and the same tile style as other pages; the steps strip is labelled "How credits work".
+
+**1-minute tour** (`dev/src/r136_tour.js`, CSS in r136.css): replaces the old slideshow. Dims the page, spotlights the real button/card, a pointer taps it, and a card quotes the element's own words and icon. Per-page scripts in `NF136T` (all 20 pages); steps whose element isn't on screen are skipped, a "Start here" step is added when the first-time card is showing. Auto-plays 7 s a step; Back/Next/pause, Esc and arrow keys; leaving the page closes it. Gotchas fixed: `NF133` is a `const` (not on window); browser **scroll anchoring** moved the page after each step on phones (`overflow-anchor:none` while the tour is on); a 55vh spacer lets the last items scroll into view; on phones the card moves to the top when the item sits under it.
+
+**Daily email**: `nifti_daily_mail_targets()` now treats `email_daily` as on unless turned off, and only includes shops with a sale or order in the last 30 days (no page of zeros). The app's switch shows on by default (r130.js). Migration: `supabase_migrations/2026-12-17-r136-daily-email-default-on.sql`. Weekly/monthly already skip shops with no recent sales. Renders checked with empty and one-sale facts (no undefined/NaN).
+
+**Regression gate** additions: `runReturning()` (sample shop then sign-in: no sample names or amounts in any page), `runTours()` (tour on all 20 pages, sample + empty, computer + phone: opens from the page button, card on screen, item on screen and not under the card, closes clean; menu has no empty headings). Founder check now looks for `#nf136Founder` under Others.

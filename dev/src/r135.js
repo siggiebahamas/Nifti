@@ -107,13 +107,7 @@ try{ (NF43_PAGES.inventory.rules || []).forEach(r => { if(String(r[0]) === Strin
 /* ---------- 5. The founder can always find the Founder dashboard ----------
    The "pages you use" menu only listed shop pages, so the founder's own dashboard (where the email sender is set up)
    was hidden from the menu. It now always sits at the bottom of the menu for the founder's account only. */
-function nf135FounderMenu(){
-  if(document.body.getAttribute('data-owner') !== '1') return;
-  const it = document.querySelector('#view-app .sidebar .nav-item[data-page="admin"]'); if(!it) return;
-  const box = document.querySelector('#view-app .sidebar .nf19-nav');
-  if(box && it.parentElement !== box) box.appendChild(it);
-  if(it.classList.contains('nf18-off')) it.classList.remove('nf18-off');
-  const sp = it.querySelector('span:not(.nav-badge)'); if(sp && sp.textContent !== 'Founder dashboard') sp.textContent = 'Founder dashboard';
+function nf135FounderMenu(){ try{ if(typeof nf136Menu === 'function') nf136Menu(); }catch(e){} // R136: the founder button lives under Others now
 }
 (function(){ if(typeof nf18Menu !== 'function') return; const m = nf18Menu; nf18Menu = function(){ const r = m.apply(this, arguments); try{ nf135FounderMenu(); }catch(e){} return r; }; window.nf18Menu = nf18Menu; })();
 (function(){ if(typeof detectPlatformOwner !== 'function') return; const d = detectPlatformOwner; detectPlatformOwner = async function(){ const r = await d.apply(this, arguments); try{ nf135FounderMenu(); }catch(e){} return r; }; window.detectPlatformOwner = detectPlatformOwner; })();

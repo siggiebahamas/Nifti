@@ -14,7 +14,7 @@ const MEMBER = { id: TM, business_id: BIZ, name: 'Test Owner', email: 'owner@exa
 module.exports = async function fakeShop(ctx, opts) {
   const signedIn = !(opts && opts.signedIn === false);
   const blocked = [];
-  if (signedIn) await ctx.addInitScript(([k, s]) => { try { if (!sessionStorage.getItem('__fk')) { localStorage.setItem(k, s); sessionStorage.setItem('__fk', '1'); } } catch (e) { } }, [`sb-${REF}-auth-token`, JSON.stringify(SESSION)]);
+  if (signedIn && !(opts && opts.inject === false)) await ctx.addInitScript(([k, s]) => { try { if (!sessionStorage.getItem('__fk')) { localStorage.setItem(k, s); sessionStorage.setItem('__fk', '1'); } } catch (e) { } }, [`sb-${REF}-auth-token`, JSON.stringify(SESSION)]);
   try { await ctx.routeWebSocket(/supabase\.co/, ws => { ws.onMessage(() => { }); }); } catch (e) { }
   await ctx.route(/supabase\.co/, async route => {
     const req = route.request(), url = new URL(req.url()), p = url.pathname, m = req.method(), one = /vnd\.pgrst\.object/.test(req.headers()['accept'] || '');
@@ -33,5 +33,5 @@ module.exports = async function fakeShop(ctx, opts) {
     if (p.startsWith('/storage/v1/')) return json([]);
     return json({});
   });
-  return { blocked, BUSINESS };
+  return { blocked, BUSINESS, SESSION, KEY: `sb-${REF}-auth-token` };
 };
