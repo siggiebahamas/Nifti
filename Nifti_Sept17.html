@@ -75393,7 +75393,7 @@ document.addEventListener('DOMContentLoaded', nf140Keep); setTimeout(nf140Keep, 
   setInterval(() => { try{
     if(typeof myBusiness === 'undefined' || !myBusiness || (typeof NF135 !== 'undefined' && NF135.demoTab)) return;
     const app = document.getElementById('view-app'); if(!app || app.classList.contains('hidden')) return;
-    const pg = app.querySelector('.app-page.active'); if(!pg || !SAMPLE.test(pg.innerText || '')) return;
+    const pg = app.querySelector('.app-page.active'); if(!pg || pg.id !== 'page-dashboard') return; const tl = [...pg.querySelectorAll('.nf43-pills, [id*="Today"], [class*="today"], #mhHome')].map(e => e.innerText || '').join(' '); if(!SAMPLE.test(tl)) return;
     if(sessionStorage.getItem('nf143-healed')) return; sessionStorage.setItem('nf143-healed', '1');
     Object.keys(localStorage).forEach(k => { if(/^nifti-app-state-v1:biz-|^nifti-app-state-v2$|^nifti-(ledger|payroll|books)-demo|^nifti-(seen|wtd-)|^nf98-visits|^nf126|^nf130|^nf98q|:demo\b|^nifti-demo/.test(k)) localStorage.removeItem(k); });
     location.reload();
