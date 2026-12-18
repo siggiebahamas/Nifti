@@ -18060,17 +18060,7 @@ html body .nf98-cd .amt input{flex:1;min-width:0;border:0 !important;outline:0;b
 .nf98-same small, .nf88-q .nf98-same small{font-size:14px;font-weight:600;color:#0B0F14;}
 
 /* ---------- Sidebar: tucked-away pages ---------- */
-html body .nav-item.nf98-tuck, html body .sidebar .nf19-nav .nav-item.nf98-tuck, html body .sidebar .nf20-nav .nf20-gi .nav-item.nf98-tuck, html body .sidebar .nf20-nav .nf20-g.nf98-gtuck{display:none !important;}
 html body #mhHome.nf98-fold #getStartedCard{display:none !important;}
-.nf98-tg{margin:6px 10px 10px;border-top:1px solid #E3ECE6;padding-top:8px;}
-.nf98-tg .hd{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:9px 12px;border:0;border-radius:10px;background:transparent;color:#0B0F14;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;text-align:left;}
-.nf98-tg .hd:hover{background:#EAF6EE;}
-.nf98-tg .hd em{font-style:normal;display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#EEF2F0;color:#0B0F14;font-size:14px;font-weight:900;box-sizing:border-box;}
-.nf98-tg .ls{display:none;padding:4px 0 0;}
-.nf98-tg.open .ls{display:grid;gap:2px;}
-.nf98-tg .ls button{display:block;width:100%;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:#0B0F14;font-size:14px;font-weight:700;text-align:left;cursor:pointer;font-family:inherit;}
-.nf98-tg .ls button:hover{background:#EAF6EE;}
-.nf98-tg .ls p{margin:4px 12px 2px;font-size:14px;color:#0B0F14;line-height:1.4;}
 
 /* ---------- Phone bottom bar: + New sale in the middle ---------- */
 html body #bottomNav.nf83-bb .nf98-sell{color:#0B0F14 !important;}
@@ -20127,9 +20117,9 @@ html body #view-app #page-expenses .bk-approve table.nf25-t th:last-child, html 
 html body .nf107-n{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 9px;border-radius:999px;background:#16A34A;color:#FFFFFF !important;font-size:16px !important;font-weight:900 !important;}
 
 /* Payments: clickable boxes, no repeats, step notes on the right */
-html body .nf93-t3 .t{cursor:pointer;position:relative;transition:transform .15s ease, box-shadow .15s ease;}
-html body .nf93-t3 .t:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(15,23,42,.45);}
-html body .nf93-t3 .t.nf107-on{outline:3px solid #0B0F14;outline-offset:2px;}
+html body #page-collections .nf93-t3 .t{cursor:pointer;position:relative;transition:transform .15s ease, box-shadow .15s ease;}
+html body #page-collections .nf93-t3 .t:hover{transform:translateY(-2px);box-shadow:0 10px 20px -14px rgba(15,23,42,.45);}
+html body #page-collections .nf93-t3 .t.nf107-on{outline:3px solid #0B0F14;outline-offset:2px;}
 html body .nf107-see{display:block;margin-top:6px;font-style:normal;font-size:14px;font-weight:800;text-decoration:underline;}
 html body .nf85-who .tls{display:none !important;}
 html body .nf-half-buyer .nf77-tot{display:none !important;}
@@ -23532,6 +23522,87 @@ html.nf136t-on .nf53-btn{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.nf136t-spot,.nf136t-card,.nf136t-hand{transition:none}.nf136t-spot i,.nf136t-hand.tap b{animation:none}}
 html.nf136t-on #view-app .app-page.active::after{content:"";display:block;height:55vh;grid-column:1/-1}
 html.nf136t-on,html.nf136t-on body,html.nf136t-on *{overflow-anchor:none!important}
+
+
+/* ===== Round 137 ===== */
+/* the tour button: one size, one look, beside every page title */
+html body #view-app .nf22-help{display:none!important}
+html body #view-app .nf137-hd{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px 16px!important;margin:0!important;min-width:0!important}
+html body #view-app .nf137-hd > h1,html body #view-app .nf137-hd > h2,html body #view-app .nf137-hd > h3{margin:0!important;min-width:0}
+html body #view-app .nf23-th{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:12px 16px!important}
+html body #view-app .nf53-btn.nf137-tb,html body #view-app .nf53-btn.nf137-tb.fresh,html body #view-app .nf53-btn.nf137-tb.seen{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;height:40px!important;min-height:40px!important;min-width:138px!important;box-sizing:border-box!important;margin:0!important;padding:0 16px 0 6px!important;border-radius:999px!important;font-size:16px!important;font-weight:800!important;line-height:1!important;white-space:nowrap!important;vertical-align:middle!important;flex:0 0 auto!important;cursor:pointer!important;transform:none!important;letter-spacing:0!important;position:relative}
+html body #view-app .nf53-btn.nf137-tb.fresh{background:#1F6B45!important;color:#FFFFFF!important;border:1.5px solid #1F6B45!important;box-shadow:0 6px 16px -8px rgba(31,107,69,.6)!important}
+html body #view-app .nf53-btn.nf137-tb.fresh em{color:#FFFFFF!important}
+html body #view-app .nf53-btn.nf137-tb.seen{background:#ECFDF3!important;color:#14532D!important;border:1.5px solid #A7F3D0!important;box-shadow:none!important}
+html body #view-app .nf53-btn.nf137-tb.seen em{color:#14532D!important}
+html body #view-app .nf53-btn.nf137-tb::after{display:none!important}
+html body #view-app .nf53-btn.nf137-tb em{font-style:normal!important;font-size:16px!important;font-weight:800!important}
+html body #view-app .nf53-btn.nf137-tb .nf53-play{width:28px!important;height:28px!important;min-width:28px!important;border-radius:50%!important;display:grid!important;place-items:center!important;flex:0 0 28px!important}
+html body #view-app .nf53-btn.nf137-tb.fresh .nf53-play{background:#FFFFFF!important;color:#1F6B45!important}
+html body #view-app .nf53-btn.nf137-tb.fresh .nf53-play svg{color:#1F6B45!important;fill:#1F6B45!important}
+html body #view-app .nf53-btn.nf137-tb.seen .nf53-play{background:#1F6B45!important;color:#FFFFFF!important}
+html body #view-app .nf53-btn.nf137-tb.seen .nf53-play svg{color:#FFFFFF!important;fill:#FFFFFF!important}
+html body #view-app .nf53-btn.nf137-tb .nf53-play svg{width:14px!important;height:14px!important}
+html body #view-app .nf53-btn.nf137-tb:hover{filter:brightness(1.05)}
+/* Messages: the button sits in the folder column, just above "Personal" */
+html body #view-app #nf39Fold .nf53-btn.nf137-tb.nf137-fold{display:flex!important;width:calc(100% - 4px)!important;margin:6px 2px 12px!important}
+/* the menu: an eye to hide a page, Edit menu, one tip */
+html body #view-app .sidebar .nav-item[data-page]{position:relative}
+html body #view-app .sidebar .nav-item .nf137-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:9px;display:grid;place-items:center;color:#14532D;background:#FFFFFF;border:1px solid #CFE8D8;opacity:0;pointer-events:none;transition:opacity .15s ease;z-index:2;cursor:pointer}
+html body #view-app .sidebar .nav-item:hover .nf137-eye,html body #view-app .sidebar .nav-item:focus-within .nf137-eye{opacity:1;pointer-events:auto}
+html body #view-app .sidebar .nav-item .nf137-eye:hover{background:#ECFDF3;border-color:#86EFAC}
+@media (hover:none){html body #view-app .sidebar .nav-item .nf137-eye{display:none}}
+html body #view-app .sidebar #nf137Edit{display:flex!important;align-items:center!important;gap:10px!important}
+html body #view-app .sidebar #nf137Edit svg{color:#15803D;flex:0 0 auto}
+html body #view-app .sidebar #nf137Edit em{margin-left:auto;font-style:normal;font-size:14px;font-weight:800;background:#ECFDF3;color:#14532D;border:1px solid #A7F3D0;border-radius:999px;padding:2px 9px;white-space:nowrap}
+html body #view-app .sidebar .nf137-tip{margin:6px 12px 10px;padding:12px 14px;border-radius:14px;background:#ECFDF3;border:1px solid #A7F3D0;color:#000;font-size:14px;line-height:1.45;box-sizing:border-box}
+html body #view-app .sidebar .nf137-tip > b{display:block;font-size:16px;font-weight:900;margin-bottom:3px;color:#14532D}
+html body #view-app .sidebar .nf137-tip svg{display:inline-block;vertical-align:-3px;color:#14532D}
+html body #view-app .sidebar .nf137-tip .ph{display:none}
+@media (hover:none){html body #view-app .sidebar .nf137-tip .pc{display:none} html body #view-app .sidebar .nf137-tip .ph{display:inline}}
+html body #view-app .sidebar .nf137-tip div{display:flex;gap:8px;margin-top:10px}
+html body #view-app .sidebar .nf137-tip button{flex:1 1 0;height:36px;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer}
+html body #view-app .sidebar .nf137-tip .o{background:#1F6B45;color:#FFFFFF;border:0}
+html body #view-app .sidebar .nf137-tip .k{background:#FFFFFF;color:#14532D;border:1px solid #A7F3D0}
+.nf137-mp{margin:0 0 14px;font-size:16px;line-height:1.5;color:#000}
+.nf137-mg{margin:0 0 14px}
+.nf137-mg h4{margin:0 0 6px;font-size:14px;font-weight:900;color:#14532D;text-transform:none;letter-spacing:0}
+.nf137-mr{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;margin:0 0 6px;border:1px solid #E3ECE6;border-radius:12px;background:#FFFFFF;cursor:pointer;font-size:16px;font-weight:700;color:#000}
+.nf137-mr small{display:block;font-size:14px;font-weight:600;color:#000;opacity:.75}
+.nf137-mr.lk{cursor:default;background:#F8FAF9}
+.nf137-mr input{position:absolute;opacity:0;width:1px;height:1px}
+.nf137-mr .sw{flex:0 0 46px;width:46px;height:26px;border-radius:999px;background:#CBD5E1;position:relative;transition:background .15s}
+.nf137-mr .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#FFFFFF;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.nf137-mr input:checked + .sw{background:#16A34A}
+.nf137-mr input:checked + .sw::after{left:23px}
+.nf137-mr input:disabled + .sw{opacity:.55}
+.nf137-mr input:focus-visible + .sw{outline:3px solid #86EFAC;outline-offset:2px}
+.nf137-toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:12px;max-width:min(560px,calc(100vw - 32px));box-sizing:border-box;padding:12px 12px 12px 18px;border-radius:14px;background:#FFFFFF;border:1px solid #A7F3D0;box-shadow:0 18px 40px -16px rgba(0,0,0,.4);font-size:16px;color:#000;line-height:1.4}
+.nf137-toast .u{flex:0 0 auto;height:36px;padding:0 14px;border-radius:10px;border:0;background:#1F6B45;color:#FFFFFF;font-weight:800;font-size:14px;cursor:pointer}
+.nf137-toast .x{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:0;background:#FEE2E2;color:#B91C1C;font-weight:900;cursor:pointer}
+/* settings search: matches drop down as you type */
+html body #page-settings .nf18-ss{position:relative}
+html body #page-settings .nf137-ss{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60;background:#FFFFFF;border:1px solid #CFE8D8;border-radius:14px;box-shadow:0 22px 44px -20px rgba(0,0,0,.35);padding:6px;max-height:min(420px,60vh);overflow:auto;box-sizing:border-box}
+html body #page-settings .nf137-ss button{display:block;width:100%;text-align:left;padding:11px 14px;border:0;border-radius:10px;background:transparent;cursor:pointer;color:#000}
+html body #page-settings .nf137-ss button b{display:block;font-size:16px;font-weight:800}
+html body #page-settings .nf137-ss button small{display:block;font-size:14px;font-weight:600;color:#000;opacity:.8;margin-top:2px}
+html body #page-settings .nf137-ss button.on,html body #page-settings .nf137-ss button:hover{background:#ECFDF3}
+html body #page-settings .nf137-ss p{margin:0;padding:12px 14px;font-size:16px;color:#000}
+html body #page-settings .nf137-flash{animation:nf137flash 2.1s ease-out}
+@keyframes nf137flash{0%,35%{box-shadow:0 0 0 4px #86EFAC,0 0 0 9px rgba(134,239,172,.35)}100%{box-shadow:0 0 0 0 rgba(134,239,172,0)}}
+/* Returns & credits: icon on the left, title and amount beside it, the count on the right */
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt{grid-template-columns:52px minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;column-gap:14px!important;row-gap:2px!important;padding:16px 18px!important;cursor:default!important;transform:none!important}
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt:hover{transform:none!important;box-shadow:none!important}
+html body #view-app #page-returns .nf93-t3 .t .nf136-ri{grid-column:1!important;grid-row:1 / 3!important;width:48px!important;height:48px!important;border-radius:14px!important;align-self:center!important}
+html body #view-app #page-returns .nf93-t3 .t .nf136-ri svg{width:25px!important;height:25px!important}
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt > small{grid-column:2!important;grid-row:1!important;font-size:18px!important;font-weight:800!important;white-space:normal!important;overflow:visible!important;line-height:1.25!important;align-self:end!important}
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt > b{grid-column:2!important;grid-row:2!important;font-size:28px!important;font-weight:900!important;line-height:1.15!important;align-self:start!important}
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt > span{grid-column:3!important;grid-row:1 / 3!important;align-self:center!important;justify-self:end!important;font-size:16px!important;font-weight:800!important;padding:5px 12px!important;white-space:nowrap!important}
+@media (max-width:760px){html body #view-app #page-returns .nf93-t3 .t.nf136-rt > b{font-size:28px!important}}
+html body #view-app #page-returns .nf93-t3 .t.nf136-rt > small{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;font-size:16px!important}
+@media (max-width:1100px) and (min-width:761px){html body #view-app #page-returns .nf93-t3 .t.nf136-rt{grid-template-columns:48px minmax(0,1fr)!important;grid-template-rows:auto auto auto!important} html body #view-app #page-returns .nf93-t3 .t.nf136-rt > span{grid-column:2!important;grid-row:3!important;justify-self:start!important}}
+/* Messages on a phone: the tour button sits in its own row at the top, with room around it */
+@media (max-width:759px){html body #view-app #page-messages > .nf53-row{display:flex!important;justify-content:flex-start!important;margin:0 0 10px!important}}
 
 
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
@@ -46137,15 +46208,8 @@ const NF22_HELP = {
   settings: ['Your business details and how Nifti works for you.', ['Type in the search box to find any setting.', 'Tap a section to open it.'], ''],
 };
 const NF22_COLORS = `<div class="nf22-hk"><b>Colors in Nifti</b><span><i class="r"></i>Red: do it now</span><span><i class="y"></i>Yellow: coming up</span><span><i class="g"></i>Green: done or fine</span><span><i class="c"></i>Blue side: selling to customers</span><span><i class="s"></i>Emerald side: buying from suppliers</span></div>`;
-function nf22HelpBtn(){
-  const pg = document.querySelector('#view-app .app-page.active'); if(!pg) return;
-  const key = pg.id.replace(/^page-/, ''); if(!NF22_HELP[key]) return;
-  const h = pg.querySelector('.page-head h1') || pg.querySelector('.hero.page-head h3') || pg.querySelector('h1'); if(!h || h.parentElement.querySelector(':scope > .nf22-help') || h.querySelector('.nf22-help')) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'nf22-help'; b.setAttribute('aria-label', 'What is this page?');
-  b.innerHTML = '<span aria-hidden="true">?</span><em>What\'s this page?</em>';
-  b.onclick = () => nf22OpenHelp(key);
-  h.insertAdjacentElement('afterend', b);
-}
+// R137: the "What's this page?" button was removed; the 1-minute tour beside each page title does this job now.
+function nf22HelpBtn(){ document.querySelectorAll('.nf22-help').forEach(b => { const row = b.parentElement; b.remove(); }); }
 function nf22OpenHelp(key){
   const d = NF22_HELP[key]; if(!d) return;
   let ov = document.getElementById('nf22Help');
@@ -55393,7 +55457,7 @@ function nf47MenuState(){
   const s = typeof bkSettings === 'function' ? bkSettings() : {}, m = s.menu || {};
   if(nf47PreviewOn()){ let on = {}; try{ on = JSON.parse(localStorage.getItem('nifti-menu-preview-on') || '{}') || {}; }catch(e){} return {mode: 'grow', on, off: m.off || {}, preview: true}; }
   let mode = m.mode;
-  if(!mode){ const c = myBusiness && myBusiness.created_at; mode = nf25Real() && c && String(c) >= '2026-11-19' ? 'grow' : 'all'; }
+  if(!mode) mode = 'all'; // R137: every shop starts with every page; 'grow' only if the owner picks it
   return {mode, on: m.on || {}, off: m.off || {}};
 }
 async function nf47SaveMenu(next){
@@ -61726,7 +61790,7 @@ function nf82OnbPick(k){ const d = NF82O.draft; d.type = k; d.goals = (NF82_TYPE
 function nf82OnbGoal(k){ const d = NF82O.draft, i = d.goals.indexOf(k); if(i >= 0) d.goals.splice(i, 1); else d.goals.push(k); nf82OnbPaint(); }
 function nf82OnbGo(n){ if(n === 2 && !NF82O.draft.type){ showToast('Pick the one closest to your business.', 'warn'); return; } NF82O.step = n; nf82OnbPaint(); const c = document.querySelector('#nf82Onb .card'); if(c) c.scrollTop = 0; }
 async function nf82OnbFinish(){
-  const d = NF82O.draft, hidden = nf82ProposeHidden(d.type, d.goals);
+  const d = NF82O.draft, hidden = nf82Hidden(); // R137: answers no longer hide pages; every page stays in the menu
   const ok = await nf82OnbSave({type: d.type, goals: d.goals, hidden, done_at: new Date().toISOString()});
   if(!ok) return;
   NF82O.hiddenNow = hidden; NF82O.step = 3; nf82OnbPaint();
@@ -61746,7 +61810,7 @@ function nf82OnbPaint(){
     <div class="goals">${NF82_GOALS.map(g => `<button type="button" class="gl${d.goals.includes(g.k) ? ' on' : ''}" aria-pressed="${d.goals.includes(g.k)}" onclick="nf82OnbGoal('${g.k}')"><span class="lb">${nf82E(g.l)}</span><span class="ck" aria-hidden="true">${nf82Ic('<path d="M20 6 9 17l-5-5"/>', 15)}</span></button>`).join('')}</div>
     <div class="ft"><button type="button" class="nf82-btn s" onclick="nf82OnbGo(1)">Back</button><button type="button" class="nf82-btn p" onclick="nf82OnbFinish()">Done</button></div>`;
   else { const hid = NF82O.hiddenNow || []; body = `<div class="done"><span class="big" aria-hidden="true">${nf82Ic('<path d="M20 6 9 17l-5-5"/>', 34)}</span><h2 id="nf82OnbH">You're all set</h2>
-    <p>Your menu now shows only what your shop uses.${hid.length ? ` ${hid.length} page${hid.length === 1 ? ' is' : 's are'} tucked away, like ${hid.slice(0, 2).map(nf82PageLabel).map(nf82E).join(' and ')}. Bring any back in Settings.` : ''}</p>
+    <p>Every page is in your menu. Don't need one? Point at it in the menu and tap the eye to hide it. Hidden pages wait under <b>Hidden pages</b>, one tap to bring back.</p>
     <p>On Home, <b>Start here</b> walks you through the first few things, one at a time.</p>
     <div class="ft col"><button type="button" class="nf82-btn p" onclick="nf82OnbClose(); go('dashboard'); setTimeout(nf82TourStart, 450)">Show me around (1 minute)</button><button type="button" class="nf82-btn s" onclick="nf82OnbClose(); go('dashboard')">Go to Home</button></div></div>`; }
   ov.innerHTML = `<div class="card" tabindex="-1">${dots}${body}</div>`;
@@ -61783,7 +61847,7 @@ function nf82Steps(){
   let owed = false; try{ owed = sales.some(s => s.paidWith === 'credit' || bkSaleBalance(s) > 0) || unpaidInvoicesFor('supplier').length > 0; }catch(e){}
   const sk = nf82Skipped();
   return [
-    {k: 'type', t: 'Tell Nifti about your shop', d: 'Two quick questions so your menu shows only what you use.', m: '1 min', done: !!o.type},
+    {k: 'type', t: 'Tell Nifti about your shop', d: 'Two quick questions so the coach and tips fit your kind of shop.', m: '1 min', done: !!o.type},
     {k: 'pay', t: 'Add how customers pay you', d: 'Your GCash number shows on every bill and pay link.', m: '1 min', done: pay > 0},
     {k: 'items', t: 'Add your items and prices', d: 'Type them in, or start from a ready list for your kind of shop.', m: '3 min', done: items >= 3},
     {k: 'sale', t: 'Record your first sale', d: 'Pick the items. Total and change add up for you.', m: '30 sec', done: sales.length > 0},
@@ -64423,7 +64487,7 @@ setInterval(() => { try{ nf90Side(); }catch(e){} }, 1000);
 function nf90SetPages(){ const pg = document.getElementById('page-settings'); if(!pg) return; let c = document.getElementById('nf90Pages');
   if(!c){ c = document.createElement('section'); c.id = 'nf90Pages'; c.className = 'panel-card'; const first = pg.querySelector('.panel-card, section'); if(first) first.before(c); else pg.appendChild(c); }
   const hid = new Set(nf82Hidden());
-  const html = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; if(c._nf90k !== html){ c._nf90k = html; c.innerHTML = html; } }
+  const html = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Every page starts on. Switch off any you do not use: it only hides it from your menu. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; if(c._nf90k !== html){ c._nf90k = html; c.innerHTML = html; } }
 NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .sect button').forEach(b => { if(/^Show all \d+$/.test(b.textContent.trim()) && b.closest('.sect') && b.closest('.sect').querySelector('.sr-list')) b.style.display = 'none'; }); }, 900);
 
@@ -64572,20 +64636,7 @@ function nf90WorthPop(){ let h = ''; try{ h = lgSummaryHtml(); const d = documen
 NF45_AFTER.push(() => setTimeout(() => { try{ nf90Books(); }catch(e){} }, 400)); setInterval(() => { try{ nf90Books(); }catch(e){} }, 1500);
 try{ const mg = NF20_GROUPS.find(g => g.k === 'money'); if(mg){ mg.items = mg.items.filter(x => x[0] !== 'ledger'); NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups', 'ledger'); } }catch(e){}
 
-/* ================= Hidden until you need them: Find customers, Payroll, Checks, Tax books, BIR 2307 ================= */
-const NF90_OFF = ['discover', 'payroll', 'cheques', 'books', 'taxforms'];
-async function nf90DefaultOff(){ try{ if(localStorage.getItem('nf90-def-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'))) return; }catch(e){ return; }
-  try{ const o = nf82Onb(); if(Array.isArray(o.hidden) && o.hidden.length) { localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); return; }
-    const h = new Set(nf82Hidden()); NF90_OFF.forEach(k => h.add(k)); if(await nf82OnbSave({hidden: [...h]})){ nf82ApplyPages(); localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); } }catch(e){} }
-NF45_AFTER.push(() => setTimeout(() => { try{ nf90DefaultOff(); }catch(e){} }, 1500));
-/* "More tools" in the sidebar shows what is switched off and turns it on in one tap */
-function nf90MoreTools(){ const sb2 = document.querySelector('#view-app .sidebar'); const oth = sb2 && sb2.querySelector('.nf90-oth'); if(!oth) return; const off = nf82Hidden().filter(k => NF90_OFF.includes(k));
-  let b = document.getElementById('nf90More'); if(!off.length){ if(b) b.remove(); return; }
-  const txt = `More tools · ${off.length} off`; if(!b){ oth.insertAdjacentHTML('afterend', `<button type="button" id="nf90More" class="nf26-help nf90-more" onclick="nf90MorePop()"></button>`); b = document.getElementById('nf90More'); }
-  if(b.textContent !== txt) b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>${txt}</span>`; }
-setInterval(() => { try{ nf90MoreTools(); }catch(e){} }, 1500);
-function nf90MorePop(){ const hid = new Set(nf82Hidden()); const L = {discover: ['Find customers', 'Find new buyers and cheaper suppliers'], payroll: ['Payroll', 'Pay your people with SSS, PhilHealth and Pag-IBIG'], cheques: ['Checks', 'Checks you received or wrote, with deposit dates'], books: ['Tax books', 'Sales and purchase books for BIR'], taxforms: ['BIR 2307s', 'Withholding tax certificates']};
-  nf45Pop('nf90Mp', 'More tools', `<div class="nf89-pg"><p>These are off to keep your menu short. Switch on anything you need; it shows up in the menu right away.</p>${NF90_OFF.map(k => `<label class="pg"><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} onchange="nf89PageSet('${k}', this.checked)"><i class="sw"></i></label>`).join('')}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Mp'); navigate('settings'); setTimeout(nf90SetPages, 250)">All pages in Settings ›</button>`); }
+/* R137: every page starts in the menu (nothing is switched off for you). Hide pages from the menu itself (r137.js) or in Settings. */
 
 /* ================= Home: tell people we can set Nifti up for them ================= */
 function nf90SetupPromo(){ const h = document.getElementById('mhHome'); if(!h || document.getElementById('nf90Promo')) return;
@@ -64767,7 +64818,7 @@ const NF91_SET_TXT = {
   'Page guides': 'Page tips', 'One-minute guides at the top of each page.': 'A short tip at the top of each page.',
   'Setup coach': 'Setup help', 'Step-by-step help to set up your shop.': 'Step-by-step help when you start.',
   'Pages in your menu': 'Pages in your menu',
-  'Turn on only what you use. Nothing is deleted; switch a page back on any time.': 'Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.'
+  'Turn on only what you use. Nothing is deleted; switch a page back on any time.': 'Every page starts on. Switch off any you do not use: it only hides it from your menu. Nothing is deleted.'
 };
 function nf91SettingsTidy(){ const pg = document.getElementById('page-settings'); if(!pg || !pg.classList.contains('active')) return;
   if(pg.dataset.nf86all !== '1') pg.dataset.nf86all = '1'; pg.querySelectorAll(':scope > .nf86-cut').forEach(e => e.classList.remove('nf86-cut')); pg.querySelectorAll(':scope > .nf86-seeall').forEach(e => e.remove());
@@ -66953,7 +67004,7 @@ async function nf98ShareIn(){
 }
 window.addEventListener('load', () => setTimeout(nf98ShareIn, 800));
 
-/* ===== Round 98: Do these 3 now · one inbox · one-tap confirm · close the day · faster selling · tucked pages ===== */
+/* ===== Round 98: Do these 3 now · one inbox · one-tap confirm · close the day · faster selling ===== */
 const NF98Q = {sig: null, sigT: 0, step: 1, close: null};
 const NF98QI = {
   peso: '<path d="M7 20V4h6a4 4 0 0 1 0 8H7M4 8h12M4 11h12"/>',
@@ -67311,33 +67362,7 @@ function nf98OrdExtras(){
 }
 (function(){ if(typeof nf88Paint !== 'function' || nf88Paint._nf98) return; const base = nf88Paint; nf88Paint = function(){ const r = base.apply(this, arguments); try{ nf98OrdExtras(); }catch(e){ console.warn('nf98 ord', e); } return r; }; nf88Paint._nf98 = 1; window.nf88Paint = nf88Paint; })();
 
-/* ---------- Pages you haven't opened in 14 days tuck themselves away (open one and it comes back) ---------- */
-const NF98_KEEP = ['dashboard', 'orders', 'messages', 'settings', 'collections', 'inventory', 'sales'];
-function nf98VisKey(){ return 'nf98-visits:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'); }
-function nf98Vis(){ try{ const v = JSON.parse(localStorage.getItem(nf98VisKey()) || 'null'); if(v && v.start) return v; }catch(e){}
-  const v = {start: Date.now(), p: {}}; if(!nf98Real()){ v.start = Date.now() - 30 * 864e5; ['returns', 'cheques', 'books'].forEach(k => { v.p[k] = Date.now() - 20 * 864e5; }); }
-  try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} return v; }
-function nf98VisMark(page){ if(!page) return; const v = nf98Vis(); v.p[page] = Date.now(); try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} }
-function nf98Tuck(){
-  const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const v = nf98Vis(), now = Date.now(), DAY = 864e5;
-  if(now - v.start < 14 * DAY){ sb2.querySelectorAll('.nf98-tuck').forEach(x => x.classList.remove('nf98-tuck')); const g = sb2.querySelector('.nf98-tg'); if(g) g.remove(); return; }
-  const items = [...sb2.querySelectorAll('.nav-item[data-page]')].filter(x => !x.classList.contains('nf47-hid') && !x.classList.contains('nf18-off') && !x.classList.contains('owner-only'));
-  const tucked = [];
-  items.forEach(x => { const p = x.dataset.page, badge = x.querySelector('.nav-badge, .badge, [class*="badge"]'), hasBadge = badge && badge.offsetParent !== null && /\d/.test(badge.textContent || ''), active = x.classList.contains('active');
-    const last = v.p[p] || (nf98Real() ? v.start : now), t = !NF98_KEEP.includes(p) && !hasBadge && !active && now - last >= 14 * DAY;
-    x.classList.toggle('nf98-tuck', t); if(t) tucked.push({p, l: (x.querySelector('.nav-label, span') || x).textContent.replace(/\d+$/, '').trim() || p}); });
-  sb2.querySelectorAll('.nf20-g').forEach(gr => { const its = [...gr.querySelectorAll('.nav-item[data-page]')]; gr.classList.toggle('nf98-gtuck', its.length > 0 && its.every(x => x.classList.contains('nf98-tuck') || x.classList.contains('nf47-hid') || x.classList.contains('nf18-off'))); });
-  let g = sb2.querySelector('.nf98-tg');
-  if(!tucked.length){ if(g) g.remove(); return; }
-  const key = tucked.map(t => t.p).join(','); if(g && g.dataset.k === key) return;
-  const open = g && g.classList.contains('open'); if(g) g.remove();
-  g = document.createElement('div'); g.className = 'nf98-tg' + (open ? ' open' : ''); g.dataset.k = key;
-  g.innerHTML = `<button type="button" class="hd" aria-expanded="${!!open}" onclick="this.parentElement.classList.toggle('open'); this.setAttribute('aria-expanded', this.parentElement.classList.contains('open'))"><span>Tucked away</span><em>${tucked.length}</em></button>
-    <div class="ls"><p>Not opened in 14 days. Open one and it comes back.</p>${tucked.map(t => `<button type="button" onclick="go('${t.p}')">${nf98qE(t.l)}</button>`).join('')}</div>`;
-  const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop(); if(lastG) lastG.insertAdjacentElement('afterend', g); else nav.appendChild(g);
-}
-NF45_AFTER.push(page => { try{ if(!page || !page.id || page.id === NF45_AFTER._n98) return; NF45_AFTER._n98 = page.id; nf98VisMark(page.id.replace(/^page-/, '')); nf98Tuck(); }catch(e){} }); // R121: once per page change
-setInterval(() => { try{ nf98Tuck(); }catch(e){} }, 5000);
+/* R137: the 14-day "Tucked away" menu feature was removed. Every page you can open always stays in the menu. */
 
 /* ===== Round 98 growth: free beta · invite a shop · "Sent with Nifti" on every page customers see · their shops in one list · order link in chat · QR poster kit · Monday money recap + report card · first win after sign-up · items shops like yours carry ===== */
 const NF98G = {claimed: false, rcHide: false, first: null, kitText: null};
@@ -68076,8 +68101,8 @@ window.nf99Grow = nf99Grow; window.nf99SeeFooter = nf99SeeFooter;
 function nf99GrowNav(){
   const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2 || !nf99Owner()) return; if(sb2.querySelector('.nf99-gnav')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'nf99-gnav'; b.innerHTML = `<span class="gi">${nf99Ic(NF99I.grow, 18)}</span><span><b>Grow your shop</b><small>Order link · invite · report card</small></span>`; b.onclick = () => nf99Grow();
-  const nav = sb2.querySelector('.nav-group') || sb2, tg = nav.querySelector('.nf98-tg'), lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop();
-  const after = tg || lastG; if(after) after.insertAdjacentElement('afterend', b); else nav.appendChild(b);
+  const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop();
+  const after = lastG; if(after) after.insertAdjacentElement('afterend', b); else nav.appendChild(b);
 }
 NF45_AFTER.push(() => { try{ nf99GrowNav(); }catch(e){} });
 setTimeout(() => { try{ nf99GrowNav(); }catch(e){} }, 2500);
@@ -68334,23 +68359,20 @@ try{ nf99Grow = function(){
   nf98Pop('nf99GrowPop', 'Grow your shop', body, '', {wide: true});
 }; window.nf99Grow = nf99Grow; }catch(e){}
 
-/* ================= 7. Sidebar: Grow your shop is a normal item under Selling & delivery; Tucked away goes last ================= */
+/* ================= 7. Sidebar: Grow your shop is a normal item under Selling & delivery ================= */
 try{ nf99GrowNav = function(){
   const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return;
   sb2.querySelectorAll('.nf99-gnav').forEach(x => x.remove());
   if(!nf99Owner()){ sb2.querySelectorAll('.nf100-gnav').forEach(x => x.remove()); return; }
   if(sb2.querySelector('.nf100-gnav')) return;
   const ref = sb2.querySelector('.nav-item[data-page="store"]') || sb2.querySelector('.nav-item[data-page="routes"]'); if(!ref) return;
-  const it = ref.cloneNode(true); it.classList.remove('active', 'nf98-tuck'); it.classList.add('nf100-gnav'); ['data-page', 'id', 'href', 'onclick', 'aria-current', 'title'].forEach(a => it.removeAttribute(a));
+  const it = ref.cloneNode(true); it.classList.remove('active'); it.classList.add('nf100-gnav'); ['data-page', 'id', 'href', 'onclick', 'aria-current', 'title'].forEach(a => it.removeAttribute(a));
   it.setAttribute('role', 'button'); it.setAttribute('tabindex', '0'); it.onclick = e => { e.preventDefault(); e.stopPropagation(); nf99Grow(); };
   it.innerHTML = `${nf100Ic('grow', 18)}<span class="nav-label">Grow Your Shop</span>`;
   ref.insertAdjacentElement('afterend', it);
 }; window.nf99GrowNav = nf99GrowNav; }catch(e){}
-function nf100TuckLast(){ const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const g = sb2.querySelector('.nf98-tg'); if(!g) return;
-  const nav = g.parentElement, last = [...nav.children].filter(x => x !== g).pop(); if(last && g.previousElementSibling !== last) last.insertAdjacentElement('afterend', g); }
-NF45_AFTER.push(() => { try{ nf99GrowNav(); nf100TuckLast(); }catch(e){} });
-setInterval(() => { try{ nf100TuckLast(); }catch(e){} }, 5000);
-setTimeout(() => { try{ nf99GrowNav(); nf100TuckLast(); }catch(e){} }, 2600);
+NF45_AFTER.push(() => { try{ nf99GrowNav(); }catch(e){} });
+setTimeout(() => { try{ nf99GrowNav(); }catch(e){} }, 2600);
 
 /* ================= Round 101 ================= */
 function nf101E(s){ return nf99E(s); }
@@ -71095,7 +71117,7 @@ const NF118G = {guide: null, i: 0, el: null, raf: 0, wait: 0};
 function nf118Key(s){ return 'nf118-' + s + ':' + (myBusiness ? myBusiness.id : 'demo'); }
 function nf118LS(k, v){ try{ if(v === undefined) return localStorage.getItem(nf118Key(k)); if(v === null) localStorage.removeItem(nf118Key(k)); else localStorage.setItem(nf118Key(k), v); }catch(e){ return null; } }
 const NF118_META = {
-  type:   {ch: 0, ic: '<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', sc: 'So your menu shows only the pages your shop uses.'},
+  type:   {ch: 0, ic: '<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', sc: 'So the coach, tips and examples fit your kind of shop.'},
   pay:    {ch: 0, ic: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', sc: 'Your GCash number appears on every bill, so customers know where to send money.'},
   items:  {ch: 0, ic: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>', sc: 'Try it: add 3 things you sell most, with your price.'},
   sale:   {ch: 1, ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>', sc: 'Scenario: a customer buys 2 items and pays cash. Record it.'},
@@ -74637,7 +74659,7 @@ function nf136TShow(i){
   if(st.f && (!st.el || !st.el.isConnected)){ st.el = nf136TFind(st.f); }
   NF136TS.el = st.el || null;
   root.classList.toggle('nf136t-free', !NF136TS.el);
-  if(NF136TS.el){ try{ if(typeof NF133 !== 'undefined') NF133.act = performance.now();
+  if(NF136TS.el){ try{ if(typeof NF133 !== 'undefined') NF133.act = performance.now(); if(typeof window.nf118Allow === 'function') window.nf118Allow(); // the tour moves the page on purpose; the keep-your-place helper must not pull it back
       const phone = innerWidth < 760, r = NF136TS.el.getBoundingClientRect(), room = innerHeight - (phone ? 300 : 120);
       const want = (r.height > room - 100 || phone) ? 96 : Math.max(96, (innerHeight - r.height) / 2);
       if(r.top < 80 || r.bottom > room || (phone && r.top > room - 60)){
@@ -74717,6 +74739,393 @@ try{ nf53Open = nf136TOpen; window.nf53Open = nf136TOpen; }catch(e){}
 window.nf136TOpen = nf136TOpen; window.nf136TClose = nf136TClose; window.nf136TGo = nf136TGo; window.nf136TPlay = nf136TPlay;
 // every page with a script (and the generic ones) shows the tour button
 try{ Object.keys(NF136T_PAGE).forEach(k => { if(typeof NF53 !== 'undefined' && !NF53[k]) NF53[k] = {t: NF136T_PAGE[k], c: '#16A34A', s: []}; }); }catch(e){}
+
+/* ===== Round 137: one tour button everywhere, every page in the menu (hide what you don't use), settings search,
+   Returns tiles, plans that match the build ===== */
+
+/* ---------- 1. The 1-minute tour button: same size, same place (beside the page title) on every page ---------- */
+const NF137_SEEN = 'nifti-tour-seen-v2'; // new key: the old one was filled in by the retired slideshow, so pages never opened showed "Replay tour"
+const NF137_SKIP = ['admin', 'status', 'growth'];
+function nf137SeenMap(){ try{ return JSON.parse(localStorage.getItem(NF137_SEEN) || '{}') || {}; }catch(e){ return {}; } }
+function nf137Seen(k){ return !!nf137SeenMap()[k]; }
+function nf137MarkSeen(k){ try{ const s = nf137SeenMap(); s[k] = 1; localStorage.setItem(NF137_SEEN, JSON.stringify(s)); }catch(e){} }
+function nf137Vis(e){ return !!e && e.offsetParent !== null && !e.closest('.modal, [role=dialog], .nf20-ov, .nf136t, .sl-modal, .nf53-ov'); }
+function nf137Head(pg, k){
+  let h = [...pg.querySelectorAll('h1')].find(e => nf137Vis(e) && e.getBoundingClientRect().height > 0);
+  if(!h) h = [...pg.querySelectorAll('.nf23-th > h3, .page-head h3, .page-head h2')].find(nf137Vis);
+  return h || null;
+}
+function nf137TourBtn(k, seen){
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'nf53-btn nf137-tb';
+  b.setAttribute('aria-label', 'One-minute tour of this page'); b.title = 'A one-minute tour of this page';
+  b.onclick = e => { e.preventDefault(); e.stopPropagation(); nf136TOpen(k); };
+  nf137TourLabel(b, k, seen); return b;
+}
+function nf137TourLabel(b, k, seen){
+  if(b._k === k + ':' + seen) return;
+  b.classList.toggle('seen', seen); b.classList.toggle('fresh', !seen);
+  // colours set inline (with !important) so no older page style can hide the words or the play arrow
+  const ink = seen ? '#14532D' : '#FFFFFF', dot = seen ? '#1F6B45' : '#FFFFFF', arrow = seen ? '#FFFFFF' : '#1F6B45';
+  b.innerHTML = `<span class="nf53-play" style="background:${dot} !important"><svg viewBox="0 0 24 24" aria-hidden="true" style="width:14px !important;height:14px !important;display:block !important"><path d="M8 5.5v13l11-6.5z" style="fill:${arrow} !important;color:${arrow} !important"/></svg></span><em style="color:${ink} !important;display:inline !important;width:auto !important;height:auto !important">${seen ? 'Replay tour' : '1-min tour'}</em>`;
+  b._k = k + ':' + seen;
+}
+function nf53Paint(){
+  if(typeof NF136TS !== 'undefined' && NF136TS.on) return;
+  const pg = document.querySelector('#view-app .app-page.active');
+  document.querySelectorAll('.nf53-btn').forEach(b => { if(!pg || !pg.contains(b) || !b.classList.contains('nf137-tb')) b.remove(); });
+  document.querySelectorAll('.nf53-row').forEach(r => { if(!r.querySelector('.nf53-btn')) r.remove(); });
+  if(!pg) return;
+  const k = pg.id.slice(5); if(NF137_SKIP.includes(k)) return;
+  const seen = nf137Seen(k);
+  let host = null, mode = 'row';
+  if(k === 'messages'){ const fold = pg.querySelector('#nf39Fold'); if(fold && fold.offsetParent !== null && innerWidth >= 760 && fold.getBoundingClientRect().width >= 160){ host = fold; mode = 'fold'; } /* a phone shows the folders as a thin icon rail: the button then goes beside the title */ }
+  if(!host){ const h = nf137Head(pg, k); if(h){ host = h; mode = 'head'; } }
+  let b = pg.querySelector('.nf137-tb');
+  if(b && b.dataset.k !== k){ b.remove(); b = null; }
+  const ok = b && (mode === 'fold' ? b.parentElement === host && b.nextElementSibling === nf137Personal(host)
+    : mode === 'head' ? b.previousElementSibling === host
+    : b.parentElement && b.parentElement.classList.contains('nf53-row'));
+  if(b) nf137TourLabel(b, k, seen);
+  if(ok) return;
+  if(!b){ b = nf137TourBtn(k, seen); b.dataset.k = k; }
+  b.classList.toggle('nf137-fold', mode === 'fold');
+  if(mode === 'fold') host.insertBefore(b, nf137Personal(host));
+  else if(mode === 'head'){
+    let row = host.parentElement;
+    if(!row.classList.contains('nf137-hd') && !row.classList.contains('nf23-th')){ row = document.createElement('div'); row.className = 'nf137-hd'; host.parentElement.insertBefore(row, host); row.appendChild(host); }
+    host.insertAdjacentElement('afterend', b);
+  } else { let row = pg.querySelector(':scope > .nf53-row'); if(!row){ row = document.createElement('div'); row.className = 'nf53-row'; pg.insertBefore(row, pg.firstChild); } row.appendChild(b); }
+}
+function nf137Personal(fold){ return [...fold.querySelectorAll(':scope > .nf39-fi')].find(x => /Personal/.test(x.textContent)) || null; }
+window.nf53Paint = nf53Paint;
+(function(){ const o = nf136TOpen; const w = function(k){ const r = o.apply(this, arguments); try{ if(NF136TS.on) nf137MarkSeen(NF136TS.k || k); }catch(e){} return r; };
+  nf136TOpen = w; window.nf136TOpen = w; try{ nf53Open = w; window.nf53Open = w; }catch(e){} })();
+try{ NF45_AFTER.push(() => { try{ nf53Paint(); }catch(e){} }); }catch(e){}
+setInterval(() => { try{ nf53Paint(); }catch(e){} }, 1200);
+
+/* tours for the pages that had none */
+Object.assign(NF136T, {
+  discover: {intro: 'Find partners: businesses that could buy from you, and suppliers that could sell to you for less.', s: [
+    {f: [['#page-discover button', /^Find customers/]], h: 'Find customers', p: 'Businesses near you that buy what you sell. Tap {label} to see them.'},
+    {f: [['#page-discover button', /^Find suppliers/]], h: 'Find suppliers', p: 'Places to buy the same items cheaper or faster.'},
+    {f: [['#page-discover h2', /might sell to|might buy from|Suppliers/]], h: 'Your shortlist', p: 'Each card shows what they buy and how often, so you know who is worth a message.'},
+    {f: [['#page-discover .nf43-star']], h: 'Save the good ones', p: 'Tap the star to keep a business on your list.'},
+    {f: [['#page-discover .btn-primary', /^Message$/]], h: 'Say hello', p: 'Tap {label} to send a ready-made intro on Viber.'},
+    {f: [['#page-discover button', /Search Google Maps/]], h: 'Look wider', p: 'Tap {label} to find more shops in your area.'},
+    {f: [['#page-discover button', /Add a lead/]], h: 'Add someone you met', p: 'Tap {label} to remember a possible customer. Nifti reminds you to follow up.'}]},
+  books: {intro: 'Tax books: the sales and purchase books BIR asks for. They fill in by themselves.', s: [
+    {f: [['#page-books .nf43-pills']], h: 'Sales this month', p: 'Your sales with VAT, the VAT you collected, VAT-free sales and tax withheld from you.'},
+    {f: [['#page-books .btn-primary', /Download for Excel/]], h: 'Download for your accountant', p: 'Tap {label} to get the book as a spreadsheet.'},
+    {f: [['#page-books button', /^Print$/]], h: 'Print it', p: 'Tap {label} for a paper copy to keep or file.'},
+    {f: [['#page-books button', /TIN column/]], h: 'Customer TINs', p: 'Tap {label} when your accountant needs the buyer\'s TIN on each line.'},
+    {f: [['#page-books .nf43-pills', /Purchases/]], h: 'Purchases this month', p: 'What you bought, the VAT you paid, and tax you withheld from suppliers.'}]},
+  oldrecords: {intro: 'Import data: bring in what you tracked before Nifti, so your numbers start right.', s: [
+    {f: [['#page-oldrecords .nf91-tab']], h: 'Pick what you are bringing in', p: 'Utang, past sales, unpaid supplier bills, expenses or a stock count. One at a time.'},
+    {f: [['#page-oldrecords button', /set it up for you/]], h: 'Rather not type?', p: 'Tap {label}. Send a photo of your notebook or your Excel and the Nifti team loads it.'},
+    {f: [['#page-oldrecords h2', /Type one line/]], h: 'Type one line per entry', p: 'Dates are month/day/year. Leave a line empty to skip it.'},
+    {f: [['#page-oldrecords .btn-primary', /^Save/]], h: 'Save it', p: 'Tap {label}. Nifti never adds the same line twice.'},
+    {f: [['#page-oldrecords button', /Download this table/]], h: 'Keep a copy', p: 'Tap {label} to save what you typed as a spreadsheet.'},
+    {f: [['#page-oldrecords h2', /Everything on file/]], h: 'Everything on file', p: 'All you brought in so far, so you can check nothing is missing.'}]},
+  datacenter: {intro: 'Upload data: bring in a spreadsheet, then look through every record.', s: [
+    {f: [['#page-datacenter #dcImportsViewBtn']], h: 'Import data', p: 'Upload a CSV or Excel file of items, customers or sales.'},
+    {f: [['#page-datacenter #dcExploreViewBtn']], h: 'Explore records', p: 'Search and check every record you have brought in.'},
+    {f: [['#page-datacenter .btn-primary', /Import CSV/]], h: 'Upload a file', p: 'Tap {label} and pick your file. You see it before anything is saved.'}]},
+  invite: {intro: 'Invite a buyer: send a customer a link so they can order from you directly.', s: [
+    {f: [['#page-invite #inviteTabInvite']], h: 'Invite', p: 'Fill in who they are and Nifti writes the message.'},
+    {f: [['#page-invite #inviteTabRfq']], h: 'Requests for prices', p: 'Buyers who asked for your prices show here.'},
+    {f: [['#page-invite h2', /Buyer details/]], h: 'Buyer details', p: 'Their name and how to reach them. Nothing is sent until you tap the button.'},
+    {f: [['#page-invite h2', /The message they'll get/]], h: 'What they will see', p: 'A friendly message with your order link. Change the words if you like.'},
+    {f: [['#page-invite .btn-submit']], h: 'Send the invite', p: 'Tap {label}. They order from the link, no app needed.'}]},
+  close: {intro: 'Month-end close: Nifti checks your month, shows what to fix, then locks it for your accountant.', s: [
+    {f: [['#page-close h2', /before closing|ready to close|Ready/i]], h: 'What is left to do', p: 'The few things to fix before the month can close.'},
+    {f: [['#page-close h3', /books balance/]], h: 'The books balance', p: 'Each check is green when it passes. Tap one to see the proof.'},
+    {f: [['#page-close .nf127-btn.p', /Count now/]], h: 'Fix it here', p: 'Tap {label} to fix a check without leaving the page.'},
+    {f: [['#page-close .nf127-btn.s', /Profit and loss/]], h: 'Reports for your accountant', p: 'Profit and loss, balance sheet, trial balance and every entry.'},
+    {f: [['#page-close .btn-primary', /^Close /]], h: 'Close the month', p: 'Tap {label} when everything is green. The month is locked so numbers can\'t quietly change.'}]},
+  help: {intro: 'Help: answers to common questions, and a real person when you need one.', s: [
+    {f: [['#page-help .nf84-nb']], h: 'Pick a topic', p: 'Getting started, orders, payments, stock, team or plans.'},
+    {f: [['#page-help .nf33h-qh']], h: 'Tap a question', p: 'Each answer is a few short steps, with a button that takes you there.'},
+    {f: [['#page-help .nf33h-h3', /MY QUESTIONS/i]], h: 'Your questions', p: 'Questions you sent and our answers. New answers are marked.'},
+    {f: [['#page-help .nf33h-sendb'], ['#page-help textarea']], h: 'Ask a real person', p: 'Type your question. The Nifti team replies here, usually the same day.'}]}
+});
+Object.assign(NF136T_PAGE, {discover: 'Find partners', books: 'Tax books', oldrecords: 'Import data', datacenter: 'Upload data', invite: 'Invite a buyer', close: 'Month-end close', help: 'Help', issues: 'To check', suppliers: 'Delivery orders'});
+// the generic tour no longer mentions the removed "?" button
+(function(){ const g = nf136TGeneric; nf136TGeneric = function(pg){ const d = g.apply(this, arguments); d.s = d.s.filter(s => !/Sections/.test(s.h)); d.s.splice(2, 0, {f: [['#' + pg.id + ' h2'], ['#' + pg.id + ' h3']], h: 'Sections', p: 'Each section has one job. Read the title, then the line under it.'}); return d; }; window.nf136TGeneric = nf136TGeneric; })();
+
+/* ---------- 2. "What's this page?" is gone: remove any left on screen ---------- */
+function nf137NoHelp(){ document.querySelectorAll('#view-app .nf22-help').forEach(b => b.remove()); const o = document.getElementById('nf22Help'); if(o) o.remove(); }
+try{ NF45_AFTER.push(nf137NoHelp); }catch(e){}
+
+/* ---------- 3. The menu: every page shows; hide the ones you don't use, right from the menu ---------- */
+// one-time clean-up of the retired "Tucked away" memory
+try{ Object.keys(localStorage).filter(k => /^nf98-visits:|^nf90-def-/.test(k)).forEach(k => localStorage.removeItem(k)); }catch(e){}
+const NF137_LOCK = ['dashboard', 'settings'];
+const NF137_AUTO_OFF = ['discover', 'payroll', 'cheques', 'books', 'taxforms']; // what Nifti used to switch off by itself
+function nf137Owner(){ try{ return typeof nf20IsOwner === 'function' ? nf20IsOwner() && (typeof previewRole === 'undefined' || !previewRole) : true; }catch(e){ return true; } }
+function nf137KeyOf(el){ return el.dataset.nf26 === 'bank' ? 'collections' : el.dataset.page; }
+function nf137Label(k){ try{ const n = document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`), it = n && (n.querySelector('.nav-label') || n.querySelector(':scope > span:not(.nf137-eye)')); if(it && it.textContent.trim()) return it.textContent.trim(); }catch(e){} try{ return nf82PageLabel(k); }catch(e){ return k; } }
+// shops where Nifti hid pages by itself get them back once (an owner's own choices are kept)
+let NF137_MIG = false;
+async function nf137Migrate(){
+  if(NF137_MIG || !nf137Owner()) return; NF137_MIG = true;
+  try{ const real = typeof nf25Real === 'function' && nf25Real(), key = 'nf137-menu:' + ((real && myBusiness && myBusiness.id) || 'demo');
+    if(localStorage.getItem(key)) return;
+    const st = nf47MenuState(), off = Object.keys(st.off || {}).filter(k => st.off[k]);
+    if(off.length && off.every(k => NF137_AUTO_OFF.includes(k))){ if(await nf47SaveMenu({mode: st.mode === 'grow' && !st.preview ? 'all' : st.mode, on: st.on || {}, off: {}, preview: !!st.preview})){ try{ nf82ApplyPages(); }catch(e){} } else { NF137_MIG = false; return; } }
+    localStorage.setItem(key, '1');
+  }catch(e){ NF137_MIG = false; }
+}
+async function nf137Hide(k){
+  if(NF137_LOCK.includes(k)) return;
+  const h = new Set(nf82Hidden()); h.add(k);
+  if(!(await nf82OnbSave({hidden: [...h]}))){ showToast("Couldn't change your menu. Check your internet and try again.", 'error'); return; }
+  try{ nf82ApplyPages(); }catch(e){}
+  nf137Toast(`<b>${nf137E(nf137Label(k))}</b> is hidden from your menu. It's waiting under <b>Edit menu</b>.`, () => nf137Show(k));
+  nf137Side();
+}
+async function nf137Show(k){
+  const h = new Set(nf82Hidden()); h.delete(k);
+  if(!(await nf82OnbSave({hidden: [...h]}))){ showToast("Couldn't change your menu. Check your internet and try again.", 'error'); return false; }
+  try{ nf82ApplyPages(); }catch(e){} nf137Side(); return true;
+}
+function nf137E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c])); }
+function nf137Toast(html, undo){
+  let t = document.getElementById('nf137Toast'); if(t) t.remove();
+  t = document.createElement('div'); t.id = 'nf137Toast'; t.className = 'nf137-toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `<span>${html}</span>${undo ? '<button type="button" class="u">Undo</button>' : ''}<button type="button" class="x" aria-label="Close">✕</button>`;
+  document.body.appendChild(t);
+  if(undo) t.querySelector('.u').onclick = async () => { t.remove(); if(await undo()) showToast('Back in your menu.', 'success'); };
+  t.querySelector('.x').onclick = () => t.remove();
+  clearTimeout(nf137Toast._t); nf137Toast._t = setTimeout(() => { if(t.isConnected) t.remove(); }, 7000);
+}
+const NF137_EYE = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7c2.1 0 3.9.7 5.4 1.7M22 12s-3.5 7-10 7c-2.1 0-3.9-.7-5.4-1.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/><path d="m3 3 18 18"/></svg>';
+const NF137_SLIDERS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>';
+function nf137Side(){
+  const sb = document.querySelector('#view-app .sidebar'); if(!sb) return;
+  const own = nf137Owner();
+  // an eye on each page in the menu (owner only): tap it to hide that page
+  sb.querySelectorAll('.nf19-nav .nav-item[data-page], .nf20-nav .nav-item[data-page]').forEach(n => {
+    const k = nf137KeyOf(n), want = own && k && !NF137_LOCK.includes(k) && k !== 'admin';
+    let e = n.querySelector(':scope > .nf137-eye');
+    if(!want){ if(e) e.remove(); return; }
+    if(e) return;
+    e = document.createElement('i'); e.className = 'nf137-eye'; e.setAttribute('role', 'button'); e.tabIndex = 0; e.title = 'Hide this page from your menu'; e.setAttribute('aria-label', 'Hide ' + nf137Label(k) + ' from your menu'); e.innerHTML = NF137_EYE;
+    const go = ev => { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); nf137Hide(k); };
+    e.addEventListener('click', go, true); e.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' ') go(ev); });
+    e.addEventListener('pointerdown', ev => ev.stopPropagation(), true);
+    n.appendChild(e);
+  });
+  // "Edit menu" in Others: every page, switch any on or off
+  const foot = document.getElementById('nf26Foot'), oth = foot && foot.querySelector('.nf90-oth');
+  let m = document.getElementById('nf137Edit');
+  if(!own || !foot){ if(m) m.remove(); } else {
+    const n = nf82Hidden().filter(k => !NF137_LOCK.includes(k)).length;
+    if(!m){ m = document.createElement('button'); m.type = 'button'; m.id = 'nf137Edit'; m.className = 'nf26-help nf137-edit'; m.onclick = () => { try{ closeMobileSidebar(); }catch(e){} nf137Menu(); }; }
+    const html = `${NF137_SLIDERS}<span><b>Edit menu</b></span>${n ? `<em>${n} hidden</em>` : ''}`;
+    if(m._h !== html){ m.innerHTML = html; m._h = html; }
+    const anchor = document.getElementById('nf136Founder') || oth;
+    if(anchor){ if(m.previousElementSibling !== anchor) anchor.after(m); } else if(m.parentElement !== foot) foot.prepend(m);
+  }
+  // one friendly tip, once, so people know they can hide pages (and that nothing is lost)
+  const tipKey = 'nf137-tip:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo');
+  let tip = document.getElementById('nf137Tip'), off = true; try{ off = !!localStorage.getItem(tipKey); }catch(e){}
+  if(!own || off || !foot){ if(tip) tip.remove(); return; }
+  if(!tip){ tip = document.createElement('div'); tip.id = 'nf137Tip'; tip.className = 'nf137-tip';
+    tip.innerHTML = `<b>Your menu, your way</b><span>Every feature is here so you know it exists. Don't need one? <span class="pc">Point at it and tap ${NF137_EYE}</span><span class="ph">Tap <b>Edit menu</b></span> to hide it. Nothing is deleted; bring it back any time.</span><div><button type="button" class="o">Edit menu</button><button type="button" class="k">Got it</button></div>`;
+    tip.querySelector('.o').onclick = () => { try{ closeMobileSidebar(); }catch(e){} nf137Menu(); };
+    tip.querySelector('.k').onclick = () => { try{ localStorage.setItem(tipKey, '1'); }catch(e){} tip.remove(); }; }
+  const after = document.getElementById('nf137Edit');
+  if(after && tip.previousElementSibling !== after) after.after(tip);
+}
+function nf137Menu(){
+  const sb = document.querySelector('#view-app .sidebar'); const hid = new Set(nf82Hidden());
+  const rows = [], seen = new Set();
+  const add = (g, n) => { const k = nf137KeyOf(n); if(!k || seen.has(k) || k === 'admin') return; seen.add(k); rows.push({g, k, l: nf137Label(k)}); };
+  if(sb){ sb.querySelectorAll('.nf19-nav > .nav-item[data-page], .nf20-nav > .nav-item[data-page]').forEach(n => add('Top', n));
+    sb.querySelectorAll('.nf20-g').forEach(g => { const t = ((g.querySelector('.nf20-gh, .heading, button') || {}).textContent || '').replace(/\s+/g, ' ').trim(); g.querySelectorAll('.nav-item[data-page]').forEach(n => add(t || 'More', n)); }); }
+  const groups = []; rows.forEach(r => { let g = groups.find(x => x.g === r.g); if(!g){ g = {g: r.g, r: []}; groups.push(g); } g.r.push(r); });
+  const body = `<p class="nf137-mp">Every page starts in your menu. Switch off the ones you don't use. Nothing is deleted, and you can switch a page back on any time.</p>` +
+    groups.map(g => `<div class="nf137-mg"><h4>${nf137E(g.g === 'Top' ? 'Every day' : g.g)}</h4>${g.r.map(r => { const lock = NF137_LOCK.includes(r.k); return `<label class="nf137-mr${lock ? ' lk' : ''}"><span>${nf137E(r.l)}${lock ? '<small>Always shown</small>' : ''}</span><input type="checkbox" ${hid.has(r.k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf137Flip('${r.k}', this)"><i class="sw" aria-hidden="true"></i></label>`; }).join('')}</div>`).join('');
+  nf45Pop('nf137Mp', 'Edit menu', body, `<button type="button" class="nf82-btn s" onclick="slClose('nf137Mp')">Done</button>`);
+}
+async function nf137Flip(k, box){ box.disabled = true; const on = box.checked; let ok;
+  if(on) ok = await nf137Show(k); else { const h = new Set(nf82Hidden()); h.add(k); ok = await nf82OnbSave({hidden: [...h]}); if(ok){ try{ nf82ApplyPages(); }catch(e){} nf137Side(); } }
+  if(!ok){ box.checked = !on; showToast("Couldn't change your menu. Check your internet and try again.", 'error'); }
+  box.disabled = false; }
+window.nf137Menu = nf137Menu; window.nf137Flip = nf137Flip; window.nf137Hide = nf137Hide;
+try{ NF45_AFTER.push(() => { try{ nf137Migrate(); nf137Side(); }catch(e){} }); }catch(e){}
+setInterval(() => { try{ nf137Side(); }catch(e){} }, 1500);
+
+/* ---------- 4. Settings search: matches pop up as you type; tap one to go straight to it ---------- */
+const NF137_SYN = [
+  [/gcash|maya|bank|qr|pay(ment)?s?\b|bill|account number|instapay|pesonet/i, /How buyers pay you/i, 'GCash, Maya and bank details on your bills'],
+  [/pass(word)?|login|log in|security|phone number|e-?mail address/i, /Account & security/i, 'Login email, phone and password'],
+  [/menu|hide|hidden|page|sidebar|tab|show page/i, /Pages in your menu/i, 'Switch pages on or off in your menu'],
+  [/staff|team|role|cashier|rider|driver|access|permission|who sees/i, /What each job can open|Team & roles/i, 'Who can open what'],
+  [/plan|pro\b|business plan|subscri|billing|upgrade|renew|price of nifti/i, /Your plan/i, 'Free, Pro and add-ons'],
+  [/name|logo|photo|address|tin\b|business|contact|shop/i, /Business profile/i, 'Name, photo, TIN, contact'],
+  [/storage|files?|space|viber file|archive/i, /Files & storage/i, 'Space used and older files'],
+  [/help|support|contact us|problem|question/i, /Help & support/i, 'Message a real person'],
+  [/import|excel|spreadsheet|old records|notebook|utang list|csv/i, /Import data/i, 'Bring in what you tracked before'],
+  [/invite|refer|friend/i, /Invite a shop/i, 'Invite a shop you know'],
+  [/tax|vat|bir|branch|delivery partner|notification|alert|more settings/i, /More settings/i, 'Taxes, branches, notifications'],
+  [/guide|tour|tips|coach|setup help/i, /Page tips|Setup help/i, 'Show the guides and setup help again'],
+  [/sales.*see|see.*sales|visib/i, /Sales your staff can see/i, 'What staff see on sales']
+];
+function nf137SetTargets(pg){
+  const out = [];
+  pg.querySelectorAll('h2, .settings-card h2, #nf27MoreBtn, .nf53-set b, #nf91SetImp b, .nf89-pg label.pg b, h4').forEach(el => {
+    const t = (el.matches('h2') ? ((el.querySelector('.acc-txt') || el).childNodes[0] || {}).textContent || el.textContent : el.textContent).replace(/\s+/g, ' ').trim();
+    if(!t || t.length < 3 || el.closest('#nf137SsDrop')) return;
+    const sub = ((el.closest('.settings-card, .panel-card, label, .nf53-set, #nf91SetImp') || {}).innerText || '').replace(/\s+/g, ' ').replace(t, '').trim().slice(0, 80);
+    out.push({t: t.slice(0, 60), sub, el});
+  });
+  return out;
+}
+function nf137SetFind(q){
+  const pg = document.getElementById('page-settings'); if(!pg) return [];
+  q = q.trim().toLowerCase(); if(!q) return [];
+  const T = nf137SetTargets(pg), res = [], used = new Set();
+  const push = (x, why) => { if(!x || used.has(x.el)) return; used.add(x.el); res.push(Object.assign({why}, x)); };
+  NF137_SYN.forEach(([re, tgt, why]) => { if(re.test(q) || q.split(/\s+/).some(w => w.length > 2 && re.test(w))) push(T.find(x => tgt.test(x.t)), why); });
+  T.filter(x => (x.t + ' ' + x.sub).toLowerCase().includes(q)).forEach(x => push(x, ''));
+  if(!res.length){ const words = q.split(/\s+/).filter(w => w.length > 2); T.filter(x => words.some(w => (x.t + ' ' + x.sub).toLowerCase().includes(w))).forEach(x => push(x, '')); }
+  return res.slice(0, 8);
+}
+function nf137SetGo(x){
+  const pg = document.getElementById('page-settings'); if(!pg || !x) return;
+  let el = x.el;
+  if(el.offsetParent === null){ const more = document.getElementById('nf27MoreBtn'); if(more && more.offsetParent !== null) more.click(); }
+  setTimeout(() => {
+    const card = el.closest('.settings-card, .panel-card, label.pg, .nf53-set, #nf91SetImp') || el;
+    if(card.classList.contains('acc') && !card.classList.contains('open')){ const h = card.querySelector('h2'); if(h) h.click(); }
+    try{ if(typeof NF133 !== 'undefined') NF133.act = performance.now(); }catch(e){}
+    const r = card.getBoundingClientRect(); try{ nfRealTo(Math.max(0, scrollY + r.top - 110)); }catch(e){ card.scrollIntoView({block: 'start'}); }
+    card.classList.remove('nf137-flash'); void card.offsetWidth; card.classList.add('nf137-flash'); setTimeout(() => card.classList.remove('nf137-flash'), 2200);
+  }, el.offsetParent === null ? 260 : 0);
+}
+function nf137SetSearch(){
+  const pg = document.getElementById('page-settings'); if(!pg || !pg.classList.contains('active')) return;
+  const box = pg.querySelector('.nf18-ss'); if(!box || box.dataset.n137) return; box.dataset.n137 = '1';
+  const old = box.querySelector('input'); const inp = old.cloneNode(true); old.replaceWith(inp); // drops the old filter that hid whole cards
+  inp.placeholder = 'Search settings: GCash, password, hide a page, team…'; inp.setAttribute('autocomplete', 'off'); inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('aria-controls', 'nf137SsDrop');
+  const none = box.querySelector('.nf18-ss-none'); if(none) none.remove();
+  const drop = document.createElement('div'); drop.id = 'nf137SsDrop'; drop.className = 'nf137-ss'; drop.setAttribute('role', 'listbox'); drop.hidden = true; box.appendChild(drop);
+  let res = [], cur = 0;
+  const paint = () => { const q = inp.value; res = nf137SetFind(q); cur = 0;
+    if(!q.trim()){ drop.hidden = true; inp.setAttribute('aria-expanded', 'false'); return; }
+    drop.innerHTML = res.length ? res.map((x, i) => `<button type="button" role="option" class="${i === cur ? 'on' : ''}" data-i="${i}"><b>${nf137E(x.t)}</b><small>${nf137E(x.why || x.sub || 'Open this setting')}</small></button>`).join('')
+      : `<p>No setting matches "${nf137E(q.trim())}". Try GCash, password, menu, team or plan.</p>`;
+    drop.hidden = false; inp.setAttribute('aria-expanded', 'true'); };
+  const pick = i => { const x = res[i]; if(!x) return; drop.hidden = true; inp.setAttribute('aria-expanded', 'false'); nf137SetGo(x); };
+  inp.addEventListener('input', paint); inp.addEventListener('focus', () => { if(inp.value.trim()) paint(); });
+  inp.addEventListener('keydown', e => { if(drop.hidden) return; const bs = drop.querySelectorAll('button');
+    if(e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % Math.max(1, bs.length); bs.forEach((b, i) => b.classList.toggle('on', i === cur)); }
+    else if(e.key === 'Enter'){ e.preventDefault(); pick(cur); } else if(e.key === 'Escape'){ drop.hidden = true; } });
+  drop.addEventListener('mousedown', e => e.preventDefault());
+  drop.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if(b) pick(+b.dataset.i); });
+  document.addEventListener('click', e => { if(!box.contains(e.target)) drop.hidden = true; });
+  // anything the old filter had hidden comes back
+  pg.querySelectorAll('.nf18-off').forEach(n => { if(n.matches('.settings-card, .settings-section-title')) n.classList.remove('nf18-off'); });
+}
+try{ NF45_AFTER.push(() => { try{ nf137SetSearch(); }catch(e){} }); }catch(e){}
+setInterval(() => { try{ nf137SetSearch(); }catch(e){} }, 1500);
+
+/* ---------- 5. Plans: what each plan gives, matching what is in Nifti today ---------- */
+try{ if(typeof NF26_PLANS !== 'undefined'){
+  const set = (k, o) => { const p = NF26_PLANS.find(x => x.k === k); if(p) Object.assign(p, o); };
+  set('free', {who: 'The basics, free for good.', f: ['star|The Fundamentals', 'orders|Delivery orders, walk-in sales and stock in one place', 'credit|Who owes you, with one-tap reminders and a pay link', 'qr|Your GCash, Maya or bank details on every bill', 'chat|Your Viber chats in one inbox (Nifti Android app)', 'store|Your online store link and Facebook posts', 'upload|Bring in old records from Excel, a photo or typing', 'users|Up to 3 people']});
+  set('pro', {who: 'Stop the money leaks you can\'t see.', f: ['star|Everything in Free, plus:', 'book|Profit coach: your top money moves each month, a button for each', 'shield|Alerts when cash comes up short or a cost eats your margin', 'credit|A who-to-chase list that gets firmer, plus utang limits', 'chart|Daily, Monday and monthly reports in your email', 'wallet|Payroll in minutes, with SSS, PhilHealth and Pag-IBIG', 'megaphone|Tell every buyer about new prices in one tap', 'upload|We load your items and utang list for you', 'users|Up to 10 people']});
+  set('business', {who: 'Run every branch without being there.', f: ['star|Everything in Pro, plus:', 'chart|A 7am briefing: yesterday\'s money, today\'s one priority', 'branch|Every branch side by side, and who came up short', 'truck|Drivers\' stops on their phone, cash checked per run', 'lock|Approve big spends right from your phone', 'history|See every edit, discount and deleted sale', 'users|Up to 30 people, with priority help']});
+} }catch(e){}
+
+/* ---------- 6. Messages never lose what you typed or sent ---------- */
+// (a) a half-typed message stays with its chat: switch chats, reload, come back tomorrow, it is still there
+function nf137DKey(){ return 'nf137-drafts:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'); }
+function nf137Drafts(){ try{ return JSON.parse(localStorage.getItem(nf137DKey()) || '{}') || {}; }catch(e){ return {}; } }
+function nf137DraftSet(id, v){ if(!id) return; try{ const d = nf137Drafts(); if(v && v.trim()) d[id] = v; else delete d[id]; localStorage.setItem(nf137DKey(), JSON.stringify(d)); }catch(e){} }
+(function(){
+  let bound = null;
+  const bind = () => { const inp = document.getElementById('msgInput'); if(!inp || inp === bound) return; bound = inp;
+    inp.addEventListener('input', () => { try{ nf137DraftSet(activeConvId, inp.value); }catch(e){} }); };
+  const restore = () => { const inp = document.getElementById('msgInput'); if(!inp) return; let id = null; try{ id = activeConvId; }catch(e){} if(!id) return;
+    const d = nf137Drafts()[id] || ''; if(inp.value !== d && (!inp.value || inp._nf137c !== id)){ inp.value = d; try{ autoResizeComposer(inp); }catch(e){} } inp._nf137c = id; };
+  const sc = window.selectConversation;
+  if(typeof sc === 'function' && !sc._nf137){
+    const w = function(id){ const inp = document.getElementById('msgInput'); let prev = null; try{ prev = activeConvId; }catch(e){}
+      if(inp && prev) nf137DraftSet(prev, inp.value);
+      const r = sc.apply(this, arguments); try{ if(inp) inp.value = ''; bind(); restore(); }catch(e){} return r; };
+    Object.keys(sc).forEach(k => { w[k] = sc[k]; }); w._nf137 = true; window.selectConversation = w; try{ selectConversation = w; }catch(e){}
+  }
+  const sm = window.sendMessage;
+  if(typeof sm === 'function' && !sm._nf137){
+    const w2 = function(){ let id = null; try{ id = activeConvId; }catch(e){} const r = sm.apply(this, arguments);
+      try{ const inp = document.getElementById('msgInput'); if(inp && !inp.value.trim()) nf137DraftSet(id, ''); }catch(e){} return r; };
+    Object.keys(sm).forEach(k => { w2[k] = sm[k]; }); w2._nf137 = true; window.sendMessage = w2; try{ sendMessage = w2; }catch(e){}
+  }
+  setInterval(() => { try{ bind(); const pg = document.getElementById('page-messages'); if(pg && pg.classList.contains('active')) restore(); }catch(e){} }, 1500);
+})();
+// (b) a Viber reply that couldn't be saved (no signal) is kept on this phone and sent the moment the internet is back
+function nf137OKey(){ return 'nf137-outbox:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'); }
+function nf137Outbox(){ try{ return JSON.parse(localStorage.getItem(nf137OKey()) || '[]') || []; }catch(e){ return []; } }
+function nf137OutboxSave(list){ try{ localStorage.setItem(nf137OKey(), JSON.stringify(list.slice(-200))); }catch(e){} }
+(function(){
+  if(typeof nf36vSend !== 'function' || nf36vSend._nf137) return;
+  const send = nf36vSend;
+  nf36vSend = async function(t, text, conv){
+    const r = await send.apply(this, arguments);
+    try{ const list = NF36V.msgs[t.id] || [], row = [...list].reverse().find(m => String(m.id).startsWith('tmp') && m.body === text && m.dir === 'out');
+      if(row && row.status === 'failed' && myBusiness){ const ob = nf137Outbox(); if(!ob.some(x => x.id === row.id)){ ob.push({id: row.id, thread_id: t.id, body: text, at: row.at}); nf137OutboxSave(ob); } row.fail_reason = 'Not sent yet: no connection. It is saved on this device and goes out when you are back online, or tap Try again.'; nf36vChanged(); } }catch(e){}
+    return r; };
+  nf36vSend._nf137 = true; window.nf36vSend = nf36vSend;
+  const retry = nf36vRetry;
+  nf36vRetry = async function(id){
+    if(!String(id).startsWith('tmp')) return retry.apply(this, arguments);
+    const {m, t} = nf36vFindMsg(id); if(!m || !t) return;
+    m.status = 'queued'; m.fail_reason = null; nf36vChanged();
+    if(!myBusiness){ setTimeout(() => { m.status = 'sent'; nf36vChanged(); }, 1500); return; }
+    const live = nf36vLiveDevice(t);
+    const { data, error } = await sb.rpc('viber_send', {p_thread: t.id, p_text: m.body, p_manual: !live});
+    if(error){ m.status = 'failed'; m.fail_reason = 'Not sent yet: ' + (error.message || 'no connection') + '. It is saved on this device; tap Try again.'; }
+    else { Object.assign(m, data); nf137OutboxSave(nf137Outbox().filter(x => x.id !== id)); }
+    nf36vChanged(); };
+  nf36vRetry._nf137 = true; window.nf36vRetry = nf36vRetry;
+})();
+function nf137OutboxRestore(){
+  if(typeof NF36V === 'undefined' || typeof myBusiness === 'undefined' || !myBusiness) return;
+  const ob = nf137Outbox(); if(!ob.length) return; let changed = false;
+  ob.forEach(x => { const list = NF36V.msgs[x.thread_id] = NF36V.msgs[x.thread_id] || [];
+    if(list.some(m => m.id === x.id || (m.dir === 'out' && m.body === x.body && !String(m.id).startsWith('tmp') && m.at >= x.at))){ return; }
+    list.push({id: x.id, thread_id: x.thread_id, dir: 'out', body: x.body, kind: 'text', status: 'failed', source: 'nifti', at: x.at, media_status: 'none', by_name: nf36vMeName(), ack: false, fail_reason: 'Not sent yet. It is saved on this device; tap Try again.'}); changed = true; });
+  // anything the server already has is dropped from the outbox
+  nf137OutboxSave(ob.filter(x => (NF36V.msgs[x.thread_id] || []).some(m => m.id === x.id)));
+  if(changed) try{ nf36vChanged(); }catch(e){}
+}
+async function nf137OutboxFlush(){
+  if(!navigator.onLine || typeof myBusiness === 'undefined' || !myBusiness) return;
+  for(const x of nf137Outbox()){ const {m} = nf36vFindMsg(x.id); if(m && m.status === 'failed') await nf36vRetry(x.id); }
+}
+window.addEventListener('online', () => { setTimeout(() => { try{ nf137OutboxFlush(); }catch(e){} }, 1500); });
+setInterval(() => { try{ nf137OutboxRestore(); }catch(e){} }, 4000);
+// (c) opening a chat loads its whole recent history (the list only fetches the newest messages across all chats)
+const NF137_HIST = {};
+async function nf137History(){
+  if(typeof myBusiness === 'undefined' || !myBusiness || typeof NF36V === 'undefined') return;
+  let conv = null; try{ conv = getActiveConv(); }catch(e){} if(!conv) return;
+  let ths = []; try{ ths = nf36vLinkedFor(conv) || []; }catch(e){ return; }
+  for(const t of ths){ if(!t || !t.id || NF137_HIST[t.id]) continue; NF137_HIST[t.id] = 1;
+    try{ const { data, error } = await sb.from('viber_messages').select('*').eq('thread_id', t.id).order('created_at', {ascending: false}).limit(600);
+      if(error){ NF137_HIST[t.id] = 0; continue; }
+      const list = NF36V.msgs[t.id] = NF36V.msgs[t.id] || []; let changed = false;
+      (data || []).forEach(m => { if(!list.some(x => x.id === m.id)){ list.push(m); changed = true; } });
+      if(changed) nf36vChanged(); }catch(e){ NF137_HIST[t.id] = 0; } }
+}
+setInterval(() => { try{ const pg = document.getElementById('page-messages'); if(pg && pg.classList.contains('active')) nf137History(); }catch(e){} }, 2000);
+
+/* Returns & credits: the count on the swap tile says just "swapped", so the title fits on one line */
+function nf137Returns(){ document.querySelectorAll('#page-returns .nf93-t3 .t.nf136-swap > span').forEach(s => { const t = s.textContent.trim(); if(/items? swapped/i.test(t) && !/^\d/.test(t)) s.textContent = 'swapped'; }); }
+try{ NF45_AFTER.push(() => setTimeout(() => { try{ nf137Returns(); }catch(e){} }, 60)); }catch(e){}
+setInterval(() => { try{ nf137Returns(); }catch(e){} }, 1500);
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());

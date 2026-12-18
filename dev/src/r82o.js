@@ -86,7 +86,7 @@ function nf82OnbPick(k){ const d = NF82O.draft; d.type = k; d.goals = (NF82_TYPE
 function nf82OnbGoal(k){ const d = NF82O.draft, i = d.goals.indexOf(k); if(i >= 0) d.goals.splice(i, 1); else d.goals.push(k); nf82OnbPaint(); }
 function nf82OnbGo(n){ if(n === 2 && !NF82O.draft.type){ showToast('Pick the one closest to your business.', 'warn'); return; } NF82O.step = n; nf82OnbPaint(); const c = document.querySelector('#nf82Onb .card'); if(c) c.scrollTop = 0; }
 async function nf82OnbFinish(){
-  const d = NF82O.draft, hidden = nf82ProposeHidden(d.type, d.goals);
+  const d = NF82O.draft, hidden = nf82Hidden(); // R137: answers no longer hide pages; every page stays in the menu
   const ok = await nf82OnbSave({type: d.type, goals: d.goals, hidden, done_at: new Date().toISOString()});
   if(!ok) return;
   NF82O.hiddenNow = hidden; NF82O.step = 3; nf82OnbPaint();
@@ -106,7 +106,7 @@ function nf82OnbPaint(){
     <div class="goals">${NF82_GOALS.map(g => `<button type="button" class="gl${d.goals.includes(g.k) ? ' on' : ''}" aria-pressed="${d.goals.includes(g.k)}" onclick="nf82OnbGoal('${g.k}')"><span class="lb">${nf82E(g.l)}</span><span class="ck" aria-hidden="true">${nf82Ic('<path d="M20 6 9 17l-5-5"/>', 15)}</span></button>`).join('')}</div>
     <div class="ft"><button type="button" class="nf82-btn s" onclick="nf82OnbGo(1)">Back</button><button type="button" class="nf82-btn p" onclick="nf82OnbFinish()">Done</button></div>`;
   else { const hid = NF82O.hiddenNow || []; body = `<div class="done"><span class="big" aria-hidden="true">${nf82Ic('<path d="M20 6 9 17l-5-5"/>', 34)}</span><h2 id="nf82OnbH">You're all set</h2>
-    <p>Your menu now shows only what your shop uses.${hid.length ? ` ${hid.length} page${hid.length === 1 ? ' is' : 's are'} tucked away, like ${hid.slice(0, 2).map(nf82PageLabel).map(nf82E).join(' and ')}. Bring any back in Settings.` : ''}</p>
+    <p>Every page is in your menu. Don't need one? Point at it in the menu and tap the eye to hide it. Hidden pages wait under <b>Hidden pages</b>, one tap to bring back.</p>
     <p>On Home, <b>Start here</b> walks you through the first few things, one at a time.</p>
     <div class="ft col"><button type="button" class="nf82-btn p" onclick="nf82OnbClose(); go('dashboard'); setTimeout(nf82TourStart, 450)">Show me around (1 minute)</button><button type="button" class="nf82-btn s" onclick="nf82OnbClose(); go('dashboard')">Go to Home</button></div></div>`; }
   ov.innerHTML = `<div class="card" tabindex="-1">${dots}${body}</div>`;
@@ -143,7 +143,7 @@ function nf82Steps(){
   let owed = false; try{ owed = sales.some(s => s.paidWith === 'credit' || bkSaleBalance(s) > 0) || unpaidInvoicesFor('supplier').length > 0; }catch(e){}
   const sk = nf82Skipped();
   return [
-    {k: 'type', t: 'Tell Nifti about your shop', d: 'Two quick questions so your menu shows only what you use.', m: '1 min', done: !!o.type},
+    {k: 'type', t: 'Tell Nifti about your shop', d: 'Two quick questions so the coach and tips fit your kind of shop.', m: '1 min', done: !!o.type},
     {k: 'pay', t: 'Add how customers pay you', d: 'Your GCash number shows on every bill and pay link.', m: '1 min', done: pay > 0},
     {k: 'items', t: 'Add your items and prices', d: 'Type them in, or start from a ready list for your kind of shop.', m: '3 min', done: items >= 3},
     {k: 'sale', t: 'Record your first sale', d: 'Pick the items. Total and change add up for you.', m: '30 sec', done: sales.length > 0},

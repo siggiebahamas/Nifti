@@ -241,20 +241,17 @@ try{ nf99Grow = function(){
   nf98Pop('nf99GrowPop', 'Grow your shop', body, '', {wide: true});
 }; window.nf99Grow = nf99Grow; }catch(e){}
 
-/* ================= 7. Sidebar: Grow your shop is a normal item under Selling & delivery; Tucked away goes last ================= */
+/* ================= 7. Sidebar: Grow your shop is a normal item under Selling & delivery ================= */
 try{ nf99GrowNav = function(){
   const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return;
   sb2.querySelectorAll('.nf99-gnav').forEach(x => x.remove());
   if(!nf99Owner()){ sb2.querySelectorAll('.nf100-gnav').forEach(x => x.remove()); return; }
   if(sb2.querySelector('.nf100-gnav')) return;
   const ref = sb2.querySelector('.nav-item[data-page="store"]') || sb2.querySelector('.nav-item[data-page="routes"]'); if(!ref) return;
-  const it = ref.cloneNode(true); it.classList.remove('active', 'nf98-tuck'); it.classList.add('nf100-gnav'); ['data-page', 'id', 'href', 'onclick', 'aria-current', 'title'].forEach(a => it.removeAttribute(a));
+  const it = ref.cloneNode(true); it.classList.remove('active'); it.classList.add('nf100-gnav'); ['data-page', 'id', 'href', 'onclick', 'aria-current', 'title'].forEach(a => it.removeAttribute(a));
   it.setAttribute('role', 'button'); it.setAttribute('tabindex', '0'); it.onclick = e => { e.preventDefault(); e.stopPropagation(); nf99Grow(); };
   it.innerHTML = `${nf100Ic('grow', 18)}<span class="nav-label">Grow Your Shop</span>`;
   ref.insertAdjacentElement('afterend', it);
 }; window.nf99GrowNav = nf99GrowNav; }catch(e){}
-function nf100TuckLast(){ const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const g = sb2.querySelector('.nf98-tg'); if(!g) return;
-  const nav = g.parentElement, last = [...nav.children].filter(x => x !== g).pop(); if(last && g.previousElementSibling !== last) last.insertAdjacentElement('afterend', g); }
-NF45_AFTER.push(() => { try{ nf99GrowNav(); nf100TuckLast(); }catch(e){} });
-setInterval(() => { try{ nf100TuckLast(); }catch(e){} }, 5000);
-setTimeout(() => { try{ nf99GrowNav(); nf100TuckLast(); }catch(e){} }, 2600);
+NF45_AFTER.push(() => { try{ nf99GrowNav(); }catch(e){} });
+setTimeout(() => { try{ nf99GrowNav(); }catch(e){} }, 2600);

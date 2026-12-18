@@ -269,9 +269,9 @@ async function runTours(W, demo) {
   if (demo) { await p.evaluate(() => { try { startDemoOrder(); } catch (e) { } }); await wait(p, 6000); }
   else { await p.evaluate(() => { const x = document.querySelector('#nf135Bar .nf135-go'); if (x) x.click(); }); await wait(p, 4000); }
   await p.evaluate(() => document.querySelectorAll('.nf20-ov,#nf26StartOv,#nf82Onb').forEach(e => e.remove()));
-  for (const pg of PAGES) {
+  for (const pg of PAGES.concat(['discover', 'books', 'oldrecords', 'datacenter', 'invite', 'close', 'help'])) {
     const where = `${tag} ${pg}`; let bad = 0;
-    await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 1500);
+    await p.evaluate(pg => { try { navigate(pg); } catch (e) { } }, pg); await wait(p, 1500);
     const btn = await p.evaluate(() => { const a = document.querySelector('#view-app .app-page.active'); const x = a && [...a.querySelectorAll('.nf53-btn')].find(e => e.offsetParent); if (x) x.click(); return !!x; });
     if (!btn) { fail(where, 'no "1-min tour" button on the page'); continue; }
     await wait(p, 700);
@@ -330,11 +330,72 @@ async function runReturning() {
   await b.close();
 }
 
+/* Round 137: every page stays in the menu (no "Tucked away", nothing hidden by Nifti itself), the eye hides a page with
+   Undo, Edit menu switches pages, settings search pops up matches, and a half-typed message survives switching chats and a reload. */
+async function runR137() {
+  console.log('\n=== menu, settings search, message drafts (R137) ===');
+  const b = await chromium.launch();
+  const ok = (c, m) => c ? pass('R137 ' + m) : fail('R137', m);
+ // ---- empty real shop whose menu Nifti had hidden by itself
+ { const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers:'block' });
+   await fakeShop(ctx, {business:{books_settings:{menu:{mode:'all',on:{},off:{books:1,cheques:1,payroll:1,discover:1,taxforms:1}}}}}); await serve(ctx);
+   const p = await ctx.newPage(); const errs=[]; p.on('pageerror', e=>errs.push(e.message.slice(0,150)));
+   await p.goto(BASE); await p.waitForTimeout(6000); await p.evaluate(()=>{ const x=document.querySelector('#nf135Bar .nf135-go'); if(x) x.click(); }); await p.waitForTimeout(5000);
+   const vis = await p.evaluate(()=>['cheques','taxforms','books','payroll','discover'].map(k=>{ const n=document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`); return k+':'+!!(n&&n.offsetParent); }).join(' '));
+   ok(!/false/.test(vis), 'real shop: pages Nifti hid by itself are back: '+vis);
+   const tuck = await p.evaluate(()=>!!document.querySelector('.nf98-tg') || /Tucked away/.test(document.querySelector('#view-app .sidebar').innerText));
+   ok(!tuck, 'no "Tucked away" anywhere');
+   ok(await p.evaluate(()=>!!document.getElementById('nf137Tip') && !!document.getElementById('nf137Edit')), 'Edit menu + one-time tip shown');
+   ok(!errs.length, 'no script errors '+errs.join(' | ')); await ctx.close(); }
+ // ---- sample shop: hide, undo, edit menu, search, drafts
+ { const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers:'block' });
+   await fakeShop(ctx, {signedIn:false}); await serve(ctx);
+   const p = await ctx.newPage(); const errs=[]; p.on('pageerror', e=>errs.push(e.message.slice(0,150)));
+   await p.goto(BASE + '?demo=1'); await p.waitForTimeout(6000); await p.evaluate(()=>{ try{ startDemoOrder() }catch(e){} }); await p.waitForTimeout(6000);
+   await p.evaluate(()=>document.querySelectorAll('.nf20-ov,#nf26StartOv,#nf82Onb').forEach(e=>e.remove()));
+   const before = await p.evaluate(()=>location.hash + '|' + (document.querySelector('#view-app .app-page.active')||{}).id);
+   const it = await p.$('#view-app .sidebar .nav-item[data-page="cheques"]'); await it.hover(); await p.waitForTimeout(250);
+   await p.click('#view-app .sidebar .nav-item[data-page="cheques"] .nf137-eye'); await p.waitForTimeout(900);
+   const after = await p.evaluate(()=>({page:(document.querySelector('#view-app .app-page.active')||{}).id, vis: !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent, toast: (document.getElementById('nf137Toast')||{}).innerText||'', edit: (document.getElementById('nf137Edit')||{}).innerText||''}));
+   ok(!after.vis && /hidden/.test(after.toast) && /1 hidden/.test(after.edit) && after.page === before.split('|')[1], 'eye hides Checks without opening it: '+JSON.stringify(after).slice(0,200));
+   await p.click('#nf137Toast .u'); await p.waitForTimeout(900);
+   ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent), 'Undo brings Checks back');
+   await p.click('#nf137Edit'); await p.waitForTimeout(700);
+   const rows = await p.evaluate(()=>[...document.querySelectorAll('.nf137-mr')].map(r=>r.innerText.replace(/\s+/g,' ').trim()+':'+r.querySelector('input').checked));
+   ok(rows.length >= 15 && rows.every(r=>/true$/.test(r)), 'Edit menu lists every page, all on ('+rows.length+'): '+rows.slice(0,6).join(', '));
+   await p.evaluate(()=>{ const r=[...document.querySelectorAll('.nf137-mr')].find(x=>/BIR 2307/.test(x.innerText)); r.querySelector('input').click(); }); await p.waitForTimeout(900);
+   ok(await p.evaluate(()=>!(document.querySelector('#view-app .sidebar .nav-item[data-page="taxforms"]')||{}).offsetParent), 'switch in Edit menu hides BIR 2307');
+   await p.evaluate(()=>{ const r=[...document.querySelectorAll('.nf137-mr')].find(x=>/BIR 2307/.test(x.innerText)); r.querySelector('input').click(); }); await p.waitForTimeout(900);
+   ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="taxforms"]')||{}).offsetParent), 'and back on');
+   await p.evaluate(()=>{ try{ slClose('nf137Mp'); }catch(e){} });
+   for (const [q, want] of [['password','Account & security'],['hide','Pages in your menu'],['cashier','What each job can open'],['logo','Business profile'],['vat','More settings'],['gcash','How buyers pay you']]) {
+     await p.evaluate(()=>navigate('settings')); await p.waitForTimeout(700); await p.fill('#page-settings .nf18-ss input', ''); await p.type('#page-settings .nf18-ss input', q); await p.waitForTimeout(300);
+     const d = await p.evaluate(()=>{ const x=document.getElementById('nf137SsDrop'); return x && !x.hidden ? x.innerText.replace(/\s+/g,' ') : 'HIDDEN'; });
+     ok(d.includes(want), `search "${q}" → ${d.slice(0,80)}`); }
+   await p.keyboard.press('Enter'); await p.waitForTimeout(800);
+   // drafts
+   await p.evaluate(()=>navigate('messages')); await p.waitForTimeout(1500);
+   const ids = await p.evaluate(()=>getConversations().slice(0,2).map(c=>c.id));
+   await p.evaluate(id=>selectConversation(id), ids[0]); await p.waitForTimeout(500);
+   await p.fill('#msgInput', 'Half typed reply for chat one'); await p.dispatchEvent('#msgInput','input'); await p.waitForTimeout(200);
+   await p.evaluate(id=>selectConversation(id), ids[1]); await p.waitForTimeout(500);
+   const v2 = await p.inputValue('#msgInput');
+   await p.evaluate(id=>selectConversation(id), ids[0]); await p.waitForTimeout(500);
+   const v1 = await p.inputValue('#msgInput');
+   ok(v2 === '' && v1 === 'Half typed reply for chat one', `draft stays with its chat (other chat: "${v2}", back: "${v1}")`);
+   await p.reload(); await p.waitForTimeout(6000); await p.evaluate(()=>{ try{ startDemoOrder() }catch(e){} }); await p.waitForTimeout(5000);
+   await p.evaluate(()=>navigate('messages')); await p.waitForTimeout(1200); await p.evaluate(id=>selectConversation(id), ids[0]); await p.waitForTimeout(1800);
+   ok((await p.inputValue('#msgInput')) === 'Half typed reply for chat one', 'draft survives a reload');
+   ok(!errs.length, 'no script errors '+errs.join(' | ')); await ctx.close(); }
+  await b.close();
+}
+
 (async () => {
   if (!fs.existsSync(path.join(ROOT, 'index.html'))) { console.error('No index.html in ' + ROOT); process.exit(2); }
   const t0 = Date.now();
   for (const W of [1440, 390]) { try { await run(W); } catch (e) { fail(`${W}px run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
   for (const W of [1440, 390]) { try { await runEmpty(W); } catch (e) { fail(`${W}px empty-shop run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
+  try { await runR137(); } catch (e) { fail('R137 run', 'test crashed: ' + String(e.message || e).slice(0, 300)); }
   try { await runReturning(); } catch (e) { fail('returning visitor run', 'test crashed: ' + String(e.message || e).slice(0, 300)); }
   for (const [W, demo] of [[1440, true], [390, true], [1440, false], [390, false]]) { if (QUICK && W < 500 && demo) continue; try { await runTours(W, demo); } catch (e) { fail(`${W}px tour run`, 'test crashed: ' + String(e.message || e).slice(0, 300)); } }
   console.log(`\n${fails.length ? fails.length + ' problem(s) found' : 'All checks passed'} in ${Math.round((Date.now() - t0) / 1000)}s`);

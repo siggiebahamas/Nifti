@@ -89,15 +89,8 @@ const NF22_HELP = {
   settings: ['Your business details and how Nifti works for you.', ['Type in the search box to find any setting.', 'Tap a section to open it.'], ''],
 };
 const NF22_COLORS = `<div class="nf22-hk"><b>Colors in Nifti</b><span><i class="r"></i>Red: do it now</span><span><i class="y"></i>Yellow: coming up</span><span><i class="g"></i>Green: done or fine</span><span><i class="c"></i>Blue side: selling to customers</span><span><i class="s"></i>Emerald side: buying from suppliers</span></div>`;
-function nf22HelpBtn(){
-  const pg = document.querySelector('#view-app .app-page.active'); if(!pg) return;
-  const key = pg.id.replace(/^page-/, ''); if(!NF22_HELP[key]) return;
-  const h = pg.querySelector('.page-head h1') || pg.querySelector('.hero.page-head h3') || pg.querySelector('h1'); if(!h || h.parentElement.querySelector(':scope > .nf22-help') || h.querySelector('.nf22-help')) return;
-  const b = document.createElement('button'); b.type = 'button'; b.className = 'nf22-help'; b.setAttribute('aria-label', 'What is this page?');
-  b.innerHTML = '<span aria-hidden="true">?</span><em>What\'s this page?</em>';
-  b.onclick = () => nf22OpenHelp(key);
-  h.insertAdjacentElement('afterend', b);
-}
+// R137: the "What's this page?" button was removed; the 1-minute tour beside each page title does this job now.
+function nf22HelpBtn(){ document.querySelectorAll('.nf22-help').forEach(b => { const row = b.parentElement; b.remove(); }); }
 function nf22OpenHelp(key){
   const d = NF22_HELP[key]; if(!d) return;
   let ov = document.getElementById('nf22Help');

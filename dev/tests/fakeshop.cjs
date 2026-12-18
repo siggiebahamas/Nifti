@@ -13,6 +13,8 @@ const MEMBER = { id: TM, business_id: BIZ, name: 'Test Owner', email: 'owner@exa
 
 module.exports = async function fakeShop(ctx, opts) {
   const signedIn = !(opts && opts.signedIn === false);
+  // a test can change the shop's own row (e.g. books_settings) without touching other tests
+  const BIZROW = Object.assign({}, BUSINESS, (opts && opts.business) || {}), MEM = Object.assign({}, MEMBER, { businesses: BIZROW });
   const blocked = [];
   if (signedIn && !(opts && opts.inject === false)) await ctx.addInitScript(([k, s]) => { try { if (!sessionStorage.getItem('__fk')) { localStorage.setItem(k, s); sessionStorage.setItem('__fk', '1'); } } catch (e) { } }, [`sb-${REF}-auth-token`, JSON.stringify(SESSION)]);
   try { await ctx.routeWebSocket(/supabase\.co/, ws => { ws.onMessage(() => { }); }); } catch (e) { }
@@ -24,8 +26,8 @@ module.exports = async function fakeShop(ctx, opts) {
     if (p.startsWith('/auth/v1/token')) return signedIn ? json(SESSION) : json({ error: 'invalid_grant' }, 400);
     if (p.startsWith('/auth/v1/logout')) return json({});
     if (p.startsWith('/auth/v1/')) return json({});
-    if (p === '/rest/v1/team_members' && m === 'GET') { if (/auth_user_id/.test(url.search)) return json(one ? MEMBER : [MEMBER]); return json(one ? MEMBER : [Object.assign({}, MEMBER, { businesses: undefined })]); }
-    if (p === '/rest/v1/businesses' && m === 'GET') return json(one ? BUSINESS : [BUSINESS]);
+    if (p === '/rest/v1/team_members' && m === 'GET') { if (/auth_user_id/.test(url.search)) return json(one ? MEM : [MEM]); return json(one ? MEM : [Object.assign({}, MEM, { businesses: undefined })]); }
+    if (p === '/rest/v1/businesses' && m === 'GET') return json(one ? BIZROW : [BIZROW]);
     if (p === '/rest/v1/rpc/my_account_status') return json({ banned: false });
     if (p.startsWith('/rest/v1/rpc/')) return json(null);
     if (p.startsWith('/rest/v1/')) { if (m !== 'GET' && m !== 'HEAD') blocked.push(m + ' ' + p); if (one) return json({ code: 'PGRST116', message: 'no rows', details: null, hint: null }, 406); return json([]); }
@@ -33,5 +35,5 @@ module.exports = async function fakeShop(ctx, opts) {
     if (p.startsWith('/storage/v1/')) return json([]);
     return json({});
   });
-  return { blocked, BUSINESS, SESSION, KEY: `sb-${REF}-auth-token` };
+  return { blocked, BUSINESS: BIZROW, SESSION, KEY: `sb-${REF}-auth-token` };
 };

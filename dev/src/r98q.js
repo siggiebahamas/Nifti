@@ -1,4 +1,4 @@
-/* ===== Round 98: Do these 3 now · one inbox · one-tap confirm · close the day · faster selling · tucked pages ===== */
+/* ===== Round 98: Do these 3 now · one inbox · one-tap confirm · close the day · faster selling ===== */
 const NF98Q = {sig: null, sigT: 0, step: 1, close: null};
 const NF98QI = {
   peso: '<path d="M7 20V4h6a4 4 0 0 1 0 8H7M4 8h12M4 11h12"/>',
@@ -356,30 +356,4 @@ function nf98OrdExtras(){
 }
 (function(){ if(typeof nf88Paint !== 'function' || nf88Paint._nf98) return; const base = nf88Paint; nf88Paint = function(){ const r = base.apply(this, arguments); try{ nf98OrdExtras(); }catch(e){ console.warn('nf98 ord', e); } return r; }; nf88Paint._nf98 = 1; window.nf88Paint = nf88Paint; })();
 
-/* ---------- Pages you haven't opened in 14 days tuck themselves away (open one and it comes back) ---------- */
-const NF98_KEEP = ['dashboard', 'orders', 'messages', 'settings', 'collections', 'inventory', 'sales'];
-function nf98VisKey(){ return 'nf98-visits:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'); }
-function nf98Vis(){ try{ const v = JSON.parse(localStorage.getItem(nf98VisKey()) || 'null'); if(v && v.start) return v; }catch(e){}
-  const v = {start: Date.now(), p: {}}; if(!nf98Real()){ v.start = Date.now() - 30 * 864e5; ['returns', 'cheques', 'books'].forEach(k => { v.p[k] = Date.now() - 20 * 864e5; }); }
-  try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} return v; }
-function nf98VisMark(page){ if(!page) return; const v = nf98Vis(); v.p[page] = Date.now(); try{ localStorage.setItem(nf98VisKey(), JSON.stringify(v)); }catch(e){} }
-function nf98Tuck(){
-  const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2) return; const v = nf98Vis(), now = Date.now(), DAY = 864e5;
-  if(now - v.start < 14 * DAY){ sb2.querySelectorAll('.nf98-tuck').forEach(x => x.classList.remove('nf98-tuck')); const g = sb2.querySelector('.nf98-tg'); if(g) g.remove(); return; }
-  const items = [...sb2.querySelectorAll('.nav-item[data-page]')].filter(x => !x.classList.contains('nf47-hid') && !x.classList.contains('nf18-off') && !x.classList.contains('owner-only'));
-  const tucked = [];
-  items.forEach(x => { const p = x.dataset.page, badge = x.querySelector('.nav-badge, .badge, [class*="badge"]'), hasBadge = badge && badge.offsetParent !== null && /\d/.test(badge.textContent || ''), active = x.classList.contains('active');
-    const last = v.p[p] || (nf98Real() ? v.start : now), t = !NF98_KEEP.includes(p) && !hasBadge && !active && now - last >= 14 * DAY;
-    x.classList.toggle('nf98-tuck', t); if(t) tucked.push({p, l: (x.querySelector('.nav-label, span') || x).textContent.replace(/\d+$/, '').trim() || p}); });
-  sb2.querySelectorAll('.nf20-g').forEach(gr => { const its = [...gr.querySelectorAll('.nav-item[data-page]')]; gr.classList.toggle('nf98-gtuck', its.length > 0 && its.every(x => x.classList.contains('nf98-tuck') || x.classList.contains('nf47-hid') || x.classList.contains('nf18-off'))); });
-  let g = sb2.querySelector('.nf98-tg');
-  if(!tucked.length){ if(g) g.remove(); return; }
-  const key = tucked.map(t => t.p).join(','); if(g && g.dataset.k === key) return;
-  const open = g && g.classList.contains('open'); if(g) g.remove();
-  g = document.createElement('div'); g.className = 'nf98-tg' + (open ? ' open' : ''); g.dataset.k = key;
-  g.innerHTML = `<button type="button" class="hd" aria-expanded="${!!open}" onclick="this.parentElement.classList.toggle('open'); this.setAttribute('aria-expanded', this.parentElement.classList.contains('open'))"><span>Tucked away</span><em>${tucked.length}</em></button>
-    <div class="ls"><p>Not opened in 14 days. Open one and it comes back.</p>${tucked.map(t => `<button type="button" onclick="go('${t.p}')">${nf98qE(t.l)}</button>`).join('')}</div>`;
-  const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop(); if(lastG) lastG.insertAdjacentElement('afterend', g); else nav.appendChild(g);
-}
-NF45_AFTER.push(page => { try{ if(!page || !page.id || page.id === NF45_AFTER._n98) return; NF45_AFTER._n98 = page.id; nf98VisMark(page.id.replace(/^page-/, '')); nf98Tuck(); }catch(e){} }); // R121: once per page change
-setInterval(() => { try{ nf98Tuck(); }catch(e){} }, 5000);
+/* R137: the 14-day "Tucked away" menu feature was removed. Every page you can open always stays in the menu. */

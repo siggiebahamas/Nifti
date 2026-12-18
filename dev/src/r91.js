@@ -168,7 +168,7 @@ const NF91_SET_TXT = {
   'Page guides': 'Page tips', 'One-minute guides at the top of each page.': 'A short tip at the top of each page.',
   'Setup coach': 'Setup help', 'Step-by-step help to set up your shop.': 'Step-by-step help when you start.',
   'Pages in your menu': 'Pages in your menu',
-  'Turn on only what you use. Nothing is deleted; switch a page back on any time.': 'Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.'
+  'Turn on only what you use. Nothing is deleted; switch a page back on any time.': 'Every page starts on. Switch off any you do not use: it only hides it from your menu. Nothing is deleted.'
 };
 function nf91SettingsTidy(){ const pg = document.getElementById('page-settings'); if(!pg || !pg.classList.contains('active')) return;
   if(pg.dataset.nf86all !== '1') pg.dataset.nf86all = '1'; pg.querySelectorAll(':scope > .nf86-cut').forEach(e => e.classList.remove('nf86-cut')); pg.querySelectorAll(':scope > .nf86-seeall').forEach(e => e.remove());

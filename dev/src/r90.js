@@ -76,7 +76,7 @@ setInterval(() => { try{ nf90Side(); }catch(e){} }, 1000);
 function nf90SetPages(){ const pg = document.getElementById('page-settings'); if(!pg) return; let c = document.getElementById('nf90Pages');
   if(!c){ c = document.createElement('section'); c.id = 'nf90Pages'; c.className = 'panel-card'; const first = pg.querySelector('.panel-card, section'); if(first) first.before(c); else pg.appendChild(c); }
   const hid = new Set(nf82Hidden());
-  const html = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Switch on the pages you use. Switching a page off only hides it. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; if(c._nf90k !== html){ c._nf90k = html; c.innerHTML = html; } }
+  const html = `<h2 style="margin:0 0 4px">Pages in your menu</h2><p class="nf90-pp">Every page starts on. Switch off any you do not use: it only hides it from your menu. Nothing is deleted.</p><div class="nf89-pg">${NF82_PAGES.map(g => `<div class="g"><h4>${nf90E(g.g)}</h4>${g.items.map(([k, l, d, lock]) => `<label class="pg${lock ? ' lk' : ''}"><span><b>${nf90E(l)}</b><small>${nf90E(d || '')}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf89PageSet('${k}', this.checked).then(nf90SetPages)"><i class="sw"></i></label>`).join('')}</div>`).join('')}</div>`; if(c._nf90k !== html){ c._nf90k = html; c.innerHTML = html; } }
 NF45_AFTER.push(() => setTimeout(() => { try{ if(document.querySelector('#page-settings.active')) nf90SetPages(); }catch(e){} }, 200));
 setInterval(() => { document.querySelectorAll('#mhHome .sect button, .nf18-mh .sect button').forEach(b => { if(/^Show all \d+$/.test(b.textContent.trim()) && b.closest('.sect') && b.closest('.sect').querySelector('.sr-list')) b.style.display = 'none'; }); }, 900);
 
@@ -225,20 +225,7 @@ function nf90WorthPop(){ let h = ''; try{ h = lgSummaryHtml(); const d = documen
 NF45_AFTER.push(() => setTimeout(() => { try{ nf90Books(); }catch(e){} }, 400)); setInterval(() => { try{ nf90Books(); }catch(e){} }, 1500);
 try{ const mg = NF20_GROUPS.find(g => g.k === 'money'); if(mg){ mg.items = mg.items.filter(x => x[0] !== 'ledger'); NF20_PAGES.splice(0, NF20_PAGES.length, ...NF20_GROUPS.flatMap(g => g.items.map(x => x[0])), 'issues', 'followups', 'ledger'); } }catch(e){}
 
-/* ================= Hidden until you need them: Find customers, Payroll, Checks, Tax books, BIR 2307 ================= */
-const NF90_OFF = ['discover', 'payroll', 'cheques', 'books', 'taxforms'];
-async function nf90DefaultOff(){ try{ if(localStorage.getItem('nf90-def-' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo'))) return; }catch(e){ return; }
-  try{ const o = nf82Onb(); if(Array.isArray(o.hidden) && o.hidden.length) { localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); return; }
-    const h = new Set(nf82Hidden()); NF90_OFF.forEach(k => h.add(k)); if(await nf82OnbSave({hidden: [...h]})){ nf82ApplyPages(); localStorage.setItem('nf90-def-' + ((myBusiness && myBusiness.id) || 'demo'), '1'); } }catch(e){} }
-NF45_AFTER.push(() => setTimeout(() => { try{ nf90DefaultOff(); }catch(e){} }, 1500));
-/* "More tools" in the sidebar shows what is switched off and turns it on in one tap */
-function nf90MoreTools(){ const sb2 = document.querySelector('#view-app .sidebar'); const oth = sb2 && sb2.querySelector('.nf90-oth'); if(!oth) return; const off = nf82Hidden().filter(k => NF90_OFF.includes(k));
-  let b = document.getElementById('nf90More'); if(!off.length){ if(b) b.remove(); return; }
-  const txt = `More tools · ${off.length} off`; if(!b){ oth.insertAdjacentHTML('afterend', `<button type="button" id="nf90More" class="nf26-help nf90-more" onclick="nf90MorePop()"></button>`); b = document.getElementById('nf90More'); }
-  if(b.textContent !== txt) b.innerHTML = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/></svg><span>${txt}</span>`; }
-setInterval(() => { try{ nf90MoreTools(); }catch(e){} }, 1500);
-function nf90MorePop(){ const hid = new Set(nf82Hidden()); const L = {discover: ['Find customers', 'Find new buyers and cheaper suppliers'], payroll: ['Payroll', 'Pay your people with SSS, PhilHealth and Pag-IBIG'], cheques: ['Checks', 'Checks you received or wrote, with deposit dates'], books: ['Tax books', 'Sales and purchase books for BIR'], taxforms: ['BIR 2307s', 'Withholding tax certificates']};
-  nf45Pop('nf90Mp', 'More tools', `<div class="nf89-pg"><p>These are off to keep your menu short. Switch on anything you need; it shows up in the menu right away.</p>${NF90_OFF.map(k => `<label class="pg"><span><b>${L[k][0]}</b><small>${L[k][1]}</small></span><input type="checkbox" ${hid.has(k) ? '' : 'checked'} onchange="nf89PageSet('${k}', this.checked)"><i class="sw"></i></label>`).join('')}</div>`, `<button type="button" class="nf86-pg" onclick="slClose('nf90Mp'); navigate('settings'); setTimeout(nf90SetPages, 250)">All pages in Settings ›</button>`); }
+/* R137: every page starts in the menu (nothing is switched off for you). Hide pages from the menu itself (r137.js) or in Settings. */
 
 /* ================= Home: tell people we can set Nifti up for them ================= */
 function nf90SetupPromo(){ const h = document.getElementById('mhHome'); if(!h || document.getElementById('nf90Promo')) return;

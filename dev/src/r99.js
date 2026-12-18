@@ -375,8 +375,8 @@ window.nf99Grow = nf99Grow; window.nf99SeeFooter = nf99SeeFooter;
 function nf99GrowNav(){
   const sb2 = document.querySelector('#view-app .sidebar'); if(!sb2 || !nf99Owner()) return; if(sb2.querySelector('.nf99-gnav')) return;
   const b = document.createElement('button'); b.type = 'button'; b.className = 'nf99-gnav'; b.innerHTML = `<span class="gi">${nf99Ic(NF99I.grow, 18)}</span><span><b>Grow your shop</b><small>Order link · invite · report card</small></span>`; b.onclick = () => nf99Grow();
-  const nav = sb2.querySelector('.nav-group') || sb2, tg = nav.querySelector('.nf98-tg'), lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop();
-  const after = tg || lastG; if(after) after.insertAdjacentElement('afterend', b); else nav.appendChild(b);
+  const nav = sb2.querySelector('.nav-group') || sb2, lastG = [...nav.querySelectorAll(':scope > .nf20-g')].pop();
+  const after = lastG; if(after) after.insertAdjacentElement('afterend', b); else nav.appendChild(b);
 }
 NF45_AFTER.push(() => { try{ nf99GrowNav(); }catch(e){} });
 setTimeout(() => { try{ nf99GrowNav(); }catch(e){} }, 2500);

@@ -40,7 +40,7 @@ const NF118G = {guide: null, i: 0, el: null, raf: 0, wait: 0};
 function nf118Key(s){ return 'nf118-' + s + ':' + (myBusiness ? myBusiness.id : 'demo'); }
 function nf118LS(k, v){ try{ if(v === undefined) return localStorage.getItem(nf118Key(k)); if(v === null) localStorage.removeItem(nf118Key(k)); else localStorage.setItem(nf118Key(k), v); }catch(e){ return null; } }
 const NF118_META = {
-  type:   {ch: 0, ic: '<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', sc: 'So your menu shows only the pages your shop uses.'},
+  type:   {ch: 0, ic: '<path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>', sc: 'So the coach, tips and examples fit your kind of shop.'},
   pay:    {ch: 0, ic: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', sc: 'Your GCash number appears on every bill, so customers know where to send money.'},
   items:  {ch: 0, ic: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>', sc: 'Try it: add 3 things you sell most, with your price.'},
   sale:   {ch: 1, ic: '<path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>', sc: 'Scenario: a customer buys 2 items and pays cash. Record it.'},

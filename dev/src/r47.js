@@ -387,7 +387,7 @@ function nf47MenuState(){
   const s = typeof bkSettings === 'function' ? bkSettings() : {}, m = s.menu || {};
   if(nf47PreviewOn()){ let on = {}; try{ on = JSON.parse(localStorage.getItem('nifti-menu-preview-on') || '{}') || {}; }catch(e){} return {mode: 'grow', on, off: m.off || {}, preview: true}; }
   let mode = m.mode;
-  if(!mode){ const c = myBusiness && myBusiness.created_at; mode = nf25Real() && c && String(c) >= '2026-11-19' ? 'grow' : 'all'; }
+  if(!mode) mode = 'all'; // R137: every shop starts with every page; 'grow' only if the owner picks it
   return {mode, on: m.on || {}, off: m.off || {}};
 }
 async function nf47SaveMenu(next){

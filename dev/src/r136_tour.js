@@ -209,7 +209,7 @@ function nf136TShow(i){
   if(st.f && (!st.el || !st.el.isConnected)){ st.el = nf136TFind(st.f); }
   NF136TS.el = st.el || null;
   root.classList.toggle('nf136t-free', !NF136TS.el);
-  if(NF136TS.el){ try{ if(typeof NF133 !== 'undefined') NF133.act = performance.now();
+  if(NF136TS.el){ try{ if(typeof NF133 !== 'undefined') NF133.act = performance.now(); if(typeof window.nf118Allow === 'function') window.nf118Allow(); // the tour moves the page on purpose; the keep-your-place helper must not pull it back
       const phone = innerWidth < 760, r = NF136TS.el.getBoundingClientRect(), room = innerHeight - (phone ? 300 : 120);
       const want = (r.height > room - 100 || phone) ? 96 : Math.max(96, (innerHeight - r.height) / 2);
       if(r.top < 80 || r.bottom > room || (phone && r.top > room - 60)){
