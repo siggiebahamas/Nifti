@@ -234,6 +234,9 @@ async function runEmpty(W) {
     if (a.sw > W + 1) { fail(where, `sideways scroll (${a.sw}px)`); bad++; }
     bad += takeErrs(where); if (!bad) pass(where + ' (no sample data)');
   }
+  // R144: sample to-dos remembered while the shop loaded must never show as "Finished today" in a real shop
+  const ghost = await p.evaluate(() => { try{ localStorage.setItem(nf101SeenKey(), JSON.stringify({late: {o: 0, t: 'Collect P16,360 late utang', s: 'x'}})); return nf101List().filter(r => r.gone).length; }catch(e){ return 'err ' + e.message; } });
+  if (ghost !== 0) fail(`${tag} today list`, 'sample to-dos showed as Finished today: ' + ghost); else pass(`${tag} today list: no invented Finished today rows`);
   const tiles = await p.evaluate(() => { go('inventory'); return new Promise(r => setTimeout(() => r([...document.querySelectorAll('#page-inventory .nf43-pills .nf43-pill')].filter(e => e.offsetParent).length), 1500)); });
   if (tiles !== 5) fail(`${tag} stock tiles`, `expected 5 tiles in an empty shop, found ${tiles}`); else pass(`${tag} stock tiles: 5`);
   // the founder can always reach the Email sender: menu item visible, founder page tab has the password box (R135)

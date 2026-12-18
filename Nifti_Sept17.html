@@ -75331,7 +75331,10 @@ document.addEventListener('DOMContentLoaded', nf140Keep); setTimeout(nf140Keep, 
         const app = document.getElementById('view-app'), ix = document.getElementById('view-index');
         const onSite = (ix && !ix.classList.contains('hidden')) || (app && app.classList.contains('hidden'));
         if(onSite && typeof navigate === 'function'){ try{ navigate._out = false; }catch(e){} navigate('dashboard'); }
-        if(app && !app.classList.contains('hidden')){ clearInterval(t); done(); }
+        if(app && !app.classList.contains('hidden')){ const pg = document.getElementById('page-dashboard'); const tx = pg ? (pg.innerText || '') : '';
+          const clean = !/Dela Cruz|JM Pet|Bayview|Kuya Ramil|Mang Bert|Cebu Pet|Metro Pet|Aling Nena|Cat Litter|Adult Dog Food/.test(tx);
+          H.dataset.nf144 = (+H.dataset.nf144 || 0) + (clean ? 1 : 0);
+          if(+H.dataset.nf144 >= 4 || n > 40){ clearInterval(t); done(); } }
         return; }
       if(!signed() || n > 40){ clearInterval(t); done(); }   // session gone or 15s: show the sign-in page normally
     }catch(e){ clearInterval(t); done(); }
@@ -75398,6 +75401,21 @@ document.addEventListener('DOMContentLoaded', nf140Keep); setTimeout(nf140Keep, 
     Object.keys(localStorage).forEach(k => { if(/^nifti-app-state-v1:biz-|^nifti-app-state-v2$|^nifti-(ledger|payroll|books)-demo|^nifti-(seen|wtd-)|^nf98-visits|^nf126|^nf130|^nf98q|:demo\b|^nifti-demo/.test(k)) localStorage.removeItem(k); });
     location.reload();
   }catch(e){} }, 2500); })();
+// R144a: Home's Today list in a real shop never invents "Finished today" rows. Only to-dos that are on the list now,
+// or that you ticked yourself, show. (Sample to-dos computed for a split second while the shop loaded were being
+// remembered and then shown as "done".)
+(function(){ if(typeof nf101List !== 'function') return; const L = nf101List;
+  const w = function(){ const rows = L.apply(this, arguments);
+    try{ if(typeof nf136Real === 'function' && nf136Real()){
+      const man = (typeof nf99Done === 'function') ? nf99Done() : new Set();
+      return rows.filter(r => !r.gone || (man && man.has && man.has(r.x.k))); } }catch(e){}
+    return rows; };
+  window.nf101List = w; try{ nf101List = w; }catch(e){} })();
+// once per shop per device: forget the to-do memory built before this fix
+(function(){ let n = 0; const t = setInterval(() => { n++; try{
+  if(typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id){ clearInterval(t); const id = myBusiness.id, f = 'nf144-clean:' + id;
+    if(!localStorage.getItem(f)){ Object.keys(localStorage).filter(k => /^nifti-(seen|wtd-[a-z]+):/.test(k)).forEach(k => localStorage.removeItem(k)); localStorage.setItem(f, '1'); } }
+  }catch(e){} if(n > 100) clearInterval(t); }, 150); })();
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
