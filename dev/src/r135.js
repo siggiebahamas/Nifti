@@ -35,7 +35,7 @@ window.nf135OpenSample = nf135OpenSample; window.nf135OpenMine = nf135OpenMine;
 /* ---------- 2. Signed-in visitors see the website first, with one clear button into their shop ---------- */
 // Straight into the app only when that is clearly wanted: the installed app, the Android app, a link to a page,
 // or a reload while already inside the app.
-NF135.hold = !NF135.demoTab && !NF135.appish && nf135Signed() && !(typeof nf19InApp === 'function' && nf19InApp()) && !((location.hash || '').length > 1);
+NF135.hold = false; // R139: a signed-in owner goes straight into their shop, never the marketing page
 if(NF135.hold) document.documentElement.classList.add('nf135-held');
 function nf135Bar(on){
   let b = document.getElementById('nf135Bar');
