@@ -16,7 +16,7 @@ function nf138HideBar(){
   const nav = document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`);
   const hidden = (() => { try{ return nf82Hidden().includes(k); }catch(e){ return false; } })();
   let bar = pg.querySelector(':scope > .nf138-hide');
-  if(!own || !nav || hidden || NF137_LOCK.includes(k) || k === 'admin'){ if(bar) bar.remove(); return; }
+  if(!own || nf138Demo() || !nav || hidden || NF137_LOCK.includes(k) || k === 'admin'){ if(bar) bar.remove(); return; }
   if(bar && bar.dataset.k === k && !bar.nextElementSibling) return;
   if(!bar){ bar = document.createElement('div'); bar.className = 'nf138-hide'; }
   bar.dataset.k = k;
@@ -39,8 +39,9 @@ function nf138Plan(){
   const k = s.plan === 'business' ? 'business' : s.plan === 'pro' ? 'pro' : 'free';
   const label = k === 'business' ? 'Business' : k === 'pro' ? 'Pro' : 'Free';
   let b = brand.querySelector('.nf138-plan');
-  if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'nf138-plan'; b.title = 'Your plan. Tap to see plans and pricing.'; b.onclick = e => { e.preventDefault(); e.stopPropagation(); try{ nf26OpenPlans(); }catch(x){} }; brand.appendChild(b); }
-  if(b.textContent !== label){ b.textContent = label; }
+  if(b && b.tagName === 'BUTTON'){ b.remove(); b = null; }
+  if(!b){ b = document.createElement('span'); b.className = 'nf138-plan'; brand.appendChild(b); }
+  const t = label + ' plan'; if(b.textContent !== t){ b.textContent = t; }
   if(b.dataset.k !== k){ b.dataset.k = k; b.setAttribute('aria-label', 'Your plan: ' + label); }
 }
 try{ NF45_AFTER.push(nf138Plan); }catch(e){}
@@ -48,8 +49,15 @@ setInterval(() => { try{ nf138Plan(); }catch(e){} }, 2000);
 
 /* ---------- 4. Returns & credits: "Why they came back" is a plain count list ---------- */
 function nf138Returns(){
-  const box = document.querySelector('#page-returns .nf93-two > .nf93-big:first-child'); if(!box || box.classList.contains('nf138-plain')) return;
+  const box = document.querySelector('#page-returns .nf93-two > .nf93-big:first-child'); nf138RetHeads(); if(!box || box.classList.contains('nf138-plain')) return;
   box.classList.add('nf138-plain');
 }
 try{ NF45_AFTER.push(() => setTimeout(() => { try{ nf138Returns(); }catch(e){} }, 80)); }catch(e){}
 setInterval(() => { try{ nf138Returns(); }catch(e){} }, 1500);
+
+/* Returns: a label over each number column */
+function nf138RetHeads(){ const two = document.querySelector('#page-returns .nf93-two'); if(!two) return;
+  [...two.querySelectorAll(':scope > .nf93-big')].forEach((box, i) => { const h = box.querySelector('h4'); if(!h || box.querySelector('.nf138-ch') || !box.querySelector(':scope > div')) return;
+    const sell = !/gives you/i.test(h.textContent);
+    const c = document.createElement('div'); c.className = 'nf138-ch'; c.innerHTML = i === 0 ? '<span>Reason</span><b>Times</b>' : `<span>${sell ? 'Customer' : 'Supplier'}</span><b>Credit total</b>`; h.after(c); }); }
+setInterval(() => { try{ nf138RetHeads(); }catch(e){} }, 1200);

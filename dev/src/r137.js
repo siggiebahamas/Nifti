@@ -135,6 +135,7 @@ async function nf137Migrate(){
 }
 async function nf137Hide(k){
   if(NF137_LOCK.includes(k)) return;
+  if(typeof nf138Demo === 'function' && nf138Demo()){ showToast('In the sample shop every page stays on. Sign up to choose your own menu.', 'success'); return; }
   const h = new Set(nf82Hidden()); h.add(k);
   if(!(await nf82OnbSave({hidden: [...h]}))){ showToast("Couldn't change your menu. Check your internet and try again.", 'error'); return; }
   try{ nf82ApplyPages(); }catch(e){}
@@ -199,7 +200,7 @@ function nf137Menu(){
     groups.map(g => `<div class="nf137-mg"><h4>${nf137E(g.g === 'Top' ? 'Every day' : g.g)}</h4>${g.r.map(r => { const lock = NF137_LOCK.includes(r.k); return `<label class="nf137-mr${lock ? ' lk' : ''}"><span>${nf137E(r.l)}${lock ? '<small>Always shown</small>' : ''}</span><input type="checkbox" ${hid.has(r.k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf137Flip('${r.k}', this)"><i class="sw" aria-hidden="true"></i></label>`; }).join('')}</div>`).join('');
   nf45Pop('nf137Mp', 'Edit menu', body + `<div class="nf138-done"><button type="button" class="nf82-btn p" onclick="slClose('nf137Mp')">Done</button></div>`, '');
 }
-async function nf137Flip(k, box){ box.disabled = true; const on = box.checked; let ok;
+async function nf137Flip(k, box){ if(typeof nf138Demo === 'function' && nf138Demo()){ box.checked = true; showToast('In the sample shop every page stays on. Sign up to choose your own menu.', 'success'); return; } box.disabled = true; const on = box.checked; let ok;
   if(on) ok = await nf137Show(k); else { const h = new Set(nf82Hidden()); h.add(k); ok = await nf82OnbSave({hidden: [...h]}); if(ok){ try{ nf82ApplyPages(); }catch(e){} nf137Side(); } }
   if(!ok){ box.checked = !on; showToast("Couldn't change your menu. Check your internet and try again.", 'error'); }
   box.disabled = false; }

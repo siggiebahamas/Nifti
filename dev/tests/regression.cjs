@@ -360,20 +360,12 @@ async function runR137() {
    ok(await p.evaluate(() => !document.querySelector('#view-app .sidebar .nf137-eye')), 'no hide button inside the menu (no accidental taps)');
    ok(await p.evaluate(() => !['nf82Start', 'nf121Gs', 'nf118Coach'].some(id => { const e = document.getElementById(id); return e && e.offsetParent; })), 'sample shop shows no Getting started');
    await p.evaluate(() => navigate('cheques')); await p.waitForTimeout(1600);
-   await p.evaluate(() => { const b = document.querySelector('#page-cheques .nf138-hide button'); if (b) b.click(); }); await p.waitForTimeout(500);
-   ok(await p.evaluate(() => !!document.getElementById('nf138Hp') && !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]') || {}).offsetParent), '"Hide it from my menu" asks first, nothing hidden yet');
-   await p.evaluate(() => { const b = [...document.querySelectorAll('#nf138Hp button')].find(x => /Hide it/.test(x.textContent)); b.click(); }); await p.waitForTimeout(900);
-   const after = await p.evaluate(()=>({vis: !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent, toast: (document.getElementById('nf137Toast')||{}).innerText||'', edit: (document.getElementById('nf137Edit')||{}).innerText||''}));
-   ok(!after.vis && /hidden/.test(after.toast) && /1 hidden/.test(after.edit), 'Hide it hides Checks: '+JSON.stringify(after).slice(0,200));
-   await p.click('#nf137Toast .u'); await p.waitForTimeout(900);
-   ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent), 'Undo brings Checks back');
+   ok(await p.evaluate(() => !document.querySelector('#page-cheques .nf138-hide')), 'sample shop: no "hide this page" link');
    await p.click('#nf137Edit'); await p.waitForTimeout(700);
    const rows = await p.evaluate(()=>[...document.querySelectorAll('.nf137-mr')].map(r=>r.innerText.replace(/\s+/g,' ').trim()+':'+r.querySelector('input').checked));
-   ok(rows.length >= 15 && rows.every(r=>/true$/.test(r)), 'Edit menu lists every page, all on ('+rows.length+'): '+rows.slice(0,6).join(', '));
+   ok(rows.length >= 15 && rows.every(r=>/true$/.test(r)), 'Edit menu lists every page, all on ('+rows.length+')');
    await p.evaluate(()=>{ const r=[...document.querySelectorAll('.nf137-mr')].find(x=>/BIR 2307/.test(x.innerText)); r.querySelector('input').click(); }); await p.waitForTimeout(900);
-   ok(await p.evaluate(()=>!(document.querySelector('#view-app .sidebar .nav-item[data-page="taxforms"]')||{}).offsetParent), 'switch in Edit menu hides BIR 2307');
-   await p.evaluate(()=>{ const r=[...document.querySelectorAll('.nf137-mr')].find(x=>/BIR 2307/.test(x.innerText)); r.querySelector('input').click(); }); await p.waitForTimeout(900);
-   ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="taxforms"]')||{}).offsetParent), 'and back on');
+   ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="taxforms"]')||{}).offsetParent && [...document.querySelectorAll('.nf137-mr')].every(r=>r.querySelector('input').checked)), 'sample shop: switching a page off is refused, every tab stays');
    await p.evaluate(()=>{ try{ slClose('nf137Mp'); }catch(e){} });
    for (const [q, want] of [['password','Account & security'],['hide','Pages in your menu'],['cashier','What each job can open'],['logo','Business profile'],['vat','More settings'],['gcash','How buyers pay you']]) {
      await p.evaluate(()=>navigate('settings')); await p.waitForTimeout(700); await p.fill('#page-settings .nf18-ss input', ''); await p.type('#page-settings .nf18-ss input', q); await p.waitForTimeout(300);

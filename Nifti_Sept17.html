@@ -23617,9 +23617,6 @@ html body #view-app .nf138-hide button{background:none;border:0;padding:6px 4px;
 .nf138-hp{margin:0 0 6px;font-size:16px;line-height:1.55;color:#000}
 /* plan beside the logo */
 html body #view-app .sidebar .brand{display:flex!important;align-items:center!important;gap:10px}
-html body #view-app .sidebar .brand .nf138-plan{margin-left:4px;padding:3px 10px;border-radius:999px;font-size:14px;font-weight:800;line-height:1.3;cursor:pointer;border:1px solid #A7F3D0;background:#ECFDF3;color:#14532D;white-space:nowrap}
-html body #view-app .sidebar .brand .nf138-plan[data-k="pro"]{background:#1F6B45;color:#FFFFFF;border-color:#1F6B45}
-html body #view-app .sidebar .brand .nf138-plan[data-k="business"]{background:#14532D;color:#FFFFFF;border-color:#14532D}
 /* no "Free" tag on the Plans & pricing menu item */
 html body #view-app #nf26PlanNav #nf26PlanSub{display:none!important}
 /* Returns: why they came back, as a plain list with counts */
@@ -23641,6 +23638,13 @@ html body #view-app #page-returns .nf93-big.nf138-plain h4 em{display:none!impor
 .nf82-start .pf .qr > span{display:block;font-size:14px;font-weight:800;color:#0B0F14;margin-bottom:6px}
 .nf82-start .pf .qb{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .nf82-start .pf .qb em{font-style:normal;font-size:16px;color:#000}
+
+html body #view-app .sidebar .brand .nf138-plan{flex:1 1 auto;text-align:center;font-size:14px;font-weight:700;letter-spacing:.02em;color:#000;background:none;border:0;padding:0;cursor:default;user-select:none;white-space:nowrap}
+html body #view-app #page-returns .nf93-big.nf138-plain{max-width:380px}
+
+html body #view-app #page-returns .nf138-ch{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:2px solid #E3ECE6}
+html body #view-app #page-returns .nf93-big.nf138-plain .nf138-ch{max-width:380px}
+html body #view-app #page-returns .nf138-ch span,html body #view-app #page-returns .nf138-ch b{font-size:14px;font-weight:800;color:#14532D}
 
 
 /* Round 51: marketing pages keep their original type sizes (the six-size scale is for the app) */
@@ -61914,7 +61918,7 @@ function nf82PayFormHtml(){
     <label><span>${T[1]}</span><input id="nf83PayNum" inputmode="numeric" maxlength="${NF83P.type === 'bank' ? 20 : 16}" placeholder="${T[2]}"></label>
     <label><span>${T[3]}</span><input id="nf83PayName" maxlength="120" placeholder="Exactly as registered"></label>
     <div class="qr"><span>QR code (optional)</span><div class="qb"><button type="button" class="nf82-btn s" onclick="nf83PickQr()">${NF83P.file ? 'Change QR picture' : 'Add QR picture'}</button><em id="nf83QrName">${NF83P.file ? nf82E(NF83P.file.name) : 'No picture yet'}</em></div><small>A photo or screenshot of your ${T[0]} QR. Customers can scan it from their bill.</small></div>
-    <div class="pa"><button type="button" class="nf82-btn p" onclick="nf83PaySave()">Save ${T[0]}</button>${accts.length ? `<button type="button" class="nf82-btn s" onclick="NF82O.open = null; NF83P.msg = ''; nf82StartPaint(true)">Done</button>` : ''}<button type="button" class="nf82-lk" onclick="nf83CloseOverlays(); openSettingsCard('paymentDetailsCard')">More options in Settings</button></div><p class="pe" id="nf83PayErr" role="alert"></p></div>`;
+    <div class="pa"><button type="button" class="nf82-btn p" onclick="nf83PaySave()">Save ${T[0]}</button>${accts.length ? `<button type="button" class="nf82-btn s" onclick="NF82O.open = null; NF83P.msg = ''; nf82StartPaint(true)">Done</button>` : ''}<button type="button" class="nf82-lk" onclick="NF82O.open = null; NF83P.msg = ''; NF83P.file = null; nf82StartPaint(true)">Not now</button><button type="button" class="nf82-lk" onclick="nf83CloseOverlays(); openSettingsCard('paymentDetailsCard')">More options in Settings</button></div><p class="pe" id="nf83PayErr" role="alert"></p></div>`;
 }
 async function nf83PaySave(){
   const type = NF83P.type, T = NF83P_T[type] || NF83P_T.gcash, err = document.getElementById('nf83PayErr'), val = id => String((document.getElementById(id) || {}).value || '');
@@ -74940,6 +74944,7 @@ async function nf137Migrate(){
 }
 async function nf137Hide(k){
   if(NF137_LOCK.includes(k)) return;
+  if(typeof nf138Demo === 'function' && nf138Demo()){ showToast('In the sample shop every page stays on. Sign up to choose your own menu.', 'success'); return; }
   const h = new Set(nf82Hidden()); h.add(k);
   if(!(await nf82OnbSave({hidden: [...h]}))){ showToast("Couldn't change your menu. Check your internet and try again.", 'error'); return; }
   try{ nf82ApplyPages(); }catch(e){}
@@ -75004,7 +75009,7 @@ function nf137Menu(){
     groups.map(g => `<div class="nf137-mg"><h4>${nf137E(g.g === 'Top' ? 'Every day' : g.g)}</h4>${g.r.map(r => { const lock = NF137_LOCK.includes(r.k); return `<label class="nf137-mr${lock ? ' lk' : ''}"><span>${nf137E(r.l)}${lock ? '<small>Always shown</small>' : ''}</span><input type="checkbox" ${hid.has(r.k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf137Flip('${r.k}', this)"><i class="sw" aria-hidden="true"></i></label>`; }).join('')}</div>`).join('');
   nf45Pop('nf137Mp', 'Edit menu', body + `<div class="nf138-done"><button type="button" class="nf82-btn p" onclick="slClose('nf137Mp')">Done</button></div>`, '');
 }
-async function nf137Flip(k, box){ box.disabled = true; const on = box.checked; let ok;
+async function nf137Flip(k, box){ if(typeof nf138Demo === 'function' && nf138Demo()){ box.checked = true; showToast('In the sample shop every page stays on. Sign up to choose your own menu.', 'success'); return; } box.disabled = true; const on = box.checked; let ok;
   if(on) ok = await nf137Show(k); else { const h = new Set(nf82Hidden()); h.add(k); ok = await nf82OnbSave({hidden: [...h]}); if(ok){ try{ nf82ApplyPages(); }catch(e){} nf137Side(); } }
   if(!ok){ box.checked = !on; showToast("Couldn't change your menu. Check your internet and try again.", 'error'); }
   box.disabled = false; }
@@ -75201,7 +75206,7 @@ function nf138HideBar(){
   const nav = document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`);
   const hidden = (() => { try{ return nf82Hidden().includes(k); }catch(e){ return false; } })();
   let bar = pg.querySelector(':scope > .nf138-hide');
-  if(!own || !nav || hidden || NF137_LOCK.includes(k) || k === 'admin'){ if(bar) bar.remove(); return; }
+  if(!own || nf138Demo() || !nav || hidden || NF137_LOCK.includes(k) || k === 'admin'){ if(bar) bar.remove(); return; }
   if(bar && bar.dataset.k === k && !bar.nextElementSibling) return;
   if(!bar){ bar = document.createElement('div'); bar.className = 'nf138-hide'; }
   bar.dataset.k = k;
@@ -75224,8 +75229,9 @@ function nf138Plan(){
   const k = s.plan === 'business' ? 'business' : s.plan === 'pro' ? 'pro' : 'free';
   const label = k === 'business' ? 'Business' : k === 'pro' ? 'Pro' : 'Free';
   let b = brand.querySelector('.nf138-plan');
-  if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'nf138-plan'; b.title = 'Your plan. Tap to see plans and pricing.'; b.onclick = e => { e.preventDefault(); e.stopPropagation(); try{ nf26OpenPlans(); }catch(x){} }; brand.appendChild(b); }
-  if(b.textContent !== label){ b.textContent = label; }
+  if(b && b.tagName === 'BUTTON'){ b.remove(); b = null; }
+  if(!b){ b = document.createElement('span'); b.className = 'nf138-plan'; brand.appendChild(b); }
+  const t = label + ' plan'; if(b.textContent !== t){ b.textContent = t; }
   if(b.dataset.k !== k){ b.dataset.k = k; b.setAttribute('aria-label', 'Your plan: ' + label); }
 }
 try{ NF45_AFTER.push(nf138Plan); }catch(e){}
@@ -75233,11 +75239,18 @@ setInterval(() => { try{ nf138Plan(); }catch(e){} }, 2000);
 
 /* ---------- 4. Returns & credits: "Why they came back" is a plain count list ---------- */
 function nf138Returns(){
-  const box = document.querySelector('#page-returns .nf93-two > .nf93-big:first-child'); if(!box || box.classList.contains('nf138-plain')) return;
+  const box = document.querySelector('#page-returns .nf93-two > .nf93-big:first-child'); nf138RetHeads(); if(!box || box.classList.contains('nf138-plain')) return;
   box.classList.add('nf138-plain');
 }
 try{ NF45_AFTER.push(() => setTimeout(() => { try{ nf138Returns(); }catch(e){} }, 80)); }catch(e){}
 setInterval(() => { try{ nf138Returns(); }catch(e){} }, 1500);
+
+/* Returns: a label over each number column */
+function nf138RetHeads(){ const two = document.querySelector('#page-returns .nf93-two'); if(!two) return;
+  [...two.querySelectorAll(':scope > .nf93-big')].forEach((box, i) => { const h = box.querySelector('h4'); if(!h || box.querySelector('.nf138-ch') || !box.querySelector(':scope > div')) return;
+    const sell = !/gives you/i.test(h.textContent);
+    const c = document.createElement('div'); c.className = 'nf138-ch'; c.innerHTML = i === 0 ? '<span>Reason</span><b>Times</b>' : `<span>${sell ? 'Customer' : 'Supplier'}</span><b>Credit total</b>`; h.after(c); }); }
+setInterval(() => { try{ nf138RetHeads(); }catch(e){} }, 1200);
 
 function renderSidebarForViewAsRole(){
   const allowed = computeAllowedPages(getEffectiveRoles());
