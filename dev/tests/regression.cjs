@@ -199,7 +199,7 @@ async function run(W) {
 }
 
 /* A signed-in owner with a brand-new, EMPTY shop (R135). This is what every new customer sees first.
-   - The website stays on the website (no jumping into the app, no pop-ups over it) with one "Open my shop" button.
+   - A signed-in owner goes straight into their shop (R140).
    - Not one sample name or sample number shows anywhere in their own shop.
    - Every page opens with no script error (Messages used to crash with no chats).
    - "See the sample shop" still opens the full sample shop. */
@@ -218,12 +218,10 @@ async function runEmpty(W) {
   await p.goto(BASE); await wait(p, 8000);
   const st = await p.evaluate(() => ({ landing: !document.getElementById('view-index').classList.contains('hidden') && !!document.getElementById('view-index').offsetParent, app: !document.getElementById('view-app').classList.contains('hidden'), bar: !!document.querySelector('#nf135Bar .nf135-go'),
     pops: [...document.querySelectorAll('body *')].filter(e => { const c = getComputedStyle(e); if (c.position !== 'fixed' || c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return false; const r = e.getBoundingClientRect(); return r.width >= innerWidth * .5 && r.height >= innerHeight * .4 && e.id !== 'nf135Bar'; }).map(e => (e.id || e.className || e.tagName).toString().slice(0, 40)) }));
-  if (!st.landing || st.app) fail(`${tag} website`, 'a signed-in visitor was thrown into the app instead of seeing the website');
-  if (!st.bar) fail(`${tag} website`, 'the "Open my shop" button is missing for a signed-in visitor');
-  if (st.pops.length) fail(`${tag} website`, 'app pop-ups opened over the website: ' + st.pops.join(', '));
-  if (st.landing && st.bar && !st.app && !st.pops.length) pass(`${tag}: website first, one "Open my shop" button, no pop-ups`);
-  takeErrs(`${tag} website`);
-  await p.evaluate(() => document.querySelector('#nf135Bar .nf135-go').click()); await wait(p, 4000);
+  // R140: a signed-in owner goes straight into their own shop (never the marketing page)
+  if (st.landing || !st.app) fail(`${tag} sign-in`, 'a signed-in owner was left on the marketing page instead of their shop');
+  else pass(`${tag}: signed-in owner lands in their shop`);
+  takeErrs(`${tag} sign-in`);
   await p.evaluate(() => { const l = [...document.querySelectorAll('a,button')].find(e => /I'll do this later/i.test(e.textContent) && e.offsetParent); if (l) l.click(); }); await wait(p, 500);
   for (const pg of PAGES) {
     await p.evaluate(pg => { try { go(pg); } catch (e) { } }, pg); await wait(p, 1500);
