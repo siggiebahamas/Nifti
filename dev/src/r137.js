@@ -121,7 +121,7 @@ const NF137_LOCK = ['dashboard', 'settings'];
 const NF137_AUTO_OFF = ['discover', 'payroll', 'cheques', 'books', 'taxforms']; // what Nifti used to switch off by itself
 function nf137Owner(){ try{ return typeof nf20IsOwner === 'function' ? nf20IsOwner() && (typeof previewRole === 'undefined' || !previewRole) : true; }catch(e){ return true; } }
 function nf137KeyOf(el){ return el.dataset.nf26 === 'bank' ? 'collections' : el.dataset.page; }
-function nf137Label(k){ try{ const n = document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`), it = n && (n.querySelector('.nav-label') || n.querySelector(':scope > span:not(.nf137-eye)')); if(it && it.textContent.trim()) return it.textContent.trim(); }catch(e){} try{ return nf82PageLabel(k); }catch(e){ return k; } }
+function nf137Label(k){ try{ const n = document.querySelector(`#view-app .sidebar .nav-item[data-page="${k}"]`), it = n && (n.querySelector('.nav-label') || n.querySelector(':scope > span:not(.nf137-eye)')); if(it && it.textContent.trim()) return it.textContent.trim().replace(/[\s\d]+$/, ''); }catch(e){} try{ return nf82PageLabel(k); }catch(e){ return k; } }
 // shops where Nifti hid pages by itself get them back once (an owner's own choices are kept)
 let NF137_MIG = false;
 async function nf137Migrate(){
@@ -161,18 +161,8 @@ const NF137_SLIDERS = '<svg viewBox="0 0 24 24" width="18" height="18" fill="non
 function nf137Side(){
   const sb = document.querySelector('#view-app .sidebar'); if(!sb) return;
   const own = nf137Owner();
-  // an eye on each page in the menu (owner only): tap it to hide that page
-  sb.querySelectorAll('.nf19-nav .nav-item[data-page], .nf20-nav .nav-item[data-page]').forEach(n => {
-    const k = nf137KeyOf(n), want = own && k && !NF137_LOCK.includes(k) && k !== 'admin';
-    let e = n.querySelector(':scope > .nf137-eye');
-    if(!want){ if(e) e.remove(); return; }
-    if(e) return;
-    e = document.createElement('i'); e.className = 'nf137-eye'; e.setAttribute('role', 'button'); e.tabIndex = 0; e.title = 'Hide this page from your menu'; e.setAttribute('aria-label', 'Hide ' + nf137Label(k) + ' from your menu'); e.innerHTML = NF137_EYE;
-    const go = ev => { ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation(); nf137Hide(k); };
-    e.addEventListener('click', go, true); e.addEventListener('keydown', ev => { if(ev.key === 'Enter' || ev.key === ' ') go(ev); });
-    e.addEventListener('pointerdown', ev => ev.stopPropagation(), true);
-    n.appendChild(e);
-  });
+  // R138: no hide button in the menu itself (too easy to tap by accident). Remove any left from R137.
+  sb.querySelectorAll('.nf137-eye').forEach(e => e.remove());
   // "Edit menu" in Others: every page, switch any on or off
   const foot = document.getElementById('nf26Foot'), oth = foot && foot.querySelector('.nf90-oth');
   let m = document.getElementById('nf137Edit');
@@ -181,18 +171,21 @@ function nf137Side(){
     if(!m){ m = document.createElement('button'); m.type = 'button'; m.id = 'nf137Edit'; m.className = 'nf26-help nf137-edit'; m.onclick = () => { try{ closeMobileSidebar(); }catch(e){} nf137Menu(); }; }
     const html = `${NF137_SLIDERS}<span><b>Edit menu</b></span>${n ? `<em>${n} hidden</em>` : ''}`;
     if(m._h !== html){ m.innerHTML = html; m._h = html; }
-    const anchor = document.getElementById('nf136Founder') || oth;
-    if(anchor){ if(m.previousElementSibling !== anchor) anchor.after(m); } else if(m.parentElement !== foot) foot.prepend(m);
+    // R138: Edit menu sits just above Settings (below Help)
+    const gear = document.getElementById('nf89Gear'), help = document.getElementById('nf26HelpNav');
+    if(gear && gear.parentElement){ if(m.nextElementSibling !== gear) gear.before(m); }
+    else if(help && help.parentElement){ if(m.previousElementSibling !== help) help.after(m); }
+    else { const anchor = document.getElementById('nf136Founder') || oth; if(anchor){ if(m.previousElementSibling !== anchor) anchor.after(m); } else if(m.parentElement !== foot) foot.appendChild(m); }
   }
   // one friendly tip, once, so people know they can hide pages (and that nothing is lost)
   const tipKey = 'nf137-tip:' + ((typeof myBusiness !== 'undefined' && myBusiness && myBusiness.id) || 'demo');
   let tip = document.getElementById('nf137Tip'), off = true; try{ off = !!localStorage.getItem(tipKey); }catch(e){}
   if(!own || off || !foot){ if(tip) tip.remove(); return; }
   if(!tip){ tip = document.createElement('div'); tip.id = 'nf137Tip'; tip.className = 'nf137-tip';
-    tip.innerHTML = `<b>Your menu, your way</b><span>Every feature is here so you know it exists. Don't need one? <span class="pc">Point at it and tap ${NF137_EYE}</span><span class="ph">Tap <b>Edit menu</b></span> to hide it. Nothing is deleted; bring it back any time.</span><div><button type="button" class="o">Edit menu</button><button type="button" class="k">Got it</button></div>`;
+    tip.innerHTML = `<b>Your menu, your way</b><span>Every feature is here so you know it exists. Don't need a page? Tap <b>Edit menu</b>, or scroll to the bottom of that page and tap <b>Hide this page</b>. Nothing is deleted; bring it back any time.</span><div><button type="button" class="o">Edit menu</button><button type="button" class="k">Got it</button></div>`;
     tip.querySelector('.o').onclick = () => { try{ closeMobileSidebar(); }catch(e){} nf137Menu(); };
     tip.querySelector('.k').onclick = () => { try{ localStorage.setItem(tipKey, '1'); }catch(e){} tip.remove(); }; }
-  const after = document.getElementById('nf137Edit');
+  const after = document.getElementById('nf89Gear') || document.getElementById('nf137Edit'); // R138: the tip sits under Settings, so Edit menu stays right above Settings
   if(after && tip.previousElementSibling !== after) after.after(tip);
 }
 function nf137Menu(){
@@ -200,11 +193,11 @@ function nf137Menu(){
   const rows = [], seen = new Set();
   const add = (g, n) => { const k = nf137KeyOf(n); if(!k || seen.has(k) || k === 'admin') return; seen.add(k); rows.push({g, k, l: nf137Label(k)}); };
   if(sb){ sb.querySelectorAll('.nf19-nav > .nav-item[data-page], .nf20-nav > .nav-item[data-page]').forEach(n => add('Top', n));
-    sb.querySelectorAll('.nf20-g').forEach(g => { const t = ((g.querySelector('.nf20-gh, .heading, button') || {}).textContent || '').replace(/\s+/g, ' ').trim(); g.querySelectorAll('.nav-item[data-page]').forEach(n => add(t || 'More', n)); }); }
+    sb.querySelectorAll('.nf20-g').forEach(g => { const t = ((g.querySelector('.nf20-gh, .heading, button') || {}).textContent || '').replace(/\s+/g, ' ').replace(/[\s\d]+$/, '').trim(); /* R138: no counts beside the group names */ g.querySelectorAll('.nav-item[data-page]').forEach(n => add(t || 'Top', n)); }); }
   const groups = []; rows.forEach(r => { let g = groups.find(x => x.g === r.g); if(!g){ g = {g: r.g, r: []}; groups.push(g); } g.r.push(r); });
   const body = `<p class="nf137-mp">Every page starts in your menu. Switch off the ones you don't use. Nothing is deleted, and you can switch a page back on any time.</p>` +
     groups.map(g => `<div class="nf137-mg"><h4>${nf137E(g.g === 'Top' ? 'Every day' : g.g)}</h4>${g.r.map(r => { const lock = NF137_LOCK.includes(r.k); return `<label class="nf137-mr${lock ? ' lk' : ''}"><span>${nf137E(r.l)}${lock ? '<small>Always shown</small>' : ''}</span><input type="checkbox" ${hid.has(r.k) ? '' : 'checked'} ${lock ? 'disabled' : ''} onchange="nf137Flip('${r.k}', this)"><i class="sw" aria-hidden="true"></i></label>`; }).join('')}</div>`).join('');
-  nf45Pop('nf137Mp', 'Edit menu', body, `<button type="button" class="nf82-btn s" onclick="slClose('nf137Mp')">Done</button>`);
+  nf45Pop('nf137Mp', 'Edit menu', body + `<div class="nf138-done"><button type="button" class="nf82-btn p" onclick="slClose('nf137Mp')">Done</button></div>`, '');
 }
 async function nf137Flip(k, box){ box.disabled = true; const on = box.checked; let ok;
   if(on) ok = await nf137Show(k); else { const h = new Set(nf82Hidden()); h.add(k); ok = await nf82OnbSave({hidden: [...h]}); if(ok){ try{ nf82ApplyPages(); }catch(e){} nf137Side(); } }

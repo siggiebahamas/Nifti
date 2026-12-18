@@ -1394,3 +1394,13 @@ Files: `dev/src/r137.js` + `r137.css`, loaded by `u137_app.py`. Source edits: r2
 - **Payments to the shop**: Settings → How buyers pay you (GCash/Maya/bank + QR) is stored in `businesses.payment_methods` and shown by `get_shared_order`, `get_store`, `statement_data`, `utang_statement_data`. Customers pay the shop directly; Nifti never holds money.
 - **Android**: the downloadable `app/nifti.apk` is still 1.2 (Round 38). Android source changed in Round 98; a signed 1.3 needs the repo secrets `NIFTI_UNLOCK` + `NIFTI_KEYSTORE_PASS` (android-release.yml).
 - **Gate**: `runR137()` (menu/migration/eye/Undo/Edit menu/search/drafts) and tours on 27 pages.
+
+## 75. Round 138 — sample shop without Getting started, hide pages from the page, plan badge, pay step
+
+Files: `dev/src/r138.js` + `r138.css` (via `u138_app.py`); edits in r137.js (eye removed, Edit menu above Settings, no counts on group names, centred green Done, tip under Settings), r82o.js (pay step), r118.js (pay wording).
+- **Sample shop** (`html.nf138-demo` while `myBusiness` is empty): Getting started card `#nf82Start`, sidebar `#nf121Gs`, dock `#nf118Coach`, `#nf55Dock`, `#nf26StartOv`, `#nf82Onb` are hidden with CSS only. Nothing is removed; real shops are unchanged (gate checks both).
+- **Hiding pages**: no button in the menu any more (accidental taps). Each page ends with "Don't use this page? Hide it from my menu" → confirm popup → `nf137Hide` (Undo toast). Edit menu (above Settings) still switches any page.
+- **Plan badge** `.nf138-plan` beside the logo (Free/Pro/Business from `nf26PlanNow()`), opens Plans. "Free" tag removed from the Plans & pricing menu item.
+- **Returns**: "Why they came back" is a plain list with counts (`.nf138-plain`).
+- **Getting started pay step**: tabs GCash / Maya / Bank, optional QR picture (file picker made on tap), saves through `savePaymentAccounts`, stays open to add another, Done closes; once done the step shows "Add another". Settings link kept.
+- **Android signing**: the secrets' values exist only with the founder (they were never saved in the repo or this environment); GitHub's secrets API is also blocked from this environment.

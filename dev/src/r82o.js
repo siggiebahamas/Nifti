@@ -144,7 +144,7 @@ function nf82Steps(){
   const sk = nf82Skipped();
   return [
     {k: 'type', t: 'Tell Nifti about your shop', d: 'Two quick questions so the coach and tips fit your kind of shop.', m: '1 min', done: !!o.type},
-    {k: 'pay', t: 'Add how customers pay you', d: 'Your GCash number shows on every bill and pay link.', m: '1 min', done: pay > 0},
+    {k: 'pay', t: 'Add how customers pay you', d: 'GCash, Maya, bank or QR. It shows on every bill and pay link.', m: '1 min', done: pay > 0},
     {k: 'items', t: 'Add your items and prices', d: 'Type them in, or start from a ready list for your kind of shop.', m: '3 min', done: items >= 3},
     {k: 'sale', t: 'Record your first sale', d: 'Pick the items. Total and change add up for you.', m: '30 sec', done: sales.length > 0},
     {k: 'utang', t: 'Write down who owes you', d: 'Name, how much, and when they should pay.', m: '1 min', done: owed},
@@ -152,17 +152,42 @@ function nf82Steps(){
     {k: 'team', t: 'Add a teammate', d: 'A cashier or helper, who sees only what you allow.', m: '1 min', opt: true, done: members > 1}
   ].map(x => Object.assign(x, {skipped: !x.done && sk.includes(x.k)}));
 }
+// R138: add GCash, Maya, a bank account and a QR code right here, one after another, without leaving Home.
+const NF83P = {type: 'gcash', msg: ''};
+const NF83P_T = {gcash: ['GCash', 'GCash mobile number', '0917 123 4567', 'Name on your GCash'], maya: ['Maya', 'Maya mobile number', '0917 123 4567', 'Name on your Maya'], bank: ['Bank', 'Account number', 'Digits only', 'Account name']};
+// the file picker is made only when tapped, so no page-wide photo helper turns it into a big camera button
+function nf83PickQr(){ const i = document.createElement('input'); i.type = 'file'; i.accept = 'image/png,image/jpeg,image/webp';
+  i.onchange = () => { const f = i.files && i.files[0]; if(!f) return; const err = document.getElementById('nf83PayErr');
+    if(!/^image\/(png|jpeg|webp)$/.test(f.type)){ if(err) err.textContent = 'The QR must be a PNG, JPG or WebP picture.'; return; }
+    NF83P.file = f; const n = document.getElementById('nf83QrName'); if(n) n.textContent = f.name; if(err) err.textContent = ''; };
+  i.click(); }
+function nf83PayType(t){ NF83P.type = t; NF83P.msg = ''; nf82StartPaint(true); setTimeout(() => { const i = document.getElementById(t === 'bank' ? 'nf83PayBank' : 'nf83PayNum'); if(i) i.focus(); }, 40); }
+function nf83Mask(n){ n = String(n || ''); return n.length > 4 ? '•••• ' + n.slice(-4) : n; }
 function nf82PayFormHtml(){
-  return `<div class="pf" role="group" aria-label="Add your GCash"><label><span>GCash number</span><input id="nf83PayNum" inputmode="tel" maxlength="16" placeholder="0917 123 4567"></label><label><span>Name on your GCash</span><input id="nf83PayName" maxlength="120" placeholder="e.g. Ramon Dela Cruz"></label>
-    <div class="pa"><button type="button" class="nf82-btn p" onclick="nf83PaySave()">Save GCash</button><button type="button" class="nf82-lk" onclick="nf83CloseOverlays(); openSettingsCard('paymentDetailsCard')">Bank, Maya or QR instead</button></div><p class="pe" id="nf83PayErr" role="alert"></p></div>`;
+  const T = NF83P_T[NF83P.type] || NF83P_T.gcash, accts = (typeof getMyPaymentAccounts === 'function' ? getMyPaymentAccounts() : []) || [];
+  const saved = accts.length ? `<div class="pl"><b>Customers will see:</b>${accts.map(a => `<span class="pi">${nf82E(a.type === 'bank' ? (a.bankName || 'Bank') : (PAYMENT_ACCOUNT_TYPES[a.type] || a.type))} · ${nf82E(nf83Mask(a.accountNumber))}${a.qr ? ' · QR' : ''}</span>`).join('')}</div>` : '';
+  return `<div class="pf" role="group" aria-label="Add how customers pay you">${saved}${NF83P.msg ? `<p class="ps" role="status">${nf82E(NF83P.msg)}</p>` : ''}
+    <div class="pt" role="tablist">${Object.keys(NF83P_T).map(k => `<button type="button" role="tab" aria-selected="${NF83P.type === k}" class="${NF83P.type === k ? 'on' : ''}" onclick="nf83PayType('${k}')">${NF83P_T[k][0]}</button>`).join('')}</div>
+    ${NF83P.type === 'bank' ? `<label><span>Bank</span><input id="nf83PayBank" maxlength="80" list="nf83Banks" placeholder="e.g. BDO, BPI, Metrobank"><datalist id="nf83Banks">${['BDO', 'BPI', 'Metrobank', 'Landbank', 'PNB', 'UnionBank', 'Security Bank', 'RCBC', 'China Bank', 'EastWest', 'GoTyme', 'SeaBank', 'Maybank'].map(b => `<option value="${b}">`).join('')}</datalist></label>` : ''}
+    <label><span>${T[1]}</span><input id="nf83PayNum" inputmode="numeric" maxlength="${NF83P.type === 'bank' ? 20 : 16}" placeholder="${T[2]}"></label>
+    <label><span>${T[3]}</span><input id="nf83PayName" maxlength="120" placeholder="Exactly as registered"></label>
+    <div class="qr"><span>QR code (optional)</span><div class="qb"><button type="button" class="nf82-btn s" onclick="nf83PickQr()">${NF83P.file ? 'Change QR picture' : 'Add QR picture'}</button><em id="nf83QrName">${NF83P.file ? nf82E(NF83P.file.name) : 'No picture yet'}</em></div><small>A photo or screenshot of your ${T[0]} QR. Customers can scan it from their bill.</small></div>
+    <div class="pa"><button type="button" class="nf82-btn p" onclick="nf83PaySave()">Save ${T[0]}</button>${accts.length ? `<button type="button" class="nf82-btn s" onclick="NF82O.open = null; NF83P.msg = ''; nf82StartPaint(true)">Done</button>` : ''}<button type="button" class="nf82-lk" onclick="nf83CloseOverlays(); openSettingsCard('paymentDetailsCard')">More options in Settings</button></div><p class="pe" id="nf83PayErr" role="alert"></p></div>`;
 }
 async function nf83PaySave(){
-  let num = String((document.getElementById('nf83PayNum') || {}).value || '').replace(/[\s-]/g, ''); const name = stripMarkup(String((document.getElementById('nf83PayName') || {}).value || '')).trim().slice(0, 120); const err = document.getElementById('nf83PayErr');
-  if(num.startsWith('+63')) num = '0' + num.slice(3);
-  if(!/^09\d{9}$/.test(num)){ if(err) err.textContent = 'Type an 11-digit mobile number starting with 09.'; const i = document.getElementById('nf83PayNum'); if(i) i.focus(); return; }
-  if(name.length < 2){ if(err) err.textContent = 'Type the name exactly as it shows on your GCash.'; const i = document.getElementById('nf83PayName'); if(i) i.focus(); return; }
-  const ok = await savePaymentAccounts([...(getMyPaymentAccounts() || []), {id: newRecordId(), type: 'gcash', accountName: name, accountNumber: num, bankName: null, notes: null, qr: null}], 'GCash saved. Customers see it on their bill and pay link.');
-  if(ok !== false){ NF82O.open = null; nf82StartPaint(true); }
+  const type = NF83P.type, T = NF83P_T[type] || NF83P_T.gcash, err = document.getElementById('nf83PayErr'), val = id => String((document.getElementById(id) || {}).value || '');
+  const bad = (m, id) => { if(err) err.textContent = m; const i = document.getElementById(id); if(i) i.focus(); };
+  let num = val('nf83PayNum').replace(/[\s-]/g, ''); const name = stripMarkup(val('nf83PayName')).trim().slice(0, 120), bank = stripMarkup(val('nf83PayBank')).trim().slice(0, 80);
+  if(type === 'bank'){ if(!bank) return bad('Type the bank name.', 'nf83PayBank'); if(!/^\d{6,20}$/.test(num)) return bad('Type the account number, digits only (6 to 20 digits).', 'nf83PayNum'); }
+  else { if(num.startsWith('+63')) num = '0' + num.slice(3); if(!/^09\d{9}$/.test(num)) return bad('Type an 11-digit mobile number starting with 09.', 'nf83PayNum'); }
+  if(name.length < 2) return bad(`Type the name exactly as it shows on your ${T[0]}.`, 'nf83PayName');
+  const accts = getMyPaymentAccounts() || [];
+  if(accts.length >= PAYMENT_ACCOUNTS_MAX) return bad(`You can list up to ${PAYMENT_ACCOUNTS_MAX} ways to get paid.`, 'nf83PayNum');
+  if(accts.some(a => a.type === type && String(a.accountNumber) === num)) return bad('This one is already saved.', 'nf83PayNum');
+  const file = NF83P.file || null;
+  const qr = file ? await new Promise(res => { try{ readImageFileCompressed(file, d => res(d || null)); }catch(e){ res(null); } }) : null;
+  const ok = await savePaymentAccounts([...accts, {id: newRecordId(), type, accountName: name, accountNumber: num, bankName: type === 'bank' ? bank : null, notes: null, qr: qr || null}], `${T[0]} saved. Customers see it on their bill and pay link.`);
+  if(ok !== false){ NF83P.file = null; NF82O.open = 'pay'; NF83P.msg = `${type === 'bank' ? bank : T[0]} saved. Add another way, or tap Done.`; nf82StartPaint(true); }
 }
 function nf82StartHtml(){
   const st = nf82Steps(), active = st.filter(s => !s.skipped), done = active.filter(s => s.done).length, need = active.filter(s => !s.opt), all = need.every(s => s.done), next = active.find(s => !s.done), skipped = st.filter(s => s.skipped);
@@ -172,7 +197,7 @@ function nf82StartHtml(){
   if(all) return `<section class="panel-card nf82-start ok" id="nf82Start"><div class="hd"><span class="ring ok" aria-hidden="true">${nf82Ic('<path d="M20 6 9 17l-5-5"/>', 22)}</span><div class="tt"><h2>You're set up</h2><p>From here, Home shows what to do each day.</p></div><div class="ha"><button type="button" class="nf82-btn s" onclick="nf82TourStart()">Show me around</button>${close}</div></div></section>`;
   const row = (s, i) => { const isNext = s === next, open = NF82O.open === s.k;
     return `<li class="${s.done ? 'done' : isNext ? 'next' : ''}${open ? ' open' : ''}"><span class="n" aria-hidden="true">${s.done ? nf82Ic('<path d="M20 6 9 17l-5-5"/>', 15) : i + 1}</span><div class="w"><b>${nf82E(s.t)}${s.opt ? ' <em>optional</em>' : ''}</b><small>${nf82E(s.d)}</small></div><span class="m">${s.done ? 'Done' : nf82E(s.m)}</span>
-      ${s.done ? '<span></span><span></span>' : `<button type="button" class="nf82-btn ${isNext && !open ? 'p' : 's'}" onclick="nf82StepGo('${s.k}')">${open ? 'Close' : isNext ? 'Start' : 'Go'}</button><button type="button" class="sk" onclick="nf83Skip('${s.k}')" aria-label="Skip ${nf82E(s.t)}" title="Skip for now">${nf82Ic('<path d="M18 6 6 18M6 6l12 12"/>', 15)}</button>`}
+      ${s.done ? (s.k === 'pay' ? `<button type="button" class="nf82-btn s" onclick="nf82StepGo('pay')">${open ? 'Close' : 'Add another'}</button><span></span>` : '<span></span><span></span>') : `<button type="button" class="nf82-btn ${isNext && !open ? 'p' : 's'}" onclick="nf82StepGo('${s.k}')">${open ? 'Close' : isNext ? 'Start' : 'Go'}</button><button type="button" class="sk" onclick="nf83Skip('${s.k}')" aria-label="Skip ${nf82E(s.t)}" title="Skip for now">${nf82Ic('<path d="M18 6 6 18M6 6l12 12"/>', 15)}</button>`}
       ${open && s.k === 'pay' ? nf82PayFormHtml() : ''}</li>`; };
   return `<section class="panel-card nf82-start" id="nf82Start" aria-labelledby="nf82StartH"><div class="hd">
       <span class="ring" aria-hidden="true"><svg viewBox="0 0 52 52" width="52" height="52"><circle cx="26" cy="26" r="${R}" fill="none" stroke="#E4E7EC" stroke-width="5"/><circle cx="26" cy="26" r="${R}" fill="none" stroke="#1F6B45" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(pct / 100 * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 26 26)"/></svg><b>${done}/${active.length}</b></span>

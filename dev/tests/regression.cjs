@@ -346,6 +346,9 @@ async function runR137() {
    const tuck = await p.evaluate(()=>!!document.querySelector('.nf98-tg') || /Tucked away/.test(document.querySelector('#view-app .sidebar').innerText));
    ok(!tuck, 'no "Tucked away" anywhere');
    ok(await p.evaluate(()=>!!document.getElementById('nf137Tip') && !!document.getElementById('nf137Edit')), 'Edit menu + one-time tip shown');
+   ok(await p.evaluate(()=>{ const e = document.getElementById('nf137Edit'), g = document.getElementById('nf89Gear'); return !!(e && g && e.nextElementSibling === g); }), 'Edit menu sits right above Settings');
+   await p.evaluate(()=>navigate('dashboard')); await p.waitForTimeout(1500);
+   ok(await p.evaluate(()=>{ const e = document.getElementById('nf82Start'); return !!(e && e.offsetParent); }), 'real shop still shows Getting started');
    ok(!errs.length, 'no script errors '+errs.join(' | ')); await ctx.close(); }
  // ---- sample shop: hide, undo, edit menu, search, drafts
  { const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers:'block' });
@@ -354,10 +357,14 @@ async function runR137() {
    await p.goto(BASE + '?demo=1'); await p.waitForTimeout(6000); await p.evaluate(()=>{ try{ startDemoOrder() }catch(e){} }); await p.waitForTimeout(6000);
    await p.evaluate(()=>document.querySelectorAll('.nf20-ov,#nf26StartOv,#nf82Onb').forEach(e=>e.remove()));
    const before = await p.evaluate(()=>location.hash + '|' + (document.querySelector('#view-app .app-page.active')||{}).id);
-   const it = await p.$('#view-app .sidebar .nav-item[data-page="cheques"]'); await it.hover(); await p.waitForTimeout(250);
-   await p.click('#view-app .sidebar .nav-item[data-page="cheques"] .nf137-eye'); await p.waitForTimeout(900);
-   const after = await p.evaluate(()=>({page:(document.querySelector('#view-app .app-page.active')||{}).id, vis: !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent, toast: (document.getElementById('nf137Toast')||{}).innerText||'', edit: (document.getElementById('nf137Edit')||{}).innerText||''}));
-   ok(!after.vis && /hidden/.test(after.toast) && /1 hidden/.test(after.edit) && after.page === before.split('|')[1], 'eye hides Checks without opening it: '+JSON.stringify(after).slice(0,200));
+   ok(await p.evaluate(() => !document.querySelector('#view-app .sidebar .nf137-eye')), 'no hide button inside the menu (no accidental taps)');
+   ok(await p.evaluate(() => !['nf82Start', 'nf121Gs', 'nf118Coach'].some(id => { const e = document.getElementById(id); return e && e.offsetParent; })), 'sample shop shows no Getting started');
+   await p.evaluate(() => navigate('cheques')); await p.waitForTimeout(1600);
+   await p.evaluate(() => { const b = document.querySelector('#page-cheques .nf138-hide button'); if (b) b.click(); }); await p.waitForTimeout(500);
+   ok(await p.evaluate(() => !!document.getElementById('nf138Hp') && !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]') || {}).offsetParent), '"Hide it from my menu" asks first, nothing hidden yet');
+   await p.evaluate(() => { const b = [...document.querySelectorAll('#nf138Hp button')].find(x => /Hide it/.test(x.textContent)); b.click(); }); await p.waitForTimeout(900);
+   const after = await p.evaluate(()=>({vis: !!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent, toast: (document.getElementById('nf137Toast')||{}).innerText||'', edit: (document.getElementById('nf137Edit')||{}).innerText||''}));
+   ok(!after.vis && /hidden/.test(after.toast) && /1 hidden/.test(after.edit), 'Hide it hides Checks: '+JSON.stringify(after).slice(0,200));
    await p.click('#nf137Toast .u'); await p.waitForTimeout(900);
    ok(await p.evaluate(()=>!!(document.querySelector('#view-app .sidebar .nav-item[data-page="cheques"]')||{}).offsetParent), 'Undo brings Checks back');
    await p.click('#nf137Edit'); await p.waitForTimeout(700);
