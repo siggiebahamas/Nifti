@@ -1404,3 +1404,9 @@ Files: `dev/src/r138.js` + `r138.css` (via `u138_app.py`); edits in r137.js (eye
 - **Returns**: "Why they came back" is a plain list with counts (`.nf138-plain`).
 - **Getting started pay step**: tabs GCash / Maya / Bank, optional QR picture (file picker made on tap), saves through `savePaymentAccounts`, stays open to add another, Done closes; once done the step shows "Add another". Settings link kept.
 - **Android signing**: the secrets' values exist only with the founder (they were never saved in the repo or this environment); GitHub's secrets API is also blocked from this environment.
+
+## 76. R139–R141 (signed-in safety, login URL)
+- R139: demo never hides pages; Returns column headers; plan label plain text; pay step "Not now".
+- R140: signed-in owners never see the marketing page (navigate('index') → dashboard); r135 hold off.
+- R141 (r140.js / u140_app.py): every signed-in load (not ?demo=1) wipes sample-shop and old screen-state keys from localStorage before boot. Bookmarkable https://siggiebahamas.github.io/Nifti/login/ (login/index.html → ../?login=1): signed in → Home, else sign-in form. "Keep me signed in" checkbox (default on, key nf140-keep); off = signed out on next browser session (sessionStorage nf140-live).
+- GitHub secrets NIFTI_UNLOCK and NIFTI_KEYSTORE_PASS are created by the owner. Android build NOT run yet — run android-release.yml only when the owner says so.
