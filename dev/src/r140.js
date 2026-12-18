@@ -62,7 +62,68 @@ document.addEventListener('DOMContentLoaded', nf140Keep); setTimeout(nf140Keep, 
         if(onSite && typeof navigate === 'function'){ try{ navigate._out = false; }catch(e){} navigate('dashboard'); }
         if(app && !app.classList.contains('hidden')){ clearInterval(t); done(); }
         return; }
-      if(!signed() || n > 75){ clearInterval(t); done(); }   // session gone or 15s: show the sign-in page normally
+      if(!signed() || n > 40){ clearInterval(t); done(); }   // session gone or 15s: show the sign-in page normally
     }catch(e){ clearInterval(t); done(); }
   }, 200);
 }catch(e){} })();
+// R143a: a reset-password or confirm-email link signs you in from the link itself. Reload once, clean, so nothing the
+// website had loaded (sample shop) is ever on screen in a real account; then ask for the new password.
+(function(){ try{
+  const h = location.hash || '';
+  if(!/access_token=|type=(recovery|signup|magiclink|invite)/.test(h)) return;
+  const rec = /type=recovery/.test(h);
+  let n = 0; const t = setInterval(() => { n++;
+    const ok = Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k) && /access_token/.test(localStorage.getItem(k) || ''));
+    if(ok || n > 50){ clearInterval(t); if(ok){ try{ if(rec) sessionStorage.setItem('nf143-setpw', '1'); sessionStorage.setItem('nf140-live', '1'); }catch(e){} location.replace(location.pathname + location.search); } }
+  }, 200);
+}catch(e){} })();
+(function(){ try{ if(!sessionStorage.getItem('nf143-setpw')) return; }catch(e){ return; }
+  let n = 0; const t = setInterval(() => { n++;
+    if(typeof myBusiness !== 'undefined' && myBusiness && typeof openSetNewPasswordModal === 'function'){ clearInterval(t); let k = 0; const keep = setInterval(() => { k++;
+      if(!document.getElementById('newPasswordModal')){ try{ document.querySelectorAll('#nf82Onb,#nf26StartOv').forEach(x => x.remove()); }catch(e){} openSetNewPasswordModal(); }
+      const m = document.getElementById('newPasswordModal'); if(m){ m.style.zIndex = '100000'; m.classList.remove('hidden'); m.style.display = 'flex'; }
+      if(k > 40){ clearInterval(keep); try{ sessionStorage.removeItem('nf143-setpw'); }catch(e){} } }, 250); }
+    if(n > 100) clearInterval(t); }, 200); })();
+// R143b: new password box gets a show/hide eye
+(function(){ const o = window.openSetNewPasswordModal; if(typeof o !== 'function') return;
+  const w = function(){ const r = o.apply(this, arguments); try{ const i = document.getElementById('newPasswordInput'); if(i && !document.getElementById('nf143Eye')){
+      const wrap = document.createElement('div'); wrap.style.cssText = 'position:relative'; i.parentNode.insertBefore(wrap, i); wrap.appendChild(i); i.style.paddingRight = '78px';
+      const b = document.createElement('button'); b.type = 'button'; b.id = 'nf143Eye'; b.textContent = 'Show';
+      b.style.cssText = 'position:absolute;right:6px;top:50%;transform:translateY(-50%);border:1px solid #cfe5d8;background:#e9f6ee;color:#111;font:600 14px system-ui,sans-serif;border-radius:8px;padding:6px 12px;cursor:pointer';
+      b.onclick = () => { const s = i.type === 'password'; i.type = s ? 'text' : 'password'; b.textContent = s ? 'Hide' : 'Show'; };
+      wrap.appendChild(b); i.focus(); } }catch(e){} return r; };
+  window.openSetNewPasswordModal = w; try{ openSetNewPasswordModal = w; }catch(e){} })();
+// R143c: reset link — "Sending…" right away, then a clear popup that it was sent (or why not)
+(function(){ const s = window.sendPasswordReset; if(typeof s !== 'function') return;
+  const w = async function(){ const out = document.getElementById('recoveryResult'); const em = ((document.getElementById('resetEmail') || {}).value || '').trim();
+    const btn = document.querySelector('[onclick*="sendPasswordReset"]');
+    if(em && out){ out.style.color = '#111'; out.textContent = 'Sending the reset link…'; }
+    if(btn) btn.disabled = true;
+    try{ await s.apply(this, arguments); } finally { if(btn) btn.disabled = false; }
+    try{ const ok = out && /Check your email/.test(out.textContent);
+      if(em && out){ const m = document.createElement('div'); m.className = 'share-modal-backdrop'; m.id = 'nf143Sent';
+        const esc = String(em).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        m.innerHTML = `<div class="share-modal" style="text-align:center;max-width:420px"><div style="font-size:20px;font-weight:800;margin-bottom:8px;color:#111">${ok ? 'Reset link sent ✓' : 'Not sent yet'}</div>
+          <div style="font-size:16px;color:#111;line-height:1.5;margin-bottom:16px">${ok ? `We sent a link to <b>${esc}</b>. Open it on this device to set a new password. Check Spam if you do not see it in a minute.` : out.textContent.replace(/[<>]/g, '')}</div>
+          <button type="button" class="btn btn-primary" style="min-width:140px" onclick="document.getElementById('nf143Sent').remove()">OK</button></div>`;
+        const old = document.getElementById('nf143Sent'); if(old) old.remove(); document.body.appendChild(m); } }catch(e){}
+  };
+  window.sendPasswordReset = w; try{ sendPasswordReset = w; }catch(e){} })();
+// R143d: a wrong password says what to do next
+(function(){ const hs = window.handleSignIn; if(typeof hs !== 'function') return;
+  const w = async function(){ const r = await hs.apply(this, arguments);
+    try{ const e = document.getElementById('signinError'); if(e && /invalid login credentials/i.test(e.textContent)) e.textContent = 'That email and password do not match. Check for typos (tap the eye to see your password), or use "Reset it" below to set a new one.';
+      if(e && /email not confirmed/i.test(e.textContent)) e.textContent = 'Please confirm your email first: open the link we emailed you, then sign in.'; }catch(x){}
+    return r; };
+  window.handleSignIn = w; try{ handleSignIn = w; }catch(e){} })();
+// R143e: safety net. If anything from the sample shop ever appears inside a real account, wipe the browser copies and reload clean (once per tab).
+(function(){ if(/[?&]demo=1\b/.test(location.search)) return;
+  const SAMPLE = /Dela Cruz|JM Pet|Bayview|Kuya Ramil|Mang Bert|Cebu Pet|Metro Pet|Aling Nena|Marikina Pet|Cat Litter|Dog Shampoo|Adult Dog Food|Cat Food Pouch/;
+  setInterval(() => { try{
+    if(typeof myBusiness === 'undefined' || !myBusiness || (typeof NF135 !== 'undefined' && NF135.demoTab)) return;
+    const app = document.getElementById('view-app'); if(!app || app.classList.contains('hidden')) return;
+    const pg = app.querySelector('.app-page.active'); if(!pg || !SAMPLE.test(pg.innerText || '')) return;
+    if(sessionStorage.getItem('nf143-healed')) return; sessionStorage.setItem('nf143-healed', '1');
+    Object.keys(localStorage).forEach(k => { if(/^nifti-app-state-v1:biz-|^nifti-app-state-v2$|^nifti-(ledger|payroll|books)-demo|^nifti-(seen|wtd-)|^nf98-visits|^nf126|^nf130|^nf98q|:demo\b|^nifti-demo/.test(k)) localStorage.removeItem(k); });
+    location.reload();
+  }catch(e){} }, 2500); })();
